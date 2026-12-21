@@ -1,10 +1,24 @@
-# MULE-M 1.0 Public Beta 3
+# MULE-M 1.0
 
 ## Inicio
 
-Descomprime el ZIP y abre `guia.html` o `index.html`. / Extract the ZIP and open `guia.html` or `index.html`.
+[Guía en español](#es) &nbsp;[English guide](#en)
 
-[Métodos / Methods](CIENCIA.md) · [Derechos / Rights](DERECHOS.md) · [ES](#es) · [EN](#en)
+Descomprime el ZIP y abre `index.html`. Para ir directamente a un módulo, abre `guia.html`.
+
+- [Seguir un latido de la célula al ECG](#09)
+- [Ver los potenciales en la piel](#08)
+- [Variar el peso de las derivaciones](#pesos)
+- [Medir la influencia de un registro](#12)
+
+Extract the ZIP and open `index.html`. To go straight to a module, open `guia.html`.
+
+- [Follow a beat from cell to ECG](#09)
+- [View body surface potentials](#08)
+- [Change the lead weights](#pesos)
+- [Assess the effect of one recording](#12)
+
+[Métodos / Methods](CIENCIA.md) · [Derechos / Rights](DERECHOS.md)
 
 ## Pesos
 

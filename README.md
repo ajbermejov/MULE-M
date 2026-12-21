@@ -1,12 +1,16 @@
-# MULE-M 1.0 Public Beta 3
+# MULE-M 1.0
 
-**Multiscale Laboratory for Electrocardiography** · [Español](#español) · [English](#english)
+**Multiscale Laboratory for Electrocardiography**<br>
+[Español](#español) &nbsp;[English](#english)
 
-**Alejandro Jesús Bermejo Valdés** · Investigador independiente / Independent Researcher
+**Alejandro Jesús Bermejo Valdés**<br>
+Investigador independiente / Independent Researcher
 
-**[Descargar ZIP / Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0-beta.3.zip)** · [Cómo empezar / Quick start](GUIA.md#inicio) · [Repetir el análisis / Reproduce the analysis](GUIA.md#pesos)
+**[Descargar ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0.zip)** &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0.zip)** &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
-Descomprime y abre `index.html`. / Extract the ZIP and open `index.html`.
+Descomprime y abre `index.html`.<br>
+Extract the ZIP and open `index.html`.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -37,11 +41,11 @@ Descomprime y abre `index.html`. / Extract the ZIP and open `index.html`.
 
 ## Fundamento científico / Scientific basis
 
-![Despolarización ventricular, potencial en la piel y derivación II a los 202 ms. El potencial celular tiene su propio reloj. / Ventricular depolarisation, skin potential and lead II at 202 ms. The cell trace has a separate time axis.](mule/problema-directo.png)
+![Despolarización ventricular y potencial en la piel con escalas de color distintas. La derivación II se muestra a los 202 ms y el potencial celular a los 120 ms. / Ventricular depolarisation and body surface potential use different colour scales. Lead II is shown at 202 ms and the cellular action potential at 120 ms.](mule/problema-directo.png)
 
-**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](GUIA.md#08), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
+**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](GUIA.md#08), el modelo del tórax calcula los potenciales en la piel. La escala de color va de −85 a +25 mV en el miocardio y de −2,30 a +2,30 mV en la piel. A los 202 ms, la diferencia entre LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
 
-**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
+**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model calculates the potentials at the skin. The colour scale runs from −85 to +25 mV for the myocardium and from −2.30 to +2.30 mV for the skin. At 202 ms, the potential difference between LL and RA gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
 
 [KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
 
@@ -65,6 +69,14 @@ En 11–20, KCL 01 es la opción inicial. La anatomía histórica y los resultad
 
 **Datos y resultados.** El navegador procesa los archivos localmente. Las exportaciones pueden contener datos sensibles. Los archivos clínicos individuales deben quedar fuera del repositorio y de los informes de incidencias. Las superficies pulmonares son aproximadas. Las evaluaciones PTB-XL reutilizan ECG públicos. Los escenarios simulados no aportan cohortes clínicas independientes. El laboratorio carece de validación para decisiones clínicas.
 
+### Cómo colaborar
+
+¿Qué mejorarías en la aplicación o en la guía? Cuéntamelo en [Ideas](https://github.com/ajbermejov/MULE-M/discussions/categories/ideas). Para proponer un trabajo conjunto, indica en [Colaboraciones](https://github.com/ajbermejov/MULE-M/discussions/categories/colaboraciones-collaborations) qué módulo te interesa, qué quieres estudiar y cómo evaluarías el resultado.
+
+En el foro, comparte solo una descripción. No publiques datos clínicos ni personales, código ni parches.
+
+Si quieres aportar código, espera mi autorización por escrito antes de empezar. Acordaremos en privado el alcance del trabajo, los permisos y cómo reconocer tu contribución.
+
 ## English
 
 This computational electrocardiography laboratory contains twenty modules. The home page shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
@@ -85,11 +97,19 @@ Modules 11–20 default to KCL 01. The historical anatomy and both sets of refer
 
 **Data and results.** Files are processed locally in the browser. Exports can contain sensitive data. Keep individual clinical files out of the repository and issue reports. Lung surfaces are approximate. PTB-XL evaluations reuse public ECGs. Simulated scenarios provide no independent clinical cohorts. No clinical validation for patient care has been established.
 
+### How to collaborate
+
+What would you improve in the app or the guide? Let me know in [Ideas](https://github.com/ajbermejov/MULE-M/discussions/categories/ideas). To propose a joint project, tell me in [Collaborations](https://github.com/ajbermejov/MULE-M/discussions/categories/colaboraciones-collaborations) which module interests you, what you want to study and how you would assess the result.
+
+Post only a description in the forum. Please do not share clinical or personal data, code or patches.
+
+If you would like to contribute code, please wait for my written approval before you start. We’ll agree privately on the scope of the work, permissions and how to credit your contribution.
+
 ## Versión / Version
 
-**Corrección de la beta 1.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
+**Corrección de la primera beta interna.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
 
-**Beta 1 correction.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.
+**Correction to the first internal beta.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.
 
 ## Archivos / Files
 

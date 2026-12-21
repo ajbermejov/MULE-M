@@ -1,14 +1,14 @@
-# MULE-M 1.0 Public Beta 3 · Experimentos reproducibles
+# MULE-M 1.0 · Experimentos reproducibles
 
 [English](#english) · [Laboratorio 12](GUIA.md#12) · [Estudio de campo](GUIA.md#10) · [Cruce anatómico](GUIA.md#16)
 
 ## Fundamento científico / Scientific basis
 
-![Despolarización ventricular, potencial en la piel y derivación II a los 202 ms. El potencial celular tiene su propio reloj. / Ventricular depolarisation, skin potential and lead II at 202 ms. The cell trace has a separate time axis.](mule/problema-directo.png)
+![Despolarización ventricular y potencial en la piel con escalas de color distintas. La derivación II se muestra a los 202 ms y el potencial celular a los 120 ms. / Ventricular depolarisation and body surface potential use different colour scales. Lead II is shown at 202 ms and the cellular action potential at 120 ms.](mule/problema-directo.png)
 
-**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](GUIA.md#08), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
+**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](GUIA.md#08), el modelo del tórax calcula los potenciales en la piel. La escala de color va de −85 a +25 mV en el miocardio y de −2,30 a +2,30 mV en la piel. A los 202 ms, la diferencia entre LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
 
-**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
+**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model calculates the potentials at the skin. The colour scale runs from −85 to +25 mV for the myocardium and from −2.30 to +2.30 mV for the skin. At 202 ms, the potential difference between LL and RA gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
 
 [KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
 

@@ -81,6 +81,6 @@ Para comprobar esta distribución, usa [SHA256SUMS.txt](SHA256SUMS.txt) desde la
 
 Use [SHA256SUMS.txt](SHA256SUMS.txt) in the extracted folder to verify this distribution. The [source inventory](mule/datos.sha256) and historical result inventories cover different snapshots. For example, the web [bibliography](mule/datos.bib) includes an additional PhysioNet reference. A GitHub-generated ZIP and a release asset may have different checksums even if the files inside match.
 
-**Corrección de la beta 1.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
+**Corrección de la primera beta interna.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
 
-**Beta 1 correction.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.
+**Correction to the first internal beta.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.
