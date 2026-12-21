@@ -4,7 +4,7 @@
 
 **Nominal series · 1/64 ms.** Verification of the fitted L2 vectors uses 1/128 ms and has a [separate protocol](CIENCIA.md#english).
 
-[English](#english) · [Módulo 10](laboratorio.html?lang=es&view=resolution#bidominio3d) · [Tramos](results/latidos/tramos.csv) · [Activación](results/latidos/activacion.csv) · [ECG](results/latidos/inicio.csv) · [Decisión](results/latidos/decision.csv)
+[English](#english) · [Módulo 10](GUIA.md#10) · [Tramos](results/latidos/tramos.csv) · [Activación](results/latidos/activacion.csv) · [ECG](results/latidos/inicio.csv) · [Decisión](results/latidos/decision.csv)
 
 **La convergencia espacial sigue pendiente.** En esta serie, el miocardio y el campo extracelular se resuelven en la misma malla en cada paso. El ensayo anterior de [transferencia](UNIFORME.md) mantiene fija la propagación de U1 al cambiar el conductor. Los porcentajes de ese ensayo corresponden a otra pregunta.
 
@@ -40,6 +40,10 @@ La repetición de L2 completó 553 trayectorias acopladas. Los 260 archivos revi
 
 El paquete de investigación incluye las trazas comprimidas, las matrices de derivación, las huellas SHA-256 y el código de cálculo. La web estática contiene los resúmenes y ECG simulados. El cálculo nativo usa macOS, Clang con Accelerate, Python 3.13 con NumPy y Node 24. Las órdenes se ejecutan en la raíz de la copia fuente.
 
+> **Solo con el proyecto fuente.** Estos comandos requieren el motor nativo y los scripts de integración. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the native solver and integration scripts. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
+
 ```sh
 python3 -B tests/check_beats.py
 node --experimental-strip-types --test tests/beats.test.mjs
@@ -52,7 +56,7 @@ Al completar los seis latidos, `python3 -B scripts/beat_snapshot.py estudio-loca
 
 ## English
 
-[Module 10](laboratorio.html?lang=en&view=resolution#bidominio3d) · [Segments](results/latidos/tramos.csv) · [Activation](results/latidos/activacion.csv) · [ECG](results/latidos/inicio.csv) · [Spatial test](results/latidos/decision.csv)
+[Module 10](GUIA.md#10) · [Segments](results/latidos/tramos.csv) · [Activation](results/latidos/activacion.csv) · [ECG](results/latidos/inicio.csv) · [Spatial test](results/latidos/decision.csv)
 
 **Spatial convergence remains unresolved.** Cardiac propagation and the extracellular field share a mesh at every step. The earlier [transfer study](UNIFORME.md#english) prescribed the U1 cardiac history on all three field meshes.
 

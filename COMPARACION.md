@@ -44,6 +44,10 @@ Los archivos originales permanecen en `results/` y los nuevos en `results/kcl01/
 
 Ejecución de referencia con Node.js 24.14.0, Python 3.13.3 y NumPy 2.2.5. La regeneración de las mallas originales también utiliza SciPy 1.15.2. En una copia limpia del código, los comandos siguientes comprueban los archivos, repiten el cálculo y verifican los resultados. El proceso de repetición sobrescribe únicamente las nuevas salidas y la exportación de 11. Los programas individuales sin `--kcl` siguen apuntando a la serie histórica.
 
+> **Solo con el proyecto fuente.** Estos comandos requieren los scripts de comparación y sus datos de entrada. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the comparison scripts and their inputs. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
+
 ```sh
 npm ci
 shasum -a 256 -c results/legacy.sha256

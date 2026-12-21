@@ -2,7 +2,7 @@
 
 **10–20** · [Convergencia y repetición de los ensayos](CONVERGENCIA.md) · [Convergence and repeated experiments](CONVERGENCIA.md#english) · [CSV](results/convergencia/comparacion.csv)
 
-[KCL 01](laboratorio.html?torso=kcl#torax) · [PhysioNet](laboratorio.html?torso=glasgow#torax) · [Verificación](laboratorio.html?torso=verification#torax) · [English](#english) · [Licencias y atribuciones](mule/LICENCIAS.txt) · [Bibliografía de datos](mule/datos.bib)
+[KCL 01](GUIA.md#08) · [PhysioNet](GUIA.md#08) · [Verificación](GUIA.md#08) · [English](#english) · [Licencias y atribuciones](mule/LICENCIAS.txt) · [Bibliografía de datos](mule/datos.bib)
 
 ## Alcance
 
@@ -90,6 +90,10 @@ El navegador no necesita instalar Python ni acceder a un servidor de cálculo. L
 
 Los cinco ZIP de [Zenodo](https://zenodo.org/records/7253863) permanecen sin extraer en el directorio indicado por `KCL`. El directorio `GLASGOW` contiene solo los nueve archivos de [este inventario](results/torso/physionet.sha256), descargables de [PhysioNet](https://physionet.org/content/challenge-2007/1.0.0/data/). Las sumas SHA-256 de Glasgow se calcularon localmente. Los ensayos se regeneran en una copia de trabajo, conservando el paquete publicado y sus huellas.
 
+> **Solo con el proyecto fuente.** Estos comandos requieren los scripts de transferencia y las entradas originales de KCL y Glasgow. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the transfer scripts and original KCL and Glasgow inputs. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
+
 ```sh
 npm ci
 npm test
@@ -121,4 +125,4 @@ El cálculo directo con mediciones simultáneas se ejecuta por separado mediante
 
 **Reproduction.** The commands in section 5 use the source archive, Node.js 24 and Python 3.13 with NumPy 2.2.5, SciPy 1.15.2 and PyAMG 5.3.0. Point `KCL` to the five original ZIPs and `GLASGOW` to the nine files listed in the locally generated SHA-256 inventory. Regenerate in a separate working copy. Browser use requires none of these offline tools. The paired-data script accepts a positive tetrahedral mesh, conductivities, distinct boundary-node indices, identical time arrays and two channel-by-time potential matrices with the exact field names listed in section 5. All indices are zero-based. Unspecified boundaries are insulated. It compares common-average recordings without fitting the torso signals, writing only metrics. The executable test uses manufactured data. Real simultaneous cardiac and body-surface measurements remain outstanding.
 
-**Attribution.** Contains information from [PhysioNet/CinC Challenge 2007 v1.0.0](https://physionet.org/content/challenge-2007/1.0.0/) made available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Case 3 geometry by Fady Dawoud. Adapted [Whole Torso Computational Models](https://doi.org/10.5281/zenodo.7253863) by Shuang Qian and Martin Bishop, King's College London, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain [all notices](mule/LICENCIAS.txt) with derived data. Original software is MIT-licensed. Separate noncommercial terms for the historical Gerach geometry remain in force.
+**Attribution.** Contains information from [PhysioNet/CinC Challenge 2007 v1.0.0](https://physionet.org/content/challenge-2007/1.0.0/) made available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Case 3 geometry by Fady Dawoud. Adapted [Whole Torso Computational Models](https://doi.org/10.5281/zenodo.7253863) by Shuang Qian and Martin Bishop, King's College London, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain [all notices](mule/LICENCIAS.txt) with derived data. The original MULE-M software is subject to the [terms in LICENSE](LICENSE). Third-party components retain their [own licences](mule/AVISOS.md). Separate noncommercial terms for the historical Gerach geometry remain in force.

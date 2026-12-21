@@ -1,25 +1,35 @@
-# MULE-M 1.0 Public Beta
+# MULE-M 1.0 Public Beta 2
 
 **Multiscale Laboratory for Electrocardiography** · [Español](#español) · [English](#english)
 
 **Alejandro Jesús Bermejo Valdés** · Investigador independiente / Independent Researcher
 
+**[Descargar ZIP / Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0-beta.2.zip)** · [Cómo empezar / Quick start](GUIA.md#inicio) · [Repetir el análisis / Reproduce the analysis](GUIA.md#pesos)
+
+Descomprime y abre `index.html`. / Extract the ZIP and open `index.html`.
+
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
-**[Módulo 09](laboratorio.html?lang=es#multiescala)** · Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV.
+**[Módulo 09](GUIA.md#09)** · Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV.
 
-**[Module 09](laboratorio.html?lang=en#multiescala)** · Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV.
+**[Module 09](GUIA.md#09)** · Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV.
 
-[Guía y privacidad / Guide and privacy](GUIA.md) · [Preguntas de investigación](CIENCIA.md) · [Research questions](CIENCIA.md#english) · [L2 · PTB-XL](laboratorio.html?view=influence#optimizacion)
+**Análisis del artículo.** Con las dos predicciones fijas y los mismos cinco ECG, la diferencia de RMSE (KCL 01 menos Gerach) pasa de −2,382 µV con ocho derivaciones a +1,864 µV con doce. Prueba el peso común de III, aVR, aVL y aVF. Las demás conservan peso uno.
+
+**Article analysis.** With both predictions fixed on the same five ECGs, the RMSE difference (KCL 01 minus Gerach) changes from −2.382 µV with eight leads to +1.864 µV with twelve. Vary the shared weight of III, aVR, aVL and aVF. The other eight leads keep unit weight.
+
+[Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
+
+[Guía y privacidad / Guide and privacy](GUIA.md) · [Preguntas de investigación](CIENCIA.md) · [Research questions](CIENCIA.md#english) · [L2 · PTB-XL](GUIA.md#12)
 
 | Estudio / Experiment | Método / Methods | Datos / Data |
 |---|---|---|
 | 08 · Torso | [KCL 01](KCL.md) · [Verificación / Verification](TORSO.md) | [KCL](results/torso/cohort.csv) · [PhysioNet](results/torso/spatial.csv) |
-| 10 · Bidominio / Bidomain | [Refinamiento](CONVERGENCIA.md) · [Refinement](CONVERGENCIA.md#english) | [ECG](results/convergencia/ondas/index.html) · [Diferencias / Differences](results/convergencia/convergencia.csv) |
-| 10 · Subdivisión / Subdivision | [Mallas anidadas](ESPACIAL.md) · [Nested meshes](ESPACIAL.md#english) | [ECG](results/espacial/ondas/index.html) · [Diferencias / Differences](results/espacial/convergencia.csv) · [Transferencia / Transfer](results/espacial/transferencia.csv) |
-| 12 · L2 · PTB-XL | [Análisis de influencia](laboratorio.html?lang=es&view=influence#optimizacion) · [Influence analysis](laboratorio.html?lang=en&view=influence#optimizacion) | [RMSE](results/seleccion/errores.csv) · [Parámetros / Parameters](results/seleccion/fijos.csv) · [Inicio / Startup](results/seleccion/tramos.csv) |
+| 10 · Bidominio / Bidomain | [Refinamiento](CONVERGENCIA.md) · [Refinement](CONVERGENCIA.md#english) | [ECG](results/convergencia/ondas/) · [Diferencias / Differences](results/convergencia/convergencia.csv) |
+| 10 · Subdivisión / Subdivision | [Mallas anidadas](ESPACIAL.md) · [Nested meshes](ESPACIAL.md#english) | [ECG](results/espacial/ondas/) · [Diferencias / Differences](results/espacial/convergencia.csv) · [Transferencia / Transfer](results/espacial/transferencia.csv) |
+| 12 · L2 · PTB-XL | [Análisis de influencia](GUIA.md#12) · [Influence analysis](GUIA.md#12) | [RMSE](results/seleccion/errores.csv) · [Parámetros / Parameters](results/seleccion/fijos.csv) · [Inicio / Startup](results/seleccion/tramos.csv) |
 | 10–11 · Δt = 1/64 ms | [Propagación acoplada](LATIDOS.md) · [Coupled beats](LATIDOS.md#english) | [ECG](results/latidos/inicio.csv) · [Estado / Status](results/latidos/tramos.csv) |
-| 10–12 · U1, U2, U3 | [Campo y propagación](UNIFORME.md) · [Field and propagation](UNIFORME.md#english) | [ECG](results/uniforme/ondas/index.html) · [Campo / Field](results/uniforme/campo.csv) · [PTB-XL](results/uniforme/validacion_campo.csv) |
+| 10–12 · U1, U2, U3 | [Campo y propagación](UNIFORME.md) · [Field and propagation](UNIFORME.md#english) | [ECG](results/uniforme/ondas/) · [Campo / Field](results/uniforme/campo.csv) · [PTB-XL](results/uniforme/validacion_campo.csv) |
 | 11–20 · L2 | [Segunda bisección / Second bisection](UNIFORME.md) | [Resultados / Results](results/uniforme/comparacion.csv) · [Sensibilidad / Sensitivity](results/uniforme/sensibilidad.csv) |
 | 11–20 · Anatomías / Anatomies | [Comparación / Comparison](COMPARACION.md) · [RM–TAC / MRI–CT](CRUCE.md) | [RMSE](results/espacial/comparacion.csv) · [Interacción / Interaction](results/espacial/contrastes.csv) |
 
@@ -29,9 +39,9 @@
 
 ![Despolarización ventricular, potencial en la piel y derivación II a los 202 ms. El potencial celular tiene su propio reloj. / Ventricular depolarisation, skin potential and lead II at 202 ms. The cell trace has a separate time axis.](mule/problema-directo.png)
 
-**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](laboratorio.html?lang=es#torax), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
+**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](GUIA.md#08), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
 
-**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](laboratorio.html?lang=en#torax), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
+**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
 
 [KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
 
@@ -49,7 +59,7 @@ El módulo 08 incluye campos calculados sobre la malla original y cuatro registr
 
 En 11–20, KCL 01 es la opción inicial. La anatomía histórica y los resultados de ambas ramas están disponibles en cada módulo. En 14–20 se pueden cambiar por separado el modelo y las imágenes sintéticas. La [comparación cruzada](CRUCE.md) recoge las cuatro combinaciones y sus límites.
 
-**Acceso al motor de simulación.** En la [portada](index.html#weights) puedes cambiar los pesos de las derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
+**Acceso al motor de simulación.** En la [portada](GUIA.md#pesos) puedes variar el peso común de cuatro derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
 
 **Uso y permisos.** El [código propio](LICENSE) tiene los derechos reservados. Se permite ejecutar el laboratorio en navegador con fines no comerciales de estudio, docencia e investigación. El corazón de Gerach y colaboradores y las mallas que lo incorporan se distribuyen para fines no comerciales bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D y PTB-XL conservan sus licencias [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La distribución completa está destinada a docencia e investigación no comercial. Las [atribuciones](mule/LICENCIAS.txt) enumeran las fuentes y las adaptaciones.
 
@@ -69,16 +79,22 @@ Module 08 includes fields computed on the original mesh and four PhysioNet recor
 
 Modules 11–20 default to KCL 01. The historical anatomy and both sets of reference results are available in each module. Select the solver and synthetic scans separately in 14–20. The [crossed comparison](CRUCE.md) documents all four combinations and limitations.
 
-**Access to the simulation engine.** On the [home page](index.html?lang=en#weights), you can change the lead weights and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
+**Access to the simulation engine.** On the [home page](GUIA.md#pesos), you can vary the shared weight of four leads and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
 
 **Use and permissions.** The [original code](LICENSE) is reserved for use in the browser for noncommercial study, teaching and research. The heart by Gerach et al. and meshes incorporating it are distributed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D and PTB-XL retain their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licences. The complete package is intended for noncommercial education and research. [Data credits](mule/LICENCIAS.txt) list sources and adaptations.
 
 **Data and results.** Files are processed locally in the browser. Exports can contain sensitive data. Keep individual clinical files out of the repository and issue reports. Lung surfaces are approximate. PTB-XL evaluations reuse public ECGs. Simulated scenarios provide no independent clinical cohorts. No clinical validation for patient care has been established.
 
+## Versión / Version
+
+**Corrección de la beta 1.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
+
+**Beta 1 correction.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.
+
 ## Archivos / Files
 
 - `index.html` · Portada / Home page
-- `laboratorio.html` · Veinte módulos / Twenty modules
+- `laboratorio.html` · Veinte módulos / Twenty modules · 34.7 MiB
 - [ECGDirectProblem.bib](ECGDirectProblem.bib) · Bibliografía / Bibliography
 - [SHA256SUMS.txt](SHA256SUMS.txt) · Huellas de la distribución / Distribution checksums
 - [mule/datos.sha256](mule/datos.sha256) · Huellas de los datos del proyecto fuente / Checksums of the data files in the source project

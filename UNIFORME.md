@@ -4,7 +4,7 @@
 
 [Latidos acoplados por tramos / Segmented coupled beats](LATIDOS.md)
 
-[English](#english) · [Módulo 10](laboratorio.html?lang=es&view=resolution#bidominio3d) · [Módulo 16](laboratorio.html?lang=es&view=comparison#optimizacion3d)
+[English](#english) · [Módulo 10](GUIA.md#10) · [Módulo 16](GUIA.md#16)
 
 **La convergencia espacial del latido acoplado sigue abierta.** El criterio de MULE-M exige dos cambios consecutivos del ECG de doce derivaciones inferiores al 2 % en el reloj original. El criterio se aplica a latidos completos en que cada malla determina su propia propagación. La tolerancia del sistema lineal mide otra propiedad.
 
@@ -44,7 +44,7 @@ Para cada fuente se calcula `Y_j = H_j P₁⟶ⱼ V₁`. El estímulo se aplica 
 | KCL 01 | 6,18 % | 4,67 % | 5,07 µV |
 | Gerach | 2,66 % | 1,98 % | 2,98 µV |
 
-El denominador es la norma de Frobenius del segundo ECG. Cada par contiene 801 instantes por derivación, sin registrar las curvas entre sí ni cambiar su escala. [Señales simuladas](results/uniforme/ondas/index.html) · [Parámetros numéricos](results/uniforme/series.csv) · [Cambios conjuntos](results/uniforme/campo.csv) · [Derivaciones](results/uniforme/por_derivacion.csv).
+El denominador es la norma de Frobenius del segundo ECG. Cada par contiene 801 instantes por derivación, sin registrar las curvas entre sí ni cambiar su escala. [Señales simuladas](results/uniforme/ondas/) · [Parámetros numéricos](results/uniforme/series.csv) · [Cambios conjuntos](results/uniforme/campo.csv) · [Derivaciones](results/uniforme/por_derivacion.csv).
 
 El módulo 12 compara seis configuraciones de fuente con conductividades fijas. Los candidatos 0 y 1 usan la cinética basal y alturas de inserción de 0 y 15 mm. Los candidatos 2 y 3 conservan esas alturas con β = 8 000 m⁻¹, τᵢₙ = 0,22 ms y retardo AV de 95 ms. El candidato 4 añade τ de cierre de 175 ms al 3. El 5 reduce además τᵢₙ a 0,16 ms. Cada malla selecciona el coste mínimo en la partición 9 de PTB-XL. La ganancia del modelo basal se ajusta por separado. Ambos métodos se evalúan en la partición 10. Cada partición contiene cinco ECG ya examinados en otros ensayos.
 
@@ -76,6 +76,10 @@ En la copia de investigación con dependencias locales instaladas, macOS, Accele
 
 In the research snapshot with local dependencies, use macOS, Accelerate, Clang, Python with NumPy and SciPy, and Node.js 24. The static release requires none of these tools.
 
+> **Solo con el proyecto fuente.** Estos comandos requieren el motor nativo y los scripts de subdivisión. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the native solver and subdivision scripts. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
+
 ```sh
 python3 -B tests/check_uniform.py
 python3 -B tests/verify_refined.py --l2
@@ -85,6 +89,10 @@ python3 -B scripts/run_uniform.py /tmp/mule-replica
 El último comando exige una ruta nueva y ejecuta el protocolo completo de este informe. Se pueden usar por orden las fases `prepare`, `uniform`, `study` y `verify`. El cálculo acoplado largo es independiente. El ejemplo avanza U3 de KCL en dos segmentos. El segundo número tras la anatomía es el paso de destino acumulado. El estado de reanudación se contrasta con las sumas del archivo de entrada, el ejecutable y los tramos guardados. Se requieren 48 640 pasos para alcanzar 800 ms. El protocolo descrito termina en el paso 16.
 
 The last command needs a fresh path. It can also run the phases `prepare`, `uniform`, `study` and `verify` in sequence. The optional coupled extension below advances KCL U3 in two segments. The final argument is the cumulative target step. Resuming verifies the inputs, executable, checkpoint and previous segments. A full 800 ms calculation needs 48,640 steps. The reported coupled experiment ends at step 16.
+
+> **Solo con el proyecto fuente.** Estos comandos requieren el motor nativo y los scripts de subdivisión. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the native solver and subdivision scripts. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
 
 ```sh
 python3 -B scripts/resume_uniform.py /tmp/mule-replica kcl 3 8

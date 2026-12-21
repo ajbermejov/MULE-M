@@ -27,7 +27,7 @@ En el [ensayo cruzado](CRUCE.md) se generaron volúmenes y contornos reproducibl
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
-Los [metadatos](mule/metadata.json) recogen título, creadores, versión y derechos declarados en DataCite para los dos DOI de Zenodo, junto con la dirección y huella de cada respuesta consultada. Los textos jurídicos enlazados prevalecen sobre esta síntesis. Las [huellas de datos](mule/datos.sha256) identifican las copias adaptadas. Las referencias de los métodos matemáticos figuran en la [bibliografía](ECGDirectProblem.bib). La cita de un artículo no concede permiso para reproducir sus figuras.
+Los [metadatos](mule/metadata.json) recogen título, creadores, versión y derechos declarados en DataCite para los dos DOI de Zenodo, junto con la dirección y huella de cada respuesta consultada. Los textos jurídicos enlazados prevalecen sobre esta síntesis. El [inventario de origen](mule/datos.sha256) registra los datos y la bibliografía antes de preparar la distribución web. Los inventarios históricos de resultados también incluyen archivos del proyecto de investigación. Las referencias de los métodos matemáticos figuran en la [bibliografía](ECGDirectProblem.bib). La cita de un artículo no concede permiso para reproducir sus figuras.
 
 ## Software, tipografía y herramientas
 
@@ -74,3 +74,13 @@ La reproducción local utiliza [NumPy 2.2.5](https://github.com/numpy/numpy/blob
 
 
 PhysioNet · Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z).
+
+## Verificar la descarga / Verify the download
+
+Para comprobar esta distribución, usa [SHA256SUMS.txt](SHA256SUMS.txt) desde la carpeta extraída. El [inventario del proyecto fuente](mule/datos.sha256) y los inventarios históricos de resultados cubren otras copias. Por ejemplo, la bibliografía web [datos.bib](mule/datos.bib) incorpora una referencia adicional de PhysioNet. El ZIP de GitHub y un ZIP adjunto a una versión pueden tener huellas distintas aunque coincidan sus archivos.
+
+Use [SHA256SUMS.txt](SHA256SUMS.txt) in the extracted folder to verify this distribution. The [source inventory](mule/datos.sha256) and historical result inventories cover different snapshots. For example, the web [bibliography](mule/datos.bib) includes an additional PhysioNet reference. A GitHub-generated ZIP and a release asset may have different checksums even if the files inside match.
+
+**Corrección de la beta 1.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
+
+**Beta 1 correction.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.

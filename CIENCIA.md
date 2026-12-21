@@ -1,23 +1,30 @@
-# MULE-M 1.0 Public Beta · Experimentos reproducibles
+# MULE-M 1.0 Public Beta 2 · Experimentos reproducibles
 
-[English](#english) · [Laboratorio 12](laboratorio.html?lang=es&view=influence#optimizacion) · [Estudio de campo](laboratorio.html?lang=es&view=resolution#bidominio3d) · [Cruce anatómico](laboratorio.html?lang=es&view=comparison#optimizacion3d)
+[English](#english) · [Laboratorio 12](GUIA.md#12) · [Estudio de campo](GUIA.md#10) · [Cruce anatómico](GUIA.md#16)
 
 ## Fundamento científico / Scientific basis
 
 ![Despolarización ventricular, potencial en la piel y derivación II a los 202 ms. El potencial celular tiene su propio reloj. / Ventricular depolarisation, skin potential and lead II at 202 ms. The cell trace has a separate time axis.](mule/problema-directo.png)
 
-**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](laboratorio.html?lang=es#torax), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
+**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](GUIA.md#08), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
 
-**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](laboratorio.html?lang=en#torax), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
+**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
 
 [KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
 
 ## Preguntas y alcance
 
-**Uso científico.** El experimento principal evalúa la estabilidad de la comparación entre modelos al cambiar la fuente de las imágenes sintéticas. La [repetición de L2](LATIDOS.md) produjo 553 trayectorias y reprodujo los 260 archivos cotejados con la misma implementación. La evaluación reúne cinco ECG sin imágenes del mismo participante. La aplicación permite estudiar esa sensibilidad y reproducir los contrastes. Su uso clínico carece de validación.
+**¿Puede cambiar el modelo con menor error sin cambiar ninguna predicción?** En los cinco ECG de evaluación de PTB-XL, sí. Con I, II y V1–V6, KCL 01 presenta un valor menor de la raíz del error cuadrático medio (RMSE) que Gerach. Al añadir III, aVR, aVL y aVF con el mismo peso que las anteriores, el orden se invierte. La diferencia de RMSE conjunto (KCL 01 menos Gerach) pasa de −2,382 a +1,864 µV. Solo 00079 cambia de orden al analizar cada ECG por separado.
+
+**Cómo repetirlo.** En la portada, abre «Ensayos» y busca «¿Cuándo empatan los modelos?». El deslizador aplica un peso común a las cuatro derivaciones añadidas. El empate se produce cerca de 0,494117. Si cada uno de los doce pesos puede desviarse de uno de forma independiente, basta un límite aproximado de ±8,94 % para que exista alguna combinación que permita empatar. Son dos preguntas distintas. El límite se calcula a partir de las tablas y solo cambia al excluir un registro.
+
+**Experimento complementario.** En el módulo 16 cambiamos el origen de las imágenes sintéticas y volvemos a ajustar cada modelo. Las imágenes proceden de otras anatomías. La [repetición de L2](LATIDOS.md) produjo 553 trayectorias y reprodujo los 260 archivos cotejados con la misma implementación. Los cinco registros de evaluación ya se habían examinado. Este análisis exploratorio no valida el uso clínico del laboratorio.
+
+[Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
 
 | Pregunta | Experimento | Interpretación |
 |---|---|---|
+| ¿Qué efecto tiene la ponderación? | Mantener fijas las dos predicciones. Variar juntas las cuatro derivaciones adicionales entre cero y uno. | El orden cambia sin repetir el ajuste. Los cinco participantes aportan 60 errores por derivación. |
 | ¿Cómo cambia la repolarización al variar la cinética de cierre? | Módulos 1 y 6. Fijar modelo, estímulo, duración y resto de parámetros. Comparar la duración del potencial de acción y el ECG al variar solo el tiempo de cierre. | Sensibilidad dentro del modelo celular. Una señal parecida puede proceder de combinaciones distintas. |
 | ¿Qué parte del cambio del ECG se debe al cálculo del campo? | Módulo 10. Aplicar los operadores de campo U1, U2 y U3 a la misma trayectoria cardíaca U1. Medir la norma relativa de las doce derivaciones en el reloj original. | Entre U2 y U3 se observa un 4,67 % en KCL 01 y un 1,98 % en Gerach. La propagación se mantiene fija. [Protocolo](UNIFORME.md). |
 | ¿Se mantiene el orden de los dos ajustes al cambiar la muestra? | Módulo 12. Excluir un registro de evaluación cada vez y considerar las doce derivaciones juntas. | El orden se invierte en dos de las cinco omisiones. El resultado depende de los registros incluidos. |
@@ -41,12 +48,19 @@ Para reproducir el análisis, anotar versión, huellas de los CSV, anatomía, mo
 
 ## English
 
-**Research use.** The primary experiment tests whether the ranking of two models persists when the source of synthetic images changes. The [L2 rerun](LATIDOS.md#english) produced 553 trajectories and matched all 260 files compared using the same implementation. The evaluation uses five ECGs without subject-matched images. The laboratory supports sensitivity analysis and replication of the reported contrasts. Clinical use remains unvalidated.
+**Can the model with the smaller error change while both predictions stay fixed?** It does in the five PTB-XL evaluation ECGs. KCL 01 has the lower pooled root mean square error (RMSE) with I, II and V1–V6. Including III, aVR, aVL and aVF at unit weight reverses the order. The pooled RMSE difference (KCL 01 minus Gerach) changes from −2.382 to +1.864 µV. Only record 00079 changes its individual ranking.
 
-[Module 12](laboratorio.html?lang=en&view=influence#optimizacion) · [Field experiment](laboratorio.html?lang=en&view=resolution#bidominio3d) · [Crossed experiment](laboratorio.html?lang=en&view=comparison#optimizacion3d)
+**How to repeat the comparison.** On the home page select Experiments and find “When do the models tie?”. The slider varies one shared weight for the four added leads. The tie occurs near 0.494117. A separate calculation lets each of the twelve weights vary independently around one. A bound of approximately ±8.94% permits at least one combination that yields a tie. The bound depends on which records are included and stays fixed as you move the slider.
+
+**Complementary experiment.** In module 16 we change the source of the synthetic images and refit each model. The images come from unrelated anatomies. The [L2 rerun](LATIDOS.md#english) produced 553 trajectories and matched all 260 files compared using the same implementation. The five evaluation recordings had been inspected before this analysis. These exploratory results do not establish clinical validity.
+
+[Module 12](GUIA.md#12) · [Field experiment](GUIA.md#10) · [Crossed experiment](GUIA.md#16)
+
+[Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
 
 | Research question | Protocol and interpretation |
 |---|---|
+| How does weighting affect the ranking? | Hold both predictions fixed and vary the common weight of the four extra leads from zero to one. The order changes without refitting. The 60 lead errors come from five participants. |
 | How does closing kinetics affect repolarisation? | In modules 1 and 6 vary the closing time alone. Keep pacing, duration, model and other parameters fixed. Compare action potential duration and the ECG. Similar waveforms may arise from different combinations. |
 | How much does field resolution change the ECG? | In module 10 impose the same U1 membrane trajectory on U1, U2 and U3 field operators. Relative ECG changes between U2 and U3 are 4.67% for KCL 01 and 1.98% for Gerach. Propagation stays fixed. [Protocol](UNIFORME.md#english). |
 | Does the sample change the ranking of population fits? | In module 12 omit each fold 10 record in turn with both fits fixed. Two of five omissions reverse the ranking. |
@@ -72,6 +86,10 @@ Report the version, CSV digests, anatomy, model, parameters, mesh, time step, re
 La web estática permite repetir los cálculos de las tablas. La integración nativa requiere la copia de investigación con dependencias locales. / The static release supports table-based replication. Native integration uses the research source snapshot and its local dependencies.
 
 macOS · Clang / Accelerate · Node.js 24 · Python 3 · NumPy · SciPy
+
+> **Solo con el proyecto fuente.** Estos comandos requieren las pruebas y scripts de L2. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the L2 tests and scripts. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
 
 ```sh
 python3 -B tests/check_fixed.py

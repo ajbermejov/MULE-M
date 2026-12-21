@@ -62,6 +62,10 @@ Las sedes, visitas y países de 17–20 son simulados. El módulo 19 incluye cua
 
 En una copia limpia del paquete de código, con Node.js 24, Python 3.13 y NumPy 2.2, se puede repetir el ensayo de la siguiente manera.
 
+> **Solo con el proyecto fuente.** Estos comandos requieren los scripts de cruce y los volúmenes de imagen. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the comparison scripts and image volumes. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
+
 ```sh
 npm ci
 npm run study:cross

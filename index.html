@@ -1394,28 +1394,34 @@ figure .pos {
 @media(max-width:890px){.study-pair .influence-link{align-items:flex-start;flex-direction:column}.study-pair .influence-link .read-study{margin:0}}
 
     </style>
-  <style>#weights{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,4vw,70px);border-top:1px solid;padding-block:36px;margin-top:30px;font:16px/1.5 system-ui;color:#222e2b}
-#weights h2{font:normal clamp(27px,3vw,42px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:14px 0}
+  <style>#weights{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,4vw,70px);border-top:1px solid;padding-block:36px;margin-top:0;font:16px/1.5 system-ui;color:#222e2b}
+#weights h2{font:600 clamp(22px,2.1vw,28px)/1.2 system-ui;letter-spacing:-.02em;margin:14px 0}
 #weights p{margin:14px 0;max-width:52ch;font:15px/1.55 system-ui;color:#37433f}
-#weights small,#cross,#current{font:13px/1.5 ui-monospace,monospace}
+#weights small,#cross,#current{font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}
 #weights select{display:block;color:inherit;background:white;font:inherit;border:1px solid #61746d;padding:8px;margin:6px 0;max-width:100%}
 #weights a{color:#005d50;text-decoration:underline;text-underline-offset:3px}
-#weights .wplot{padding:clamp(14px,2vw,28px);background:#edf2ed;min-width:0}
+#weights .wplot{padding:clamp(14px,2vw,28px);background:white;border:1px solid #bec9c8;min-width:0}
 #weights svg,#weight{display:block;width:100%;height:auto;accent-color:#006555}
 #weight{height:30px;margin:0 0 10px}
-#delta{font:normal 34px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+#delta{font:600 28px/1.4 system-ui;font-variant-numeric:tabular-nums}
 #weights :focus-visible{outline:3px solid #ac4217;outline-offset:3px}
 @media(max-width:760px){#weights{grid-template-columns:minmax(0,1fr)}}
 #weights{grid-column:1/-1;padding-inline:clamp(14px,2vw,28px)} #weight{margin-top:8px} @media(max-width:890px){#weights{grid-template-columns:minmax(0,1fr)}}
 
-#weights #radius{display:block;color:#005d50;font:30px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+#weights #radius{display:block;color:#005d50;font:600 26px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.analysis-jump{display:flex;flex-wrap:wrap;gap:.45rem 1.5rem;padding:.85rem 0 1rem}
+.analysis-jump a{color:#005d50;text-decoration:underline;text-underline-offset:.2em;font:600 14px/1.5 system-ui}
+.analysis-jump a:focus-visible{outline:3px solid #ac4217;outline-offset:3px}
+#studies,#weights{background:#fff}
+#weights{scroll-margin-top:5rem}
+#cross{color:#005d50;font-weight:600}
 </style></head>
   <body>
     <a class="skip" href="#experiment" data-en="Skip to experiment">Saltar al experimento</a>
     <header class="mast" id="home">
       <div class="bar">
         <a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjMyIj4KICA8cGF0aCBkPSJNMiAyM0gxNUwxOCAyOEwyMiAzTDMyIDIxTDQyIDNMNDYgMjhMNDkgMjNINjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQTQ2MSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" />MULE-M</a>
-        <span class="expanded" lang="en">Multiscale Laboratory for Electrocardiography</span><span class="release">1.0 Public Beta</span>
+        <span class="expanded" lang="en">Multiscale Laboratory for Electrocardiography</span><span class="release">1.0 Beta 2</span>
         <nav>
           <a href="#modules" data-en="Modules">Módulos</a>
           <a href="#studies" data-en="Experiments">Ensayos</a>
@@ -1438,7 +1444,7 @@ figure .pos {
               <span data-en="Modules">Módulos</span><small>01–20</small>
             </h2>
             <div id="list"></div>
-            <p data-en="Modules 17–20 use simulated cohorts.">Los módulos 17–20 emplean cohortes simuladas.</p>
+            <p data-en="Modules 17–20 reuse recordings or simulate study settings.">Los módulos 17–20 reutilizan registros o simulan entornos de estudio.</p>
             
           </aside>
           <section class="work" id="experiment">
@@ -1523,7 +1529,12 @@ figure .pos {
         </div>
         
         <section class="book research-note" id="studies">
-          <div class="folio" data-en="Numerical experiments">Ensayos numéricos</div>
+          <div class="folio"><span data-en="Numerical experiments">Ensayos numéricos</span>
+            <div class="analysis-jump">
+              <a href="#weights" data-en="Reproduce the analysis">Repetir el análisis</a>
+              <a href="guia.html" data-en="Guide and data">Guía y datos</a>
+            </div>
+          </div>
           <div class="study-pair">
             <a data-view="resolution" href="./laboratorio.html#bidominio3d">
               <small data-en="10   /   KCL 01   ·   801 samples">10   /   KCL 01   ·   801 muestras</small>
@@ -1554,19 +1565,19 @@ figure .pos {
         <section id="weights" aria-labelledby="wtitle">
 <div><small>12 / L2 · PTB-XL · 500 Hz</small>
 <h2 id="wtitle" data-en="When do the models tie?">¿Cuándo empatan los modelos?</h2>
-<p data-en="Keep the population predictions fixed. Adjust the weight of III, aVR, aVL and aVF in the squared error. I, II and V1–V6 retain unit weight.">Mantén fijas las predicciones poblacionales. Ajusta el peso de III, aVR, aVL y aVF en el error cuadrático. I, II y V1–V6 mantienen peso uno.</p>
+<p data-en="Keep the population predictions fixed. Adjust the shared weight of III, aVR, aVL and aVF in the squared error. I, II and V1–V6 retain unit weight.">Mantén fijas las predicciones poblacionales. Ajusta el peso común de III, aVR, aVL y aVF en el error cuadrático. I, II y V1–V6 mantienen peso uno.</p>
 <label for="omit" data-en="Omit one record">Excluir un registro</label>
 <select id="omit"><option value="" data-en="None · 5 ECGs">Ninguno · 5 ECG</option><option>00057</option><option>00079</option><option>00129</option><option>00201</option><option>00203</option></select>
 <p><a href="results/seleccion/errores.csv" download data-en="Input data · CSV ↓">Datos de entrada · CSV ↓</a> · <a href="guia.html" data-en="Protocol">Protocolo</a></p>
-<p data-en="If all twelve weights can vary independently from one, the smallest maximum change allowing a tie is approximately">Si los doce pesos pueden variar por separado desde uno, el mínimo cambio máximo que permite empatar es aproximadamente</p>
+<p data-en="If all twelve weights can vary independently from one, the smallest maximum change allowing a tie is approximately">Si cada peso puede variar por separado a partir de uno, el menor margen que permite un empate es aproximadamente</p>
 <output id="radius" for="omit"></output>
-<small data-en="Depends on the included records only.">Solo depende de los registros incluidos.</small></div>
+<small data-en="Only the choice of records changes this bound. Moving the slider leaves it unchanged.">El margen depende de los registros incluidos y se mantiene al mover el deslizador.</small></div>
 <div class="wplot"><small data-en="Pooled RMSE · KCL 01 minus Gerach">RMSE conjunto · KCL 01 menos Gerach</small>
 <div id="delta" aria-live="polite"></div>
 <svg viewBox="0 0 360 142" aria-hidden="true">
 <path stroke="#b8c2bc" fill="none" d="M25 14H345 M25 64H345 M25 114H345"/><g fill="currentColor" font-size="10"><text x="0" y="18">+5</text><text x="10" y="68">0</text><text x="0" y="118">−5</text><text x="25" y="134">0</text><text x="340" y="134">1</text></g>
 <path id="curve" stroke="#006555" fill="none" stroke-width="2.5"/><path id="cursor" stroke="currentColor" stroke-dasharray="3 3"/><circle id="dot" r="5" fill="#ad3c15"/></svg>
-<label for="weight" data-en="Relative weight">Peso relativo</label> <output id="current" for="weight"></output>
+<label for="weight" data-en="Shared weight">Peso común</label> <output id="current" for="weight"></output>
 <input id="weight" type="range" min="0" max="1" step="0.001" value="1">
 <div id="cross" aria-live="polite"></div><p data-en="Recalculated from stored errors. A negative value favours KCL 01. This exploratory comparison cannot establish anatomical superiority.">Recálculo a partir de errores guardados. Un valor negativo favorece a KCL 01. Esta comparación exploratoria no permite establecer superioridad anatómica.</p></div>
 </section>
@@ -1797,7 +1808,7 @@ The new volume meshes are resamplings of KCL 01 under CC BY 4.0. The browser inc
             <details>
               <summary data-en="Original software · Permissions">Código original · Permisos</summary>
               <p data-en="Free browser use for noncommercial study, teaching and research. Other uses of the original code require permission, subject to existing rights.">Uso gratuito en navegador para estudio, docencia e investigación no comerciales. La reutilización del código propio requiere autorización, salvo derechos existentes.</p>
-              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px">MULE-M 1.0 Public Beta
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px">MULE-M 1.0 Public Beta 2
 Copyright © 2026 Alejandro Jesús Bermejo Valdés
 Todos los derechos reservados / All rights reserved
 
@@ -2030,7 +2041,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </svg>`,t.onclick=()=>{ye.selectedIndex=e,be()},y("small-leads").append(t),{i:e,button:t,readout:t.querySelector("span span"),cursor:t.querySelector("circle")}});function be(){let r=ee(),e=V.samples[r],t=ce();for(let{button:a,i:m,readout:d,cursor:u}of Ot)a.setAttribute("aria-pressed",String(m===t)),d.textContent=Oe(e.leads[m]),u.setAttribute("cx",String(r/8)),u.setAttribute("cy",String(Nt(e.leads[m])));let i=[["LA","RA"],["LL","RA"],["LL","LA"]][t],n=t<3?"La derivaci\xF3n "+S[t]+" mide la diferencia de potencial entre "+i[0]+" y "+i[1]+".":t<6?"La derivaci\xF3n "+S[t]+" compara "+W[t-3]+" con la media de los otros dos electrodos de las extremidades.":"La derivaci\xF3n "+S[t]+" compara el potencial de C"+(t-5)+" con el terminal central de Wilson (W).",s=t<3?"Lead "+S[t]+" measures the potential difference between "+i[0]+" and "+i[1]+".":t<6?"Lead "+S[t]+" compares "+W[t-3]+" with the mean of the other two limb electrodes.":"Lead "+S[t]+" compares the potential at C"+(t-5)+" with the Wilson central terminal (W).",o=G(n+" El cursor marca el mismo instante en el trazado y en el mapa del latido simulado.",s+" The cursor marks the same instant on the tracing and the surface map of the simulated beat.");y("description").textContent!==o&&(y("description").textContent=o);let c=Oe(e.leads[t])+" mV";y("voltage").textContent=c,y("ms").textContent=r+" ms",y("formula").textContent=Gt(),ae.style.setProperty("--pos",r/8+"%"),ae.setAttribute("aria-valuetext",`${r} ms \xB7 ${S[t]} ${c}`);let l=G("Potencial superficial en mV","Surface potential in mV")+" \xB7 "+r+" ms \xB7 "+W.flatMap((a,m)=>Fe[t][m]?[a+" "+Oe(e.v[m])]:[]).join(", ");y("surface").getAttribute("aria-pressed")==="true"&&Ce.render(r),Pt.innerHTML=`<title id="mapdesc">${l}</title>${hi}${pi(r)}${gi(r)}
  <g fill="#504c48" font-size="14" font-family="CMU Typewriter Text, monospace"><text x="19" y="432">${r} ms</text><text x="513" y="432" text-anchor="end">\u03C6 / mV</text></g>`,y("trace").innerHTML=`<svg role="img" aria-label="${S[t]} \xB7 ${c} \xB7 ${r} ms" viewBox="0 0 542 136" xmlns="http://www.w3.org/2000/svg">${Dt(r)}</svg>`}var bi=[["celula","C\xE9lula card\xEDaca","Cardiac cell"],["tejido","Propagaci\xF3n en tejido","Tissue propagation"],["bidominio","Potencial extracelular","Extracellular potential"],["torso","Potenciales del torso","Torso potentials"],["ecg","Las doce derivaciones","The twelve leads"],["integracion","Simulaci\xF3n integrada del ECG","Integrated ECG simulation"],["corazon","Coraz\xF3n tridimensional","Three-dimensional heart"],["torax","Coraz\xF3n y t\xF3rax","Heart and thorax"],["multiescala","Integraci\xF3n multiescala","Multiscale integration"],["bidominio3d","Bidominio din\xE1mico 3D","Dynamic 3D bidomain"],["validacion","Comparaci\xF3n con ECG","ECG comparison"],["optimizacion","Optimizaci\xF3n","Optimisation"],["personalizacion","Personalizaci\xF3n el\xE9ctrica","Electrical personalisation"],["imagenes","Anatom\xEDa por RM y TAC","MRI and CT anatomy"],["validacion3d","Evaluaci\xF3n del modelo individual","Individual model evaluation"],["optimizacion3d","Ajuste personalizado 3D","Personalised 3D fitting"],["clinica","Evaluaci\xF3n individual","Individual assessment"],["multicentrica","Comparaci\xF3n entre centros","Multicentre comparison"],["prospectiva","Registro prospectivo","Prospective registry"],["internacional","Comparaci\xF3n internacional","International comparison"]],yi=[[0,6,"Fundamentos","Foundations"],[6,10,"Coraz\xF3n y torso","Heart and torso"],[10,16,"Ajuste y evaluaci\xF3n","Fitting and evaluation"],[16,20,"Dise\xF1o de estudios","Study design"]],Ht=Array.from(document.querySelectorAll("[data-en]"));for(let r of Ht)r.dataset.es=r.textContent;var Wt=Math.max(...V.samples.map(({leads:[r,e,t]})=>Math.abs(r+t-e)));function ot(){y("play").textContent=ge?G("Pausa","Pause"):G("Iniciar","Play"),y("play").classList.toggle("running",!!ge)}function at(r){Q=r,y("paper-scale").textContent=zt(),y("minimum").textContent="\u2212"+He(Ce.limit,1),y("maximum").textContent="+"+He(Ce.limit,1)+" mV",document.documentElement.lang=Q?"en":"es";for(let t of Ht)t.textContent=t.dataset[Q?"en":"es"];y("es").setAttribute("aria-pressed",String(!Q)),y("en").setAttribute("aria-pressed",String(Q));for(let{i:t,button:i}of Ot)i.setAttribute("aria-label",G("Derivaci\xF3n ","Lead ")+S[t]);y("list").innerHTML=yi.map(([t,i,n,s])=>`<div><h3>${G(n,s)}</h3>${bi.slice(t,i).map(([o,c,l],a)=>`<a data-id="${o}" href="./laboratorio.html#${o}"><span>${String(t+a+1).padStart(2,"0")}</span>${G(c,l)}<span aria-hidden="true">\u203A</span></a>`).join("")}</div>`).join("");let e=Q?"?lang=en":"";for(let t of document.querySelectorAll('a[href*="laboratorio.html"]')){let i=t.dataset.view;t.setAttribute("href","./laboratorio.html"+e+(i?(e?"&":"?")+"view="+i:"")+t.hash)}location.protocol!=="file:"&&location.search!==e&&history.replaceState(null,"",location.pathname+e+location.hash),y("check").innerHTML=`max | I + III \u2212 II | <span>${Wt.toExponential(2).replace(".",Q?".":",")} mV</span>`,ot(),be()}function te(){cancelAnimationFrame(ge),ge=0,ot()}function xi(){if(ge){te();return}ee()===800&&(ae.value="0");let r=performance.now()-ee()*6;function e(t){let i=Math.max(0,Math.min(800,Math.round((t-r)/6)));(t-jt>30||i===800)&&(jt=t,ae.value=String(i),be()),i===800?te():ge=requestAnimationFrame(e)}ge=requestAnimationFrame(e),ot()}function lt(r,e,t){let i=document.createElement("a");i.href=URL.createObjectURL(new Blob([e],{type:t+";charset=utf-8"})),i.download="MULE-M-M05-"+S[ce()]+"-"+ee()+"ms."+r,i.click(),setTimeout(()=>URL.revokeObjectURL(i.href),5e3)}function vi(){return[["t_ms",...W.map(r=>r+"_mV"),...S.map(r=>r+"_mV")].join(","),...V.samples.map(r=>[r.t,...r.v,...r.leads].join(","))].join(`
 `)+`
-`}function _i(){return{software:"MULE-M",version:"1.0.0-beta.1",edition:"local",module:5,figure:1,source:"synthetic",mode:"prescribed epicardial potentials",geometry:ue(),settings:V.settings,units:{length:"mm",time:"ms",voltage:"mV",rate:"bpm",axis:"deg",conductivity:"S/m"},reference:"area-weighted skin mean",nodes:Object.fromEntries(W.map((r,e)=>[r,V.nodes[e]])),node_index:"zero-based skin index",leadOrder:S,electrodeOrder:W,leadMatrix:Fe,dt_ms:1,cycle_ms:V.last,display_slowdown:6,contour_step_mV:.05,grid_ms:ne.ms,grid_mV:ne.mv,colour_limit_mV:Ce.limit,display:y("wire").getAttribute("aria-pressed")==="true"?"mesh":"field",samples:V.samples.length,lead:S[ce()],t_ms:ee(),mV:V.samples[ee()].leads[ce()],max_abs_einthoven_mV:Wt,sha256:N,source_files:"relative to project root",reference_doi:"10.1016/j.jacc.2007.01.024"}}function Mi(){let r=y("design").sheet,e=Array.from(r.cssRules).filter(t=>t instanceof CSSFontFaceRule).filter(({style:t})=>t.fontStyle==="normal"&&t.fontWeight===(t.fontFamily.includes("Sans Serif")?"700":"400")).map(t=>t.cssText).join(`
+`}function _i(){return{software:"MULE-M",version:"1.0.0-beta.2",edition:"local",module:5,figure:1,source:"synthetic",mode:"prescribed epicardial potentials",geometry:ue(),settings:V.settings,units:{length:"mm",time:"ms",voltage:"mV",rate:"bpm",axis:"deg",conductivity:"S/m"},reference:"area-weighted skin mean",nodes:Object.fromEntries(W.map((r,e)=>[r,V.nodes[e]])),node_index:"zero-based skin index",leadOrder:S,electrodeOrder:W,leadMatrix:Fe,dt_ms:1,cycle_ms:V.last,display_slowdown:6,contour_step_mV:.05,grid_ms:ne.ms,grid_mV:ne.mv,colour_limit_mV:Ce.limit,display:y("wire").getAttribute("aria-pressed")==="true"?"mesh":"field",samples:V.samples.length,lead:S[ce()],t_ms:ee(),mV:V.samples[ee()].leads[ce()],max_abs_einthoven_mV:Wt,sha256:N,source_files:"relative to project root",reference_doi:"10.1016/j.jacc.2007.01.024"}}function Mi(){let r=y("design").sheet,e=Array.from(r.cssRules).filter(t=>t instanceof CSSFontFaceRule).filter(({style:t})=>t.fontStyle==="normal"&&t.fontWeight===(t.fontFamily.includes("Sans Serif")?"700":"400")).map(t=>t.cssText).join(`
 `);return`<svg xmlns="http://www.w3.org/2000/svg" width="620" height="827" viewBox="0 0 620 827" font-family="CMU Serif, Latin Modern Roman, Times New Roman, serif" fill="${fe}" xml:lang="${Q?"en":"es"}">
  <metadata>${y("ofl").innerHTML}</metadata>
  <style>${e}</style>
@@ -2043,7 +2054,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <text x="575" y="606" text-anchor="end" font-size="14">${zt()}</text>
  <g transform="translate(39,626)">${Dt(ee())}</g>
  <text x="39" y="787" font-size="14">${G("Tiempo (ms) \xB7 Potencial (mV) \xB7 Fuente sint\xE9tica","Time (ms) \xB7 Potential (mV) \xB7 Synthetic source")}</text>
- <text x="39" y="810" font-size="12">MULE-M 1.0 Public Beta \xB7 M05 \xB7 SHA-256 ecg.ts ${N["src/ecg.ts"].slice(0,16)}\u2026</text></svg>`}y("csv").onclick=()=>{te(),lt("csv",vi(),"text/csv")};y("json").onclick=()=>{te(),lt("json",JSON.stringify(_i(),null,2),"application/json")};y("svg").onclick=()=>{te(),lt("svg",Mi(),"image/svg+xml")};y("en").onclick=()=>at(!0);y("es").onclick=()=>at(!1);y("play").onclick=xi;y("reset").onclick=()=>{te(),ae.value="288",ye.value="II",be()};ae.oninput=()=>{te(),be()};ye.onchange=be;var Ee=y("trace");function qt(r){let e=Ee.getBoundingClientRect(),t=((r.clientX-e.left)*542/e.width-38)/.6;ae.value=String(Math.round(Math.min(800,Math.max(0,t)))),te(),be()}Ee.onpointerdown=r=>{Ee.setPointerCapture(r.pointerId),qt(r)};Ee.onpointermove=r=>{Ee.hasPointerCapture(r.pointerId)&&qt(r)};document.addEventListener("visibilitychange",()=>{document.hidden&&te()});for(let r of S)ye.add(new Option(r,r));ye.value="II";for(let r of J){let e=document.createElement("li"),t=document.createElement("a");t.href="https://doi.org/"+r.doi,t.target="_blank",t.rel="noreferrer",t.textContent=r.title,e.append(r.author.split(" and ")[0].split(",")[0]+(r.author.includes(" and ")?" et al. ":" "),"("+r.year+"). ",t,". "+r.journal+"."),y("refs").append(e)}at(new URLSearchParams(location.search).get("lang")==="en");})();
+ <text x="39" y="810" font-size="12">MULE-M 1.0 Public Beta 2 \xB7 M05 \xB7 SHA-256 ecg.ts ${N["src/ecg.ts"].slice(0,16)}\u2026</text></svg>`}y("csv").onclick=()=>{te(),lt("csv",vi(),"text/csv")};y("json").onclick=()=>{te(),lt("json",JSON.stringify(_i(),null,2),"application/json")};y("svg").onclick=()=>{te(),lt("svg",Mi(),"image/svg+xml")};y("en").onclick=()=>at(!0);y("es").onclick=()=>at(!1);y("play").onclick=xi;y("reset").onclick=()=>{te(),ae.value="288",ye.value="II",be()};ae.oninput=()=>{te(),be()};ye.onchange=be;var Ee=y("trace");function qt(r){let e=Ee.getBoundingClientRect(),t=((r.clientX-e.left)*542/e.width-38)/.6;ae.value=String(Math.round(Math.min(800,Math.max(0,t)))),te(),be()}Ee.onpointerdown=r=>{Ee.setPointerCapture(r.pointerId),qt(r)};Ee.onpointermove=r=>{Ee.hasPointerCapture(r.pointerId)&&qt(r)};document.addEventListener("visibilitychange",()=>{document.hidden&&te()});for(let r of S)ye.add(new Option(r,r));ye.value="II";for(let r of J){let e=document.createElement("li"),t=document.createElement("a");t.href="https://doi.org/"+r.doi,t.target="_blank",t.rel="noreferrer",t.textContent=r.title,e.append(r.author.split(" and ")[0].split(",")[0]+(r.author.includes(" and ")?" et al. ":" "),"("+r.year+"). ",t,". "+r.journal+"."),y("refs").append(e)}at(new URLSearchParams(location.search).get("lang")==="en");})();
 
     </script>
   <script>(()=>{

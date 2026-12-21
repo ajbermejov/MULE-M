@@ -1,10 +1,42 @@
-# MULE-M 1.0 Public Beta
+# MULE-M 1.0 Public Beta 2
 
-[Inicio / Home](index.html#studies) · [Laboratorio / Laboratory](laboratorio.html) · [Métodos / Methods](CIENCIA.md) · [Derechos / Rights](DERECHOS.md)
+## Inicio
+
+Descomprime el ZIP y abre `guia.html` o `index.html`. / Extract the ZIP and open `guia.html` or `index.html`.
+
+[Métodos / Methods](CIENCIA.md) · [Derechos / Rights](DERECHOS.md) · [ES](#es) · [EN](#en)
+
+## Pesos
+
+En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?». / On the home page choose Experiments and find “When do the models tie?”.
+
+[Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
+
+## 08
+
+**Tórax / Thorax** · En el módulo 08 elige KCL 01, PhysioNet o Verificación. In module 08 choose KCL 01, PhysioNet or Verification.
+
+## 09
+
+**Multiescala / Multiscale** · Selecciona el módulo 09 para seguir un latido desde la célula hasta las doce derivaciones. Choose module 09 to follow one beat from the cell to the twelve leads.
+
+## 10
+
+**Campo / Field** · En Ensayos, abre la comparación de trazados del módulo 10. Under Experiments open the waveform comparison in module 10.
+
+## 12
+
+**Influencia / Influence** · En Ensayos, abre el módulo 12 y excluye un registro para comprobar qué modelo presenta menor error. Under Experiments open module 12 and omit one recording to see which model has the lower error.
+
+## 16
+
+**Imágenes / Images** · En Ensayos, abre el módulo 16 para comparar el ajuste con dos pares de imágenes sintéticas. Under Experiments open module 16 to compare fits with two synthetic image pairs.
 
 ## ES
 
-Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. El empate de los cinco ECG se produce cerca de 0,494. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
+En GitHub, selecciona Code → Download ZIP y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+
+Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
 En 12 se conservan los [parámetros](results/seleccion/fijos.csv) elegidos en el grupo 9. El grupo 10 ya se había examinado. En 16 usa las filas l2, selected, 12 de [contrastes](results/uniforme/contrastes.csv). Promedia KG menos GG y KK menos GK por separado. La primera letra indica el modelo y la segunda la imagen sintética. Son ajustes individuales con otros intervalos temporales. En 10 distingue la transferencia prescrita de la evolución acoplada. La convergencia espacial sigue abierta. Los módulos 17–20 reutilizan registros o simulan entornos. Sin uso diagnóstico.
 
@@ -12,13 +44,23 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 ## EN
 
-Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. The five ECGs give a tie near 0.494. Separate pointwise medians across beats can violate II = I + III.
+On GitHub select Code → Download ZIP and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+
+Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. Separate pointwise medians across beats can violate II = I + III.
 
 Module 12 retains [parameters](results/seleccion/fijos.csv) selected on fold 9. Fold 10 had already been inspected. In 16 use l2, selected, 12 in [contrasts](results/uniforme/contrastes.csv). Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use different time windows. In 10 distinguish prescribed transfer from coupled evolution. Spatial convergence remains open. Modules 17–20 reuse recordings or simulate settings. Research and teaching only.
 
 Depending on the view, controls recompute values locally or display stored tables. Documents and CSVs also work offline. Files are processed in the browser. Use de-identified data, protect downloads and avoid sharing identifiable screenshots. Hosting providers may log page requests. External links have separate policies.
 
 PhysioNet · Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z).
+
+## Resultados del artículo / Article results
+
+[Umbrales por omisión / Omission thresholds](results/seleccion/robustness.csv) · [Quince parejas / Fifteen pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
+
+En robustness.csv, D0 y D1 son las diferencias de RMSE a peso cero y uno. Una raíz mayor que uno queda fuera del deslizador. Multiplica radius por 100 para expresarlo como porcentaje. En pairs.csv se conservan V1–V6 y se varía la pareja de derivaciones de miembros. En medians.csv se compara el máximo de |II − I − III| en la señal original y en el latido mediano de cada registro. Conserva los cinco dígitos de los identificadores.
+
+In robustness.csv, D0 and D1 are RMSE differences at weights zero and one. A root above one lies outside the slider range. Multiply radius by 100 for a percentage. Each row in pairs.csv keeps V1–V6 and changes the limb-lead pair. In medians.csv compare the maximum of |II − I − III| in the original signal and in the median beat. Keep all five digits of the record identifiers.
 
 ## Suplemento L2 / L2 supplement
 

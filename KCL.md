@@ -77,6 +77,10 @@ En todas estas simulaciones sinusales se activaron todos los nodos ventriculares
 
 Los cinco archivos `KCL_torso1.zip` a `KCL_torso5.zip` de [Zenodo](https://zenodo.org/records/7253863) se guardan en un directorio externo. El cálculo de referencia se realizó con Python 3.13.3, NumPy 2.2.5, SciPy 1.15.2 y Node.js 24.14. Los comandos se ejecutan en la raíz del paquete de código. El sitio estático ya contiene las reducciones y funciona sin descargar los originales.
 
+> **Solo con el proyecto fuente.** Estos comandos requieren las herramientas de malla y los archivos originales de KCL. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
+>
+> **Source project only.** These commands require the mesh tools and original KCL files. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
+
 ```sh
 python3 -B scripts/kcl_compare.py /ruta/a/los/cinco/zip
 python3 -B scripts/kcl_mesh.py /ruta/a/los/cinco/zip
