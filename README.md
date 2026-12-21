@@ -1,14 +1,16 @@
 # MULE-M 1.0 Public Beta
 
-**Alejandro Jesús Bermejo Valdés** · Investigador independiente / Independent Researcher
-
-[Guía y privacidad / Guide and privacy](GUIA.md)
-
-[Preguntas de investigación](CIENCIA.md) · [Research questions](CIENCIA.md#english) · [L2 · PTB-XL](laboratorio.html?view=influence#optimizacion)
-
 **Multiscale Laboratory for Electrocardiography** · [Español](#español) · [English](#english)
 
-![MULE-M · Potencial superficial y doce derivaciones de un latido simulado · Body surface potential and twelve leads of a simulated beat](mule/portada.png)
+**Alejandro Jesús Bermejo Valdés** · Investigador independiente / Independent Researcher
+
+![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
+
+**[Módulo 09](laboratorio.html?lang=es#multiescala)** · Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV.
+
+**[Module 09](laboratorio.html?lang=en#multiescala)** · Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV.
+
+[Guía y privacidad / Guide and privacy](GUIA.md) · [Preguntas de investigación](CIENCIA.md) · [Research questions](CIENCIA.md#english) · [L2 · PTB-XL](laboratorio.html?view=influence#optimizacion)
 
 | Estudio / Experiment | Método / Methods | Datos / Data |
 |---|---|---|
@@ -22,6 +24,16 @@
 | 11–20 · Anatomías / Anatomies | [Comparación / Comparison](COMPARACION.md) · [RM–TAC / MRI–CT](CRUCE.md) | [RMSE](results/espacial/comparacion.csv) · [Interacción / Interaction](results/espacial/contrastes.csv) |
 
 [Permisos / Permissions](LICENSE) · [Derechos / Rights](DERECHOS.md) · [Datos / Data](mule/LICENCIAS.txt) · [BibTeX](mule/datos.bib) · [Avisos / Notices](mule/AVISOS.md)
+
+## Fundamento científico / Scientific basis
+
+![Despolarización ventricular, potencial en la piel y derivación II a los 202 ms. El potencial celular tiene su propio reloj. / Ventricular depolarisation, skin potential and lead II at 202 ms. The cell trace has a separate time axis.](mule/problema-directo.png)
+
+**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](laboratorio.html?lang=es#torax), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
+
+**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](laboratorio.html?lang=en#torax), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
+
+[KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
 
 ## Español
 

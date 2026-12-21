@@ -2,6 +2,16 @@
 
 [English](#english) · [Laboratorio 12](laboratorio.html?lang=es&view=influence#optimizacion) · [Estudio de campo](laboratorio.html?lang=es&view=resolution#bidominio3d) · [Cruce anatómico](laboratorio.html?lang=es&view=comparison#optimizacion3d)
 
+## Fundamento científico / Scientific basis
+
+![Despolarización ventricular, potencial en la piel y derivación II a los 202 ms. El potencial celular tiene su propio reloj. / Ventricular depolarisation, skin potential and lead II at 202 ms. The cell trace has a separate time axis.](mule/problema-directo.png)
+
+**Del corazón al ECG.** El problema directo consiste en calcular qué señal registrarían los electrodos a partir de la actividad eléctrica del corazón. En el [módulo 08](laboratorio.html?lang=es#torax), el modelo del tórax permite calcular los potenciales en la piel. A los 202 ms, la diferencia entre los potenciales de los electrodos LL y RA da la derivación II (LL − RA = −0,440 mV). La curva celular del módulo 01 es un ejemplo independiente con el cursor a 120 ms.
+
+**From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](laboratorio.html?lang=en#torax), the torso model gives the potentials at the skin. At 202 ms, subtracting the potential at RA from the potential at LL gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
+
+[KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
+
 ## Preguntas y alcance
 
 **Uso científico.** El experimento principal evalúa la estabilidad de la comparación entre modelos al cambiar la fuente de las imágenes sintéticas. La [repetición de L2](LATIDOS.md) produjo 553 trayectorias y reprodujo los 260 archivos cotejados con la misma implementación. La evaluación reúne cinco ECG sin imágenes del mismo participante. La aplicación permite estudiar esa sensibilidad y reproducir los contrastes. Su uso clínico carece de validación.
