@@ -1,4 +1,4 @@
-# MULE-M 1.0 Public Beta 2 · Experimentos reproducibles
+# MULE-M 1.0 Public Beta 3 · Experimentos reproducibles
 
 [English](#english) · [Laboratorio 12](GUIA.md#12) · [Estudio de campo](GUIA.md#10) · [Cruce anatómico](GUIA.md#16)
 
@@ -19,6 +19,8 @@
 **Cómo repetirlo.** En la portada, abre «Ensayos» y busca «¿Cuándo empatan los modelos?». El deslizador aplica un peso común a las cuatro derivaciones añadidas. El empate se produce cerca de 0,494117. Si cada uno de los doce pesos puede desviarse de uno de forma independiente, basta un límite aproximado de ±8,94 % para que exista alguna combinación que permita empatar. Son dos preguntas distintas. El límite se calcula a partir de las tablas y solo cambia al excluir un registro.
 
 **Experimento complementario.** En el módulo 16 cambiamos el origen de las imágenes sintéticas y volvemos a ajustar cada modelo. Las imágenes proceden de otras anatomías. La [repetición de L2](LATIDOS.md) produjo 553 trayectorias y reprodujo los 260 archivos cotejados con la misma implementación. Los cinco registros de evaluación ya se habían examinado. Este análisis exploratorio no valida el uso clínico del laboratorio.
+
+En el ajuste individual de L2, 38 de las 300 propuestas, entre ellas 5 de las 20 seleccionadas, necesitaron de 2 a 8 ms de reposo antes del origen del modelo. Solo se prolongó la señal simulada, tras comprobar que las doce derivaciones eran nulas en los primeros 40 ms y que el desplazamiento del reloj conservaba la marca de alineación. Los ECG medidos se mantuvieron intactos.
 
 [Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
 
@@ -53,6 +55,8 @@ Para reproducir el análisis, anotar versión, huellas de los CSV, anatomía, mo
 **How to repeat the comparison.** On the home page select Experiments and find “When do the models tie?”. The slider varies one shared weight for the four added leads. The tie occurs near 0.494117. A separate calculation lets each of the twelve weights vary independently around one. A bound of approximately ±8.94% permits at least one combination that yields a tie. The bound depends on which records are included and stays fixed as you move the slider.
 
 **Complementary experiment.** In module 16 we change the source of the synthetic images and refit each model. The images come from unrelated anatomies. The [L2 rerun](LATIDOS.md#english) produced 553 trajectories and matched all 260 files compared using the same implementation. The five evaluation recordings had been inspected before this analysis. These exploratory results do not establish clinical validity.
+
+In individual L2 fitting, 38 of 300 proposals, including 5 of the 20 selected fits, needed 2 to 8 ms of rest before model time zero. We extended only the simulated signal after checking that all twelve leads were zero during the first 40 ms and that shifting the clock preserved the alignment marker. Measured ECGs were unchanged.
 
 [Module 12](GUIA.md#12) · [Field experiment](GUIA.md#10) · [Crossed experiment](GUIA.md#16)
 

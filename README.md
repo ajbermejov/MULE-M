@@ -1,18 +1,18 @@
-# MULE-M 1.0 Public Beta 2
+# MULE-M 1.0 Public Beta 3
 
 **Multiscale Laboratory for Electrocardiography** · [Español](#español) · [English](#english)
 
 **Alejandro Jesús Bermejo Valdés** · Investigador independiente / Independent Researcher
 
-**[Descargar ZIP / Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0-beta.2.zip)** · [Cómo empezar / Quick start](GUIA.md#inicio) · [Repetir el análisis / Reproduce the analysis](GUIA.md#pesos)
+**[Descargar ZIP / Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0-beta.3.zip)** · [Cómo empezar / Quick start](GUIA.md#inicio) · [Repetir el análisis / Reproduce the analysis](GUIA.md#pesos)
 
 Descomprime y abre `index.html`. / Extract the ZIP and open `index.html`.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
-**[Módulo 09](GUIA.md#09)** · Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV.
+**[Módulo 09](GUIA.md#09)** · Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV. Las escalas verticales varían. Para comparar amplitudes, usa los mV por división de cada panel.
 
-**[Module 09](GUIA.md#09)** · Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV.
+**[Module 09](GUIA.md#09)** · Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV. The vertical scales vary. Use each panel’s mV per division to compare amplitudes.
 
 **Análisis del artículo.** Con las dos predicciones fijas y los mismos cinco ECG, la diferencia de RMSE (KCL 01 menos Gerach) pasa de −2,382 µV con ocho derivaciones a +1,864 µV con doce. Prueba el peso común de III, aVR, aVL y aVF. Las demás conservan peso uno.
 
@@ -53,7 +53,7 @@ La portada abre en español. **EN** selecciona el inglés. Dentro del laboratori
 
 **Escala del ECG.** En la portada, cada cuadro representa 40 ms en horizontal y 0,5 mV en vertical. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
 
-El módulo 08 incluye campos calculados sobre la malla original y cuatro registros de PhysioNet. En 10, el ECG aún cambia más del 2 % entre mallas. La [verificación](TORSO.md) detalla las limitaciones.
+El [módulo 08](TORSO.md) incluye campos calculados sobre la malla original y cuatro registros de PhysioNet. En el módulo 10, con la misma fuente prescrita, el ECG cambió un 4,67 % para KCL 01 y un 1,98 % para Gerach entre U2 y U3. Ningún modelo cumplió el criterio de dos cambios sucesivos inferiores al 2 %. Consulta el [método de refinamiento](UNIFORME.md) y la [tabla de cambios](results/uniforme/campo.csv).
 
 **Tórax 3D.** Los módulos 08–10 usan [KCL 01](KCL.md). La tabla bajo el visor compara los cinco torsos originales. «Atlas» añade huesos y grandes vasos como referencias visuales. La vista «Piel» con las isolíneas desactivadas permite comparar el color del potencial con la escala en mV sin efectos de iluminación.
 
@@ -73,7 +73,7 @@ Select **EN** on the home page or append `?lang=en` to its URL. In the laborator
 
 **ECG grid.** On the home page, each cell spans 40 ms horizontally and 0.5 mV vertically. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
 
-Module 08 includes fields computed on the original mesh and four PhysioNet recordings. In module 10, the ECG still changes by more than 2% between meshes. See [verification](TORSO.md#english) for limitations.
+[Module 08](TORSO.md#english) includes fields computed on the original mesh and four PhysioNet recordings. In module 10, with the source held fixed, the ECG changed by 4.67% for KCL 01 and 1.98% for Gerach from U2 to U3. Neither model met the criterion of two successive changes below 2%. See the [refinement method](UNIFORME.md#english) and [changes by mesh](results/uniforme/campo.csv).
 
 **3D thorax.** Modules 08–10 use [KCL 01](KCL.md). The table below the viewer compares all five source meshes. Atlas adds bones and great vessels as visual landmarks. Selecting Skin and switching off contours shows the potential colours without lighting effects for comparison with the mV scale.
 

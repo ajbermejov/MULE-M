@@ -1,4 +1,4 @@
-# MULE-M 1.0 Public Beta 2
+# MULE-M 1.0 Public Beta 3
 
 ## Inicio
 
@@ -66,9 +66,9 @@ In robustness.csv, D0 and D1 are RMSE differences at weights zero and one. A roo
 
 [Errores y correlaciones / Errors and correlations](results/seleccion/metrics.csv) · [Ajuste poblacional / Population search](results/seleccion/population.csv) · [Propuestas individuales / Individual candidates](results/seleccion/candidates.csv)
 
-Convierte mV a µV multiplicando por 1000. Para cada combinación de modelo, imagen y registro, usa solo las filas válidas. Compara el mínimo de cost con el de cost − 0,12 × image_term o el de cost − 0,08 × reg_term. Cuenta un cambio si la nueva función mejora en más de 10⁻¹⁰ respecto a la propuesta antes elegida. No se repite la búsqueda.
+Convierte mV a µV multiplicando por 1000. Dentro de cada grupo de modelo, imagen y registro, usa solo las filas válidas de candidates.csv. Elige la propuesta i que minimiza cost. Prueba por separado dos funciones revisadas C′, primero cost − 0,12 × image_term y después cost − 0,08 × reg_term. En cada prueba, vuelve a puntuar todas las propuestas, incluida i. Cuenta un cambio solo si C′(i) − min C′ supera 10⁻¹⁰. En los 20 grupos se obtienen 6 y 4 cambios, respectivamente. Se conservan las propuestas originales.
 
-Multiply mV by 1000 for µV. Within each model, image and record combination use only valid rows. Compare the minimum of cost with that of cost − 0.12 × image_term or cost − 0.08 × reg_term. Count a switch if the new objective improves by more than 10⁻¹⁰ relative to the original choice. The search is held fixed.
+Multiply mV by 1000 for µV. Within each model, image and record group in candidates.csv, keep only valid rows. Select the candidate i that minimises cost. Test two revised objectives C′ separately, first cost − 0.12 × image_term and then cost − 0.08 × reg_term. For each test rescore every candidate, including i. Count a switch only if C′(i) − min C′ exceeds 10⁻¹⁰. The 20 groups yield 6 and 4 switches, respectively. All candidates come from the original search.
 
 ## Marcas y ajuste individual / Timing and individual fitting
 
