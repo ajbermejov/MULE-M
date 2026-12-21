@@ -1,0 +1,76 @@
+# MULE-M · Derechos de uso y procedencia
+
+[English](#english) · [Atribuciones completas](mule/LICENCIAS.txt) · [Citas BibTeX](mule/datos.bib) · [Inventario npm](mule/inventario.csv) · [Avisos de software y fuentes](mule/AVISOS.md) · [Metadatos de los depósitos](mule/metadata.json)
+
+El código original y su documentación asociada se ofrecen con [derechos reservados y permiso limitado de ejecución](LICENSE). El laboratorio completo incorpora material sujeto a condiciones de uso no comercial. La selección de KCL 01 en la interfaz deja instalados el corazón de Gerach, el modo histórico y los ejemplos comunes. La distribución gratuita conserva todas las atribuciones y restricciones aplicables a cada material.
+
+## Pares sintéticos de RM y TAC
+
+En el [ensayo cruzado](CRUCE.md) se generaron volúmenes y contornos reproducibles mediante transformación geométrica, rasterización y contrastes sintéticos. La [ficha de series](results/cruce/volumenes/series.csv) identifica los cuatro volúmenes. El origen de cada imagen es independiente del modelo que la analiza.
+
+| Material | Procedencia y condiciones de reutilización |
+|---|---|
+| `volumenes/kcl01/`, descargas `MULE-M_KCL01_*` | Adaptación de Qian y Bishop (2022), [Whole Torso Computational Models 1.0](https://doi.org/10.5281/zenodo.7253863), caso 01. TAC, RM y contornos de esta carpeta bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Conservar el crédito, el enlace y la descripción de cambios. |
+| `volumenes/gerach/`, descargas `MULE-M_Gerach-BP3D_*` | Adaptación de [Gerach y cols. 1.1](https://doi.org/10.5281/zenodo.10526554) y [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). Se mantienen ambos créditos y la restricción [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) del material cardíaco. |
+| Figuras combinadas | En GK el cálculo utiliza la anatomía de Gerach aunque la imagen proceda de KCL. En KG la imagen histórica incorpora material de Gerach. Identificar las capas reproducidas antes de conceder derechos editoriales. |
+
+## Inventario científico
+
+| Material y versión | Uso y transformación en MULE-M | Licencia, fuente y reconocimiento |
+|---|---|---|
+| Qian y Bishop, Whole Torso Computational Models 1.0 | Comparación de cinco modelos. Caso 01 en 08–10 y rama predeterminada de 11–20. Conversión de ejes y unidades, simplificación, remallado, fibras, agrupación de tejidos, interpolación y electrodos aproximados. Archivos `src/kcl*Data.ts` y `results/kcl/`. | [Zenodo](https://doi.org/10.5281/zenodo.7253863) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Artículo asociado](https://doi.org/10.1093/europace/euad146). El artículo estudia desfibrilación. La elección del caso 01 y los ECG simulados corresponden a MULE-M. |
+| Gerach, Schuler, Wachter y Loewe, Four-Chamber Human Heart Model 1.1 | Módulo 07, referencia histórica, fibras, superficies y mallas acopladas de 10 y 7,5 mm. Se adaptaron las coordenadas, los materiales y la conectividad. `src/heartData.ts`, `bathData.ts` y `fineBathData.ts`. | [Zenodo](https://doi.org/10.5281/zenodo.10526554) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). La adaptación y redistribución amparadas por esta licencia se limitan a usos no comerciales. |
+| BodyParts3D, PART-OF 4.0 | Piel, estructuras de referencia y envolventes pulmonares aproximadas en `src/thoraxData.ts` y `src/landmarkData.ts`. Se recortaron y suavizaron superficies y se registraron con la anatomía cardíaca histórica. | [Archivo oficial](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) · [Condiciones de atribución](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [Artículo](https://doi.org/10.1093/nar/gkn613). El atlas combinado conserva además las condiciones del corazón. |
+| Wagner y cols., PTB-XL 1.0.3 | Diez registros de 500 Hz, muestras comprimidas sin pérdidas en `src/ptbxlData.ts`. Selección de latidos, centrado, medianas, amplitudes y comparaciones en 11–20. | [Datos y versión](https://doi.org/10.13026/kfzx-aw45) · [PhysioNet](https://physionet.org/content/ptb-xl/1.0.3/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Artículo del conjunto](https://doi.org/10.1038/s41597-020-0495-6) · [PhysioNet](https://doi.org/10.1161/01.CIR.101.23.e215). |
+| Ejemplos y derivados | `src/patientData.ts` y `src/studyKclData.ts` contienen las señales simuladas de cada rama. Los pares de imágenes se distinguen en la tabla anterior. Los controles técnicos se conservan por separado. `src/clinicalDemo.json` y `src/kclClinical.json` contienen demostraciones. Los resúmenes de 17–20 reutilizan ECG públicos. | Las dos ramas mantienen los créditos de sus entradas. Los ejemplos que incorporan material de Gerach se distribuyen para uso no comercial. Los CSV con muestras o trazados medidos mantienen la atribución de PTB-XL. Los estadísticos agregados documentan la procedencia sin atribuirles automáticamente la licencia de una malla. |
+| Imágenes y ECG abiertos localmente | No forman parte de los conjuntos de datos publicados. Los centros y calendarios incluidos en los ejemplos son ficticios. | MULE-M no otorga derechos sobre archivos externos. Su tratamiento y publicación dependen de la autorización, protección de datos y revisión ética aplicables. |
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Los [metadatos](mule/metadata.json) recogen título, creadores, versión y derechos declarados en DataCite para los dos DOI de Zenodo, junto con la dirección y huella de cada respuesta consultada. Los textos jurídicos enlazados prevalecen sobre esta síntesis. Las [huellas de datos](mule/datos.sha256) identifican las copias adaptadas. Las referencias de los métodos matemáticos figuran en la [bibliografía](ECGDirectProblem.bib). La cita de un artículo no concede permiso para reproducir sus figuras.
+
+## Software, tipografía y herramientas
+
+| Alcance | Componentes | Condiciones |
+|---|---|---|
+| Programa | Código y documentación originales de MULE-M | Ejecución en navegador con fines no comerciales de estudio, docencia e investigación. Otras reutilizaciones del código requieren permiso, salvo derechos existentes. Las marcas y la atribución científica se gestionan por separado. |
+| Interfaz y cálculo | React y React DOM 18.3.1, scheduler 0.23.2, js-tokens 4.0.0, loose-envify 1.4.0, commander 8.3.0, dicom-parser 1.8.21 y KaTeX 0.16.22 | MIT. Los [avisos](mule/AVISOS.md) conservan los textos, repositorios y versiones de las dependencias de producción del archivo de bloqueo. |
+| Iconos | Lucide React 0.468.0, con elementos de Feather | ISC para Lucide y MIT para Feather. Ambos avisos están incluidos. |
+| Fuentes | [Computer Modern Unicode 0.7.0](https://ctan.org/pkg/cm-unicode) y familias tipográficas de KaTeX | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/). Los archivos de fuente conservan sus avisos y nombres reservados. La licencia de fuente no exige aplicar OFL al artículo que la utiliza. |
+| Compilación y pruebas | TypeScript, Vite, Rollup, esbuild, Prettier, tipos y dependencias indirectas. | El [inventario](mule/inventario.csv) recoge las 78 entradas npm con versión, procedencia, SPDX e integridad. Las licencias declaradas son MIT, ISC, BSD-3-Clause y Apache-2.0. El paquete de código incluye el archivo de bloqueo y excluye `node_modules`. |
+| Entorno de cálculo | [Node.js](https://github.com/nodejs/node/blob/main/LICENSE) y [npm](https://github.com/npm/cli/blob/latest/LICENSE), [Python](https://docs.python.org/3/license.html), [NumPy](https://numpy.org/doc/stable/license.html), [SciPy](https://scipy.org/scipylib/license.html) | Herramientas externas. Node.js y npm tienen avisos propios y de terceros. Python incluye la licencia PSF. NumPy y SciPy emplean BSD de tres cláusulas y pueden incluir otros componentes. Los binarios de estas herramientas quedan fuera de los dos ZIP. |
+
+Se cotejaron 29 manifiestos instalados con el archivo de bloqueo. El inventario incluye la huella de 27 avisos locales, entre ellos los nueve paquetes de producción. Dos binarios opcionales de macOS ARM64 declaran licencia en el manifiesto sin aviso separado. Las otras 49 entradas opcionales se revisaron mediante `package-lock.json`. El campo `evidence` distingue esos tres niveles. El comando `node scripts/licences.mjs` regenera el inventario según la plataforma de ejecución. El paquete revisado conserva la instantánea original.
+
+## Uso en una revista
+
+1. Identificar la versión del código, el caso anatómico, los DOI, las modificaciones, la partición de PTB-XL y la naturaleza sintética de las imágenes. Conservar la atribución en cada figura o suplemento que pueda circular por separado.
+2. Examinar los elementos visibles en cada imagen. Si se reproduce una adaptación de Gerach, separar expresamente ese material de cualquier licencia general incompatible, incluida una licencia editorial que permita explotación comercial. La exclusión de la licencia general por sí sola no concede permiso para usos comerciales. Si el uso excede CC BY-NC, obtener autorización del titular o emplear una figura compuesta íntegramente con material compatible. La gratuidad de la descarga por sí sola no resuelve esa cuestión.
+3. Distinguir las mallas y los trazados reproducidos de las métricas calculadas. La cesión a la revista debe limitarse a derechos disponibles. El expediente académico debe conservar las versiones y los avisos que acompañan a los datos. No hay aval de las instituciones de origen ni validación clínica de los resultados.
+
+## English
+
+The [terms of use](LICENSE) reserve rights in the original code and permit noncommercial browser use. The complete distribution contains noncommercial material even when KCL is selected. Qian and Bishop’s [KCL 1.0](https://doi.org/10.5281/zenodo.7253863), [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) and [PTB-XL 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/) carry CC BY 4.0. The [Gerach heart 1.1](https://doi.org/10.5281/zenodo.10526554) carries CC BY-NC 4.0. The earlier Gerach + BodyParts3D meshes, synthetic scans and contours are distributed for noncommercial use. The separate KCL 01 synthetic CT, MRI and contours in the [crossed comparison](CRUCE.md) are adapted from Qian and Bishop under CC BY 4.0. Both pairs use transformed surfaces, rasterisation, illustrative contrast and deterministic noise. Keep both sets of credits when reproducing combined material. The [bilingual notices](mule/LICENCIAS.txt) document adaptations. The [data bibliography](mule/datos.bib) includes dataset, study and PhysioNet citations.
+
+Keep attribution, licence links and a description of changes with reusable figures. Check each figure and supplement separately before granting rights to a journal. Identify third-party material separately from any blanket article licence. Uses outside CC BY-NC require a separate legal basis or permission. Public access alone does not establish noncommercial use. Computed summary statistics and copies of protected meshes or signals require separate consideration. Local imports carry no grant of rights.
+
+The [software notices](mule/AVISOS.md) include all nine production package notices, Feather and the SIL OFL 1.1 fonts. The [lockfile inventory](mule/inventario.csv) distinguishes 27 installed packages with licence files, two platform binaries checked against their manifests and 49 optional dependencies checked only against lockfile metadata. The external Node.js and Python toolchains are excluded from the archives.
+
+## Módulo 08 · Operadores de transferencia
+
+Los análisis de [TORSO.md](TORSO.md) utilizan las cinco anatomías de [Qian y Bishop](https://doi.org/10.5281/zenodo.7253863), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), y los registros de [PhysioNet/CinC 2007](https://physionet.org/content/challenge-2007/1.0.0/) bajo [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Las atribuciones y modificaciones figuran en el apartado 6 de [LICENCIAS.txt](mule/LICENCIAS.txt). El paquete incorpora señales derivadas de registros públicos. El CSV del visor incluye procedencia y licencia. Al reutilizar las tablas del directorio `results/torso` se deben conservar los avisos y enlaces. El permiso de uso de la base no sustituye los derechos sobre contenidos individuales. Los [permisos del programa](LICENSE) son independientes de estos materiales. No se distribuyen archivos de EDGAR.
+
+Module 08 retains both KCL and PhysioNet notices for the registered model. The distribution includes signals derived from public records. Preserve section 6 of [LICENCIAS.txt](mule/LICENCIAS.txt) and the source and licence links with reused tables. Database terms and individual content rights remain separate from the software licence. No EDGAR files are redistributed.
+
+La reproducción local utiliza [NumPy 2.2.5](https://github.com/numpy/numpy/blob/v2.2.5/LICENSE.txt) y [SciPy 1.15.2](https://github.com/scipy/scipy/blob/v1.15.2/LICENSE.txt), BSD-3-Clause, y [PyAMG 5.3.0](https://github.com/pyamg/pyamg/blob/v5.3.0/LICENSE.txt), MIT. Estos paquetes se instalan por separado. Sus binarios, dependencias y licencias complementarias permanecen en la distribución de origen. The three numerical packages are offline build tools installed separately. They are absent from the browser bundle and the source archive.
+
+
+## Bidominio dinámico · Dynamic bidomain
+
+[Protocolo de refinamiento](CONVERGENCIA.md). Los espaciados de 6, 5, 4, 3,5 y 3 mm se generaron a partir del mismo KCL 01 de Qian y Bishop. El cambio consiste en remuestrear el tejido, tetraedrizar y transferir las orientaciones ventriculares. Se conserva la atribución [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) del [depósito original](https://doi.org/10.5281/zenodo.7253863). Las combinaciones con Gerach mantienen la restricción no comercial. Las columnas de resultados de PTB-XL corresponden a los ejemplos ya inventariados.
+
+[Refinement protocol](CONVERGENCIA.md#english). The five additional volume meshes resample KCL 01, regenerate tetrahedra and transfer ventricular orientations. They retain the KCL 01 attribution above. The comparisons using Gerach retain the noncommercial restriction. All PTB-XL evaluations use the previously listed records.
+
+
+
+PhysioNet · Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z).

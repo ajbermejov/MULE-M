@@ -1,0 +1,74 @@
+# MULE-M 1.0 Public Beta
+
+**Alejandro Jesús Bermejo Valdés** · Investigador independiente / Independent Researcher
+
+[Guía y privacidad / Guide and privacy](GUIA.md)
+
+[Preguntas de investigación](CIENCIA.md) · [Research questions](CIENCIA.md#english) · [L2 · PTB-XL](laboratorio.html?view=influence#optimizacion)
+
+**Multiscale Laboratory for Electrocardiography** · [Español](#español) · [English](#english)
+
+![MULE-M · Potencial superficial y doce derivaciones de un latido simulado · Body surface potential and twelve leads of a simulated beat](mule/portada.png)
+
+| Estudio / Experiment | Método / Methods | Datos / Data |
+|---|---|---|
+| 08 · Torso | [KCL 01](KCL.md) · [Verificación / Verification](TORSO.md) | [KCL](results/torso/cohort.csv) · [PhysioNet](results/torso/spatial.csv) |
+| 10 · Bidominio / Bidomain | [Refinamiento](CONVERGENCIA.md) · [Refinement](CONVERGENCIA.md#english) | [ECG](results/convergencia/ondas/index.html) · [Diferencias / Differences](results/convergencia/convergencia.csv) |
+| 10 · Subdivisión / Subdivision | [Mallas anidadas](ESPACIAL.md) · [Nested meshes](ESPACIAL.md#english) | [ECG](results/espacial/ondas/index.html) · [Diferencias / Differences](results/espacial/convergencia.csv) · [Transferencia / Transfer](results/espacial/transferencia.csv) |
+| 12 · L2 · PTB-XL | [Análisis de influencia](laboratorio.html?lang=es&view=influence#optimizacion) · [Influence analysis](laboratorio.html?lang=en&view=influence#optimizacion) | [RMSE](results/seleccion/errores.csv) · [Parámetros / Parameters](results/seleccion/fijos.csv) · [Inicio / Startup](results/seleccion/tramos.csv) |
+| 10–11 · Δt = 1/64 ms | [Propagación acoplada](LATIDOS.md) · [Coupled beats](LATIDOS.md#english) | [ECG](results/latidos/inicio.csv) · [Estado / Status](results/latidos/tramos.csv) |
+| 10–12 · U1, U2, U3 | [Campo y propagación](UNIFORME.md) · [Field and propagation](UNIFORME.md#english) | [ECG](results/uniforme/ondas/index.html) · [Campo / Field](results/uniforme/campo.csv) · [PTB-XL](results/uniforme/validacion_campo.csv) |
+| 11–20 · L2 | [Segunda bisección / Second bisection](UNIFORME.md) | [Resultados / Results](results/uniforme/comparacion.csv) · [Sensibilidad / Sensitivity](results/uniforme/sensibilidad.csv) |
+| 11–20 · Anatomías / Anatomies | [Comparación / Comparison](COMPARACION.md) · [RM–TAC / MRI–CT](CRUCE.md) | [RMSE](results/espacial/comparacion.csv) · [Interacción / Interaction](results/espacial/contrastes.csv) |
+
+[Permisos / Permissions](LICENSE) · [Derechos / Rights](DERECHOS.md) · [Datos / Data](mule/LICENCIAS.txt) · [BibTeX](mule/datos.bib) · [Avisos / Notices](mule/AVISOS.md)
+
+## Español
+
+Laboratorio de electrocardiografía computacional con veinte módulos. La portada permite estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
+
+La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descargar y descomprimir el repositorio y abrir `index.html` en un navegador moderno.
+
+**Escala del ECG.** En la portada, cada cuadro representa 40 ms en horizontal y 0,5 mV en vertical. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
+
+El módulo 08 incluye campos calculados sobre la malla original y cuatro registros de PhysioNet. En 10, el ECG aún cambia más del 2 % entre mallas. La [verificación](TORSO.md) detalla las limitaciones.
+
+**Tórax 3D.** Los módulos 08–10 usan [KCL 01](KCL.md). La tabla bajo el visor compara los cinco torsos originales. «Atlas» añade huesos y grandes vasos como referencias visuales. La vista «Piel» con las isolíneas desactivadas permite comparar el color del potencial con la escala en mV sin efectos de iluminación.
+
+En 11–20, KCL 01 es la opción inicial. La anatomía histórica y los resultados de ambas ramas están disponibles en cada módulo. En 14–20 se pueden cambiar por separado el modelo y las imágenes sintéticas. La [comparación cruzada](CRUCE.md) recoge las cuatro combinaciones y sus límites.
+
+**Acceso al motor de simulación.** En la [portada](index.html#weights) puedes cambiar los pesos de las derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
+
+**Uso y permisos.** El [código propio](LICENSE) tiene los derechos reservados. Se permite ejecutar el laboratorio en navegador con fines no comerciales de estudio, docencia e investigación. El corazón de Gerach y colaboradores y las mallas que lo incorporan se distribuyen para fines no comerciales bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D y PTB-XL conservan sus licencias [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La distribución completa está destinada a docencia e investigación no comercial. Las [atribuciones](mule/LICENCIAS.txt) enumeran las fuentes y las adaptaciones.
+
+**Datos y resultados.** El navegador procesa los archivos localmente. Las exportaciones pueden contener datos sensibles. Los archivos clínicos individuales deben quedar fuera del repositorio y de los informes de incidencias. Las superficies pulmonares son aproximadas. Las evaluaciones PTB-XL reutilizan ECG públicos. Los escenarios simulados no aportan cohortes clínicas independientes. El laboratorio carece de validación para decisiones clínicas.
+
+## English
+
+This computational electrocardiography laboratory contains twenty modules. The home page shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
+
+Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, download and extract this repository and open `index.html` in a modern browser.
+
+**ECG grid.** On the home page, each cell spans 40 ms horizontally and 0.5 mV vertically. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
+
+Module 08 includes fields computed on the original mesh and four PhysioNet recordings. In module 10, the ECG still changes by more than 2% between meshes. See [verification](TORSO.md#english) for limitations.
+
+**3D thorax.** Modules 08–10 use [KCL 01](KCL.md). The table below the viewer compares all five source meshes. Atlas adds bones and great vessels as visual landmarks. Selecting Skin and switching off contours shows the potential colours without lighting effects for comparison with the mV scale.
+
+Modules 11–20 default to KCL 01. The historical anatomy and both sets of reference results are available in each module. Select the solver and synthetic scans separately in 14–20. The [crossed comparison](CRUCE.md) documents all four combinations and limitations.
+
+**Access to the simulation engine.** On the [home page](index.html?lang=en#weights), you can change the lead weights and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
+
+**Use and permissions.** The [original code](LICENSE) is reserved for use in the browser for noncommercial study, teaching and research. The heart by Gerach et al. and meshes incorporating it are distributed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D and PTB-XL retain their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licences. The complete package is intended for noncommercial education and research. [Data credits](mule/LICENCIAS.txt) list sources and adaptations.
+
+**Data and results.** Files are processed locally in the browser. Exports can contain sensitive data. Keep individual clinical files out of the repository and issue reports. Lung surfaces are approximate. PTB-XL evaluations reuse public ECGs. Simulated scenarios provide no independent clinical cohorts. No clinical validation for patient care has been established.
+
+## Archivos / Files
+
+- `index.html` · Portada / Home page
+- `laboratorio.html` · Veinte módulos / Twenty modules
+- [ECGDirectProblem.bib](ECGDirectProblem.bib) · Bibliografía / Bibliography
+- [SHA256SUMS.txt](SHA256SUMS.txt) · Huellas de la distribución / Distribution checksums
+- [mule/datos.sha256](mule/datos.sha256) · Huellas de los datos del proyecto fuente / Checksums of the data files in the source project
+
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) registra direcciones IP por seguridad. GitHub Pages logs visitor IP addresses for security.

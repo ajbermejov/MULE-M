@@ -1,0 +1,77 @@
+# MULE-M 1.0 Public Beta · Experimentos reproducibles
+
+[English](#english) · [Laboratorio 12](laboratorio.html?lang=es&view=influence#optimizacion) · [Estudio de campo](laboratorio.html?lang=es&view=resolution#bidominio3d) · [Cruce anatómico](laboratorio.html?lang=es&view=comparison#optimizacion3d)
+
+## Preguntas y alcance
+
+**Uso científico.** El experimento principal evalúa la estabilidad de la comparación entre modelos al cambiar la fuente de las imágenes sintéticas. La [repetición de L2](LATIDOS.md) produjo 553 trayectorias y reprodujo los 260 archivos cotejados con la misma implementación. La evaluación reúne cinco ECG sin imágenes del mismo participante. La aplicación permite estudiar esa sensibilidad y reproducir los contrastes. Su uso clínico carece de validación.
+
+| Pregunta | Experimento | Interpretación |
+|---|---|---|
+| ¿Cómo cambia la repolarización al variar la cinética de cierre? | Módulos 1 y 6. Fijar modelo, estímulo, duración y resto de parámetros. Comparar la duración del potencial de acción y el ECG al variar solo el tiempo de cierre. | Sensibilidad dentro del modelo celular. Una señal parecida puede proceder de combinaciones distintas. |
+| ¿Qué parte del cambio del ECG se debe al cálculo del campo? | Módulo 10. Aplicar los operadores de campo U1, U2 y U3 a la misma trayectoria cardíaca U1. Medir la norma relativa de las doce derivaciones en el reloj original. | Entre U2 y U3 se observa un 4,67 % en KCL 01 y un 1,98 % en Gerach. La propagación se mantiene fija. [Protocolo](UNIFORME.md). |
+| ¿Se mantiene el orden de los dos ajustes al cambiar la muestra? | Módulo 12. Excluir un registro de evaluación cada vez y considerar las doce derivaciones juntas. | El orden se invierte en dos de las cinco omisiones. El resultado depende de los registros incluidos. |
+| ¿Qué cambia al cambiar el origen de las imágenes sintéticas? | Módulo 16. Cruzar ambas anatomías con los dos pares RM/TAC, manteniendo los mismos cinco ECG y el presupuesto de búsqueda. | En L2 la diferencia media KCL 01 menos Gerach es +4,52 µV con imágenes de Gerach y −19,12 µV con imágenes de KCL 01. Es un experimento de ajuste individual condicionado por la imagen. |
+| ¿Se conserva la predicción de L2 al refinar el bidominio completo? | Conservar el vector de cada anatomía. Comparar latidos completos acoplados U1, U2 y U3 con el mismo paso temporal y observar el error respecto a PTB-XL. | Pregunta abierta. La comparación de campo, las primeras muestras y el residuo del sistema lineal por separado son insuficientes para contestarla. |
+
+## Reproducción del análisis de influencia
+
+1. Abrir **Módulo 12** y seleccionar las doce derivaciones. La sección L2 utiliza tablas precalculadas y permanece independiente del simulador interactivo. El conjunto de ajuste contiene cinco registros PTB-XL del grupo 9. Se minimizó el objetivo regularizado sobre 20 propuestas por anatomía. El grupo 10 aporta otros cinco registros, examinados en análisis anteriores.
+2. Conservar los [dos vectores](results/seleccion/fijos.csv) y descargar los [errores por ECG y derivación](results/seleccion/errores.csv). Cada celda representa la raíz del error cuadrático medio (RMSE) en µV sobre 281 muestras centradas y alineadas con una regla común. La ganancia vale uno. `base` identifica el vector inicial y `flat` la predicción nula.
+3. Para cada modelo calcular `raíz(suma de cuadrados de los RMSE / número de celdas)`. Cada registro pesa lo mismo. La selección completa contiene 60 celdas, que corresponden a **cinco** participantes. Tras omitir un ECG quedan 48 celdas. La vista por derivación usa cinco o cuatro celdas. Los signos se calculan antes del redondeo.
+4. La diferencia KCL 01 menos Gerach es +1,864 µV (207,81 frente a 205,94 µV). La señal nula da 216,61 µV. Excluir 00079 o 00201 produce −0,248 o −0,072 µV. Comparar las [seis filas](results/seleccion/influencia.csv). El módulo 16 promedia errores individuales y utiliza otro ajuste y otra ventana. Los dos estimadores responden preguntas distintas.
+
+## Verificación numérica
+
+La segunda bisección L2 usa 0,25 ms. La nueva serie uniforme fija 1/128 ms en ambos modelos. Un latido de 800 ms requiere 97 280 pasos tras el estímulo de 40 ms. La distribución contiene el [control inicial](results/seleccion/tramos.csv) y [16 instantes por configuración](results/seleccion/primeros16.csv), hasta 40,125 ms. Los [latidos nominales](LATIDOS.md) usan otro vector y 1/64 ms.
+
+La prueba exige activación de al menos el 95 % tanto auricular como ventricular, residuo relativo máximo de 10⁻⁹, cota de difusión menor que uno y 801 muestras por derivación. Se calcula `‖ECG grueso − ECG fino‖₂ / ‖ECG fino‖₂` sin realinear. Cada anatomía debe dar menos del 2 % en los dos pares sucesivos. Superar ese umbral en un par basta para incumplir el criterio. Cumplirlo solo acredita estabilidad del observable bajo este protocolo. Comparar L2 con U cambia también el paso temporal.
+
+Para reproducir el análisis, anotar versión, huellas de los CSV, anatomía, modelo, parámetros, malla, paso, registros incluidos, derivaciones, unidades y reglas de alineación. Las señales, la geometría y los electrodos carecen de correspondencia individual. Este diseño no identifica parámetros de un paciente ni establece eficacia diagnóstica, superioridad anatómica general o validación clínica prospectiva. Los módulos de estudios multicéntricos ilustran diseños y controles.
+
+## English
+
+**Research use.** The primary experiment tests whether the ranking of two models persists when the source of synthetic images changes. The [L2 rerun](LATIDOS.md#english) produced 553 trajectories and matched all 260 files compared using the same implementation. The evaluation uses five ECGs without subject-matched images. The laboratory supports sensitivity analysis and replication of the reported contrasts. Clinical use remains unvalidated.
+
+[Module 12](laboratorio.html?lang=en&view=influence#optimizacion) · [Field experiment](laboratorio.html?lang=en&view=resolution#bidominio3d) · [Crossed experiment](laboratorio.html?lang=en&view=comparison#optimizacion3d)
+
+| Research question | Protocol and interpretation |
+|---|---|
+| How does closing kinetics affect repolarisation? | In modules 1 and 6 vary the closing time alone. Keep pacing, duration, model and other parameters fixed. Compare action potential duration and the ECG. Similar waveforms may arise from different combinations. |
+| How much does field resolution change the ECG? | In module 10 impose the same U1 membrane trajectory on U1, U2 and U3 field operators. Relative ECG changes between U2 and U3 are 4.67% for KCL 01 and 1.98% for Gerach. Propagation stays fixed. [Protocol](UNIFORME.md#english). |
+| Does the sample change the ranking of population fits? | In module 12 omit each fold 10 record in turn with both fits fixed. Two of five omissions reverse the ranking. |
+| Does synthetic image source change the comparison? | In module 16 cross both anatomies with both MRI/CT pairs on the same five ECGs with equal search budgets. The mean L2 difference in individual errors (KCL 01 minus Gerach) is +4.52 µV for Gerach images and −19.12 µV for KCL 01 images. |
+| Do L2 predictions persist under coupled refinement? | Keep each vector fixed, compare complete coupled U1, U2 and U3 beats at a common time step and score against PTB-XL. This remains open. Initial samples, field projection and solver residuals cannot establish convergence. |
+
+### Replicating the population analysis
+
+Module 12 uses precomputed results separately from its interactive solver. Each [parameter vector](results/seleccion/fijos.csv) minimises the regularised objective among 20 proposals using five fold 9 records. Five other records from fold 10 were used for evaluation and had been inspected previously. Each [cell](results/seleccion/errores.csv) contains a lead RMSE in µV over 281 centred samples with the same alignment rule and unit gain. `base` identifies the starting vector and `flat` the zero prediction.
+
+For each model take the square root of the mean of squared cell RMSEs. Use 60 cells for five participants or 48 when leaving one out. Single-lead views use five or four cells. Compute differences before rounding. KCL 01 and Gerach yield 207.81 and 205.94 µV against 216.61 µV for the zero predictor. Their difference of +1.864 µV becomes −0.248 or −0.072 µV after removing 00079 or 00201. Check the [six estimates](results/seleccion/influencia.csv). Module 16 averages individual errors after a separate fit over a different window.
+
+### Numerical verification
+
+L2 uses 0.25 ms. The uniform series uses 1/128 ms for both selected vectors and 97,280 updates after the stimulus at 40 ms. The release includes the [initial checks](results/seleccion/tramos.csv) and [16 samples per run](results/seleccion/primeros16.csv) ending at 40.125 ms. [Nominal runs](LATIDOS.md) use different parameters and 1/64 ms.
+
+Acceptance requires at least 95% activation in both atria and ventricles assessed as two groups, maximum relative residual at most 10⁻⁹, diffusion bound below one and 801 samples per lead. Each successive pair must have `‖coarse ECG − fine ECG‖₂ / ‖fine ECG‖₂` below 2% on the original clock. One failure rules out passing. Passing concerns this observable under this protocol only. L2 versus U also changes the time step.
+
+Report the version, CSV digests, anatomy, model, parameters, mesh, time step, records, leads, units and alignment. The recordings, geometries and electrodes lack subject-level matching. The design cannot establish patient-specific parameters, diagnostic utility, general anatomical superiority or prospective clinical validation. Multicentre modules illustrate study designs and checks.
+
+## Reproducción con el código / Source reproduction
+
+La web estática permite repetir los cálculos de las tablas. La integración nativa requiere la copia de investigación con dependencias locales. / The static release supports table-based replication. Native integration uses the research source snapshot and its local dependencies.
+
+macOS · Clang / Accelerate · Node.js 24 · Python 3 · NumPy · SciPy
+
+```sh
+python3 -B tests/check_fixed.py
+node --experimental-strip-types --test tests/fixed.test.mjs
+VECLIB_MAXIMUM_THREADS=1 python3 -B scripts/run_fixed.py ./fixed-study --prepare
+```
+
+El cálculo crea un directorio nuevo. Un archivo `PAUSE` dentro de ese directorio detiene la ejecución al cerrar los tramos activos. Retirar esa marca y repetir sin `--prepare` reanuda el cálculo. / Use a fresh directory. Creating `PAUSE` there stops the batch after active segments close. Remove that marker and rerun without `--prepare` to resume.
+
+`estado.html` · Tiempo aproximado tras tres tramos medidos / Timing estimate after three measured segments.  
+`validacion.csv` · RMSE en mV para latidos completos / RMSE in mV for complete beats.  
+`decision.csv` · Comparaciones espaciales / Spatial comparisons.  
+`python3 -B scripts/fixed_report.py ./fixed-study ./first16 --stop 16` · Exportación del intervalo inicial a un directorio nuevo / Export of the initial interval to a fresh directory.

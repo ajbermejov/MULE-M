@@ -1,0 +1,59 @@
+[
+  {
+    "doi": "10.5281/zenodo.7253863",
+    "version": "1.0",
+    "titles": [
+      {
+        "title": "Whole Torso Computational Models"
+      }
+    ],
+    "publisher": "Zenodo",
+    "publicationYear": 2022,
+    "rightsList": [
+      {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      },
+      {
+        "rights": "Open Access",
+        "rightsUri": "info:eu-repo/semantics/openAccess"
+      }
+    ],
+    "creatorNames": [
+      "Shuang Qian, Martin Bishop"
+    ],
+    "source": "https://api.datacite.org/dois/10.5281/zenodo.7253863",
+    "responseSHA256": "6ecf6936b842051f92eb54bc4cf824bd9fb78e7933a889405677af3054558272"
+  },
+  {
+    "doi": "10.5281/zenodo.10526554",
+    "version": "1.1",
+    "titles": [
+      {
+        "title": "Four-Chamber Human Heart Model for the Simulation of Cardiac Electrophysiology and Cardiac Mechanics"
+      }
+    ],
+    "publisher": "Zenodo",
+    "publicationYear": 2024,
+    "rightsList": [
+      {
+        "rights": "Creative Commons Attribution Non Commercial 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by-nc/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-nc-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      }
+    ],
+    "creatorNames": [
+      "Tobias Gerach",
+      "Steffen Schuler",
+      "Andreas Wachter",
+      "Axel Loewe"
+    ],
+    "source": "https://api.datacite.org/dois/10.5281/zenodo.10526554",
+    "responseSHA256": "19fe9ae9ec9270426963acf1497533cc9f9bcf73f2d8cda57cf801caccdd803f"
+  }
+]
