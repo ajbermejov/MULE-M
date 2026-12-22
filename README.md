@@ -5,6 +5,8 @@
 **Multiscale Laboratory for Electrocardiography**<br>
 [Español](#español) &nbsp;[English](#english)
 
+**[Tutorial en español](manual/README.md)** · **[Tutorial in English](manual/README.en.md)**
+
 **Alejandro Jesús Bermejo Valdés**<br>
 Investigador independiente / Independent Researcher
 
@@ -46,6 +48,29 @@ Extract the ZIP and open `index.html`.
 | 11–20 · Anatomías / Anatomies | [Comparación / Comparison](COMPARACION.md) · [RM–TAC / MRI–CT](CRUCE.md) | [RMSE](results/espacial/comparacion.csv) · [Interacción / Interaction](results/espacial/contrastes.csv) |
 
 [Permisos / Permissions](LICENSE) · [Derechos / Rights](DERECHOS.md) · [Datos / Data](mule/LICENCIAS.txt) · [BibTeX](mule/datos.bib) · [Avisos / Notices](mule/AVISOS.md)
+
+## Libros y cuadernos / Books and worked problems
+
+**Electrocardiografía computacional**
+
+*Fundamentos biofísicos y métodos numéricos*
+
+**Computational Electrocardiography**
+
+*Biophysical Foundations and Numerical Methods*
+
+Alejandro Jesús Bermejo Valdés · MULE-M 1.1.1
+
+¿Por qué cambia el modelo con menor error al añadir cuatro derivaciones si las predicciones se mantienen fijas? El capítulo 3 explica la inversión y la sección 13.5 permite comprobarla en MULE-M. La parte IV estudia la recuperación ventricular y la identificabilidad mediante ejemplos sintéticos.
+
+Why does adding four leads change which model has the lower error when the predictions stay fixed? Chapter 3 explains the reversal, and Section 13.5 shows how to reproduce it in MULE-M. Part IV examines ventricular recovery and identifiability using synthetic examples.
+
+| Material | Español | English |
+|---|---|---|
+| Libro / Book | [Manual · 110 páginas](manual/es/manual.pdf) | [Manual · 110 pages](manual/en/manual.pdf) |
+| Cuaderno / Workbook | [30 problemas resueltos · 38 páginas](manual/es/problemas.pdf) | [30 worked problems · 38 pages](manual/en/problemas.pdf) |
+| Anexo bilingüe / Bilingual appendix | [Análisis complementarios · pp. 1–2](manual/anexo/anexo.pdf) | [Supplementary analyses · pp. 3–4](manual/anexo/anexo.pdf#page=3) |
+| Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
 ## Fundamento científico / Scientific basis
 

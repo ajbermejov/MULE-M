@@ -1,0 +1,70 @@
+# MULE-M 1.1.1 · Electrocardiografía computacional
+
+*Fundamentos biofísicos y métodos numéricos*
+
+**Alejandro Jesús Bermejo Valdés** · [English edition](README.en.md) · [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/)
+
+¿Puede cambiar el modelo que mejor reproduce un electrocardiograma aunque ninguna de las dos predicciones haya cambiado? En los cinco registros de evaluación de PTB-XL, KCL 01 obtuvo el menor RMSE agrupado con I, II y V1–V6. Al añadir III, aVR, aVL y aVF con peso unitario, el modelo basado en Gerach obtuvo el menor error. Este manual explica cómo se calculan los voltajes, cómo se evalúan las predicciones y por qué cambia el resultado.
+
+| Lectura | Español | English |
+|---|---|---|
+| Fundamentos y métodos · 110 páginas | [Manual](es/manual.pdf) | [Manual](en/manual.pdf) |
+| Treinta problemas resueltos · 38 páginas | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
+| Análisis complementarios · 4 páginas | [Páginas 1 y 2](anexo/anexo.pdf) | [Pages 3 and 4](anexo/anexo.pdf#page=3) |
+
+## Del modelo a la aplicación
+
+| Quiero entender… | Capítulos | Práctica en MULE-M 1.0 |
+|---|---|---|
+| Cómo llega la actividad cardíaca a los electrodos | 1 | [09 · Multiescala](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md#09) y [08 · Tórax](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md#08) |
+| Qué cambia al refinar la malla | 2 | [10 · Campo](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md#10) |
+| Por qué se invierte el orden y qué registro influye más | 3 y 13 | [Peso de las derivaciones](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md#pesos) y [12 · Influencia](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md#12) |
+| Cómo influye el origen de las imágenes sintéticas | 4 y 5 | [16 · Imágenes](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md#16) y atlas de doce derivaciones |
+| Qué ocurre al cambiar los pesos, el tiempo o la observación | 6–12 | Problemas 9–16 y 19–20, con el anexo |
+
+Para una primera comprobación, abre **Ensayos** y busca la opción «**¿Cuándo empatan los modelos?**». Lleva el peso común de III, aVR, aVL y aVF de cero a uno. La diferencia de RMSE agrupado, K menos G, pasa de −2,382 a +1,864 µV. En la sección 13.5 del manual se reproduce el cálculo a ambos lados del empate.
+
+## Recuperación ventricular en MULE-M 1.1.1
+
+La [parte IV](es/recuperacion.tex) comprende los capítulos 14–20. En [Células y ECG](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell), compara el tiempo y el voltaje del pico tardío en V1 para los perfiles Endo y M. Después abre el [comparador de mapas](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es) y examina las parejas P y Q. Los [problemas 21–30](es/casos11.tex) comienzan tras el índice de la página 28.
+
+El [protocolo I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/I11.md#es) emplea una fuente prescrita distinta de las curvas celulares ORd. Las 56.635 comparaciones sintéticas del diseño de cuatro ejes pertenecen a un estudio independiente de los cinco registros de PTB-XL. Ninguna pareja examinada cumplió simultáneamente los límites de 10 ms y 25 µV. La búsqueda finita deja abierta la cuestión para otras parejas.
+
+Fija el margen en 25 µV y exporta Q como JSON y, desde esta carpeta, ejecuta el [programa de comprobación](anexo/comprobar11.py) con Python 3.9 o posterior. Sustituye Q.json por la ruta de tu archivo.
+
+    python3 anexo/comprobar11.py Q.json
+    python3 anexo/comprobar11.py Q.json --margin 50
+
+En Q, al pasar de 25 a 50 µV, las derivaciones que cumplen el margen pasan de 3 a 12. En la malla nominal la RMS nodal de 10,20211 ms supera el umbral de 10 ms. Al integrar el cuadrado de la diferencia interpolada linealmente se obtienen 8,93757 ms. Solo se cumple el criterio conjunto con la medida nodal y el margen de 50 µV. Esta comparación mantiene fijos el ECG y los mapas.
+
+El programa lee las matrices exportadas sin ejecutar el motor. Calcula ambas distancias a partir de las diferencias nodales, los pesos y los tetraedros (capítulos 17 y 19). Con una exportación de señales ORd, calcula los extremos, su instante y las diferencias M menos Endo. Un asterisco señala polaridades opuestas. Obtén los archivos JSON en la aplicación.
+
+El anexo bilingüe reúne cuatro análisis complementarios de las predicciones archivadas. Los ajustes del estudio original se mantienen fijos.
+
+### Lectura de la versión 1.1.1
+
+En el comparador A/B, el verde exige compatibilidad en las doce derivaciones y al menos 10 ms con ambas medidas espaciales. En Q a 50 µV se cumplen dos de las tres condiciones. El indicador sigue en ámbar. Consulta la tabla de sensibilidad del capítulo 19 para comparar mallas y posiciones de los electrodos.
+
+Al importar una comparación de 1.1.0 o 1.1.1, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. El triángulo de la tabla de picos equivale al asterisco del programa de comprobación.
+
+[Aplicación sin conexión y notas de la versión](https://github.com/ajbermejov/MULE-M/releases/tag/v1.1.1) · [Atribuciones de la versión 1.1.1](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md)
+
+## Datos y alcance
+
+Los cinco registros de evaluación ilustran una comparación retrospectiva. Las estimaciones dependen de las predicciones archivadas y del criterio de error. Las imágenes son sintéticas. Estos ejemplos no establecen qué derivaciones deben utilizarse para el diagnóstico.
+
+Con los [errores por derivación](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/results/seleccion/errores.csv) y los [contrastes individuales](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/results/uniforme/contrastes.csv) se pueden repetir el cálculo principal y el apartado A del anexo. Desde la raíz del repositorio, con Python 3.9 o posterior, ejecuta
+
+    python3 manual/anexo/remuestreo.py results
+
+El programa también admite la ruta al ZIP de la aplicación o a `ESM_1.zip`. Recorre las 3.125 secuencias de participantes sin ejecutar el motor. Los apartados B–D y el análisis detallado de las ondas requieren datos intermedios que no se incluyen en esta carpeta.
+
+## Edición y compilación
+
+El [manual](es/manual.tex) y el [cuaderno](es/problemas.tex) están escritos en LaTeX. Las referencias del manual se editan en [refs.bib](es/refs.bib). Las figuras son vectoriales. La portada se traza con TikZ a partir de las coordenadas de [V6](es/figures/v6.tex). La composición utiliza Libertinus y LibertinusT1Math. Desde esta carpeta, con TeX Live, pdfLaTeX, BibTeX y latexmk, ejecuta
+
+    latexmk -cd -pdf -halt-on-error es/manual.tex es/problemas.tex
+    latexmk -cd -pdf -halt-on-error en/manual.tex en/problemas.tex
+    latexmk -cd -pdf -halt-on-error anexo/anexo.tex
+
+La compilación no necesita los registros clínicos. Para consultar las fuentes de datos y condiciones de uso, véanse el apartado de procedencia del manual, [Derechos y atribuciones](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md) y la [licencia del proyecto](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/LICENSE).

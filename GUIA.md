@@ -54,6 +54,8 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 ## ES
 
+El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Para estudiar la recuperación ventricular, consulta los capítulos 14–20 y los problemas 21–30 del [cuaderno](manual/es/problemas.pdf). La [guía de lectura](manual/README.md) incluye las fuentes LaTeX y las comprobaciones con datos exportados.
+
 Descarga el [ZIP oficial de MULE-M 1.1.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
 Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
@@ -67,6 +69,8 @@ En 14, el nombre del archivo identifica el ejemplo elegido, al igual que demo_im
 Los controles recalculan magnitudes locales o consultan tablas según la vista. Los documentos y CSV se abren también sin conexión. El laboratorio procesa los archivos en el navegador. Usa datos anonimizados, protege las descargas y evita compartir capturas identificables. El alojamiento puede registrar las peticiones de página. Los enlaces externos tienen políticas propias.
 
 ## EN
+
+The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. For ventricular recovery, see Chapters 14–20 and Problems 21–30 in the [workbook](manual/en/problemas.pdf). The [reading guide](manual/README.en.md) includes the LaTeX sources and checks using exported data.
 
 Download the [official MULE-M 1.1.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 
