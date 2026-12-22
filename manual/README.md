@@ -1,4 +1,4 @@
-# MULE-M 1.1.1 · Electrocardiografía computacional
+# MULE-M 1.2.0 · Electrocardiografía computacional
 
 *Fundamentos biofísicos y métodos numéricos*
 
@@ -8,8 +8,8 @@
 
 | Lectura | Español | English |
 |---|---|---|
-| Fundamentos y métodos · 110 páginas | [Manual](es/manual.pdf) | [Manual](en/manual.pdf) |
-| Treinta problemas resueltos · 38 páginas | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
+| Fundamentos y métodos · 136 páginas | [Manual](es/manual.pdf) | [Manual](en/manual.pdf) |
+| 42 problemas resueltos · 52 páginas | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
 | Análisis complementarios · 4 páginas | [Páginas 1 y 2](anexo/anexo.pdf) | [Pages 3 and 4](anexo/anexo.pdf#page=3) |
 
 ## Del modelo a la aplicación
@@ -24,11 +24,25 @@
 
 Para una primera comprobación, abre **Ensayos** y busca la opción «**¿Cuándo empatan los modelos?**». Lleva el peso común de III, aVR, aVL y aVF de cero a uno. La diferencia de RMSE agrupado, K menos G, pasa de −2,382 a +1,864 µV. En la sección 13.5 del manual se reproduce el cálculo a ambos lados del empate.
 
-## Recuperación ventricular en MULE-M 1.1.1
+## Recuperación ventricular en MULE-M 1.2.0
+
+Los [problemas 31–42](es/casos12.tex) empiezan en la página 39 del cuaderno. Para comprobar las cotas del capítulo 18 solo necesitas la [tabla de matrices](anexo/cotas.json) incluida y el [programa de verificación](anexo/cotas12.py). Desde esta carpeta, con Python 3.9 o posterior y sin instalar paquetes adicionales, ejecuta
+
+    python3 anexo/cotas12.py anexo/cotas.json
+
+A 50 µV hay 7.425 candidatos tras el filtrado y 450 parejas eléctricamente compatibles según el archivo. La máxima RMS integral del conjunto compatible queda entre 8,93756 y 9,42284 ms bajo las hipótesis del [método](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md#es). Las 56.635 comparaciones pertenecen al diseño finito de cuatro ejes sobre KCL 01. Los máximos nodales y los errores eléctricos de los ejemplos se toman del archivo. La comprobación no reconstruye los ECG ni repite la búsqueda.
+
+Abre [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) y guarda una sesión JSON. Para contrastar los parámetros, distancias, márgenes y valores de las derivaciones seleccionadas, sustituye el nombre de ejemplo por el de tu archivo.
+
+    python3 anexo/cotas12.py anexo/cotas.json --session estudio.json
+
+El [archivo de matrices de la versión 1.2.0](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/cotas.json) se reproduce sin cambios. Incluye la atribución de la geometría a Shuang Qian y Martin J. Bishop, KCL 01, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Medidas de la onda T y comparación A/B
 
 La [parte IV](es/recuperacion.tex) comprende los capítulos 14–20. En [Células y ECG](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell), compara el tiempo y el voltaje del pico tardío en V1 para los perfiles Endo y M. Después abre el [comparador de mapas](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es) y examina las parejas P y Q. Los [problemas 21–30](es/casos11.tex) comienzan tras el índice de la página 28.
 
-El [protocolo I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/I11.md#es) emplea una fuente prescrita distinta de las curvas celulares ORd. Las 56.635 comparaciones sintéticas del diseño de cuatro ejes pertenecen a un estudio independiente de los cinco registros de PTB-XL. Ninguna pareja examinada cumplió simultáneamente los límites de 10 ms y 25 µV. La búsqueda finita deja abierta la cuestión para otras parejas.
+El [protocolo I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#es) emplea una fuente prescrita distinta de las curvas celulares ORd. Las 56.635 comparaciones sintéticas del diseño de cuatro ejes pertenecen a un estudio independiente de los cinco registros de PTB-XL. Ninguna pareja examinada cumplió simultáneamente los límites de 10 ms y 25 µV. La búsqueda finita deja abierta la cuestión para otras parejas.
 
 Fija el margen en 25 µV y exporta Q como JSON y, desde esta carpeta, ejecuta el [programa de comprobación](anexo/comprobar11.py) con Python 3.9 o posterior. Sustituye Q.json por la ruta de tu archivo.
 
@@ -39,15 +53,19 @@ En Q, al pasar de 25 a 50 µV, las derivaciones que cumplen el margen pasan de 3
 
 El programa lee las matrices exportadas sin ejecutar el motor. Calcula ambas distancias a partir de las diferencias nodales, los pesos y los tetraedros (capítulos 17 y 19). Con una exportación de señales ORd, calcula los extremos, su instante y las diferencias M menos Endo. Un asterisco señala polaridades opuestas. Obtén los archivos JSON en la aplicación.
 
+En el módulo 01, guarda el JSON de «Medir Δ». El programa usa el criterio de la sesión o, si no hay medición guardada, el modo absoluto. Para elegir el modo usa `--peak abs`, `--peak pos` o `--peak neg`. Se indican la anchura a media altura, las áreas con signo y absoluta y, cuando hay dos cursores, la diferencia B menos A. Una medida ausente queda sin valor. Sustituye T.json por el nombre de tu exportación.
+
+    python3 anexo/comprobar11.py T.json --peak pos
+
 El anexo bilingüe reúne cuatro análisis complementarios de las predicciones archivadas. Los ajustes del estudio original se mantienen fijos.
 
-### Lectura de la versión 1.1.1
+### Lectura de la versión 1.2.0
 
 En el comparador A/B, el verde exige compatibilidad en las doce derivaciones y al menos 10 ms con ambas medidas espaciales. En Q a 50 µV se cumplen dos de las tres condiciones. El indicador sigue en ámbar. Consulta la tabla de sensibilidad del capítulo 19 para comparar mallas y posiciones de los electrodos.
 
-Al importar una comparación de 1.1.0 o 1.1.1, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. El triángulo de la tabla de picos equivale al asterisco del programa de comprobación.
+Al importar una comparación de 1.1.0, 1.1.1 o 1.2.0, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. El triángulo de la tabla de picos equivale al asterisco del programa de comprobación.
 
-[Aplicación sin conexión y notas de la versión](https://github.com/ajbermejov/MULE-M/releases/tag/v1.1.1) · [Atribuciones de la versión 1.1.1](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md)
+[Aplicación sin conexión y notas de la versión](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) · [Atribuciones de la versión 1.2.0](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md)
 
 ## Datos y alcance
 
@@ -67,4 +85,4 @@ El [manual](es/manual.tex) y el [cuaderno](es/problemas.tex) están escritos en 
     latexmk -cd -pdf -halt-on-error en/manual.tex en/problemas.tex
     latexmk -cd -pdf -halt-on-error anexo/anexo.tex
 
-La compilación no necesita los registros clínicos. Para consultar las fuentes de datos y condiciones de uso, véanse el apartado de procedencia del manual, [Derechos y atribuciones](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md) y la [licencia del proyecto](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/LICENSE).
+La compilación no necesita los registros clínicos. Para consultar las fuentes de datos y condiciones de uso, véanse el apartado de procedencia del manual, [Derechos y atribuciones](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md) y la [licencia del proyecto](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/LICENSE).

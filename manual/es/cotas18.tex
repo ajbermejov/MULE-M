@@ -1,0 +1,148 @@
+\clearpage\section{Comparación de las formas cuadráticas}\label{formas12}
+La cota $0{,}778\,e_W$ de la sección anterior permite recorrer toda la caja de parámetros bajo las hipótesis allí indicadas. Ahora restringimos la búsqueda a las parejas archivadas. De ellas conocemos tres datos adicionales por margen: el número de parejas compatibles, una cota para su máxima distancia nodal y un ejemplo admisible.
+
+Sea $u=\theta_A-\theta_B$ en ms. La activación común y el término constante de 280 ms se cancelan al restar las recuperaciones. Queda $x=Fu$. En el archivo \path{cotas.json}, las matrices cuadradas de orden cuatro se llaman \texttt{N} y \texttt{B}. Aquí las distinguimos de la matriz rectangular $B=FS^{-1}$ de la sección 18.3 mediante la tipografía.
+\[
+ \mathsf N=F^\top\operatorname{diag}(m)F,\qquad
+ \mathsf B=F^\top M_{\rm vol}F,\qquad
+ (M_{\rm vol})_{ij}=\frac{1}{|\Omega|}\int_\Omega N_iN_j\,dV .
+\]
+$\Omega$ es el volumen ventricular. Los $N_i$ son las funciones de forma lineales por tetraedro. La matriz $\mathsf N$ coincide con $M$ de la sección 18.3. Al sustituir $Fu$ en las dos definiciones de distancia obtenemos
+\[
+ d_R^2=u^\top\mathsf N u,\qquad H^2=u^\top\mathsf B u.
+\]
+\subsection*{Una dirección de cada vez}
+Para $u=10\,e_j$ ms, con $e_j$ el vector unidad del eje $j$, cada distancia es diez veces la raíz de la entrada diagonal correspondiente. Son pruebas de las formas cuadráticas, sin imponer compatibilidad eléctrica.
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Eje & $d_R$ (ms)& $H$ (ms)\\\midrule
+Transmural&$2{,}95988$&$2{,}47636$\\
+Apicobasal&$2{,}12391$&$2{,}11778$\\
+Ventrículo derecho menos izquierdo&$4{,}26914$&$4{,}08629$\\
+Posterior menos anterior&$2{,}32370$&$2{,}31574$\\\bottomrule
+\end{tabular}\end{center}
+\reviewnote{Al combinar dos ejes aparece el término cruzado $2u_i u_j\mathsf B_{ij}$. La comparación de las diagonales por sí sola no prueba una desigualdad en todas las direcciones.}
+
+\clearpage\subsection*{Certificado de positividad}
+Para controlar las cuatro direcciones y sus combinaciones buscamos $q$ tal que $H\le qd_R$. Al elevar al cuadrado y restar, la pregunta se reduce al signo de una forma cuadrática:
+\[
+ u^\top K_q u=q^2d_R^2-H^2,\qquad
+ K_q=q^2\mathsf N-\mathsf B .
+\]
+El criterio de Sylvester exige que los determinantes de las primeras $k$ filas y columnas de esta matriz simétrica sean positivos para $k=1,\ldots,4$. En la eliminación simétrica, cada pivote es el cociente de dos menores sucesivos, con $\Delta_0=1$. Si todos son positivos, la factorización $K_q=L_0\Lambda L_0^\top$ expresa la forma como suma de cuadrados con coeficientes positivos.
+
+\begin{center}\begin{tabular}{cr}\toprule
+$k$ & $\Delta_k$ para $q=0{,}99753204$\\\midrule
+1&$2{,}58534\times10^{-2}$\\
+2&$8{,}24295\times10^{-7}$\\
+3&$1{,}18472\times10^{-8}$\\
+4&$6{,}66690\times10^{-18}$\\\bottomrule
+\end{tabular}\end{center}
+El último valor es tan pequeño que redondear las entradas antes de calcular el determinante puede alterar el signo. Si $\mathsf N=N_0/n$, $\mathsf B=B_0/b$ y $q=r/s$, con denominadores positivos, basta estudiar la matriz entera
+\[
+ s^2nb\,K_q=r^2 b N_0-s^2 n B_0 .
+\]
+Cada menor de orden $k$ se multiplica por $(s^2nb)^k>0$. Así se comprueban los signos con enteros y se redondean solo los valores expuestos en la tabla. Para $u\ne0$ la desigualdad es estricta. Si $u=0$, ambas distancias se anulan.
+
+Para $\epsilon=50\,\mu$V, el máximo nodal de Q, redondeado hacia arriba a ocho decimales, da
+\[
+ M(50)\le q\,10{,}20211337\ \mathrm{ms}\le10{,}17694\ \mathrm{ms}.
+\]
+\reviewnote{El certificado compara distancias. El máximo nodal procede de la búsqueda archivada. El producto aún supera 10 ms y exige aprovechar información de las señales.}
+
+\clearpage\section{Cota mediante las medias de las señales}
+Una derivación puede presentar dos lóbulos de signos opuestos. Su media puede ser pequeña aun con una discrepancia RMS grande. Para descartar una pareja aprovechamos que la RMS nunca es menor que el valor absoluto de la media.
+
+Para las $n=161$ muestras de diferencia eléctrica de una derivación, llamemos $\bar y$ a la media aritmética. Al desarrollar el cuadrado y usar $\sum_k(y_k-\bar y)=0$, resulta
+\[
+ d_{\ell,W}^2
+ =\frac1n\sum_k(y_k-\bar y)^2+\bar y^2
+ \quad\Longrightarrow\quad |\bar y|\le d_{\ell,W}.
+\]
+Restar primero la media de cada señal eliminaría precisamente el término que necesitamos. La regla de I11-A compara señales sin centrar. El cálculo de la media continua aprovecha además la forma prescrita del descenso.
+
+\subsection*{Área de un descenso trasladado}
+Sea $f(t-r)$ una rampa normalizada que pasa de uno a cero. Si el intervalo $[a,b]$ contiene la transición completa para todos los desplazamientos considerados,
+\[
+ J(r)=\int_a^b f(t-r)\,dt,\qquad
+ J'(r)=f(a-r)-f(b-r)=1 .
+\]
+Por tanto $J(r_A)-J(r_B)=r_A-r_B$. En cada nodo el ascenso es común. La traslación de la rampa de 60 ms coincide con la diferencia de recuperación. Para pasar a las doce derivaciones usamos la transferencia a los diez contactos $T_c$ y la matriz de derivaciones $L$.
+\[
+ \mu=Cu,\qquad C=\frac{100\,000}{322}\,LT_c F .
+\]
+La amplitud de 100 mV equivale a $100\,000\,\mu$V. Al dividir el área por 322 ms obtenemos la media en $\mu$V. La matriz $C$ tiene doce filas y cuatro columnas. Su entrada $C_{\ell j}$ expresa el cambio de la media de la derivación $\ell$ por milisegundo del coeficiente $j$.
+\reviewnote{La identidad requiere descensos de forma común y activación fija. Las curvas celulares ORd del capítulo 14 no satisfacen en general esa hipótesis.}
+
+\clearpage\subsection*{De 161 muestras a 322 milisegundos}
+Entre la primera y la última muestra hay 160 pasos de 2 ms. Para usar la regla del punto medio asignamos a cada muestra una celda de 2 ms centrada en ella. La primera comienza en 179 ms y la última termina en 501 ms.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm,font=\small]
+\foreach \x/\a/\b in {0/179/180,2/181/182,6/497/498,8/499/500}{
+\draw[black!60] (\x,0) rectangle ++(2,.65);
+\fill[kk] (\x+1,.325) circle (2.3pt);
+\node[above] at (\x+1,.65) {\b};
+\node[below] at (\x,0) {\a};}
+\node[below] at (4,0) {183};\node[below] at (10,0) {501};
+\node at (5,.325) {$\cdots$};
+\draw[<->] (0,-.62)--node[fill=white] {$161\times2=322$ ms}(10,-.62);
+\end{tikzpicture}
+\end{center}
+El tramo central se ha abreviado. La extensión de la integración no añade muestras al ECG. La RMS se sigue calculando de 180 a 500 ms. Solo cambia el intervalo que representa la media de puntos medios.
+
+Para una rampa de coseno truncada, la derivada es continua y su constante de Lipschitz está acotada por $K=\pi^2/(2\cdot60^2)$ en ms$^{-2}$. En torno al punto medio $t_0$, integrar la desigualdad para la derivada da
+\[
+ |f(t_0+s)-f(t_0)-sf'(t_0)|\le Ks^2/2 .
+\]
+El término lineal se anula al integrar de $-h/2$ a $h/2$. Queda un error de área por celda de a lo sumo $Kh^3/24$. Sumamos $n$ celdas, dividimos por $nh$ y contamos las dos rampas que restamos. Con $h=2$ ms y la máxima suma absoluta por fila de $LT_c$ inferior a $0{,}087$,
+\[
+ \Vert \bar y-\mu\Vert _\infty
+ \le 100\,000\cdot0{,}087\cdot\frac{2Kh^2}{24}
+ <3{,}976\,\mu\mathrm V<5\,\mu\mathrm V .
+\]
+El filtro utiliza $5\,\mu$V de forma conservadora. Para cada pareja compatible, la desigualdad triangular obliga a que $\Vert Cu\Vert _\infty\le\epsilon+5\,\mu$V.
+\reviewnote{A $50\,\mu$V la media continua se compara con $55\,\mu$V. La RMS eléctrica de cada derivación sigue limitada a $50\,\mu$V.}
+
+\clearpage\section{Exclusión de parejas incompatibles}
+Sea $d^+_\epsilon$ el máximo nodal archivado, redondeado hacia arriba. Suponemos que cubre todas las parejas compatibles del diseño. Combinamos las dos condiciones necesarias en un solo conjunto, expresando las medias en $\mu$V:
+\[
+ \mathcal S_\epsilon=\{p\in\mathcal P:
+ u_p^\top\mathsf N u_p\le(d^+_\epsilon)^2,\quad
+ \Vert Cu_p\Vert _\infty\le\epsilon+5\}.
+\]
+La primera desigualdad procede del archivo eléctrico. La segunda se deduce de la forma temporal del pulso. Por inclusión, el máximo de $H$ en este conjunto acota el máximo compatible. Combinamos esa cota con el certificado de la sección 18.6.
+\[
+ M(\epsilon)\le\min\left\{q d^+_\epsilon,\
+ \sqrt{\max_{p\in\mathcal S_\epsilon}u_p^\top\mathsf B u_p}\right\}.
+\]
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$\epsilon$ ($\mu$V)&$d^+_\epsilon$ (ms)&Primer filtro&Ambos filtros&Compatibles\\\midrule
+25&$5{,}18658$&$3\,073$&975&35\\
+50&$10{,}20212$&$21\,096$&$7\,425$&450\\
+75&$16{,}42727$&$43\,793$&$19\,222$&$1\,759$\\\bottomrule
+\end{tabular}\end{center}
+\subsection*{Las 44 parejas que podrían cambiar la conclusión}
+A $50\,\mu$V, entre las $21\,096$ parejas que pasan el primer filtro, solo 44 tienen $H\ge10$ ms. Calculamos el mayor valor absoluto de las doce medias continuas en cada una. El menor de esos 44 máximos es $70{,}06949\,\mu$V, por encima de $55\,\mu$V. Todas quedan excluidas.
+
+Si se conservan todas las parejas que pasan ambos filtros, el mayor $H$ es $9{,}422832061\ldots$ ms. Redondeamos hacia arriba a $9{,}42284$ ms. El par Q fija el otro extremo al redondear hacia abajo su distancia integral. Así se obtiene el intervalo de la sección 17.6.
+\reviewnote{Los $7\,425$ candidatos incluyen, bajo los supuestos indicados, las 450 parejas compatibles. Superar los dos filtros no garantiza el cumplimiento en cada derivación.}
+
+\clearpage\subsection*{Reproducción con aritmética entera}
+La distinción entre candidato y pareja compatible se puede comprobar sin almacenar una sola curva de ECG. El archivo \path{anexo/cotas.json} describe las 337 configuraciones y 19 parejas adicionales. Al elegir dos filas distintas sin atender al orden se obtienen
+\[
+ \binom{337}{2}+19=56\,616+19=56\,635 .
+\]
+Las 19 parejas se leen tal como están. Cruzar sus extremos con las otras configuraciones ampliaría el estudio y dejaría sin justificar los máximos nodales utilizados en el primer filtro.
+
+Para entender la comprobación, escribamos $u=w/t$ con $w$ entero y $t>0$. Representemos el límite nodal como $a/c$ con $c>0$ y usemos $\mathsf N=N_0/n$. Multiplicar por los denominadores conduce a
+\[
+ u^\top\mathsf N u\le (a/c)^2
+ \quad\Longleftrightarrow\quad
+ c^2w^\top N_0w\le a^2nt^2 .
+\]
+Con $C=C_0/d$ y $d>0$, basta comparar $\lvert(C_0w)_\ell\rvert$ con $(\epsilon+5)dt$ en cada fila. Si una sola fila excede el segundo término, se descarta la pareja. Se ordenan los cuadrados de $H$ y se extrae la raíz al final.
+
+\subsection*{Qué verifica el cálculo}
+El programa \path{anexo/cotas12.py} comprueba los cuatro signos del certificado, cuenta las parejas retenidas y reconstruye los extremos para diez márgenes. En el de $50\,\mu$V, confundir el techo inicial de $10{,}17694$ ms con el refinado de $9{,}42284$ ms cambiaría la respuesta a la pregunta de exclusión.
+
+El cálculo acepta como datos los máximos nodales y los errores eléctricos archivados. Para auditar de nuevo la clasificación original se necesitarían las RMS eléctricas de cada pareja o los datos para reconstruirlas.
+\reviewnote{Una nueva anatomía, una activación distinta o una familia más amplia de pulsos exige revisar las matrices y las hipótesis de la demostración.}

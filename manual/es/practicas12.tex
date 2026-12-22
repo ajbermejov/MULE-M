@@ -1,0 +1,203 @@
+\newcommand{\nuevoDieciseis}{%
+\clearpage\section{De cuatro coeficientes a un campo ventricular}
+
+Consideremos los mapas A y B de la pareja Q. Cada nodo se activa en el mismo instante en ambos experimentos. ¿Qué determina entonces la diferencia en la recuperación de ese nodo?
+
+Escribimos los tiempos como vectores en ms. La activación $a$ y los 280 ms de duración de referencia desaparecen al restar. En las secciones que siguen, $u$ designa la diferencia entre los parámetros de los mapas.
+\[
+ R_s=a+280\,\mathbf 1+F\theta_s,\quad
+ x=R_A-R_B=Fu,\quad u=\theta_A-\theta_B .
+\]
+La fila $i$ de $F$ indica cuánto cambia la duración en el nodo $i$ por cada milisegundo añadido a cada parámetro por separado. La primera fila del archivo de Q permite reconstruir un caso concreto.
+
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+Coordenada&$F_{1j}$&$u_j$ (ms)&$F_{1j}u_j$ (ms)\\\midrule
+Pared&$-0{,}17383$&$-16{,}75958$&$+2{,}91328$\\
+Apicobasal&$-0{,}01412$&$+17{,}97011$&$-0{,}25367$\\
+Interventricular&$+0{,}26240$&$+33{,}47166$&$+8{,}78311$\\
+Posterior--anterior&$-0{,}17048$&$+33{,}07681$&$-5{,}63907$\\\bottomrule
+\end{tabular}\end{center}
+
+Los productos se calcularon antes del redondeo. La suma da $+5{,}80365$ ms. Restar directamente $340{,}76555-334{,}96190$ ms reproduce el resultado. La componente interventricular por sí sola supera la diferencia final, pues otra componente compensa buena parte de su efecto.
+
+Cada coeficiente está entre $-25$ y $25$ ms. Su diferencia puede llegar a 50 ms en valor absoluto. Esa distinción explica los dos valores de $u_j$ superiores a 25 ms en la tabla.
+
+\reviewnote{La primera fila corresponde al índice 0 del JSON. Usa los campos centrados que almacena la malla. Centrar con pesos iguales cambiaría el significado de los gradientes.}
+
+\clearpage\subsection*{Una media común con distribuciones distintas}
+
+En Q, ambos tiempos medios de recuperación valen $334{,}74921$ ms al ponderar por volumen. Restar los promedios daría la impresión de que los mapas coinciden. Para medir la discrepancia local hay que conservar la correspondencia espacial entre nodos.
+
+Sea $m$ el vector de masas nodales normalizadas. La construcción de las columnas de $F$ da $m^\top F=0$. El efecto del centrado se ve al comparar tres resúmenes de $x$ en los mismos 2195 nodos.
+\[
+ \sum_i m_ix_i=0,\qquad
+ \sum_i m_i|x_i|\simeq 8{,}64065\ \mathrm{ms},\qquad
+ \sqrt{\sum_i m_i x_i^2}\simeq 10{,}20211\ \mathrm{ms}.
+\]
+La primera igualdad se cumple salvo redondeo. Para comprobar el orden de las otras dos cifras, llama $z$ a la media ponderada de $|x_i|$.
+\[
+ 0\le \sum_i m_i(|x_i|-z)^2=\sum_i m_i x_i^2-z^2.
+\]
+En 931 nodos, A se recupera después de B. Son menos de la mitad de los nodos y acumulan el $51{,}22\%$ del peso nodal. La fracción de vértices y la fracción de masa difieren porque los elementos vecinos de cada vértice ocupan volúmenes desiguales. Tampoco conocemos así el volumen exacto donde $x$ es positivo. El campo puede cambiar de signo en el interior de un tetraedro.
+
+Como control, asigna $1/2195$ a cada nodo. La media con signo baja a $-1{,}95863$ ms y la RMS sube a $10{,}62822$ ms. Los tiempos se han conservado. El cambio procede de la medida elegida para resumirlos.
+
+\reviewnote{Si los mapas usan activaciones distintas, aparece además $a_A-a_B$. La cancelación de la media en este ejemplo depende de la activación común y del centrado.}
+}
+
+\newcommand{\nuevoDiecinueve}{%
+\clearpage\section{Distribución espacial del error de cuadratura}
+
+La figura muestra un corte de Q por el plano $z=-12$ mm de la malla. La misma escala en A y B permite reconocer regiones que se recuperan tarde en ambos mapas. Para situar las diferencias hay que restar los tiempos en cada punto.
+
+\begin{figure}[h!]\centering\includegraphics[width=.90\linewidth]{figures/malla12Q.pdf}
+\caption{Corte de 512 tetraedros de KCL 01 en Q. Los tres primeros paneles representan el interpolante en el promedio de los vértices de cada polígono de corte. El último muestra mil veces el aporte del tetraedro completo al exceso de la regla nodal, en ms$^2$.}
+\end{figure}
+
+En la zona central del corte se aprecia una franja de gran exceso local. Allí los valores nodales de la diferencia varían con rapidez y pueden compensarse al interpolar. En una región de signo uniforme y escasa variación puede ocurrir lo contrario, con una contribución apreciable a la integral y escaso exceso de cuadratura.
+
+\reviewnote{Corte calculado a partir de la exportación de Q. Malla adaptada de KCL 01, Qian y Bishop, CC BY 4.0. El corte selecciona elementos para la figura. Las sumas del estudio incluyen los 6066.}
+
+\clearpage\subsection*{Dos tetraedros de volumen parecido}
+
+En «Cotas y sensibilidad», con Q, introduce 3643 en «Tetraedro». Compara su aporte a la integral con el del elemento 1652. Ambos ocupan unos 35 mm$^3$, pero el patrón de las cuatro diferencias de recuperación difiere considerablemente.
+
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Magnitud&3643&1652\\\midrule
+Volumen (mm$^3$)&34{,}97661&34{,}73894\\
+$b_1$ (ms)&$-35{,}88796$&$-18{,}84997$\\
+$b_2$ (ms)&$-20{,}62179$&$+15{,}42614$\\
+$b_3$ (ms)&$-22{,}20862$&$-16{,}71320$\\
+$b_4$ (ms)&$-18{,}31137$&$+16{,}34333$\\\midrule
+Aporte a $H^2$ (ms$^2$)&0{,}098070&0{,}009402\\
+Exceso local (ms$^2$)&0{,}006169&0{,}037022\\\bottomrule
+\end{tabular}\end{center}
+
+Escribe $p_e$ para el volumen del elemento dividido por el volumen ventricular. Con $S=\sum b_i$ y $U=\sum b_i^2$, la sección 19.2 da el aporte integral $h_e$ y el exceso $g_e$.
+\[
+ h_e=\frac{p_e}{20}(S^2+U),\quad
+ g_e=\frac{p_e}{20}(4U-S^2),\quad
+ h_e+g_e=\frac{p_e U}{4}.
+\]
+En 1652, $S=-3{,}79371$ ms frente a $U=1139{,}72273$ ms$^2$. El cuadrado de la suma es pequeño porque alternan los signos. Este elemento presenta el mayor $g_e$ de la malla. En cambio, 3643 aporta el mayor $h_e$.
+
+\reviewnote{La numeración del CSV comienza en 1. Para consultar el elemento 1652 en la lista de tetraedros del JSON de A/B, usa el índice 1651.}
+
+\clearpage\subsection*{Reconstrucción de las dos distancias}
+
+Exporta el CSV del estudio para Q y busca la cabecera \texttt{element\_1based}. Suma las columnas \texttt{integral\_ms2} y \texttt{edge\_gap\_ms2} de las 6066 filas. El volumen relativo ya está incluido en ambas.
+\[
+ \sum_e h_e\simeq79{,}88011\ \mathrm{ms}^2,\qquad
+ \sum_e g_e\simeq24{,}20301\ \mathrm{ms}^2 .
+\]
+Sea $D_v$ la RMS nodal con masas calculadas a partir de los volúmenes geométricos. Entonces $H^2=\sum_e h_e$ y $D_v^2=H^2+\sum_e g_e$. Para obtener la diferencia en milisegundos, racionalizamos.
+\[
+ D_v-H=\frac{\sum_e g_e}{D_v+H}
+ \simeq\frac{24{,}20301}{10{,}20211+8{,}93757}\ \mathrm{ms}
+ \simeq1{,}26455\ \mathrm{ms}.
+\]
+La distancia $d_R$ del archivo usa las masas almacenadas. Al exportarlas se limita la precisión decimal. En Q, el valor absoluto de $d_R^2-H^2-\sum_e g_e$ es inferior a $10^{-8}$ ms$^2$. La identidad exacta corresponde a $D_v$.
+
+Ordena primero los aportes $h_e$ de mayor a menor y después los $g_e$, cada columna por separado. Los primeros 607 elementos reúnen el $31{,}12\%$ del total integral en la primera lista y el $59{,}53\%$ del exceso en la segunda. Solo dos elementos aparecen en los dos grupos de 607.
+
+\reviewnote{Estos porcentajes describen la distribución de los aportes de Q sobre una malla fija. Para evaluar el error de discretización espacial se necesitan otros tamaños de elemento y un criterio de comparación entre mallas.}
+
+\clearpage\section{Sensibilidad de la decisión eléctrica}
+
+El saldo $s=\epsilon-e_W$ mide en $\mu$V cuánto puede aumentar la mayor RMS antes de incumplir el margen. Si $s<0$, su valor absoluto indica la reducción mínima necesaria de ese máximo. La tabla usa los márgenes de referencia de cada pareja.
+
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Condición& P ($25\,\mu$V)& Q ($50\,\mu$V)\\\midrule
+Principal&$+0{,}52$&$+0{,}38$\\
+Paso temporal de 1 ms&$+0{,}48$&$+0{,}30$\\
+Precordiales desplazadas&$-2{,}58$&$-11{,}65$\\
+Torso a $0{,}25$ S/m&$+4{,}60$&$-0{,}47$\\
+Malla de 6 mm&$-1{,}59$&$+1{,}35$\\\bottomrule
+\end{tabular}\end{center}
+
+Al aumentar la conductividad del torso se amplía el saldo de P y cambia el signo del de Q. Consulta la tabla de la sección 19.3. En Q, V3 pasa a determinar el máximo en lugar de V5. Evaluar solo la derivación inicialmente limitante podría ocultar el cambio de decisión.
+
+Para una perturbación de las RMS por derivación, $r'_\ell=r_\ell+\delta_\ell$, los máximos satisfacen
+\[
+ \left|\max_\ell r'_\ell-\max_\ell r_\ell\right|
+ \leq\max_\ell|\delta_\ell|.
+\]
+En efecto, cada $r'_\ell$ queda por debajo de $\max r_\ell+\max|\delta_\ell|$ o lo iguala. Intercambia los papeles de ambas mediciones para completar la prueba. El problema 30 lleva esta cota hasta las señales.
+
+\reviewnote{«Sin dato» en la columna integral indica que la variante carece de una comprobación de $H$. Un saldo positivo solo garantiza la compatibilidad eléctrica.}
+}
+
+\newcommand{\nuevoVeinte}{%
+\clearpage\section{Comparación de picos y cursores en aVF}
+
+Repite la sustitución del tercio exterior con fondo Epi de la sección 20.1. Mantén visibles los tres perfiles y abre aVF. En «Medir $\Delta$» elige el pico positivo. Coloca A a los 412 ms y B a los 286 ms. Con este orden, $t_B-t_A=-126$ ms.
+
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+Perfil&$V_A$ ($\mu$V)&$V_B$ ($\mu$V)&$V_B-V_A$ ($\mu$V)\\\midrule
+Endo&$+0{,}10$&$-53{,}12$&$-53{,}22$\\
+M&$+87{,}60$&$-16{,}53$&$-104{,}13$\\
+Epi&$-0{,}08$&$-75{,}87$&$-75{,}79$\\\bottomrule
+\end{tabular}\end{center}
+
+Ahora deja los cursores quietos y compara los picos. Endo alcanza $+42{,}13\,\mu$V a los 340 ms y M alcanza $+114{,}22\,\mu$V a los 346 ms. M menos Endo da $+72{,}09\,\mu$V y $+6$ ms. Volver al criterio de mayor módulo cambia el extremo de Endo y lleva la diferencia temporal a $+82$ ms.
+
+Para Epi falta un pico positivo. Guarda el CSV y busca la fila de Epi. Los voltajes de los dos cursores siguen definidos. El área con signo es $-7425{,}69\,\mu$V\,ms y el área absoluta vale $7425{,}69\,\mu$V\,ms en la ventana de 180 a 560 ms.
+
+\reviewnote{Invierte los cursores. Las diferencias entre cursores cambian de signo. Las medidas de los picos y las áreas de la ventana completa se conservan.}
+
+\clearpage\section{Reproducción de las cotas integrales}
+
+Abre \href{https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es}{Cotas y sensibilidad} y selecciona $50\,\mu$V por derivación. En el gráfico de intervalos localiza primero 10 ms y luego el extremo derecho de la cota. Antes de pasar a otro margen, reproduce el cálculo desde la carpeta \path{manual/}.
+\begin{center}\small\texttt{python3 anexo/cotas12.py anexo/cotas.json}\end{center}
+
+Para comprobar los recuentos, distingue el filtro matemático del estudio eléctrico archivado. El primero retiene una pareja mientras no pueda descartarla por las condiciones necesarias. El segundo compara directamente las doce RMS eléctricas con el margen.
+
+\begin{center}\small\begin{tabular}{rrrr}\toprule
+Margen ($\mu$V)&Tras cota nodal&Tras ambos filtros&Compatibles\\\midrule
+25&3073&975&35\\
+50&21\,096&7425&450\\
+75&43\,793&19\,222&1759\\\bottomrule
+\end{tabular}\end{center}
+
+A $50\,\mu$V, toma la mayor $H^2$ después de ambos filtros. Su raíz da $9{,}422832\ldots$ ms. Redondear hacia arriba a cinco decimales conserva la desigualdad. Redondear al valor más cercano la rebajaría a $9{,}42283$ ms y perderíamos la garantía de ese paso.
+
+El fichero \path{cotas.json} permite comprobar los dos filtros. Para verificar de forma independiente el último recuento y la compatibilidad de cada ejemplo habría que examinar también los errores eléctricos de origen.
+
+\reviewnote{Si aparecen más de 56\,635 parejas al inicio, revisa el tratamiento de las 19 parejas adicionales. Se incorporan como parejas ya formadas.}
+
+\clearpage\section{Selección de derivaciones y análisis de sensibilidad}
+
+Con Q a $50\,\mu$V, activa las doce derivaciones. Calcula la media de los cuadrados de sus RMS $r_\ell$ y extrae la raíz. Repite con I, II y V1--V6 y por último excluye V5 de esas ocho.
+\[
+ r_{\rm pool}(S)=\sqrt{\frac{1}{|S|}\sum_{\ell\in S}r_\ell^2},
+ \qquad e_W(S)=\max_{\ell\in S}r_\ell.
+\]
+\begin{center}\small\begin{tabular}{lrrc}\toprule
+Selección&$r_{\rm pool}$ ($\mu$V)&$e_W$ ($\mu$V)&Límite\\\midrule
+Doce&36{,}21670&49{,}62385&V5\\
+Ocho&38{,}06672&49{,}62385&V5\\
+Ocho sin V5&36{,}11505&48{,}39856&V3\\\bottomrule
+\end{tabular}\end{center}
+
+Al pasar de ocho a doce, las cuatro derivaciones añadidas tienen una RMS agrupada de $32{,}19934\,\mu$V. Por eso desciende la media cuadrática. El máximo permanece fijo. Al ampliar un conjunto de derivaciones, el máximo solo puede mantenerse o aumentar.
+
+Selecciona ahora el ejemplo de 60 $\mu$V con objetivo nodal de 15 ms. En ocho derivaciones el máximo es $57{,}05\,\mu$V en V5. En doce alcanza $63{,}23\,\mu$V en III. El mismo par pasa de compatible a incompatible. El ejemplo aporta una cota superior para $E^*$ incluso si otra pareja pudiera requerir un margen menor.
+
+\reviewnote{Las casillas modifican los resultados del par mostrado. Las cotas del conjunto conservan las doce derivaciones. El ejemplo inverso no determina $M(60)$.}
+
+\clearpage\subsection*{Una sesión reproducible con dos márgenes}
+
+Selecciona Q en «Sensibilidad del par» y $75\,\mu$V en el selector superior. La tabla de sensibilidad conserva su referencia de $50\,\mu$V. El escenario de arriba utiliza otra pareja. Esta separación permite estudiar una variante de Q sin perder de vista el intervalo de $M(75)$.
+
+\textbf{1. Comprueba los márgenes.} Guarda el CSV y el JSON desde la página de cotas. En ambos archivos, \texttt{margin\_uV} vale 75. En el JSON, \texttt{sensitivity\_margin\_uV} vale 50. En las filas de sensibilidad del CSV, comprueba que \texttt{reference\_margin\_uV} vale 50. Usa el margen de la matriz para interpretar el desplazamiento de las precordiales.
+\[
+ 50-61{,}64574=-11{,}64574\ \mu\mathrm V .
+\]
+Usar 75 cambiaría el signo del saldo y respondería a una pregunta distinta.
+
+\textbf{2. Documenta el cálculo.} Anota el nombre de la pareja, el caso anatómico, la ventana temporal y el paso. La variante con paso de 1 ms modifica el muestreo. Las demás filas deben leerse según el paso indicado para su condición. Para una variante sin RMS integral verificada, conserva el dato ausente.
+
+\textbf{3. Recupera la vista.} Cambia la selección y vuelve a abrir el JSON con «Abrir sesión». Comprueba las dos referencias y las derivaciones elegidas. Guarda el mapa y el intervalo por separado. El SVG del mapa incluye una imagen de la malla y una leyenda vectorial.
+
+\reviewnote{El archivo de sesión del estudio, de formato \texttt{I11-study/1}, restaura una vista. Para reconstruir las cotas usa las matrices de la sección 20.6. Para contrastar señales exportadas usa el visor que las generó.}
+}

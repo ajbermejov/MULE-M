@@ -1,4 +1,4 @@
-# MULE-M 1.1.1 · Computational Electrocardiography
+# MULE-M 1.2.0 · Computational Electrocardiography
 
 *Biophysical Foundations and Numerical Methods*
 
@@ -8,8 +8,8 @@ Can two models switch places in an ECG comparison even if their predictions stay
 
 | Reading | English | Español |
 |---|---|---|
-| Theory and methods · 110 pages | [Manual](en/manual.pdf) | [Manual](es/manual.pdf) |
-| Thirty worked cases · 38 pages | [Problem book](en/problemas.pdf) | [Cuaderno](es/problemas.pdf) |
+| Theory and methods · 136 pages | [Manual](en/manual.pdf) | [Manual](es/manual.pdf) |
+| 42 worked problems · 52 pages | [Problem book](en/problemas.pdf) | [Cuaderno](es/problemas.pdf) |
 | Supplementary analyses · 4 pages | [Pages 3 and 4](anexo/anexo.pdf#page=3) | [Páginas 1 y 2](anexo/anexo.pdf) |
 
 ## Reading alongside MULE-M 1.0
@@ -24,11 +24,25 @@ Can two models switch places in an ECG comparison even if their predictions stay
 
 For a first check, open **Experiments** and select **When do the models tie?** Move the common weight for III, aVR, aVL and aVF from zero to one. The pooled RMSE difference, K minus G, moves from −2.382 to +1.864 µV. Section 13.5 of the manual shows the calculation on either side of the crossing.
 
-## Ventricular recovery in MULE-M 1.1.1
+## Ventricular recovery in MULE-M 1.2.0
+
+[Problems 31–42](en/casos12.tex) start on page 39 of the workbook. To check the bounds in Chapter 18, use the supplied [matrices](anexo/cotas.json) and [verification script](anexo/cotas12.py). From this directory, with Python 3.9 or later and no additional packages, run
+
+    python3 anexo/cotas12.py anexo/cotas.json
+
+At 50 µV, 7,425 candidates pass the screens and 450 pairs are electrically compatible according to the archive. The maximum integral RMS among compatible pairs lies between 8.93756 and 9.42284 ms under the [method assumptions](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md#en). The 56,635 comparisons cover the finite four-axis design on KCL 01. The check uses archived nodal maxima and electrical errors for the examples. It neither reconstructs the ECGs nor repeats the search.
+
+Open [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) and save a JSON session. To check the parameters, distances, margins and selected lead statistics, replace the example filename with your own.
+
+    python3 anexo/cotas12.py anexo/cotas.json --session study.json
+
+The [version 1.2.0 matrix file](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/cotas.json) is reproduced unchanged. It credits the geometry to Shuang Qian and Martin J. Bishop, KCL 01, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### T-wave measurements and the A/B comparison
 
 [Part IV](en/recuperacion.tex) covers Chapters 14–20. In [Cells and ECG](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en) and examine pairs P and Q. [Problems 21–30](en/casos11.tex) follow the index on page 28.
 
-[Protocol I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/I11.md#en) uses a prescribed source distinct from the ORd cell profiles. The 56,635 synthetic comparisons in the four-axis design form a separate study from the five PTB-XL records. None of the pairs examined met both the 10 ms and 25 µV criteria. The finite search leaves the question open for other pairs.
+[Protocol I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#en) uses a prescribed source distinct from the ORd cell profiles. The 56,635 synthetic comparisons in the four-axis design form a separate study from the five PTB-XL records. None of the pairs examined met both the 10 ms and 25 µV criteria. The finite search leaves the question open for other pairs.
 
 Set the margin to 25 µV and export Q as JSON. From this directory, run the [checking script](anexo/comprobar11.py) with Python 3.9 or later. Replace Q.json with the path to your export.
 
@@ -39,15 +53,19 @@ For Q, increasing the margin from 25 to 50 µV raises the number of leads meetin
 
 The script reads exported arrays without running the engine. It calculates both distances from nodal differences, weights and tetrahedra (Chapters 17 and 19). For an ORd signal export it reports extrema, their times and M minus Endo differences. An asterisk marks opposite polarities. Obtain JSON files from the application.
 
+In module 01 save the JSON from “Measure Δ”. The script uses the saved criterion, defaulting to absolute mode if no measurement was saved. Override it with `--peak abs`, `--peak pos` or `--peak neg`. It reports width at half height, signed and absolute areas and, when cursors are available, B minus A. Missing measurements remain undefined. Replace T.json with your exported filename.
+
+    python3 anexo/comprobar11.py T.json --peak pos
+
 The bilingual appendix presents four supplementary analyses of the archived predictions. The original model fits remain fixed.
 
-### Reading the results in version 1.1.1
+### Reading the results in version 1.2.0
 
 In the A/B comparator, green requires electrical compatibility in all twelve leads and at least 10 ms under both spatial measures. Q meets two of the three conditions at 50 µV. The indicator stays amber. See the sensitivity table in Chapter 19 for changes in mesh and electrode placement.
 
-When importing a comparison from 1.1.0 or 1.1.1, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. The triangle in the peak comparison table corresponds to the asterisk in the checking script.
+When importing a comparison from 1.1.0, 1.1.1 or 1.2.0, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. The triangle in the peak comparison table corresponds to the asterisk in the checking script.
 
-[Offline application and release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.1.1) · [Version 1.1.1 credits](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md#english)
+[Offline application and release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) · [Version 1.2.0 credits](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md#english)
 
 ## Data and scope
 
@@ -67,4 +85,4 @@ The [manual](en/manual.tex) and [problem book](en/problemas.tex) are written in 
     latexmk -cd -pdf -halt-on-error en/manual.tex en/problemas.tex
     latexmk -cd -pdf -halt-on-error anexo/anexo.tex
 
-Building the books requires no clinical recordings. See the provenance section of the manual, [rights and attribution](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md#english) and the [project licence](https://github.com/ajbermejov/MULE-M/blob/v1.1.1/LICENSE) for data sources and terms of use.
+Building the books requires no clinical recordings. See the provenance section of the manual, [rights and attribution](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md#english) and the [project licence](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/LICENSE) for data sources and terms of use.

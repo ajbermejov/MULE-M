@@ -56,7 +56,7 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 ## ES
 
-El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Para estudiar la recuperación ventricular, consulta los capítulos 14–20 y los problemas 21–30 del [cuaderno](manual/es/problemas.pdf). La [guía de lectura](manual/README.md) incluye las fuentes LaTeX y las comprobaciones con datos exportados.
+El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Los capítulos 14–20 del manual y los problemas 21–42 del [cuaderno](manual/es/problemas.pdf) estudian la onda T y la recuperación ventricular. Para practicar la medición de la onda T, consulta los problemas 31–34. Para reproducir las cotas de I11-A, sigue la sección 20.6 y la [guía de lectura](manual/README.md).
 
 Descarga el [ZIP oficial de MULE-M 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
@@ -72,7 +72,7 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 ## EN
 
-The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. For ventricular recovery, see Chapters 14–20 and Problems 21–30 in the [workbook](manual/en/problemas.pdf). The [reading guide](manual/README.en.md) includes the LaTeX sources and checks using exported data.
+The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. Chapters 14–20 of the manual and Problems 21–42 in the [workbook](manual/en/problemas.pdf) cover the T wave and ventricular recovery. Use Problems 31–34 to practise measuring the T wave. To reproduce the I11-A bounds, follow Section 20.6 and the [reading guide](manual/README.en.md).
 
 Download the [official MULE-M 1.2.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 

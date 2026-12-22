@@ -15,7 +15,7 @@ Estos diez problemas acompañan a la parte IV del manual. Los ejemplos celulares
 \entry{30}{Estabilidad del margen eléctrico}
 \proofhead{Antes de calcular}
 Distingue la duración celular en ms, el voltaje en mV y la proyección en $\mu$V. El comparador de picos utiliza 180--560 ms y el de mapas utiliza 180--500 ms. Conserva los decimales hasta el final. Para repetir el cálculo de las parejas usa el capítulo 20 y \path{anexo/comprobar11.py}.
-\source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.1.1/I11.md\#es}{MULE-M 1.1.1, método}. Perfiles de O’Hara y colaboradores (2011). Geometría KCL 01 de Qian y Bishop, remallada para la proyección (CC BY 4.0).}
+\source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md\#es}{MULE-M 1.2.0, método}. Perfiles de O’Hara y colaboradores (2011). Geometría KCL 01 de Qian y Bishop, remallada para la proyección (CC BY 4.0).}
 \casepage{21}{Recuperación ventricular}{Duración y nivel de repolarización}{14}
 \objection{¿La APD al 90\,\% termina cuando el voltaje alcanza el 90\,\% de su valor máximo?}
 Para Endo, usa un potencial de membrana en reposo de $-87{,}967$ mV y una amplitud del potencial de acción de $129{,}225$ mV. Calcula el umbral y la duración si los cruces de activación y recuperación ocurren a los 51{,}07902 y 353{,}05063 ms.\par
@@ -139,7 +139,7 @@ d_{\rm lin}=\sqrt{576/20}\simeq5{,}37\,\mathrm{ms}.
 \]
 Cuatro aristas unen valores opuestos y dos unen valores iguales. La regla nodal sobrestima la media de los cuadrados en $4(24)^2/20=115{,}2$ ms$^2$, exactamente $144-28{,}8$.\par
 Exporta Q con un margen de $50\uv$. El campo \texttt{criteriaMet} es verdadero y el campo \texttt{integralCriteriaMet} es falso. La discrepancia eléctrica sigue en $49{,}624\uv$. La distancia nodal es 10{,}202 ms y la RMS integral, 8{,}938 ms. Solo la primera alcanza los 10 ms.\par
-\reply{Con valores constantes en cada tetraedro, ambas reglas coinciden. Al integrar el cuadrado del campo lineal la distancia nunca aumenta. Por tanto, si se cumple el criterio integral, se cumple también el nodal para el mismo par y margen.}
+\reply{Con pesos geométricos, ambas reglas coinciden para un campo constante en cada tetraedro. Integrar el cuadrado del campo lineal nunca aumenta la distancia. Para las masas archivadas de I11-A, véanse los problemas 36 y 37.}
 \source{Ejemplo construido y control posterior de Q. La magnitud integrada tiene unidades de tiempo al cuadrado antes de extraer la raíz y tras normalizar por volumen.}
 \casepage{30}{Recuperación ventricular}{Estabilidad del margen eléctrico}{19,~20}
 \objection{¿Cuánto pueden cambiar las señales de Q sin perder la compatibilidad a $50\uv$?}

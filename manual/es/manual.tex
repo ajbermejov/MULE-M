@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{151515}
 \definecolor{ink}{HTML}{151515}
 \definecolor{clay}{HTML}{242424}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Fundamentos biofísicos y métodos numéricos (MULE-M 1.1.1)},pdfsubject={Fundamentos y métodos de la electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE},pdflang={es-ES}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Fundamentos biofísicos y métodos numéricos (MULE-M 1.2.0)},pdfsubject={Fundamentos y métodos de la electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE},pdflang={es-ES}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{2pt}
@@ -58,7 +58,7 @@
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Versión 1.1.1\par}
+{\small Versión 1.2.0\par}
 \vspace{3mm}
 \endgroup
 \end{titlepage}
@@ -69,7 +69,7 @@ Al comparar cinco registros en MULE-M observé otra inversión. Con I, II y las 
 
 Los capítulos 1--4 desarrollan los métodos y resultados de mi estudio \emph{Lead weighting and rank reversal in a forward ECG comparison}. Las ecuaciones (1)--(13) mantienen la numeración del artículo. Los capítulos 5--12 vuelven a los registros para estudiar cómo influyen el tiempo, la amplitud y la incertidumbre de la observación. El capítulo 13 permite comprobar el cálculo con la aplicación o una hoja de cálculo.
 
-Los capítulos 14--20 estudian la recuperación ventricular con MULE-M 1.1.1. El protocolo I11-A compara dos predicciones sintéticas bajo la misma activación.
+Los capítulos 14--20 estudian la recuperación ventricular con MULE-M 1.2.0. En I11-A se mantiene fija la activación. La sección 17.6 pregunta qué diferencias de recuperación admiten los doce límites eléctricos.
 
 \section*{Convención de signos}
 Para comparar KCL 01 (K) con el modelo basado en Gerach (G), resto la raíz del error cuadrático medio (RMSE) de G a la de K.
@@ -82,7 +82,7 @@ En el capítulo~\ref{ch:group} se puede seguir el cambio de signo al variar el p
 \medskip\noindent\textrm{\hyperref[atlas:index]{Atlas de ECG} \quad\textperiodcentered\quad \hyperref[exam]{Preguntas de repaso} \quad\textperiodcentered\quad \hyperref[finder]{Índice de ecuaciones}}\par
 
 \smallskip{\noindent\small Portada. Derivación V6 del registro 00057. En negro, el latido mediano observado en la evaluación. En verde azulado y naranja, las predicciones seleccionadas de KK y GK, respectivamente. Las tres curvas abarcan 560\,ms y comparten la escala de amplitud.\par}
-\tableofcontents
+\begingroup\small\tableofcontents\endgroup
 \mainmatter
 \part{Modelos cardíacos y criterios de comparación}
 
@@ -1449,7 +1449,7 @@ En el experimento individual, localiza el ensayo seleccionado de \path{seleccion
 Estos pasos permiten reconstruir las puntuaciones a partir de resultados archivados. Ni el RMSE por derivación ni la correlación conservan el instante en que se produjo el error. El atlas y los análisis retrospectivos de las ondas utilizan otros veinte archivos locales de evaluación. Las catorce tablas no permiten recuperar las trayectorias completas, los historiales de búsqueda ni los productos cruzados del ajuste. Entornos interactivos como ECGSIM y openCARP ilustran otras formas de examinar fuentes y realizar experimentos electrofisiológicos \cite{ecgsim,opencarp}. El control deslizante de MULE-M utiliza errores archivados.
 
 \section{Una cota para los cambios de clasificación}
-En cada extremo usamos solo las derivaciones activas. Las cotas dependen del peso, $\eta_s=\eta_s(w)$ y $B=B(w)$. Supongamos que otro método de resolución modifica cada predicción a lo sumo en $\eta_s$, según la misma norma RMS ponderada y sobre las mismas muestras. Apliquemos la desigualdad triangular a cada residuo. Por la desigualdad triangular inversa obtenemos 
+En cada extremo usamos solo las derivaciones activas. Las cotas dependen del peso, $\eta_s=\eta_s(w)$ y $B=B(w)$. Supongamos que otro método de resolución modifica cada predicción a lo sumo en $\eta_s$, según la misma norma RMS ponderada y sobre las mismas muestras. Apliquemos la desigualdad triangular a cada residuo. Por la desigualdad triangular inversa obtenemos
 \[
  |R'_s-R_s|\le\|Y'_s-Y_s\|\le\eta_s,\qquad
  |\Delta'-\Delta|\le B=\eta_K+\eta_G.
@@ -1524,6 +1524,8 @@ Por último, abre el módulo 16. Para 00057 compara KG con GG y después KK con 
 En estas comparaciones medimos la distancia de cada predicción a un ECG observado. En el \hyperref[rec:17]{capítulo 17} mediremos la distancia entre dos predicciones. ¿Cuánto pueden diferir los tiempos de recuperación del miocardio si las dos señales se parecen en las doce derivaciones? El \hyperref[rec:20]{capítulo 20} permite examinar dos parejas concretas.
 
 \clearpage\endgroup
+\input{ondas12}
+\input{practicas12}
 \input{recuperacion}
 \backmatter
 \chapter{Notación y fuentes de datos}
@@ -1564,7 +1566,7 @@ Los datos proceden de PTB-XL 1.0.3 \cite{ptbdata}, KCL caso 01 \cite{kcl}, el co
 
 \section*{Programas y datos de consulta}\href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0} incluye la aplicación, la guía y las tablas de resultados. La carpeta \path{results/} conserva las rutas del suplemento. Para repetir los análisis por muestra de los capítulos 5--12 se necesitan además las ondas de evaluación. Los gráficos publicados permiten inspeccionar los trazados, pero no recuperar todas sus muestras.
 
-En la parte IV, $d_R$ mide la separación de dos mapas en ms y $e_W$ la mayor RMS por derivación en $\mu$V. El \hyperref[rec:20]{capítulo 20} explica cómo comprobar ambas cifras con las exportaciones de \href{https://github.com/ajbermejov/MULE-M/tree/v1.1.1}{MULE-M 1.1.1}. Los problemas 21--30 del cuaderno acompañan esta parte.
+En la parte IV, $d_R$ mide la separación de dos mapas en ms y $e_W$ la mayor RMS por derivación en $\mu$V. El \hyperref[rec:20]{capítulo 20} explica cómo comprobar ambas cifras con las exportaciones de \href{https://github.com/ajbermejov/MULE-M/tree/v1.2.0}{MULE-M 1.2.0}. Los problemas 21--42 del cuaderno acompañan esta parte.
 
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{Bibliografía}\bibliographystyle{plain}
 \bibliography{refs}

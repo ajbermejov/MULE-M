@@ -1,0 +1,265 @@
+\clearpage\pdfbookmark[0]{Medición y cotas}{new12}\phantomsection\label{new12}\bigtitle{Medición y cotas}
+Los problemas 31--34 usan señales de los perfiles celulares ORd. Los problemas 35--42 corresponden a I11-A, con una fuente ventricular prescrita y activación común.
+\groupname{Onda T}
+\entry{31}{Elección del pico en una onda bifásica}
+\entry{32}{Anchura de una deflexión negativa}
+\entry{33}{Área de una señal que cambia de signo}
+\entry{34}{Diferencias entre cursores y entre perfiles}
+\groupname{Cuadratura en la malla}
+\entry{35}{Contribución de un tetraedro}
+\entry{36}{Masas geométricas y masas archivadas}
+\groupname{Cotas y compatibilidad}
+\entry{37}{Certificado de la desigualdad entre normas}
+\entry{38}{Error de integración temporal de la media}
+\entry{39}{Exclusión de las 44 parejas candidatas}
+\entry{40}{Cota superior del máximo integral}
+\entry{41}{Margen mínimo para alcanzar 10 ms}
+\entry{42}{Compatibilidad con ocho y doce derivaciones}
+\smallskip\hyperref[all12]{Comprobación de las diez cotas}\hfill\pageref*{all12}\par
+\proofhead{Unidades y ventanas}
+Para las medidas de la onda T usa 180--560 ms. Para las diferencias eléctricas entre mapas usa 180--500 ms. En ambos casos el paso es de 2 ms. Una RMS de voltaje y una RMS de recuperación miden magnitudes distintas, en $\mu$V y en ms, respectivamente.
+En los problemas 35--42, $D=d_R$ y $H=d_{\rm lin}$ designan las distancias nodal e integral, en ms.
+\source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md\#es}{Métodos de MULE-M 1.2.0}. Los umbrales de estos ejercicios son exploratorios.}
+\casepage{31}{Onda T}{Elección del pico en una onda bifásica}{15}
+\objection{¿Puede cambiar el signo de la diferencia temporal sin cambiar las señales?}
+En aVF, sustituye el tercio exterior y deja el perfil Epi en el resto. Busca los extremos entre 180 y 560 ms. La tabla da los voltajes en $\mu$V y los tiempos en ms. Calcula M menos Endo con tres reglas de selección.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Perfil & Mínimo & Tiempo & Máximo & Tiempo\\\midrule
+Endo & $-56{,}90233$ &264& $42{,}13174$ &340\\
+M & $-29{,}40639$ &260& $114{,}22458$ &346\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Comparación de los dos lóbulos}
+Al escoger el mayor valor absoluto, Endo aporta el mínimo y M el máximo. El resultado es $346-264=82$ ms y $114{,}22458-(-56{,}90233)\simeq171{,}13\uv$. Al exigir la misma polaridad se comparan otros instantes.
+\[
+\begin{aligned}
+\Delta t_+&=346-340=6\ \mathrm{ms}, &\Delta V_+&\simeq72{,}09\uv,\\
+\Delta t_-&=260-264=-4\ \mathrm{ms}, &\Delta V_-&\simeq27{,}50\uv.
+\end{aligned}
+\]
+\reply{El mínimo de M ocurre antes y su máximo después que los de Endo. Los 82 ms separan lóbulos de signo opuesto. Ninguna de las tres diferencias mide directamente la duración del potencial de acción.}
+\source{Módulo 01, aVF, fondo Epi. En los modos de polaridad, un extremo ausente, ambiguo o en el borde impide calcular la diferencia correspondiente.}
+
+\casepage{32}{Onda T}{Anchura de una deflexión negativa}{15}
+\objection{¿Dónde se mide la mitad de un pico de $-225{,}20924\uv$?}
+En V6, con Endo en ambos ventrículos, el mínimo aparece a los 354 ms. Calcula la anchura a media altura respecto a $0\uv$. Usa los intervalos más cercanos al mínimo que contienen un cruce en cada lado.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+$t$ (ms)&268&270&374&376\\
+$V$ ($\mu$V)&$-111{,}41277$&$-115{,}78104$&$-124{,}64383$&$-104{,}23225$\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Interpolación en cada flanco}
+El nivel buscado es $L=-112{,}60462\uv$. Para dos muestras consecutivas $(t_i,V_i)$ y $(t_{i+1},V_{i+1})$ que encierran $L$ con voltajes distintos, la fracción recorrida es la misma en ambos ejes.
+\[
+t_c=t_i+(t_{i+1}-t_i)\frac{L-V_i}{V_{i+1}-V_i}.
+\]
+En el descenso, numerador y denominador son negativos. El primer cruce queda a $268{,}546$ ms y el segundo a $375{,}180$ ms. La anchura es $106{,}634$ ms. Restar los tiempos de las muestras exteriores daría $376-268=108$ ms.
+\begin{center}\begin{tikzpicture}[x=.040cm,y=.0095cm,font=\footnotesize]
+\draw[gray] (180,0)--(422,0) node[right] {ms};
+\draw[kk,thick] plot coordinates {(180,-49.11517) (182,-49.53472) (184,-49.98000) (186,-50.45021) (188,-50.94455) (190,-51.46222) (192,-52.00244) (194,-52.56450) (196,-53.14776) (198,-53.75167) (200,-54.37582) (202,-55.01995) (204,-55.68392) (206,-56.36781) (208,-57.07190) (210,-57.79667) (212,-58.54290) (214,-59.31161) (216,-60.10422) (218,-60.92249) (220,-61.76868) (222,-62.64560) (224,-63.55670) (226,-64.50612) (228,-65.49875) (230,-66.54038) (232,-67.63779) (234,-68.79898) (236,-70.03327) (238,-71.35152) (240,-72.76619) (242,-74.29141) (244,-75.94300) (246,-77.73829) (248,-79.69584) (250,-81.83487) (252,-84.17452) (254,-86.73280) (256,-89.52536) (258,-92.56406) (260,-95.85549) (262,-99.39945) (264,-103.18746) (266,-107.20149) (268,-111.41277) (270,-115.78104) (272,-120.25429) (274,-124.76933) (276,-129.25356) (278,-133.62795) (280,-137.81166) (282,-141.72771) (284,-145.30945) (286,-148.50668) (288,-151.29053) (290,-153.65610) (292,-155.62251) (294,-157.23046) (296,-158.53792) (298,-159.61486) (300,-160.53748) (302,-161.38256) (304,-162.22204) (306,-163.11845) (308,-164.12187) (310,-165.26902) (312,-166.58479) (314,-168.08544) (316,-169.78244) (318,-171.68546) (320,-173.80369) (322,-176.14541) (324,-178.71613) (326,-181.51632) (328,-184.53944) (330,-187.77089) (332,-191.18830) (334,-194.76265) (336,-198.45963) (338,-202.23970) (340,-206.05543) (342,-209.84570) (344,-213.52748) (346,-216.98821) (348,-220.08148) (350,-222.62731) (352,-224.41546) (354,-225.20924) (356,-224.74803) (358,-222.74881) (360,-218.91023) (362,-212.92453) (364,-204.50431) (366,-193.42997) (368,-179.61944) (370,-163.21143) (372,-144.63729) (374,-124.64383) (376,-104.23225) (378,-84.50643) (380,-66.46853) (382,-50.83450) (384,-37.93925) (386,-27.75653) (388,-20.00303) (390,-14.26749) (392,-10.11704) (394,-7.16166) (396,-5.08112) (398,-3.62784) (400,-2.61789) (402,-1.91821) (404,-1.43424) (406,-1.09962) (408,-0.86811) (410,-0.70766) (412,-0.59616) (414,-0.51835) (416,-0.46374) (418,-0.42510) (420,-0.39747)};
+\draw[gray,dashed] (268.546,0)--(268.546,-112.605) (375.180,0)--(375.180,-112.605);
+\draw[<->,gk,thick] (268.546,-112.605)--node[above,text=black] {$106{,}634$ ms} (375.180,-112.605);
+\foreach \x/\lab in {180/180,268.546/268.546,375.180/375.180,420/420}
+\draw (\x,0)--(\x,5) node[above] {\pgfmathprintnumber[fixed,precision=3,use comma]{\lab}};
+\fill (354,-225.21) circle (1.3pt); \node[below=2pt] at (354,-225.21) {$-225{,}21\uv$};
+\end{tikzpicture}\end{center}
+\reply{Las fracciones de milisegundo describen el interpolante lineal. Si falta un cruce, la anchura queda indeterminada. Asignarle cero alteraría la media de anchuras.}
+\source{Módulo 01, V6, Endo homogéneo. Los voltajes se muestran redondeados. Esta anchura no delimita el comienzo y el final de la onda T.}
+
+\casepage{33}{Onda T}{Área de una señal que cambia de signo}{15}
+\objection{¿Es exacto aplicar la regla del trapecio a los valores absolutos de las muestras?}
+En la señal Endo del problema 31, el voltaje pasa de $-a=-7{,}43098\uv$ a $b=1{,}57511\uv$ entre 320 y 322 ms. Supón una variación lineal. Calcula el área con signo y el área absoluta de ese intervalo.
+\proofhead{Dos triángulos en un intervalo de 2 ms}
+Sea $h=2$ ms. El cruce ocurre a los $320+ha/(a+b)\simeq321{,}650$ ms. Las bases son $ha/(a+b)$ y $hb/(a+b)$. Al restar las áreas triangulares o sumarlas se obtiene, en $\mu\mathrm V\,\mathrm{ms}$,
+\[
+A=\frac h2(b-a)\simeq-5{,}856,\qquad
+A_{\rm abs}=\frac h2\frac{a^2+b^2}{a+b}\simeq6{,}407.
+\]
+El trapecio de las magnitudes daría $h(a+b)/2\simeq9{,}006$. El exceso $hab/(a+b)$ se debe a que la recta entre las magnitudes pasa por encima del cero real del interpolante.
+\proofhead{Comprobación en toda la ventana}
+Entre 180 y 560 ms hay 191 muestras y 190 segmentos. Sumados todos, $A\simeq-3745{,}38$ y $A_{\rm abs}\simeq6845{,}64$ en las mismas unidades.
+\begin{center}\begin{tikzpicture}[x=4.4cm,y=.24cm,font=\footnotesize]
+\fill[kk!15] (0,0)--(0,-7.43098)--(1.65021,0)--cycle;
+\fill[gk!22] (1.65021,0)--(2,1.57511)--(2,0)--cycle;
+\draw[gray] (-.05,0)--(2.23,0) node[right] {ms};
+\draw[gray] (0,0)--(0,-7.43098) (2,1.57511)--(2,0);
+\draw[kk,thick] (0,-7.43098) node[left] {$-a$}--(1.65021,0);
+\draw[gk,thick] (1.65021,0)--(2,1.57511) node[right] {$b$};
+\node[above] at (0,0) {320};\node[above left] at (1.65021,0) {$321{,}650$};
+\node[below] at (2,0) {322};
+\end{tikzpicture}\end{center}
+\reply{La magnitud del área negativa supera al área positiva. El área absoluta conserva ambas aportaciones.}
+\source{Módulo 01, aVF. La ventana de integración es fija, aunque se muevan los cursores.}
+
+\casepage{34}{Onda T}{Diferencias entre cursores y entre perfiles}{15,~20}
+\objection{Dos picos difieren en menos de $1\uv$. ¿Pueden las señales diferir en más de $50\uv$ en un mismo instante?}
+Usa V1 con asignación homogénea. Sitúa A en el pico de Endo y B en el de M. Calcula tres contrastes de voltaje y especifica qué índice se mantiene fijo en cada resta.
+\begin{center}\begin{tabular}{lrr}\toprule
+$\mu$V&A (344 ms)&B (478 ms)\\\midrule
+Endo&51{,}90103&0{,}05961\\
+M&13{,}37768&52{,}09989\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Lectura de la tabla}
+Por filas, B menos A mide el cambio temporal de un solo perfil. Endo cambia en $-51{,}84142\uv$ y M en $+38{,}72221\uv$. Ambos cambios corresponden al mismo intervalo de 134 ms.
+Por columnas, M menos Endo mantiene fijo el tiempo. En A da $-38{,}52335\uv$ y en B, $+52{,}04028\uv$. La diferencia de perfiles cambia de signo.
+En la diagonal que une los picos cambian ambos índices. Se obtiene
+\[
+V_{\rm M}(B)-V_{\rm Endo}(A)=52{,}09989-51{,}90103=0{,}19886\uv.
+\]
+\reply{La proximidad de las amplitudes máximas es compatible con una separación de más de $50\uv$ en B. El contraste diagonal pierde la información sobre la coincidencia temporal.}
+\source{Módulo 01, V1. Los cálculos usan las cifras impresas. Las letras A y B de este ejercicio representan cursores.}
+
+\casepage{35}{Cuadratura}{Contribución de un tetraedro}{16,~19}
+\objection{¿Destaca el mismo elemento en los mapas de integral y de error de cuadratura?}
+Para Q, considera dos tetraedros identificados por su índice en el archivo, contando desde cero. El peso $p$ es la fracción de volumen. Cada fila contiene las cuatro diferencias nodales A menos B, en ms.
+\begin{center}\small\begin{tabular}{rrrrrr}\toprule
+$i$&$10^6p$&$x_1$&$x_2$&$x_3$&$x_4$\\\midrule
+3642&164{,}045&$-35{,}888$&$-20{,}622$&$-22{,}209$&$-18{,}311$\\
+1651&162{,}930&$-18{,}850$&$15{,}426$&$-16{,}713$&$16{,}343$\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Dos sumas por elemento}
+Escribe $s=\sum_jx_j$ y $r=\sum_jx_j^2$. El problema 29 da la contribución $h$ a $H^2$ y, por diferencia, el exceso nodal geométrico $g$.
+\[
+ h=p(s^2+r)/20,\qquad g=pr/4-h=p(4r-s^2)/20.
+\]
+Antes de redondear las muestras de la tabla, en 3642 se obtiene $s\simeq-97{,}030$ y $r\simeq2541{,}73$. En 1651, $s\simeq-3{,}794$ y $r\simeq1139{,}72$. Con los valores completos se obtiene, en ms$^2$,
+\[
+ (h,g)_{3642}\simeq(0{,}09807,0{,}00617),\quad (h,g)_{1651}\simeq(0{,}00940,0{,}03702).
+\]
+\reply{En el primer elemento persiste una diferencia del mismo signo. En el segundo, los cambios de signo reducen la integral e incrementan la discrepancia entre reglas. El orden de estos dos elementos se invierte.}
+\source{I11-A, Q, KCL 01. Los índices 3642 y 1651 del JSON de A/B corresponden a los elementos 3643 y 1652 del visor y del CSV. La suma global incluye los 6066 tetraedros.}
+
+\casepage{36}{Cuadratura}{Masas geométricas y masas archivadas}{19}
+\objection{¿Qué parte del exceso nodal de Q podría explicarse por redondeo de los pesos?}
+Cada tetraedro distribuye su peso $p$ por igual entre sus vértices. Llama $m_i^v$ a la suma recibida por el nodo $i$ y $m_i$ a su peso archivado. Sea $x_i$ la diferencia de recuperación. Define
+\[
+ D_v^2=\sum_i m_i^v x_i^2,\qquad D^2=\sum_i m_i x_i^2.
+\]
+\proofhead{Presupuesto de error}
+En la reconstrucción de Q en doble precisión, $\sum_i\lvert m_i-m_i^v\rvert<10^{-12}$ y $\max_i\lvert x_i\rvert<36$ ms. Usa esos límites conservadores y compara el resultado con la diferencia entre cuadraturas.
+\[
+ \lvert D^2-D_v^2\rvert\leq \max_i x_i^2\sum_i\lvert m_i-m_i^v\rvert
+ <1{,}296\times10^{-9}\,\mathrm{ms}^2.
+\]
+Para Q, $D^2\simeq104{,}08312$ y $H^2\simeq79{,}88011$ en ms$^2$. La diferencia, unos $24{,}20301$ ms$^2$, supera ampliamente el posible efecto del redondeo de las masas.
+\proofhead{Alcance de la identidad}
+La suma de los excesos locales del problema 35 reproduce $D_v^2-H^2$. Para obtener $D^2-H^2$ hay que añadir $\sum_i(m_i-m_i^v)x_i^2$, cuyo signo no se deduce de la cota.
+\reply{La identidad por aristas es exacta para la geometría. El contraste con las masas exportadas requiere una tolerancia explícita.}
+\source{Comparador A/B, Q. Calcula $p$ a partir de los volúmenes obtenidos con las coordenadas exportadas. Las cotas numéricas se refieren a esta malla.}
+
+\casepage{37}{I11-A}{Certificado de la desigualdad entre normas}{18}
+\objection{¿Cómo se comprueba una desigualdad para todas las diferencias de coeficientes sin recorrer cada pareja?}
+Para $x=Fu$, con cuatro coeficientes, escribe $D^2=u^\top Nu$ y $H^2=u^\top Bu$. Comprueba que $H\le qD$ con $q=0{,}99753204$ y las matrices archivadas.
+\proofhead{Cuatro determinantes}
+Sea $Z=q^2N-B$. Calcula el determinante de la submatriz formada por las primeras $k$ filas y columnas. Para $k=1$ basta evaluar $q^2N_{11}-B_{11}$. Los valores que siguen se redondean después del cálculo racional.
+\begin{center}\begin{tabular}{cr}\toprule
+$k$ & $\det Z_{1:k,1:k}$\\\midrule
+1&$2{,}58534\times10^{-2}$\\
+2&$8{,}24295\times10^{-7}$\\
+3&$1{,}18472\times10^{-8}$\\
+4&$6{,}66690\times10^{-18}$\\\bottomrule
+\end{tabular}\end{center}
+Los cuatro signos son positivos. Por el criterio de Sylvester, $Z$ es definida positiva, pues es simétrica. En consecuencia,
+\[
+ q^2D^2-H^2=u^\top Zu>0\quad(u\ne0).
+\]
+Para $u=0$ ambas distancias son cero. Tomar raíces conserva la desigualdad porque las distancias son no negativas.
+\reply{El cuarto determinante es pequeño. Para certificar su signo, usa los numeradores enteros, los denominadores y $q=99753204/10^8$. Redondear primero las matrices puede cambiar la conclusión.}
+\source{I11-A, archivo \path{cotas.json}, campos \texttt{N}, \texttt{B} y \texttt{q}. La desigualdad utiliza la base de cuatro ejes y las masas archivadas.}
+
+\casepage{38}{I11-A}{Error de integración temporal de la media}{18}
+\objection{¿Por qué aparece un divisor de 322 ms si el intervalo entre la primera y la última muestra es de 320 ms?}
+Las 161 muestras de 180 a 500 ms son centros de celdas de paso $h=2$ ms. La primera celda va de 179 a 181 ms y la última de 499 a 501 ms. La longitud cubierta es $161h=322$ ms.
+\proofhead{Cota para dos rampas}
+La derivada de la rampa normalizada es Lipschitz con constante $K=\pi^2/(2\cdot60^2)$ ms$^{-2}$. A distancia $s$ del centro, la desviación respecto de la tangente está acotada por $Ks^2/2$. El término lineal se integra a cero por simetría. En una celda,
+\[
+ \int_{-h/2}^{h/2}\frac{Ks^2}{2}\,ds=\frac{Kh^3}{24}.
+\]
+Para la diferencia de dos rampas, multiplica por dos y por 161. Divide por $161h$ para obtener una media. Con amplitud de $100\,000\uv$ y suma absoluta por fila inferior a $0{,}087$, el error por derivación es menor que
+\[
+ 100\,000(0{,}087)\frac{2Kh^2}{24}\,\mu\mathrm V
+ \simeq3{,}9753\uv<5\uv.
+\]
+\reply{El filtro usa $5\uv$ para cubrir esta diferencia de medias. La RMS eléctrica conserva el margen original y se calcula sobre las 161 muestras.}
+\source{I11-A, pulso prescrito de 60 ms de descenso. El argumento requiere transiciones completas dentro de las celdas y no se traslada directamente a los perfiles ORd.}
+
+\casepage{39}{I11-A}{Exclusión de las 44 parejas candidatas}{18}
+\objection{¿Qué información permite excluir una pareja sin reconstruir sus doce señales?}
+Considera el margen de $50\uv$. El máximo nodal archivado, redondeado hacia arriba, impone $D\le10{,}20212$ ms a toda pareja compatible. De las $56\,635$ parejas, $21\,096$ pasan esa prueba y solo 44 de ellas tienen $H\ge10$ ms.
+\proofhead{De una media a una RMS}
+Sea $y_j$ la diferencia de voltaje en una derivación. Si $\mu_\ell$ es la media continua calculada con la fila $\ell$ de $C$, el problema 38 da $\lvert\bar y-\mu_\ell\rvert<5\uv$. Por Cauchy--Schwarz,
+\[
+ \left(\frac1{161}\sum_j y_j^2\right)^{1/2}
+ \ge \lvert\bar y\rvert\ge\lvert\mu_\ell\rvert-\lvert\bar y-\mu_\ell\rvert.
+\]
+En las 44 parejas, el menor valor de $\Vert Cu\Vert_\infty$ es aproximadamente $70{,}06949\uv$. En cada pareja hay al menos una derivación cuya RMS supera $65\uv$. Puede ser una derivación distinta para cada pareja.
+\reply{Las 44 parejas fallan el criterio eléctrico. Las restantes se excluyen por el límite nodal archivado o porque no alcanzan 10 ms integrales. Centrar las diferencias antes de calcular la RMS invalidaría el argumento.}
+\source{I11-A. Forma las parejas de las 337 filas de la rejilla sin repetirlas y añade las 19 parejas adicionales, sin cruzar sus extremos con otros mapas.}
+
+\casepage{40}{I11-A}{Cota superior del máximo integral}{17,~18}
+\objection{Si hay 450 parejas compatibles, ¿por qué buscar un máximo entre 7425?}
+Sea $\mathcal P_{50}$ el conjunto de parejas que cumplen el margen de $50\uv$ en todas las derivaciones. El filtro del problema 39 da un segundo conjunto,
+\[
+\mathcal S_{50}=\{p:D(p)\le10{,}20212\ \mathrm{ms},\
+\Vert Cu(p)\Vert_\infty\le55\uv\}.
+\]
+\proofhead{Condición necesaria y condición suficiente}
+El máximo nodal del archivo y la desigualdad de las medias implican $\mathcal P_{50}\subseteq\mathcal S_{50}$. Una diferencia de voltaje puede oscilar alrededor de cero y tener una RMS grande. Por eso el filtro de medias puede retener parejas incompatibles.
+La evaluación de $u^\top Bu$ en las 7425 parejas retenidas, seguida de la raíz del máximo, da $9{,}42283206139$ ms aproximadamente. Q pertenece a $\mathcal P_{50}$ y aporta $8{,}9375674$ ms. Por inclusión,
+\[
+ H(Q)\le\max_{\mathcal P_{50}}H\le\max_{\mathcal S_{50}}H.
+\]
+Al redondear hacia fuera se obtiene $8{,}93756\le M(50)\le9{,}42284$ en ms. La separación respecto a 10 ms es de al menos $0{,}57716$ ms.
+\reply{Para demostrar que el máximo de $\mathcal S_{50}$ es alcanzable en $\mathcal P_{50}$ faltaría comprobar el criterio eléctrico en alguna pareja que maximice $H$ en $\mathcal S_{50}$.}
+\source{Archivo \path{cotas.json}. Los 450 casos proceden de la clasificación eléctrica archivada. El filtrado reproduce el recuento de 7425.}
+
+\casepage{41}{I11-A}{Margen mínimo para alcanzar 10 ms}{17}
+\objection{¿Basta encontrar una pareja admisible para conocer el menor margen posible?}
+En el conjunto finito de cuatro ejes define $E^*$ como la menor discrepancia eléctrica máxima entre parejas con $H\ge10$ ms. Calcula un intervalo para $E^*$ con el problema 40 y el ejemplo inverso archivado.
+\proofhead{Existencia del mínimo}
+El ejemplo inverso tiene $D\simeq15{,}05485$ ms y $H\simeq13{,}06342$ ms. La derivación limitante es III, con $e_W\simeq63{,}2336081\uv$. El conjunto sobre el que minimizamos es finito y contiene al menos esa pareja. Alguna de sus parejas alcanza el mínimo.
+Si $E^*\le50\uv$, esa pareja pertenecería al conjunto compatible a $50\uv$ y tendría $H\ge10$ ms. Esto contradice la cota superior del problema 40. Por otra parte, el mínimo no supera el valor del ejemplo inverso. En consecuencia,
+\[
+ \boxed{50\uv<E^*\le63{,}23361\uv}.
+\]
+\proofhead{Un margen intermedio}
+A $60\uv$ falla la pareja del ejemplo. ¿Fallarían todas? Los límites anteriores admiten tanto un mínimo de $59\uv$ como uno de $61\uv$. Son posibilidades lógicas, no mediciones.
+\reply{Con esos dos argumentos queda sin resolver la admisibilidad a $60\uv$. La respuesta exigiría otro testigo o una cota más ajustada.}
+\source{I11-A, \texttt{inverse\_15ms}. El objetivo de 15 ms del ejemplo original era nodal. La distancia integral se calcula después.}
+
+\casepage{42}{I11-A}{Compatibilidad con ocho y doce derivaciones}{17,~20}
+\objection{¿Qué cambia al imponer doce restricciones sobre ocho señales independientes?}
+Usa la pareja inversa del problema 41 y un margen de $60\uv$. En el panel de errores selecciona I, II y V1--V6. A continuación incorpora III, aVR, aVL y aVF. Calcula el saldo $s=\epsilon-e_W$ en cada selección.
+\begin{center}\begin{tabular}{rrrr}\toprule
+Derivaciones&Límite&$e_W$ ($\mu$V)&$s$ ($\mu$V)\\\midrule
+8&V5&57{,}05&$+2{,}95$\\
+12&III&63{,}23&$-3{,}23$\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Geometría de la restricción adicional}
+Sean $x$ e $y$ los vectores de diferencias entre predicciones en I y II, con la norma RMS. En III se observa $y-x$. Por la desigualdad triangular,
+\[
+ \Vert y-x\Vert\le\Vert y\Vert+\Vert x\Vert\le120\uv
+\]
+si ambas derivaciones cumplen el margen. Este límite no garantiza el cumplimiento en III. En el ejemplo, la distancia integral permanece en $13{,}06342$ ms y solo cambia la decisión eléctrica.
+\reply{El capítulo 3 estudia el cambio de orden al modificar una suma ponderada. Aquí basta que una derivación incumpla su límite para excluir una pareja. Las casillas se aplican al ejemplo seleccionado. Las cotas del estudio conservan las doce derivaciones.}
+\source{Cotas y sensibilidad, ejemplo inverso. Las cifras de la tabla son aproximadas. El electrodo de V5 permanece en el mismo sitio.}
+
+\clearpage\pdfbookmark[0]{Comprobación de las diez cotas}{all12}\phantomsection\label{all12}\bigtitle{Comprobación de las diez cotas}
+Define $A$ como el número de parejas eléctricamente compatibles y $S$ como el número de parejas retenidas por los filtros del problema 40. Para cada margen $\epsilon$ en $\mu$V, verifica $A\le S$ y sitúa el umbral de 10 ms respecto al intervalo de $M$.
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$\epsilon$&$A$&$S$&Cota inferior (ms)&Cota superior (ms)\\\midrule
+5&3&3&0{,}31328&0{,}31329\\
+10&6&6&0{,}62657&0{,}62658\\
+15&10&12&1{,}18013&1{,}21689\\
+20&17&158&2{,}11103&2{,}32257\\
+25&35&975&4{,}48317&4{,}71978\\
+35&133&2395&5{,}32291&5{,}95869\\
+50&450&7425&8{,}93756&9{,}42284\\
+75&1759&19\,222&14{,}15010&15{,}20712\\
+100&4258&30\,762&14{,}66206&16{,}05299\\
+150&12\,834&46\,850&17{,}29839&19{,}80335\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Lectura de los extremos}
+Las dos últimas columnas acotan el mismo máximo. En las siete primeras filas la cota superior queda por debajo de 10 ms. En las tres últimas basta la cota inferior para garantizar que se alcanzan. La anchura del intervalo mide la separación entre las cotas. No es un intervalo de confianza.
+\proofhead{Reproducción desde la carpeta \texttt{manual/}}
+{\small\texttt{python3 anexo/cotas12.py anexo/cotas.json}\par}
+Compara los resultados con las columnas $S$ y las dos cotas. La columna $A$ procede del archivo eléctrico. La comprobación presupone sus máximos nodales y la compatibilidad de las parejas usadas para las cotas inferiores.
+\source{I11-A, KCL 01, diseño de cuatro ejes y doce derivaciones. Archivo \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/cotas.json}{\texttt{cotas.json}}.}

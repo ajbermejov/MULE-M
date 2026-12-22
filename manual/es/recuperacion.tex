@@ -13,7 +13,7 @@ Las curvas proceden del modelo ventricular humano de O'Hara y colaboradores \cit
 
 Endo, M y Epi designan los perfiles subendocárdico, mediomiocárdico y subepicárdico. Podemos asignar cualquiera de ellos al mismo lugar. Conviene distinguir las propiedades de la célula de la posición que ocupa en la geometría.
 
-\reviewnote{Este estudio utiliza fuentes sintéticas de MULE-M 1.1.1. Las ecuaciones (1)--(13) siguen remitiendo al estudio original de K y G.}
+\reviewnote{Este estudio utiliza fuentes sintéticas conservadas en MULE-M 1.2.0. Las ecuaciones (1)--(13) siguen remitiendo al estudio original de K y G.}
 
 \clearpage\section{Corrientes iónicas durante la meseta}
 
@@ -80,6 +80,8 @@ En la aplicación, la pestaña de corrientes y calcio permite explorar respuesta
 
 \reviewnote{Los factores de la tabla son perturbaciones de sensibilidad. Para inferir la variación entre personas harían falta datos independientes.}
 
+\nuevoCatorce
+
 \chapter{Heterogeneidad celular y morfología de la onda T}\label{rec:15}
 
 \section{Sincronización de la activación celular y ventricular}
@@ -128,7 +130,7 @@ En la vista celular, la ventana de medida abarca de 180 a 560 ms, incluidos ambo
 
 \begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/lead11.pdf}\caption{V6 con activación fija. La deflexión dominante es negativa. El máximo algebraico seleccionaría otro punto de la señal.}\label{fig:lead11}\end{figure}
 
-El detector elige la primera muestra de mayor magnitud y conserva el signo del voltaje. En V6 el extremo de Endo es $-225{,}21\,\mu$V a los 354 ms. El de M es $-231{,}24\,\mu$V a los 488 ms.
+En el modo absoluto, el detector elige la primera muestra de mayor magnitud y conserva el signo del voltaje. En V6 el extremo de Endo es $-225{,}21\,\mu$V a los 354 ms. El de M es $-231{,}24\,\mu$V a los 488 ms.
 
 Para M menos Endo obtenemos $-6{,}03\,\mu$V y $+134$ ms. El signo de la diferencia de voltaje indica cuál de los dos extremos es más negativo. Para saber cuál ocurre antes necesitamos sus tiempos.
 
@@ -165,6 +167,8 @@ Los tres intervalos tienen igual anchura en la coordenada. Sus volúmenes difier
 Como control, asigna M al tercio exterior y Endo al resto. El nombre M sigue identificando el fenotipo. Nada en el cálculo exige que esa célula ocupe el tercio medio. Una conclusión histológica necesitaría observación independiente.
 
 \reviewnote{Antes de comparar amplitudes entre regiones, revisa qué fracción del volumen se ha sustituido y qué signo tienen los coeficientes de transferencia de la derivación.}
+
+\nuevoQuince
 
 \chapter{Distribución espacial de la recuperación}\label{rec:16}
 
@@ -252,6 +256,8 @@ Cambiar el electrodo cambia $H$. Cambiar la conductividad del torso cambia $K$. 
 
 \reviewnote{La letra $G$ designa aquí una matriz de observación. En los capítulos 1--13 designaba también el modelo basado en Gerach.}
 
+\nuevoDieciseis
+
 \chapter{Compatibilidad electrocardiográfica}\label{rec:17}
 
 \section{Distancias espacial y eléctrica}
@@ -299,7 +305,7 @@ P, $\epsilon=25\,\mu$V&5{,}18658&24{,}47775&V5\\
 Q, $\delta=10$ ms&10{,}20211&49{,}62385&V5\\
 \bottomrule\end{tabular}\end{center}
 
-Con el límite de $25\,\mu$V, P cumple la condición eléctrica y falla la espacial. En Q ocurre lo contrario. Ambas parejas proceden del diseño inicial. Al ampliar el margen a $50\,\mu$V, Q satisface el criterio nodal en la malla principal. La versión 1.1.1 muestra dos decisiones para cada margen $\epsilon$. Sea $d_{\rm lin}$ la RMS obtenida al integrar el cuadrado de la diferencia interpolada.
+Con el límite de $25\,\mu$V, P cumple la condición eléctrica y falla la espacial. En Q ocurre lo contrario. Ambas parejas proceden del diseño inicial. Al ampliar el margen a $50\,\mu$V, Q satisface el criterio nodal en la malla principal. Desde la versión 1.1.1, el comparador muestra dos decisiones para cada margen $\epsilon$. Sea $d_{\rm lin}$ la RMS obtenida al integrar el cuadrado de la diferencia interpolada.
 \[
  \begin{aligned}
  \text{Nodal (principal)}&:\quad e_W\le\epsilon,\quad d_R\ge10\,\mathrm{ms},\\
@@ -337,6 +343,9 @@ Con las ocho coordenadas I, II y V1--V6 hay 55 parejas compatibles. Al imponer l
 En el capítulo 3 cambia una suma ponderada. Aquí cambia la intersección de las regiones admisibles. Bajo las relaciones ideales entre derivaciones, pasar de las ocho de partida a las doce conserva el rango ocho. Si retiramos V5 de las doce, el rango baja a siete. Retirar solo III conserva el rango ocho.
 
 \reviewnote{Los recuentos de omisiones no se suman. Una pareja puede vulnerar dos restricciones a la vez y seguir excluida al quitar solo una.}
+
+\input{cotas17}
+\addtocontents{toc}{\protect\newpage}
 
 \chapter{Sensibilidad e identificabilidad}\label{rec:18}
 
@@ -453,6 +462,8 @@ Con coincidencia exacta de las señales, $d_R=0$ y el rango de $F$ obliga a que 
 
 \reviewnote{Esta cota posterior a la búsqueda exige transferencia, forma del pulso, activación y muestreo fijos. No cubre ruido, errores del solucionador ni anatomías nuevas.}
 
+\input{cotas18}
+
 \chapter{Verificación y límites de interpretación}\label{rec:19}
 
 \section{Comparación de los cálculos directo y recíproco}
@@ -493,7 +504,7 @@ P&5{,}187&4{,}483\\
 Q&10{,}202&8{,}938\\
 \bottomrule\end{tabular}\end{center}
 
-Para Q a $50\,\mu$V, las doce derivaciones cumplen el margen. Solo $d_R$ alcanza los 10 ms. Al pasar de $d_R$ a $d_{\rm lin}$, el ECG y el campo nodal permanecen fijos. Como $d_{\rm lin}\le d_R$, a $25\,\mu$V tampoco puede aparecer una pareja que cumpla ambos requisitos entre las examinadas. A $50\,\mu$V, el resultado de Q por sí solo deja abierta la posibilidad de que otra pareja cumpla el criterio integral.
+En Q, las doce RMS eléctricas cumplen el margen de $50\,\mu$V. Solo $d_R$ alcanza los 10 ms. Al pasar a $d_{\rm lin}$ se mantienen fijos el ECG y el campo nodal. Q por sí sola no determina el máximo integral. La cota del capítulo 18 lo sitúa por debajo de 10 ms para las parejas compatibles del conjunto finito, tanto a 25 como a $50\,\mu$V.
 
 \reviewnote{Exactitud aquí significa integrar exactamente el interpolante lineal en la malla elegida. El campo continuo del ventrículo sigue siendo desconocido.}
 
@@ -551,11 +562,13 @@ Con $\sigma=20\,\mu$V, la raíz de la esperanza del cuadrado de la diferencia de
 
 \reviewnote{Sin ruido, V3 ya superaba el margen en las 32 parejas. Aumentó el número de incumplimientos por derivación, mientras que el número de parejas rechazadas siguió siendo 32.}
 
-\chapter{Prácticas con MULE-M 1.1.1}\label{rec:20}
+\nuevoDiecinueve
+
+\chapter{Prácticas con MULE-M 1.2.0}\label{rec:20}
 
 \section{Del potencial de acción al pico de V1}
 
-Abre \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell}{Células y ECG}. Para trabajar sin conexión usa la \href{https://github.com/ajbermejov/MULE-M/releases/tag/v1.1.1}{versión 1.1.1}, abre el módulo 01 y selecciona «Comparar tres células y 12 derivaciones».
+Abre \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell}{Células y ECG}. Para trabajar sin conexión usa la \href{https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0}{versión 1.2.0}, abre el módulo 01 y selecciona «Comparar tres células y 12 derivaciones».
 
 \textbf{1. Fija el experimento.} Elige ambos ventrículos, escala común y los tres perfiles. Antes de leer la tabla, ordena las curvas según su APD$_{90}$. De menor a mayor deberías obtener Epi, Endo y M. Anota si el extremo de la onda T sigue el mismo orden temporal en V1.
 
@@ -564,7 +577,7 @@ Tiempo (ms)&302&344&478\\
 Voltaje ($\mu$V)&64{,}66&51{,}90&52{,}10\\
 \bottomrule\end{tabular}\end{center}
 
-\textbf{2. Elige M menos Endo.} En pantallas estrechas pulsa primero «Ver tabla». Selecciona la casilla de V1 para M menos Endo. En la ampliación, comprueba los 134 ms que separan las dos marcas. El cálculo usa toda la ventana aunque veas solo una parte.
+\textbf{2. Elige M menos Endo.} Abre «Mediciones», desde el menú si la pantalla es estrecha. Selecciona la casilla de V1 para M menos Endo. En la ampliación, comprueba los 134 ms que separan las dos marcas. El cálculo usa toda la ventana aunque veas solo una parte.
 
 \textbf{3. Cambia de región.} Cierra la ampliación y selecciona «Tercio exterior». Cuando aparezca «Fondo», elige Epi. En aVF, para M menos Endo, observa $\blacktriangle$ en la tabla y en la ampliación. Las muestras originales dan $+171{,}13\,\mu$V y $+82$ ms. Este intervalo no mide la diferencia de APD$_{90}$.
 
@@ -586,7 +599,7 @@ Eleva el margen a $50\,\mu$V sin modificar los gradientes. En Q pasan de tres a 
 
 \clearpage\section{Verificación independiente de los datos exportados}
 
-Exporta Q a $50\,\mu$V. El comparador admite archivos JSON de 1.1.0 y 1.1.1. Las claves de los objetos pueden cambiar de orden. Conserva el orden de las muestras y derivaciones. Desde \path{manual/}, usa Python 3.9 o posterior y sustituye \path{Q.json} por tu archivo.
+Exporta Q a $50\,\mu$V. El comparador admite archivos JSON de 1.1.0, 1.1.1 y 1.2.0. Las claves de los objetos pueden cambiar de orden. Conserva el orden de las muestras y derivaciones. Desde \path{manual/}, usa Python 3.9 o posterior y sustituye \path{Q.json} por tu archivo.
 
 \begin{center}\small\texttt{python3 anexo/comprobar11.py Q.json}\end{center}
 
@@ -596,11 +609,11 @@ Para comprobarlo a mano, lee \texttt{mesh.mass} y los vectores \texttt{A.R} y \t
 
 En \texttt{A.leads} y \texttt{B.leads} toma los índices 90 a 250, ambos incluidos, contando desde cero. Calcula la RMS de la diferencia en cada canal y conserva el mayor valor. Si obtienes $36{,}29\,\mu$V para Q, revisa si has utilizado las 301 muestras del latido completo.
 
-\reviewnote{Para Q a $50\,\mu$V en 1.1.1, tanto \texttt{marginMet} como \texttt{criteriaMet} son verdaderos. La distancia $d_{\rm lin}=8{,}93757$ ms explica por qué \texttt{integralCriteriaMet} es falso. El programa comprueba las matrices exportadas. Certificar el operador requiere otros datos.}
+\reviewnote{Para Q a $50\,\mu$V en 1.2.0, tanto \texttt{marginMet} como \texttt{criteriaMet} son verdaderos. La distancia $d_{\rm lin}=8{,}93757$ ms explica por qué \texttt{integralCriteriaMet} es falso. El programa comprueba las matrices exportadas. Certificar el operador requiere otros datos.}
 
 \clearpage\section{Alcance del resultado y criterios de refutación}
 
-Una pareja nueva con $d_R\ge10$ ms y $e_W\le25\,\mu$V bajo el mismo modelo ampliaría lo observado en la búsqueda. Habría que comprobar los cuatro coeficientes de cada configuración, la cobertura de todos los nodos, la transferencia, la ventana temporal y la cuadratura. A 10 $\mu$V esa misma afirmación entraría en conflicto con la cota del capítulo 18.
+Una pareja con $d_{\rm lin}\ge10$ ms y $e_W\le50\,\mu$V dentro del diseño finito obligaría a revisar los máximos archivados y las hipótesis del filtro. En cambio, hallar esa pareja fuera de las 56\,635 comparaciones ampliaría la búsqueda sin contradecir la cota finita. A $10\,\mu$V, obtener $d_R\ge10$ ms en la caja original contradiría la cota global del capítulo 18 si se mantienen sus hipótesis.
 
 \begin{center}\small\begin{tabular}{lll}\toprule Pregunta&Dato que se fija&Qué puede cambiar\\\midrule
 Orden de K y G&Predicciones&Peso de derivaciones\\
@@ -611,10 +624,12 @@ Estabilidad del par&Coeficientes&Contactos o malla\\
 
 Para estudiar pacientes habría que medir, en las mismas personas, la anatomía, las posiciones de los electrodos y una referencia independiente de recuperación. Las repeticiones permitirían estimar variabilidad. La comparación tendría que reservar participantes y fijar márgenes antes de examinar los resultados.
 
-\textbf{Procedencia.} Esta parte desarrolla el manuscrito independiente de Alejandro Jesús Bermejo Valdés, \emph{A finite search for ventricular recovery maps with similar twelve-lead electrocardiograms}. Las figuras se trazaron con datos archivados de MULE-M 1.1.0, conservados en 1.1.1. El caso KCL 01 de Qian y Bishop se remalló para construir campos y operadores (CC BY 4.0). Los perfiles ORd proceden de la versión CellML e65b98c.
+\textbf{Procedencia.} Esta parte desarrolla el manuscrito independiente de Alejandro Jesús Bermejo Valdés, \emph{A finite search for ventricular recovery maps with similar twelve-lead electrocardiograms}. MULE-M 1.2.0 conserva los datos de las versiones 1.1.0 y 1.1.1 e incorpora las cotas integrales. El caso KCL 01 de Qian y Bishop se remalló para construir campos y operadores (CC BY 4.0). Los perfiles ORd proceden de la versión CellML e65b98c.
 
-Consulta el \href{https://github.com/ajbermejov/MULE-M/blob/v1.1.1/I11.md#es}{método de la aplicación} y las \href{https://github.com/ajbermejov/MULE-M/blob/v1.1.1/DERECHOS.md}{atribuciones de los materiales}.
+Consulta el \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#es}{método de la aplicación} y las \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md}{atribuciones de los materiales}.
 
 \reviewnote{Las 56\,635 comparaciones corresponden al diseño de cuatro ejes de I11-A. Las cinco personas del estudio original no aportaron mapas ventriculares a este experimento.}
+
+\nuevoVeinte
 
 \clearpage\endgroup

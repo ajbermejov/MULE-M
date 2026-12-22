@@ -1,0 +1,94 @@
+\clearpage\section{Maximum compatible integral distance}\label{integral12}
+At $50\,\mu$V, Q gives two answers to the same question. Sampling the recovery difference at the vertices and weighting the squared values gives $10.20211$ ms. Interpolating the difference first and integrating its square over the volume gives $8.93757$ ms. Could another of the 450 electrically compatible pairs reach 10 ms under the second rule?
+
+Let $\mathcal P$ contain the $56\,635$ pairs in the four-axis design on KCL 01. For a pair $p$, write $H(p)=d_{\rm lin}(p)$ for its integral distance and $e_W(p)$ for its largest electrical RMS. Each lead has the same tolerance. Whenever at least one pair is admissible, define
+\[
+ \mathcal P_\epsilon=\{p\in\mathcal P:e_W(p)\le\epsilon\},
+ \qquad M(\epsilon)=\max_{p\in\mathcal P_\epsilon}H(p).
+\]
+Section 17.3 selected the pair by maximising $d_R$. Changing the objective may change the ordering. Consider two hypothetical fields with nodal distances of 10 and 9 ms. If integration reduces these distances by 15 and 2\,\%, respectively, the new values are $8.50$ and $8.82$ ms. The second field now ranks first.
+
+\subsection*{Lower and upper bounds}
+An admissible pair $p_0$ establishes $M(\epsilon)\ge H(p_0)$. For an upper bound it suffices to construct a set $\mathcal S_\epsilon$ containing every compatible pair, even if it includes others. Then
+\[
+ H(p_0)\ \le\ M(\epsilon)\ \le\ \max_{p\in\mathcal S_\epsilon}H(p).
+\]
+Chapter 18 constructs this set from archived matrices. For Q, the left inequality uses the recorded agreement in all twelve leads. The right inequality requires proof that the screen retains every compatible pair.
+\reviewnote{One pair can establish that a threshold is attainable. Ruling it out requires a bound covering every admissible pair.}
+
+\clearpage\subsection*{Ten electrical tolerances on the same mesh}
+Increasing $\epsilon$ retains every previously admissible pair. For $\epsilon_1\le\epsilon_2$, the inclusion $\mathcal P_{\epsilon_1}\subseteq\mathcal P_{\epsilon_2}$ proves that $M$ cannot decrease wherever it is defined. The bars enclose the maximum at each tolerance studied.
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=.49cm,font=\small]
+\foreach \x in {0,5,10,15,20}{\draw[black!15] (\x,0)--(\x,10.6);\node[below] at (\x,0) {\x};}
+\draw[gk,dashed] (10,0)--(10,10.6);
+\node[anchor=east] at (-.5,11) {$\epsilon$ ($\mu$V)};
+\node at (10,11) {$M(\epsilon)$ (ms)};
+\node[anchor=east] at (23.3,11) {$n$};
+\foreach \y/\e/\a/\b/\n in {10/5/.31328/.31329/3,9/10/.62657/.62658/6,8/15/1.18013/1.21689/10,7/20/2.11103/2.32257/17,6/25/4.48317/4.71978/35,5/35/5.32291/5.95869/133,4/50/8.93756/9.42284/450,3/75/14.1501/15.20712/1759,2/100/14.66206/16.05299/4258,1/150/17.29839/19.80335/12834}{
+\node[anchor=east] at (-.5,\y) {\e};\node[anchor=east] at (23.3,\y) {\n};
+\draw[kk,line width=2.3pt,line cap=round] (\a,\y)--(\b,\y);
+\fill[black] (\a,\y) circle (1.45pt);}
+\end{tikzpicture}
+\end{center}
+{\small Dots mark lower bounds. The count $n$ is the number of compatible pairs in the archive. The dashed line marks 10 ms. The first two intervals are narrower than the dots.\par}
+\begin{center}\small\begin{tabular}{rrrr}\toprule
+$\epsilon$ ($\mu$V)&$n$&Lower bound (ms)&Upper bound (ms)\\\midrule
+25&35&$4.48317$&$4.71978$\\
+50&450&$8.93756$&$9.42284$\\
+75&$1\,759$&$14.15010$&$15.20712$\\\bottomrule
+\end{tabular}\end{center}
+At $50\,\mu$V, even the upper bound falls $0.57716$ ms short of the target. At $75\,\mu$V the known example alone exceeds it. Five decimal places allow the reader to check the direction of rounding. These data do not quantify physiological uncertainty.
+\reviewnote{The bounds rely on the archived electrical classification. Each row describes a finite set. No patients were sampled to estimate a confidence interval.}
+
+\clearpage\section{Minimum electrical tolerance}
+We can reverse the question. Fix an integral separation of at least 10 ms and seek the pair requiring the smallest tolerance per lead. With $\mathcal A=\{p\in\mathcal P:H(p)\ge10\,\mathrm{ms}\}$, write
+\[
+ E^*=\min_{p\in\mathcal A} e_W(p).
+\]
+The example at $75\,\mu$V proves that $\mathcal A$ contains at least one pair. Since the set is finite, some pair attains the minimum. Whenever $\mathcal P_\epsilon$ is nonempty,
+\[
+ M(\epsilon)\ge10\,\mathrm{ms}
+ \quad\Longleftrightarrow\quad E^*\le\epsilon .
+\]
+The same pair proves either implication if $H\ge10$ ms and $e_W\le\epsilon$. If $E^*$ were exactly $50\,\mu$V, the minimising pair would force $M(50)$ to reach 10 ms. This contradicts the preceding bound, so the lower endpoint is open.
+
+\subsection*{An example with a 15 ms nodal target}
+The pair stored in \texttt{inverse\_15ms} was selected using a nodal target. Retrieve its coefficients, form $u=\theta_A-\theta_B$ and evaluate the integral RMS. The following values are rounded for display.
+\[
+ u\simeq(-29.968,\ 18.842,\ 46.153,\ 42.603)^\top\ \mathrm{ms}.
+\]
+\begin{center}\begin{tabular}{rrr}\toprule
+$d_R$ (ms)&$H$ (ms)&$e_W$ ($\mu$V)\\\midrule
+$15.05485$&$13.06342$&$63.2336081$\\\bottomrule
+\end{tabular}\end{center}
+Two coefficients in $[-25,25]$ may differ by as much as 50 ms. The pair belongs to $\mathcal A$. Rounding its electrical error upwards gives the upper endpoint of
+\[
+ \boxed{50<E^*\le63.23361\ \mu\mathrm V}.
+\]
+\reviewnote{A pair with $H\ge10$ ms and an error of $59\,\mu$V would narrow the interval without contradicting either bound.}
+
+\clearpage\subsection*{An additional constraint in lead III}
+Keep the same pair and set $\epsilon=60\,\mu$V. Start with I, II and V1--V6. Lead V5 has the largest RMS at $57.05\,\mu$V. When the four derived limb leads are included, lead III determines the outcome.
+\begin{center}
+\begin{tikzpicture}[x=.139cm,y=1cm,font=\small]
+\foreach \x in {0,20,40,60}{\draw[black!18] (\x,0)--(\x,2.4);\node[below] at (\x,0) {\x};}
+\draw[dashed] (60,0)--(60,2.4);
+\draw[kk,line width=6pt] (0,1.8)--(57.05,1.8);
+\draw[gk,line width=6pt] (0,.65)--(63.23361,.65);
+\node[left] at (0,1.8) {V5};\node[left] at (0,.65) {III};
+\node[right] at (64,1.8) {$57.05$};
+\node[right] at (64,.65) {$63.23$};
+\node at (32,-.7) {RMS ($\mu$V)};
+\end{tikzpicture}
+\end{center}
+The electrical margin $\epsilon-e_W$ changes from $+2.95$ to $-3.23\,\mu$V. The integral separation remains $13.06342$ ms. Only the set of inequalities imposed on the pair has changed.
+
+Let $r_I$ and $r_{II}$ denote the differences between predictions and let $\langle x,y\rangle_W$ denote the mean of their samplewise products. Einthoven's relation implies
+\[
+ d_{III,W}^2=d_{II,W}^2+d_{I,W}^2-2\langle r_I,r_{II}\rangle_W.
+\]
+The cross term explains why separate bounds on two magnitudes need not bound their difference by the same amount. With $d_{I,W},d_{II,W}\le\epsilon$, the triangle inequality guarantees only $d_{III,W}\le2\epsilon$.
+
+In Chapter 3 we added terms to a weighted sum. Here we intersect sets of pairs. Excluding this example on twelve leads still leaves open whether \emph{another} pair meets both criteria at $60\,\mu$V.
+\reviewnote{Lead selection affects the displayed example. The study bounds always refer to the original set of twelve leads.}

@@ -1,4 +1,4 @@
-"""MULE-M 1.1.1. Comprobación de exportaciones / Checks on exported arrays.
+"""MULE-M 1.2.0. Comprobación de exportaciones / Checks on exported arrays.
 Python >= 3.9. No simulation, optimisation or network access.
 """
 import argparse
@@ -93,7 +93,8 @@ def maps(data, override):
     ok = max(late) <= saved
     require(data["marginMet"] is ok, "marginMet")
     require(data["criteriaMet"] is (ok and dr >= 10), "criteriaMet")
-    if data["version"] == "1.1.1":
+    require(data["version"] in ("1.1.0","1.1.1","1.2.0"), "version")
+    if data["version"] in ("1.1.1","1.2.0"):
         require(data["integralCriteriaMet"] is (ok and linear >= 10), "integralCriteriaMet")
         require(data["primaryMetric"] == "nodalRms" and data["integralMetric"] == "P1-volume-RMS", "metrics")
         require(abs(data["metrics"]["integralRms"] - linear) < 1e-7, "integralRms")
@@ -101,41 +102,99 @@ def maps(data, override):
     print("P1: d_lin >= 10 ms AND max W <= eps:", linear >= 10 and max(late) <= eps)
 
 
-def peaks(data):
-    require(data["lead_order"] == LEADS and data["dt_ms"] == 2
-            and data["window_ms"] in ([180, 560], [20, 140], [0, 600]), "I11-ORd-fixed")
-    # La ventana visible no cambia el detector. Display limits do not affect peak detection.
-    print("Picos / Peaks: 180-560 ms")
-    print("profile  lead     uV       ms")
+def measure(row, kind):
+    """Linear interpolation, 180..560 ms. Area units: uV ms."""
+    v = row[90:281]
+    signed = math.fsum(x+y for x,y in zip(v,v[1:]))
+    absolute = math.fsum((x*x+y*y)/(abs(x)+abs(y)) if x*y < 0 else abs(x+y)
+                         for x,y in zip(v,v[1:]))
+    out = dict(status="ok", area=signed, absolute=absolute, width=None)
+    if kind == "abs":
+        i = max(range(len(v)), key=lambda j: abs(v[j]))
+    else:
+        z = v if kind == "pos" else [-x for x in v]
+        top = max(z)
+        hits = [j for j,x in enumerate(z) if top-x <= 1e-9]
+        i = hits[0]
+        if top <= 0:
+            out["status"] = "absent"
+        elif len(hits) > 1:
+            out["status"] = "tie"
+        elif i in (0, len(v)-1):
+            out["status"] = "edge"
+        if out["status"] != "ok":
+            return out
+    out.update(peak=v[i], time=180+2*i)
+    level = v[i]/2
+
+    def crossing(step):
+        j = i
+        while 0 <= j < len(v) and (v[j]-level)*level > 0:
+            j += step
+        if not level or not 0 <= j < len(v):
+            return None
+        return 180+2*(j+step*(level-v[j])/(v[j]-v[j-step]))
+
+    left, right = crossing(-1), crossing(1)
+    if left is not None and right is not None:
+        out["width"] = right-left
+    return out
+
+
+def peaks(data, override=None):
+    require(data["version"] in ("1.1.0","1.1.1","1.2.0") and data["lead_order"] == LEADS
+            and data["dt_ms"] == 2 and data["window_ms"] in ([180,560],[20,140],[0,600]),
+            "I11-ORd-fixed")
+    a = data.get("analysis") or {}
+    if a:
+        require(data["version"] == "1.2.0" and a["format"] == "T12/1"
+                and a["lead"] in LEADS and a["kind"] in ("pos","neg","abs")
+                and a["step_ms"] == 2 and a["reference_uV"] == 0
+                and a["window_ms"] == [180,560]
+                and all(a[k] in range(180,561,2) and type(a[k]) is int for k in ("A","B")), "T12/1")
+    kind = override or a.get("kind","abs")
+    print("Picos / Peaks: 180-560 ms", kind)
+    print("profile lead    uV     ms    width_ms  area_uV_ms  abs_uV_ms")
     samples = {}
     for signal in data["signals"]:
-        samples[signal["profile"]] = []
-        for name, row in zip(LEADS, traces(signal["lead_uV"])):
-            # Primer máximo absoluto, con signo / First absolute maximum, signed.
-            k = max(range(90, 281), key=lambda j: abs(row[j]))
-            samples[signal["profile"]].append((row[k], 2*k))
-            print(f"{signal['profile']:8} {name:4} {row[k]:9.3f} {2*k:5}")
+        profile = signal["profile"]
+        if a and profile not in data["visible_profiles"]:
+            continue
+        samples[profile] = {}
+        for name,row in zip(LEADS,traces(signal["lead_uV"])):
+            v = samples[profile][name] = measure(row,kind)
+            peak = f"{v['peak']:9.3f} {v['time']:4}" if v["status"] == "ok" else f"{v['status']:>14}"
+            width = "-" if v["width"] is None else f"{v['width']:.4f}"
+            print(f"{profile:6} {name:4} {peak} {width:>9} {v['area']:11.4f} {v['absolute']:11.4f}")
+            if name == a.get("lead"):
+                x,y = (row[a[k]//2] for k in ("A","B"))
+                print(f"  B-A: {a['B']-a['A']:+d} ms, {y-x:+.5f} uV")
+    if {"M","endo"} <= samples.keys():
+        print("M - Endo: uV ms (* = polaridad opuesta / opposite polarity)")
+        for name in LEADS:
+            m,e = (samples[k][name] for k in ("M","endo"))
+            if m["status"] != "ok" or e["status"] != "ok":
+                print(name,"-")
+                continue
+            marker = "*" if m["peak"]*e["peak"] < 0 else ""
+            print(f"{name:4} {m['peak']-e['peak']:+9.2f} {m['time']-e['time']:+5}   {marker}")
 
-
-    if {"M", "endo"} <= samples.keys():
-        print("M - Endo:  uV      ms     (* = polaridad opuesta / opposite polarity)")
-        for name, (m, tm), (e, te) in zip(LEADS, samples["M"], samples["endo"]):
-            marker = "*" if m*e < 0 else ""
-            print(f"{name:4} {m-e:+9.2f} {tm-te:+5}   {marker}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("json", type=Path)
     parser.add_argument("--margin", type=float, help="I11-A: tolerancia / tolerance (uV)")
+    parser.add_argument("--peak", choices=["abs","pos","neg"], help="ORd: peak polarity")
     args = parser.parse_args()
     try:
         data = json.loads(args.json.read_text(encoding="utf-8-sig"))
         require(isinstance(data, dict), "JSON")
         if data.get("method") == "I11-ORd-fixed":
             require(args.margin is None, "--margin: I11-A")
-            peaks(data)
+            peaks(data,args.peak)
         else:
+            require(args.peak is None and data.get("format") != "I11-study/1", "Use cotas12.py --session for I11-study/1")
             maps(data, args.margin)
     except (OSError, KeyError, ValueError, TypeError, ArithmeticError) as exc:
         parser.error(str(exc))

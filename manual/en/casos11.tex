@@ -15,7 +15,7 @@ These ten problems accompany Part IV of the manual. The cell examples use the th
 \entry{30}{Stability of the voltage margin}
 \proofhead{Before calculating}
 Distinguish cellular duration in ms, voltage in mV and the projection in $\mu$V. The peak comparator uses 180--560 ms and the map comparator uses 180--500 ms. Keep full precision until the end. Use Chapter 20 and \path{anexo/comprobar11.py} to check the pairs.
-\source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.1.1/I11.md\#en}{MULE-M 1.1.1, methods}. Profiles from O’Hara et al. (2011). KCL 01 geometry by Qian and Bishop, remeshed for projection (CC BY 4.0).}
+\source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md\#en}{MULE-M 1.2.0, methods}. Profiles from O’Hara et al. (2011). KCL 01 geometry by Qian and Bishop, remeshed for projection (CC BY 4.0).}
 \casepage{21}{Ventricular recovery}{Duration and repolarisation level}{14}
 \objection{Does APD at 90\% end when voltage reaches 90\% of its peak value?}
 For Endo, use a resting membrane potential of $-87.967$ mV and an action potential amplitude of $129.225$ mV. Find the threshold and duration if activation and recovery occur at 51.07902 and 353.05063 ms.\par
@@ -139,7 +139,7 @@ d_{\rm lin}=\sqrt{576/20}\simeq5.37\,\mathrm{ms}.
 \]
 Four edges join opposite values and two join equal values. Excess nodal mean square is $4(24)^2/20=115.2$ ms$^2$, exactly $144-28.8$.\par
 Export Q at $50\uv$. The field \texttt{criteriaMet} is true and \texttt{integralCriteriaMet} is false. The electrical discrepancy remains $49.624\uv$. The nodal distance is 10.202 ms and the integrated RMS is 8.938 ms. Only the former reaches 10 ms.\par
-\reply{For a constant field on each tetrahedron the two rules agree. Integrating the squared linear field never increases the distance. Passing the integral criterion therefore implies passing the nodal criterion for the same pair and margin.}
+\reply{With geometric weights, the rules agree for a constant field on each tetrahedron. Integrating the squared linear field never increases the distance. For archived I11-A masses, see Problems 36 and 37.}
 \source{Constructed example and subsequent Q check. After volume normalisation, the integrated quantity has units of time squared before taking the root.}
 \casepage{30}{Ventricular recovery}{Stability of the voltage margin}{19,~20}
 \objection{How much may Q change while retaining compatibility at $50\uv$?}

@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{151515}
 \definecolor{ink}{HTML}{151515}
 \definecolor{clay}{HTML}{242424}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Biophysical Foundations and Numerical Methods (MULE-M 1.1.1)},pdfsubject={Principles and methods of computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE},pdflang={en-GB}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Biophysical Foundations and Numerical Methods (MULE-M 1.2.0)},pdfsubject={Principles and methods of computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE},pdflang={en-GB}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{2pt}
@@ -52,7 +52,7 @@
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Version 1.1.1\par}
+{\small Version 1.2.0\par}
 \vspace{3mm}
 \endgroup
 \end{titlepage}
@@ -63,7 +63,7 @@ I found a second reversal when I compared five recordings in MULE-M. One model g
 
 Chapters 1--4 develop the methods and findings of my study \emph{Lead weighting and rank reversal in a forward ECG comparison}. Equations (1)--(13) retain the numbering of the article. Chapters 5--12 return to the recordings to examine timing, amplitude and uncertainty in the observation. Chapter 13 shows how to check the result with the application or a spreadsheet.
 
-Chapters 14--20 examine ventricular recovery in MULE-M 1.1.1. Protocol I11-A compares two synthetic predictions under the same activation.
+Chapters 14--20 examine ventricular recovery in MULE-M 1.2.0. Protocol I11-A holds activation fixed. Section 17.6 asks how far recovery maps can differ while meeting all twelve electrical limits.
 
 \section*{Sign convention}
 To compare KCL 01 (K) with the Gerach-based model (G), I subtract the root mean square error (RMSE) of G from that of K.
@@ -76,7 +76,7 @@ Chapter~\ref{ch:group} traces the sign change as lead weights vary. The comparis
 \medskip\noindent\textrm{\hyperref[atlas:index]{Waveform atlas} \quad\textperiodcentered\quad \hyperref[exam]{Review questions} \quad\textperiodcentered\quad \hyperref[finder]{Equation finder}}\par
 
 \smallskip{\noindent\small The cover shows lead V6 of record 00057, with the assessment median and the selected KK and GK predictions. The horizontal span is 560\,ms. The three curves share one amplitude scale. The black trace is the recorded median, the teal trace KK and the orange trace GK.\par}
-\tableofcontents
+\begingroup\small\tableofcontents\endgroup
 \mainmatter
 \part{Cardiac models and comparison criteria}
 
@@ -1898,7 +1898,7 @@ For the individual experiment, match the selected trial in \path{seleccion/indiv
 These steps reconstruct scores from stored outputs. Neither a channel RMSE nor a correlation preserves the time at which a waveform went wrong. The atlas and retrospective waveform analyses use twenty additional local assessment files. Full trajectories, search histories and training cross-products cannot be recovered from the fourteen tables. Interactive environments such as ECGSIM and openCARP illustrate other ways to examine sources and run electrophysiology experiments \cite{ecgsim,opencarp}. The MULE-M scoring application uses archived errors for the slider.
 
 \section{A bound on changes in the ranking}
-At each endpoint use only active leads. The bounds depend on the weight, $\eta_s=\eta_s(w)$ and $B=B(w)$. Suppose an alternative solver changes each prediction by at most $\eta_s$ in the same weighted RMS norm, on the same samples. Apply the triangle inequality to both residuals in turn. The reverse triangle inequality gives 
+At each endpoint use only active leads. The bounds depend on the weight, $\eta_s=\eta_s(w)$ and $B=B(w)$. Suppose an alternative solver changes each prediction by at most $\eta_s$ in the same weighted RMS norm, on the same samples. Apply the triangle inequality to both residuals in turn. The reverse triangle inequality gives
 \[
  |R'_s-R_s|\le\|Y'_s-Y_s\|\le\eta_s,\qquad
  |\Delta'-\Delta|\le B=\eta_K+\eta_G.
@@ -1972,6 +1972,8 @@ Finally, open module 16. For 00057 compare KG with GG and then KK with GK. Each 
 
 Here we measured the distance from each prediction to an observed ECG. In \hyperref[rec:17]{Chapter 17} we measure the distance between two predictions. How far apart can myocardial recovery times be when the signals look similar in all twelve leads? \hyperref[rec:20]{Chapter 20} takes us through two pairs.
 
+\input{ondas12}
+\input{practicas12}
 \input{recuperacion}
 \backmatter
 
@@ -2013,7 +2015,7 @@ The data sources are PTB-XL 1.0.3 \cite{ptbdata}, KCL case 01 \cite{kcl}, the Ge
 
 \section*{Software and data}\href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0} includes the application, user guide and result tables. The \path{results/} directory preserves the paths used in the supplement. Repeating the sample-level analyses in Chapters 5--12 also requires the assessment waveforms. The published figures let readers inspect the traces but cannot recover every sample.
 
-In Part IV, $d_R$ measures the separation of two maps in ms and $e_W$ is the largest lead RMS in $\mu$V. \hyperref[rec:20]{Chapter 20} explains how to check both values in exports from \href{https://github.com/ajbermejov/MULE-M/tree/v1.1.1}{MULE-M 1.1.1}. Problems 21--30 in the problem book accompany this part.
+In Part IV, $d_R$ measures the separation of two maps in ms and $e_W$ is the largest lead RMS in $\mu$V. \hyperref[rec:20]{Chapter 20} explains how to check both values in exports from \href{https://github.com/ajbermejov/MULE-M/tree/v1.2.0}{MULE-M 1.2.0}. Problems 21--42 in the problem book accompany this part.
 
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{Bibliography}\bibliographystyle{plain}
 \bibliography{refs}

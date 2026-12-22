@@ -65,18 +65,22 @@ Extract the ZIP and open `index.html`.
 
 *Biophysical Foundations and Numerical Methods*
 
-Alejandro Jesús Bermejo Valdés (edición para MULE-M 1.1.1 / edition for MULE-M 1.1.1)
+Alejandro Jesús Bermejo Valdés · MULE-M 1.2.0
 
-¿Por qué cambia el modelo con menor error al añadir cuatro derivaciones si las predicciones se mantienen fijas? El capítulo 3 explica la inversión y la sección 13.5 permite comprobarla en MULE-M. La parte IV estudia la recuperación ventricular y la identificabilidad mediante ejemplos sintéticos.
+El capítulo 3 explica por qué puede cambiar el orden de dos modelos al añadir cuatro derivaciones sin modificar sus predicciones. La sección 13.5 muestra cómo reproducir la inversión en MULE-M. La parte IV estudia la onda T y la recuperación ventricular. En las secciones 18.6–18.8 y 20.6 se deducen y comprueban las cotas del conjunto finito I11-A a partir de las matrices archivadas.
 
-Why does adding four leads change which model has the lower error when the predictions stay fixed? Chapter 3 explains the reversal, and Section 13.5 shows how to reproduce it in MULE-M. Part IV examines ventricular recovery and identifiability using synthetic examples.
+Chapter 3 explains why adding four leads can reverse the ranking of two models while their predictions stay fixed. Section 13.5 shows how to reproduce the reversal in MULE-M. Part IV examines the T wave and ventricular recovery. Sections 18.6–18.8 and 20.6 derive and verify the bounds for the finite I11-A set using the archived matrices.
 
 | Material | Español | English |
 |---|---|---|
-| Libro / Book | [Manual (110 páginas)](manual/es/manual.pdf) | [Manual (110 pages)](manual/en/manual.pdf) |
-| Cuaderno / Workbook | [30 problemas resueltos (38 páginas)](manual/es/problemas.pdf) | [30 worked problems (38 pages)](manual/en/problemas.pdf) |
+| Libro / Book | [Manual (136 páginas)](manual/es/manual.pdf) | [Manual (136 pages)](manual/en/manual.pdf) |
+| Cuaderno / Workbook | [42 problemas resueltos (52 páginas)](manual/es/problemas.pdf) | [42 worked problems (52 pages)](manual/en/problemas.pdf) |
 | Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
+
+Estos enlaces corresponden al tutorial 1.2.0. El ZIP de la aplicación publicado con la versión 1.2.0 conserva el tutorial 1.1.1.
+
+These links open the 1.2.0 tutorial. The application ZIP released with version 1.2.0 still contains the 1.1.1 tutorial.
 
 ## Fundamento científico / Scientific basis
 
