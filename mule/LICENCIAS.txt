@@ -101,3 +101,21 @@ Las nuevas mallas cardíacas y del conductor (src/kclBath6Data.ts, kclBath5Data.
 
 The new volume meshes are resamplings of KCL 01 under CC BY 4.0. The browser includes 6, 5 and 4 mm meshes. The 3.5 and 3 mm meshes are in the source archive. The ECGs under results/convergencia/ondas are simulations. The repeated studies retain the respective anatomical data terms and PTB-XL attribution above. See CONVERGENCIA.md.
 
+
+
+7. MULE-M 1.1 · Identificabilidad y perfiles celulares / Identifiability and cell profiles
+
+O’Hara, Virág, Varró & Rudy (2011) · ORd · https://doi.org/10.1371/journal.pcbi.1002061
+The ORd human ventricular action potential model · Physiome Model Repository, SAN-ORd e65b98c
+Codificación en CellML 1.0 / CellML 1.0 encoding · Steven Niederer
+https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/index.html
+CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
+Traducción a JavaScript, adaptación del cálculo de compuertas e interpolación de perfiles.
+JavaScript translation, adapted gate integration and profile interpolation.
+
+KCL 01 · Qian & Bishop · https://doi.org/10.5281/zenodo.7253863
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+Remallado, registro espacial y transferencia a diez contactos.
+Remeshing, spatial registration and transfer to ten contacts.
+
+Fuentes, versiones y modificaciones / Sources, versions and changes · DERECHOS.md

@@ -1,4 +1,6 @@
-# MULE-M 1.0
+# MULE-M 1.1
+
+[Células y ECG](I11.md#es) · [Cells and ECG](I11.md#en) · [Identificabilidad / Identifiability](I11.md)
 
 **Multiscale Laboratory for Electrocardiography**<br>
 [Español](#español) &nbsp;[English](#english)
@@ -6,8 +8,8 @@
 **Alejandro Jesús Bermejo Valdés**<br>
 Investigador independiente / Independent Researcher
 
-**[Descargar ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0.zip)** &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/tags/v1.0.0.zip)** &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/heads/main.zip)** &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/heads/main.zip)** &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.

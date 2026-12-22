@@ -84,3 +84,17 @@ Use [SHA256SUMS.txt](SHA256SUMS.txt) in the extracted folder to verify this dist
 **Corrección de la primera beta interna.** Una frase de TORSO.md atribuía al programa original la licencia MIT. El código y la documentación propios de MULE-M se rigen por [LICENSE](LICENSE). Los [componentes de terceros](mule/AVISOS.md) conservan sus propias licencias.
 
 **Correction to the first internal beta.** TORSO.md incorrectly referred to the original software as MIT-licensed. The [MULE-M terms](LICENSE) apply to the original code and documentation. [Third-party components](mule/AVISOS.md) retain their own licences.
+
+
+### ORd 2011 · Célula ventricular aislada / Isolated ventricular myocyte
+
+Thomas O’Hara, László Virág, András Varró, Yoram Rudy. [Simulation of the Undiseased Human Cardiac Ventricular Action Potential: Model Formulation and Experimental Validation](https://doi.org/10.1371/journal.pcbi.1002061). PLOS Computational Biology 7(5), e1002061 (2011). [O’Hara-Rudy 2011 (ORd), endocardial](https://computationalphysiology.github.io/odezoo/ohara-rudy-2011/). [Physiome Model Repository, SAN-ORd, Ohara_Rudy_2011.cellml](https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/Ohara_Rudy_2011.cellml), [registro de versión y licencia](https://github.com/ComputationalPhysiology/odezoo/blob/main/models/ohara_rudy_2011/model.toml) pmr-e65b98c, SHA-256 `57c712e043e07c45847f331fadb5295305736d231f0506ae61cb4dfea23052e0`. [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/).
+
+[**The ORd human ventricular action potential model**](https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/index.html). Codificación en CellML 1.0 de **Steven Niederer**. / CellML 1.0 encoding by **Steven Niederer**.
+
+**ES.** El registro de odezoo identifica la licencia CC BY 3.0 para este archivo CellML concreto. Se conservan los derechos de reutilización de sus ecuaciones, estados iniciales y parámetros en la traducción a JavaScript del bloque ORd. La adaptación resuelve el límite de Goldman–Hodgkin–Katz a voltaje cero, parametriza la estimulación y tres factores de escala e integra las compuertas con un paso exponencial. Las condiciones del código propio de MULE-M no restringen la licencia de este material. Los autores y repositorios originales no avalan la adaptación.
+
+**EN.** The odezoo registry identifies this specific CellML file as CC BY 3.0. Its equations, initial states and parameters retain their reuse rights in the ORd JavaScript translation. The adaptation handles the zero-voltage Goldman–Hodgkin–Katz limit, parameterises pacing and three scale factors, and uses exponential gate integration. The terms of MULE-M's own code do not restrict the licence of this material. No endorsement by the original authors or repositories is implied.
+
+El cable ideal utiliza el formalismo de [Mitchell y Schaeffer (2003)](https://doi.org/10.1016/S0092-8240(03)00041-7), implementado en MULE-M. / The idealised cable uses the [Mitchell and Schaeffer (2003)](https://doi.org/10.1016/S0092-8240(03)00041-7) equations implemented in MULE-M.
+
