@@ -1,6 +1,10 @@
-# MULE-M 1.1
+# MULE-M 1.1.1
 
 [Células y ECG](I11.md#es) · [Cells and ECG](I11.md#en) · [Identificabilidad / Identifiability](I11.md)
+
+El símbolo ▲ indica picos de polaridad opuesta. Δt compara los tiempos de los extremos de mayor valor absoluto. En el comparador A/B, Q alcanza 10,20 ms con la RMS nodal y 8,94 ms con la RMS integrada del campo lineal. Solo la primera medida supera los 10 ms.
+
+The ▲ symbol marks peaks of opposite polarity. Δt compares the times of the extrema with the largest absolute voltage. In the A/B comparator, Q reaches 10.20 ms with nodal RMS and 8.94 ms with linear interpolation and integration. Only the first measure exceeds 10 ms.
 
 ## Inicio
 
@@ -50,7 +54,7 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 ## ES
 
-En GitHub, selecciona Code → Download ZIP y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+Descarga el [ZIP oficial de MULE-M 1.1.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
 Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
@@ -64,7 +68,7 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 ## EN
 
-On GitHub select Code → Download ZIP and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+Download the [official MULE-M 1.1.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 
 Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. Separate pointwise medians across beats can violate II = I + III.
 

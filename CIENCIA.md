@@ -1,4 +1,8 @@
-# MULE-M 1.0 · Experimentos reproducibles
+# MULE-M · Experimentos reproducibles
+
+Esta guía conserva los experimentos y resultados de MULE-M 1.0. La comparación de perfiles celulares y el estudio de identificabilidad de la serie 1.1 se describen en el [protocolo I11-A](I11.md#es).
+
+This guide retains the experiments and results from MULE-M 1.0. The [I11-A protocol](I11.md#en) describes the cell profile comparison and identifiability study introduced in the 1.1 series.
 
 [English](#english) · [Laboratorio 12](GUIA.md#12) · [Estudio de campo](GUIA.md#10) · [Cruce anatómico](GUIA.md#16)
 

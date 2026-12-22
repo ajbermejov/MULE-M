@@ -98,3 +98,6 @@ Thomas O’Hara, László Virág, András Varró, Yoram Rudy. [Simulation of the
 
 El cable ideal utiliza el formalismo de [Mitchell y Schaeffer (2003)](https://doi.org/10.1016/S0092-8240(03)00041-7), implementado en MULE-M. / The idealised cable uses the [Mitchell and Schaeffer (2003)](https://doi.org/10.1016/S0092-8240(03)00041-7) equations implemented in MULE-M.
 
+La [nota sobre dicom-parser](mule/AVISOS.md#dicom-parser1821) explica la diferencia entre el paquete 1.8.21 y la cadena interna 1.8.12 del proveedor.
+
+The [dicom-parser note](mule/AVISOS.md#dicom-parser1821) explains why package 1.8.21 contains the upstream version string 1.8.12.

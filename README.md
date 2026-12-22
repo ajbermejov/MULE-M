@@ -1,4 +1,4 @@
-# MULE-M 1.1
+# MULE-M 1.1.1
 
 [Células y ECG](I11.md#es) · [Cells and ECG](I11.md#en) · [Identificabilidad / Identifiability](I11.md)
 
@@ -8,8 +8,14 @@
 **Alejandro Jesús Bermejo Valdés**<br>
 Investigador independiente / Independent Researcher
 
-**[Descargar ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/heads/main.zip)** &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download ZIP](https://github.com/ajbermejov/MULE-M/archive/refs/heads/main.zip)** &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip)** · [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip)** · [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+
+[Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) · [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) · [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
+[Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) · [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) · [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
+
+La suma SHA-256 corresponde al ZIP adjunto a v1.1.1. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.1.1. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.

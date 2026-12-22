@@ -47,6 +47,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## dicom-parser@1.8.21
 
+La versión instalada y la del inventario de npm son 1.8.21. La cabecera y la propiedad de versión del archivo distribuido por el proveedor conservan la cadena 1.8.12. Se mantiene el aviso MIT original.
+
+The installed npm package and inventory identify version 1.8.21. The upstream file retains 1.8.12 in its header and version property. The original MIT notice is preserved.
+
 SHA-256 · LICENSE · 01323491c1f1f1f8f738fa558e96ab0b07f1ca9ba70c79675e0a4beb41f156c1
 
 ```text
