@@ -1,9 +1,9 @@
 MULE-M · Datos anatómicos y electrocardiográficos
 Anatomical and electrocardiographic data
 
-El acceso al laboratorio es gratuito. El uso del corazón de Gerach y de las mallas que lo incorporan está limitado a fines no comerciales. Los archivos originales conservan sus licencias. El código propio de MULE-M tiene derechos reservados y un permiso limitado de ejecución en navegador (archivo LICENSE). Se excluyen los datos y el software de terceros.
+El acceso al laboratorio es gratuito. El uso del corazón de Gerach y de las mallas que lo incorporan está limitado a fines no comerciales. Los archivos originales conservan sus licencias. El código propio de MULE-M tiene derechos reservados y permisos limitados de uso en navegador, ejecución local de los verificadores Python y compilación local de las fuentes LaTeX (archivo LICENSE). Se excluyen los datos y el software de terceros.
 
-Access to the laboratory is free. The Gerach heart and meshes incorporating it are restricted to noncommercial use. The original data retain their respective licences. The original MULE-M code is subject to limited permission for browser use (see LICENSE). Data and third-party software are excluded.
+Access to the laboratory is free. The Gerach heart and meshes incorporating it are restricted to noncommercial use. The original data retain their respective licences. The original MULE-M code is subject to limited permissions for browser use, local execution of Python checkers and local compilation of LaTeX sources (see LICENSE). Data and third-party software are excluded.
 
 1. BodyParts3D · PART-OF 4.0
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
@@ -103,7 +103,7 @@ The new volume meshes are resamplings of KCL 01 under CC BY 4.0. The browser inc
 
 
 
-7. MULE-M 1.2.0 · Identificabilidad y perfiles celulares / Identifiability and cell profiles
+7. MULE-M 1.2.1 · Identificabilidad y perfiles celulares / Identifiability and cell profiles
 
 O’Hara, Virág, Varró & Rudy (2011) · ORd · https://doi.org/10.1371/journal.pcbi.1002061
 The ORd human ventricular action potential model · Physiome Model Repository, SAN-ORd e65b98c

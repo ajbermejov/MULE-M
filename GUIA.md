@@ -1,14 +1,20 @@
-# MULE-M 1.2.0
+# MULE-M 1.2.1
 
 [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
 
 [Células y ECG](I11.md#es) &nbsp; [Cells and ECG](I11.md#en) &nbsp; [Identificabilidad / Identifiability](I11.md)
 
-El símbolo ▲ indica picos de polaridad opuesta. Δt compara los tiempos de los extremos de mayor valor absoluto. En el comparador A/B, Q alcanza 10,20 ms con la RMS nodal y 8,94 ms con la RMS integrada del campo lineal. Solo la primera medida supera los 10 ms.
+El símbolo ▲ indica picos de polaridad opuesta. En la tabla general, Δt compara los tiempos de los picos de mayor valor absoluto. En «Medir Δ», B − A indica la diferencia entre los cursores. La tabla de picos resta los perfiles en el orden indicado y usa el criterio elegido, ya sea el mayor valor absoluto, el máximo positivo o el mínimo negativo. En el comparador A/B, Q alcanza 10,20 ms con la RMS nodal y 8,94 ms con la RMS integrada del campo lineal. Solo la primera medida supera los 10 ms.
 
-The ▲ symbol marks peaks of opposite polarity. Δt compares the times of the extrema with the largest absolute voltage. In the A/B comparator, Q reaches 10.20 ms with nodal RMS and 8.94 ms with linear interpolation and integration. Only the first measure exceeds 10 ms.
+The ▲ symbol marks peaks of opposite polarity. In the overview, Δt compares the times of the largest peaks by absolute voltage. In “Measure Δ”, B − A gives the difference between cursors. The peak table subtracts profiles in the order shown using the selected criterion, either the largest absolute voltage, the positive maximum or the negative minimum. In the A/B comparator, Q reaches 10.20 ms with nodal RMS and 8.94 ms with linear interpolation and integration. Only the first measure exceeds 10 ms.
 
 ## Inicio
+
+[Libros y ejercicios](manual/README.md) &nbsp; [Books and exercises](manual/README.en.md) &nbsp; [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0)
+
+El paquete 1.2.1 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
+
+Package 1.2.1 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 [Guía en español](#es) &nbsp;[English guide](#en)
 
@@ -58,7 +64,7 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Los capítulos 14–20 del manual y los problemas 21–42 del [cuaderno](manual/es/problemas.pdf) estudian la onda T y la recuperación ventricular. Para practicar la medición de la onda T, consulta los problemas 31–34. Para reproducir las cotas de I11-A, sigue la sección 20.6 y la [guía de lectura](manual/README.md).
 
-Descarga el [ZIP oficial de MULE-M 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+Descarga el [ZIP oficial de MULE-M 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
 Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
@@ -74,7 +80,7 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. Chapters 14–20 of the manual and Problems 21–42 in the [workbook](manual/en/problemas.pdf) cover the T wave and ventricular recovery. Use Problems 31–34 to practise measuring the T wave. To reproduce the I11-A bounds, follow Section 20.6 and the [reading guide](manual/README.en.md).
 
-Download the [official MULE-M 1.2.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+Download the [official MULE-M 1.2.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 
 Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. Separate pointwise medians across beats can violate II = I + III.
 

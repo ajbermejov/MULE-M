@@ -1,4 +1,4 @@
-"""MULE-M 1.2.0. Comprobación de exportaciones / Checks on exported arrays.
+"""MULE-M 1.2.1. Comprobación de exportaciones / Checks on exported arrays.
 Python >= 3.9. No simulation, optimisation or network access.
 """
 import argparse
@@ -14,8 +14,114 @@ def require(ok, field):
         raise ValueError("Revisar / Check: " + field)
 
 
+VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1")
+PROFILES = ["endo", "M", "epi"]
+
+
 def numeric(value):
     return type(value) in (float, int) and math.isfinite(value)
+
+
+CREDITS = {'kcl': {'authors': 'Shuang Qian, Martin Bishop',
+         'title': 'Whole Torso Computational Models 1.0, case 01',
+         'doi': 'https://doi.org/10.5281/zenodo.7253863',
+         'license': 'https://creativecommons.org/licenses/by/4.0/',
+         'changes': 'Remeshing, coordinate conversion, registration, ventricular fields and '
+                    'transfer to ten contacts.'},
+ 'ord': {'authors': 'Thomas O’Hara, László Virág, András Varró, Yoram Rudy',
+         'doi': 'https://doi.org/10.1371/journal.pcbi.1002061',
+         'version': 'CellML e65b98c',
+         'source': 'https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/Ohara_Rudy_2011.cellml',
+         'license': 'https://creativecommons.org/licenses/by/3.0/',
+         'changes': 'JavaScript translation, gate integration and interpolation of ventricular '
+                    'profiles.',
+         'encoding': 'The ORd human ventricular action potential model · CellML 1.0 · Steven '
+                     'Niederer',
+         'encodingSource': 'https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/index.html'}}
+
+def integer(x):
+    return numeric(x) and x == int(x)
+
+
+def close(x, y):
+    if isinstance(y, list):
+        return isinstance(x, list) and len(x) == len(y) and all(close(a,b) for a,b in zip(x,y))
+    if isinstance(y, dict):
+        return isinstance(x,dict) and set(x)==set(y) and all(close(x[k],v) for k,v in y.items())
+    if numeric(y):
+        return numeric(x) and abs(x-y) <= 1e-7
+    return type(x) is type(y) and x == y
+
+
+def check_leads(contacts, rows, factor):
+    """Check lead identities on saved voltages, including hidden profiles."""
+    require(isinstance(contacts,list) and len(contacts)==10, "contacts")
+    for row in contacts:
+        vector(row,301,"contacts")
+    traces(rows)
+    for t, values in enumerate(zip(*contacts)):
+        ra, la, ll, _, *chest = (factor*z for z in values)
+        i, ii, w = la-ra, ll-ra, (ra+la+ll)/3
+        expected = [i,ii,ii-i,-(i+ii)/2,i-ii/2,ii-i/2]+[z-w for z in chest]
+        for name,row,y in zip(LEADS,rows,expected):
+            require(close(row[t],y), f"{name}, {2*t} ms / contacts")
+
+
+def row_metrics(name, a, b):
+    residual = [u-v for u,v in zip(a,b)]
+    def stats(i,j):
+        x,y,z = a[i:j],b[i:j],residual[i:j]
+        n, s, q = len(x),sum(x),sum(y)
+        vx = max(0,sum(u*u for u in x)-s*s/n)
+        vy = max(0,sum(v*v for v in y)-q*q/n)
+        norm = math.sqrt(vx*vy)
+        corr = (sum(u*v for u,v in zip(x,y))-s*q/n)/norm if norm>1e-8 else None
+        ia = max(range(n),key=lambda k:abs(x[k]))
+        ib = max(range(n),key=lambda k:abs(y[k]))
+        return dict(rms=math.sqrt(sum(t*t for t in z)/n), peak=max(map(abs,z)),
+                    correlation=None if corr is None else min(1,max(-1,corr)),
+                    peakLag_ms=2*(ia-ib) if max(abs(x[ia]),abs(y[ib]))>1e-6 else None)
+    return dict(lead=name,late=stats(90,251),full=stats(0,301),residual=residual)
+
+
+def check_metrics(data, delta, dr, linear, mean):
+    m = data["mesh"]["mass"]
+    coords = data["mesh"]["coordinates"]
+    require(len(coords)==len(m), "coordinates")
+    for u in coords:
+        vector(u,4,"coordinates")
+    order = sorted(range(len(m)),key=lambda i:abs(delta[i]))
+    def quantile(p):
+        mass = 0
+        for i in order:
+            mass += m[i]
+            if mass >= p:
+                return abs(delta[i])
+        return abs(delta[order[-1]])
+    regions = []
+    for j in range(4):
+        for k in range(3):
+            ids = [i for i,u in enumerate(coords) if min(2,math.floor(max(u[j],0)*3))==k]
+            mass = sum(m[i] for i in ids)
+            regions.append(dict(j=j,k=k,mass=mass,
+                rms=math.sqrt(sum(m[i]*delta[i]**2 for i in ids)/mass) if mass else None,
+                mean=sum(m[i]*delta[i] for i in ids)/mass if mass else None))
+    a,b = data["A"], data["B"]
+    rows = [row_metrics(n,x,y) for n,x,y in zip(LEADS,a["leads"],b["leads"])]
+    worst = max(reversed(rows),key=lambda r:r["late"]["rms"])
+    peak = worst["late"]["rms"]
+    metrics = dict(rms=dr, mean=mean, centred=math.sqrt(max(0, dr**2-mean**2)),
+        parameter_ms=math.dist(a["p"],b["p"]),fraction10=sum(w for w,x in zip(m,delta) if abs(x)>=10),
+        p50=quantile(.5),p95=quantile(.95),max=quantile(1),
+        maxNode=None if dr<1e-10 else order[-1],coverage=1,regions=regions,rows=rows,
+        difference=delta,worst=None if peak<1e-8 else worst["lead"],uv=peak,
+        full=max(r["full"]["rms"] for r in rows))
+    if data["version"] != VERSIONS[0]:
+        metrics["integralRms"] = linear
+    require(set(data["metrics"]) == set(metrics), "metrics")
+    for key,val in metrics.items():
+        require(close(data["metrics"][key],val), "metrics."+key)
+
 
 
 def vector(row, n, field):
@@ -24,7 +130,7 @@ def vector(row, n, field):
 
 
 def traces(matrix):
-    require(len(matrix) == 12, "12 ECG")
+    require(isinstance(matrix,list) and len(matrix) == 12, "12 ECG")
     return [vector(row, 301, name) for name, row in zip(LEADS, matrix)]
 
 
@@ -39,8 +145,9 @@ def integrated_rms(mesh, delta, mass):
     terms = []
     nodal = [0.0] * len(delta)
     for indices in elements:
-        require(len(indices) == 4 and all(type(i) is int and 0 <= i < len(xyz)
+        require(len(indices) == 4 and all(integer(i) and 0 <= i < len(xyz)
                                          for i in indices), "mesh.tet")
+        indices = list(map(int,indices))
         p, *other = [xyz[i] for i in indices]
         a, b, c = [[x - y for x, y in zip(q, p)] for q in other]
         det = (a[0]*(b[1]*c[2] - b[2]*c[1]) + a[1]*(b[2]*c[0] - b[0]*c[2])
@@ -61,20 +168,38 @@ def maps(data, override):
     for field, expected in (("protocol", "I11-A"), ("step_ms", 2),
                             ("late_ms", [180, 500]), ("full_ms", [0, 600]),
                             ("threshold_ms", 10), ("leads", LEADS)):
-        require(data[field] == expected, field)
+        require(close(data[field], expected) and data[field] == expected, field)
     require(data["units"]["time"] == "ms" and data["units"]["leads"] == "uV", "units")
+    require(data["version"] in VERSIONS and integer(data["eps_uV"]) and 5<=data["eps_uV"]<=150, "version / eps_uV")
+    require(data["contacts"]=="RA LA LL RL C1 C2 C3 C4 C5 C6" and data["units"]["contacts"]=="mV"
+            and data["axes"]==["wall","apicobasal","RV-LV","posterior-anterior"] and data["limits_ms"]==[-25,25]
+            and data["geometry"]==data["mesh"]["info"]["sha256"]=="7757c208e921a7fd069ae263b9c4440665bf2c527ca2c8e3e4feecb47428aaad","protocol")
+    if data["version"]!=VERSIONS[0] or "credits" in data:
+        require(data["credits"]=={"kcl":CREDITS["kcl"]},"credits")
     eps = data["eps_uV"] if override is None else override
     require(numeric(eps) and eps >= 0, "eps_uV")
     m = vector(data["mesh"]["mass"], 2195, "mesh.mass")
     require(min(m) > 0 and abs(math.fsum(m) - 1) < 1e-9, "sum(m)")
     a, b = data["A"], data["B"]
-    for study in (a, b):
+    f = data["mesh"]["F"]
+    activation = vector(data["mesh"]["activation"],len(m),"activation")
+    require(len(f)==len(m),"F")
+    for key,study in (("a",a),("b",b)):
+        par = vector(data["parameters"][key],4,"parameters")
+        require(max(map(abs,par))<=25 and close(study["p"],par),"p")
+        check_leads(study["contacts"],study["leads"],1000)
+        apd = vector(study["apd"], len(m), "apd")
+        for i,row in enumerate(f):
+            v = 280+math.fsum(x*y for x,y in zip(vector(row,4,"F"),par))
+            require(180-1e-8<=v<=380+1e-8 and close(apd[i],v)
+                    and close(study["R"][i],activation[i]+v),"R / apd")
         vector(study["R"], len(m), "R")
-        require(study["times"] == list(range(0, 601, 2)), "times")
+        require(vector(study["times"],301,"times") == list(range(0, 601, 2)), "times")
     delta = [u - v for u, v in zip(a["R"], b["R"])]
     dr = math.sqrt(math.fsum(w * x*x for w, x in zip(m, delta)))
     linear = integrated_rms(data["mesh"], delta, m)
     mean = math.fsum(w * x for w, x in zip(m, delta))
+    check_metrics(data,delta,dr,linear,mean)
     print(f"d_R = {dr:.5f} ms    mean(A-B) = {mean:.5g} ms    eps = {eps:g} uV")
     print(f"d_lin = {linear:.5f} ms")
     print("       RMS [180,500]   RMS [0,600]  (uV)")
@@ -93,8 +218,10 @@ def maps(data, override):
     ok = max(late) <= saved
     require(data["marginMet"] is ok, "marginMet")
     require(data["criteriaMet"] is (ok and dr >= 10), "criteriaMet")
-    require(data["version"] in ("1.1.0","1.1.1","1.2.0"), "version")
-    if data["version"] in ("1.1.1","1.2.0"):
+    require(data["version"] in VERSIONS, "version")
+    if data["version"] == VERSIONS[0]:
+        require(not any(k in data for k in ("integralCriteriaMet","primaryMetric","integralMetric")), "legacy metrics")
+    if data["version"] in VERSIONS[1:]:
         require(data["integralCriteriaMet"] is (ok and linear >= 10), "integralCriteriaMet")
         require(data["primaryMetric"] == "nodalRms" and data["integralMetric"] == "P1-volume-RMS", "metrics")
         require(abs(data["metrics"]["integralRms"] - linear) < 1e-7, "integralRms")
@@ -142,23 +269,66 @@ def measure(row, kind):
 
 
 def peaks(data, override=None):
-    require(data["version"] in ("1.1.0","1.1.1","1.2.0") and data["lead_order"] == LEADS
-            and data["dt_ms"] == 2 and data["window_ms"] in ([180,560],[20,140],[0,600]),
+    require(data["version"] in VERSIONS and data["lead_order"] == LEADS
+            and data["dt_ms"] == 2 and vector(data["window_ms"],2,"window_ms") in ([180,560],[20,140],[0,600]),
             "I11-ORd-fixed")
-    a = data.get("analysis") or {}
+    # The viewer always saves all three signals, even with one visible.
+    signals = data["signals"]
+    require(isinstance(signals,list) and len(signals) == 3 and
+            all(isinstance(s,dict) for s in signals) and
+            [s["profile"] for s in signals] == PROFILES, "signals: endo, M, epi")
+    selected, overlay = data["selected"], data["overlay"]
+    require(selected in PROFILES and type(overlay) is bool, "selected / overlay")
+    legacy = data["version"] == "1.1.0"
+    if legacy and "visible_profiles" not in data:
+        visible = PROFILES if overlay else [selected]
+    else:
+        visible = data["visible_profiles"]
+    require(isinstance(visible,list) and 1 <= len(visible) <= 3 and
+            all(k in PROFILES for k in visible) and len(set(visible)) == len(visible)
+            and selected in visible and overlay == (len(visible)>1), "visible_profiles")
+    zone, base = data["zone"], data["background"]
+    require(zone in ("whole","0","1","2") and base in PROFILES, "zone / background")
+    require(data["contact_order"] == "RA LA LL RL C1 C2 C3 C4 C5 C6" and
+            integer(data["cursor_ms"]) and data["cursor_ms"] in range(0,601,2),
+            "contact_order / cursor_ms")
+    if not legacy or "scale" in data:
+        require(data["scale"] in ("lead","common"), "scale")
+    if not legacy or "credits" in data:
+        old = {k:v for k,v in CREDITS["ord"].items() if k not in ("encoding","encodingSource")}
+        require(data["credits"]==CREDITS or (legacy and data["credits"]==dict(CREDITS,ord=old)), "credits")
+    if not legacy or "section" in data:
+        view=data["section"]
+        require(type(view["open"]) is bool and integer(view["angle"]) and abs(view["angle"])<=180
+                and integer(view["depth"]) and -65<=view["depth"]<=100, "section")
+    for signal in signals:
+        thirds = [signal["profile"] if zone in ("whole",str(i)) else base
+                  for i in range(3)]
+        require(signal["thirds"] == thirds, "thirds")
+        check_leads(signal["contact_uV"],signal["lead_uV"],1)
+    a = data.get("analysis",{})
+    require(isinstance(a,dict) and ("analysis" not in data or bool(a)), "analysis")
     if a:
-        require(data["version"] == "1.2.0" and a["format"] == "T12/1"
+        require(data["version"] in VERSIONS[2:] and
+                set(a)=={"format","lead","kind","A","B","reference_uV","step_ms","window_ms","scale"}
+                and a["scale"]=="symmetric-visible" and not data["section"]["open"]
+                and integer(a["reference_uV"]) and a["format"] == "T12/1"
                 and a["lead"] in LEADS and a["kind"] in ("pos","neg","abs")
                 and a["step_ms"] == 2 and a["reference_uV"] == 0
                 and a["window_ms"] == [180,560]
-                and all(a[k] in range(180,561,2) and type(a[k]) is int for k in ("A","B")), "T12/1")
+                and all(a[k] in range(180,561,2) and integer(a[k]) for k in ("A","B")), "T12/1")
+        a = dict(a, A=int(a["A"]), B=int(a["B"]))
     kind = override or a.get("kind","abs")
-    print("Picos / Peaks: 180-560 ms", kind)
+    label = {"abs":"mayor |V| / largest |V|", "pos":"máximo positivo / positive maximum",
+             "neg":"mínimo negativo / negative minimum"}[kind]
+    source = "opción / override" if override else ("guardado / saved" if a else "predeterminado / default")
+    print(f"Picos / Peaks: 180-560 ms  {kind}  ({label}, {source})")
+    print("Perfiles visibles / Visible profiles:", ", ".join(visible))
     print("profile lead    uV     ms    width_ms  area_uV_ms  abs_uV_ms")
     samples = {}
     for signal in data["signals"]:
         profile = signal["profile"]
-        if a and profile not in data["visible_profiles"]:
+        if a and profile not in visible:
             continue
         samples[profile] = {}
         for name,row in zip(LEADS,traces(signal["lead_uV"])):
@@ -170,7 +340,7 @@ def peaks(data, override=None):
                 x,y = (row[a[k]//2] for k in ("A","B"))
                 print(f"  B-A: {a['B']-a['A']:+d} ms, {y-x:+.5f} uV")
     if {"M","endo"} <= samples.keys():
-        print("M - Endo: uV ms (* = polaridad opuesta / opposite polarity)")
+        print(f"M - Endo ({kind}): uV ms (* = polaridad opuesta / opposite polarity)")
         for name in LEADS:
             m,e = (samples[k][name] for k in ("M","endo"))
             if m["status"] != "ok" or e["status"] != "ok":
@@ -190,13 +360,14 @@ def main():
     try:
         data = json.loads(args.json.read_text(encoding="utf-8-sig"))
         require(isinstance(data, dict), "JSON")
+        require(data.get("format") != "I11-study/1", "Use cotas12.py ARCHIVE --session FILE")
         if data.get("method") == "I11-ORd-fixed":
             require(args.margin is None, "--margin: I11-A")
             peaks(data,args.peak)
         else:
-            require(args.peak is None and data.get("format") != "I11-study/1", "Use cotas12.py --session for I11-study/1")
+            require(args.peak is None, "--peak: I11-ORd-fixed")
             maps(data, args.margin)
-    except (OSError, KeyError, ValueError, TypeError, ArithmeticError) as exc:
+    except (OSError, KeyError, ValueError, TypeError, IndexError, AttributeError, ArithmeticError) as exc:
         parser.error(str(exc))
 
 

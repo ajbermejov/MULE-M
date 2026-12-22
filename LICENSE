@@ -1,4 +1,4 @@
-MULE-M 1.2.0
+MULE-M 1.2.1
 Copyright © 2026 Alejandro Jesús Bermejo Valdés
 Todos los derechos reservados / All rights reserved
 
@@ -13,6 +13,12 @@ comerciales, incluidas las copias técnicas necesarias para ese uso. Se permite
 citar el trabajo y comunicar los resultados y figuras obtenidos con el
 laboratorio, con atribución a MULE-M y respetando los derechos sobre los datos
 y materiales empleados.
+
+Para estudio, docencia e investigación sin fines comerciales se permite
+también ejecutar localmente los verificadores de Python de manual/anexo y
+compilar localmente las fuentes LaTeX de los libros, cuadernos y anexo de
+esta distribución. Estos permisos incluyen las copias técnicas necesarias
+para esos usos y no autorizan la redistribución de los materiales.
 
 Cualquier otra reutilización del código propio, incluida su incorporación en
 otro proyecto, modificación, redistribución, alojamiento independiente,
@@ -39,6 +45,12 @@ in a browser are permitted for noncommercial study, teaching and research,
 including the technical copies necessary for that purpose. The work may be
 cited and results and figures obtained with the laboratory may be reported
 with credit to MULE-M, subject to the rights in the data and materials used.
+
+For noncommercial study, teaching and research, users may also run the
+Python verification scripts in manual/anexo locally and compile the LaTeX
+sources of the books, workbooks and appendix in this distribution locally.
+These permissions include the technical copies necessary for these uses
+and do not authorise redistribution of the materials.
 
 Other reuse of the original code, including incorporation into another project,
 modification, redistribution, independent hosting, sublicensing or commercial
