@@ -1,6 +1,8 @@
-# MULE-M 1.1.1
+# MULE-M 1.2.0
 
-[Células y ECG](I11.md#es) · [Cells and ECG](I11.md#en) · [Identificabilidad / Identifiability](I11.md)
+[Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
+
+[Células y ECG](I11.md#es) &nbsp; [Cells and ECG](I11.md#en) &nbsp; [Identificabilidad / Identifiability](I11.md)
 
 El símbolo ▲ indica picos de polaridad opuesta. Δt compara los tiempos de los extremos de mayor valor absoluto. En el comparador A/B, Q alcanza 10,20 ms con la RMS nodal y 8,94 ms con la RMS integrada del campo lineal. Solo la primera medida supera los 10 ms.
 
@@ -24,39 +26,39 @@ Extract the ZIP and open `index.html`. To go straight to a module, open `guia.ht
 - [Change the lead weights](#pesos)
 - [Assess the effect of one recording](#12)
 
-[Métodos / Methods](CIENCIA.md) · [Derechos / Rights](DERECHOS.md)
+[Métodos / Methods](CIENCIA.md) &nbsp; [Derechos / Rights](DERECHOS.md)
 
 ## Pesos
 
 En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?». / On the home page choose Experiments and find “When do the models tie?”.
 
-[Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
+[Errores / Errors](results/seleccion/errores.csv) &nbsp; [Umbrales / Thresholds](results/seleccion/robustness.csv) &nbsp; [Parejas / Pairs](results/seleccion/pairs.csv) &nbsp; [Latido mediano / Median beat](results/seleccion/medians.csv)
 
 ## 08
 
-**Tórax / Thorax** · En el módulo 08 elige KCL 01, PhysioNet o Verificación. In module 08 choose KCL 01, PhysioNet or Verification.
+**Tórax / Thorax**  En el módulo 08 elige KCL 01, PhysioNet o Verificación. In module 08 choose KCL 01, PhysioNet or Verification.
 
 ## 09
 
-**Multiescala / Multiscale** · Selecciona el módulo 09 para seguir un latido desde la célula hasta las doce derivaciones. Choose module 09 to follow one beat from the cell to the twelve leads.
+**Multiescala / Multiscale**  Selecciona el módulo 09 para seguir un latido desde la célula hasta las doce derivaciones. Choose module 09 to follow one beat from the cell to the twelve leads.
 
 ## 10
 
-**Campo / Field** · En Ensayos, abre la comparación de trazados del módulo 10. Under Experiments open the waveform comparison in module 10.
+**Campo / Field**  En Ensayos, abre la comparación de trazados del módulo 10. Under Experiments open the waveform comparison in module 10.
 
 ## 12
 
-**Influencia / Influence** · En Ensayos, abre el módulo 12 y excluye un registro para comprobar qué modelo presenta menor error. Under Experiments open module 12 and omit one recording to see which model has the lower error.
+**Influencia / Influence**  En Ensayos, abre el módulo 12 y excluye un registro para comprobar qué modelo presenta menor error. Under Experiments open module 12 and omit one recording to see which model has the lower error.
 
 ## 16
 
-**Imágenes / Images** · En Ensayos, abre el módulo 16 para comparar el ajuste con dos pares de imágenes sintéticas. Under Experiments open module 16 to compare fits with two synthetic image pairs.
+**Imágenes / Images**  En Ensayos, abre el módulo 16 para comparar el ajuste con dos pares de imágenes sintéticas. Under Experiments open module 16 to compare fits with two synthetic image pairs.
 
 ## ES
 
 El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Para estudiar la recuperación ventricular, consulta los capítulos 14–20 y los problemas 21–30 del [cuaderno](manual/es/problemas.pdf). La [guía de lectura](manual/README.md) incluye las fuentes LaTeX y las comprobaciones con datos exportados.
 
-Descarga el [ZIP oficial de MULE-M 1.1.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+Descarga el [ZIP oficial de MULE-M 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
 Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
@@ -72,7 +74,7 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. For ventricular recovery, see Chapters 14–20 and Problems 21–30 in the [workbook](manual/en/problemas.pdf). The [reading guide](manual/README.en.md) includes the LaTeX sources and checks using exported data.
 
-Download the [official MULE-M 1.1.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+Download the [official MULE-M 1.2.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 
 Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. Separate pointwise medians across beats can violate II = I + III.
 
@@ -84,11 +86,11 @@ In 14, the filename identifies the selected example, as does demo_image_source w
 
 Depending on the view, controls recompute values locally or display stored tables. Documents and CSVs also work offline. Files are processed in the browser. Use de-identified data, protect downloads and avoid sharing identifiable screenshots. Hosting providers may log page requests. External links have separate policies.
 
-PhysioNet · Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z).
+PhysioNet, Pollard et al. (2026). [PhysioNet as a global platform for biomedical research](https://doi.org/10.1038/s44360-026-00096-z).
 
 ## Resultados del artículo / Article results
 
-[Umbrales por omisión / Omission thresholds](results/seleccion/robustness.csv) · [Quince parejas / Fifteen pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
+[Umbrales por omisión / Omission thresholds](results/seleccion/robustness.csv) &nbsp; [Quince parejas / Fifteen pairs](results/seleccion/pairs.csv) &nbsp; [Latido mediano / Median beat](results/seleccion/medians.csv)
 
 En robustness.csv, D0 y D1 son las diferencias de RMSE a peso cero y uno. Una raíz mayor que uno queda fuera del deslizador. Multiplica radius por 100 para expresarlo como porcentaje. En pairs.csv se conservan V1–V6 y se varía la pareja de derivaciones de miembros. En medians.csv se compara el máximo de |II − I − III| en la señal original y en el latido mediano de cada registro. Conserva los cinco dígitos de los identificadores.
 
@@ -96,7 +98,7 @@ In robustness.csv, D0 and D1 are RMSE differences at weights zero and one. A roo
 
 ## Suplemento L2 / L2 supplement
 
-[Errores y correlaciones / Errors and correlations](results/seleccion/metrics.csv) · [Ajuste poblacional / Population search](results/seleccion/population.csv) · [Propuestas individuales / Individual candidates](results/seleccion/candidates.csv)
+[Errores y correlaciones / Errors and correlations](results/seleccion/metrics.csv) &nbsp; [Ajuste poblacional / Population search](results/seleccion/population.csv) &nbsp; [Propuestas individuales / Individual candidates](results/seleccion/candidates.csv)
 
 Convierte mV a µV multiplicando por 1000. Dentro de cada grupo de modelo, imagen y registro, usa solo las filas válidas de candidates.csv. Elige la propuesta i que minimiza cost. Prueba por separado dos funciones revisadas C′, primero cost − 0,12 × image_term y después cost − 0,08 × reg_term. En cada prueba, vuelve a puntuar todas las propuestas, incluida i. Cuenta un cambio solo si C′(i) − min C′ supera 10⁻¹⁰. En los 20 grupos se obtienen 6 y 4 cambios, respectivamente. Se conservan las propuestas originales.
 

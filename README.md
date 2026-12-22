@@ -1,53 +1,59 @@
-# MULE-M 1.1.1
+# MULE-M 1.2.0
 
-[Células y ECG](I11.md#es) · [Cells and ECG](I11.md#en) · [Identificabilidad / Identifiability](I11.md)
+[Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
+
+[Células y ECG](I11.md#es) &nbsp; [Cells and ECG](I11.md#en) &nbsp; [Identificabilidad / Identifiability](I11.md)
 
 **Multiscale Laboratory for Electrocardiography**<br>
 [Español](#español) &nbsp;[English](#english)
 
-**[Tutorial en español](manual/README.md)** · **[Tutorial in English](manual/README.en.md)**
+**[Tutorial en español](manual/README.md)**  **[Tutorial in English](manual/README.en.md)**
 
 **Alejandro Jesús Bermejo Valdés**<br>
 Investigador independiente / Independent Researcher
 
-**[Descargar ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip)** · [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip)** · [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.1.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar MULE-M 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download MULE-M 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
-[Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) · [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) · [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
-[Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) · [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) · [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
+[Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) &nbsp; [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) &nbsp; [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
+[Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) &nbsp; [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) &nbsp; [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
 
-La suma SHA-256 corresponde al ZIP adjunto a v1.1.1. GitHub genera las copias del código fuente por separado.<br>
-The SHA-256 checksum covers the ZIP attached to v1.1.1. GitHub generates separate source archives.
+La suma SHA-256 corresponde al ZIP adjunto a v1.2.0. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.2.0. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
-**[Módulo 09](GUIA.md#09)** · Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV. Las escalas verticales varían. Para comparar amplitudes, usa los mV por división de cada panel.
+**[Módulo 09](GUIA.md#09)**  Sigue un mismo latido desde la célula hasta las doce derivaciones del ECG. A los 319 ms, durante la despolarización ventricular, la derivación II marca −0,384 mV. Las escalas verticales varían. Para comparar amplitudes, usa los mV por división de cada panel.
 
-**[Module 09](GUIA.md#09)** · Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV. The vertical scales vary. Use each panel’s mV per division to compare amplitudes.
+**[Module 09](GUIA.md#09)**  Follow one simulated beat from the cell to the 12-lead ECG. At 319 ms, during ventricular depolarisation, lead II reads −0.384 mV. The vertical scales vary. Use each panel’s mV per division to compare amplitudes.
 
-**Análisis del artículo.** Con las dos predicciones fijas y los mismos cinco ECG, la diferencia de RMSE (KCL 01 menos Gerach) pasa de −2,382 µV con ocho derivaciones a +1,864 µV con doce. Prueba el peso común de III, aVR, aVL y aVF. Las demás conservan peso uno.
+**Cotas de recuperación en I11-A.** A 50 µV por derivación, la máxima RMS integral del conjunto finito queda entre 8,93756 y 9,42284 ms bajo los supuestos del archivo de 1.1.1. El [método](SENSIBILIDAD.md#es) explica cómo comprobarlo con las [matrices y los coeficientes](cotas.json).
 
-**Article analysis.** With both predictions fixed on the same five ECGs, the RMSE difference (KCL 01 minus Gerach) changes from −2.382 µV with eight leads to +1.864 µV with twelve. Vary the shared weight of III, aVR, aVL and aVF. The other eight leads keep unit weight.
+**Recovery bounds in I11-A.** At 50 µV per lead, maximum integral RMS in the finite set lies between 8.93756 and 9.42284 ms under the assumptions of the 1.1.1 archive. The [method](SENSIBILIDAD.md#en) explains how to check this with the [matrices and coefficients](cotas.json).
 
-[Errores / Errors](results/seleccion/errores.csv) · [Umbrales / Thresholds](results/seleccion/robustness.csv) · [Parejas / Pairs](results/seleccion/pairs.csv) · [Latido mediano / Median beat](results/seleccion/medians.csv)
+**Ponderación de las derivaciones.** Con las dos predicciones fijas y los mismos cinco ECG, la diferencia de RMSE (KCL 01 menos Gerach) pasa de −2,382 µV con ocho derivaciones a +1,864 µV con doce. Prueba el peso común de III, aVR, aVL y aVF. Las demás conservan peso uno.
 
-[Guía y privacidad / Guide and privacy](GUIA.md) · [Preguntas de investigación](CIENCIA.md) · [Research questions](CIENCIA.md#english) · [L2 · PTB-XL](GUIA.md#12)
+**Lead weighting.** With both predictions fixed on the same five ECGs, the RMSE difference (KCL 01 minus Gerach) changes from −2.382 µV with eight leads to +1.864 µV with twelve. Vary the shared weight of III, aVR, aVL and aVF. The other eight leads keep unit weight.
+
+[Errores / Errors](results/seleccion/errores.csv) &nbsp; [Umbrales / Thresholds](results/seleccion/robustness.csv) &nbsp; [Parejas / Pairs](results/seleccion/pairs.csv) &nbsp; [Latido mediano / Median beat](results/seleccion/medians.csv)
+
+[Guía y privacidad / Guide and privacy](GUIA.md) &nbsp; [Preguntas de investigación](CIENCIA.md) &nbsp; [Research questions](CIENCIA.md#english) &nbsp; [L2 en PTB-XL](GUIA.md#12)
 
 | Estudio / Experiment | Método / Methods | Datos / Data |
 |---|---|---|
-| 08 · Torso | [KCL 01](KCL.md) · [Verificación / Verification](TORSO.md) | [KCL](results/torso/cohort.csv) · [PhysioNet](results/torso/spatial.csv) |
-| 10 · Bidominio / Bidomain | [Refinamiento](CONVERGENCIA.md) · [Refinement](CONVERGENCIA.md#english) | [ECG](results/convergencia/ondas/) · [Diferencias / Differences](results/convergencia/convergencia.csv) |
-| 10 · Subdivisión / Subdivision | [Mallas anidadas](ESPACIAL.md) · [Nested meshes](ESPACIAL.md#english) | [ECG](results/espacial/ondas/) · [Diferencias / Differences](results/espacial/convergencia.csv) · [Transferencia / Transfer](results/espacial/transferencia.csv) |
-| 12 · L2 · PTB-XL | [Análisis de influencia](GUIA.md#12) · [Influence analysis](GUIA.md#12) | [RMSE](results/seleccion/errores.csv) · [Parámetros / Parameters](results/seleccion/fijos.csv) · [Inicio / Startup](results/seleccion/tramos.csv) |
-| 10–11 · Δt = 1/64 ms | [Propagación acoplada](LATIDOS.md) · [Coupled beats](LATIDOS.md#english) | [ECG](results/latidos/inicio.csv) · [Estado / Status](results/latidos/tramos.csv) |
-| 10–12 · U1, U2, U3 | [Campo y propagación](UNIFORME.md) · [Field and propagation](UNIFORME.md#english) | [ECG](results/uniforme/ondas/) · [Campo / Field](results/uniforme/campo.csv) · [PTB-XL](results/uniforme/validacion_campo.csv) |
-| 11–20 · L2 | [Segunda bisección / Second bisection](UNIFORME.md) | [Resultados / Results](results/uniforme/comparacion.csv) · [Sensibilidad / Sensitivity](results/uniforme/sensibilidad.csv) |
-| 11–20 · Anatomías / Anatomies | [Comparación / Comparison](COMPARACION.md) · [RM–TAC / MRI–CT](CRUCE.md) | [RMSE](results/espacial/comparacion.csv) · [Interacción / Interaction](results/espacial/contrastes.csv) |
+| 08  Torso | [KCL 01](KCL.md) &nbsp; [Verificación / Verification](TORSO.md) | [KCL](results/torso/cohort.csv) &nbsp; [PhysioNet](results/torso/spatial.csv) |
+| 10  Bidominio / Bidomain | [Refinamiento](CONVERGENCIA.md) &nbsp; [Refinement](CONVERGENCIA.md#english) | [ECG](results/convergencia/ondas/) &nbsp; [Diferencias / Differences](results/convergencia/convergencia.csv) |
+| 10  Subdivisión / Subdivision | [Mallas anidadas](ESPACIAL.md) &nbsp; [Nested meshes](ESPACIAL.md#english) | [ECG](results/espacial/ondas/) &nbsp; [Diferencias / Differences](results/espacial/convergencia.csv) &nbsp; [Transferencia / Transfer](results/espacial/transferencia.csv) |
+| 12  L2 en PTB-XL | [Análisis de influencia](GUIA.md#12) &nbsp; [Influence analysis](GUIA.md#12) | [RMSE](results/seleccion/errores.csv) &nbsp; [Parámetros / Parameters](results/seleccion/fijos.csv) &nbsp; [Inicio / Startup](results/seleccion/tramos.csv) |
+| 10–11  Δt = 1/64 ms | [Propagación acoplada](LATIDOS.md) &nbsp; [Coupled beats](LATIDOS.md#english) | [ECG](results/latidos/inicio.csv) &nbsp; [Estado / Status](results/latidos/tramos.csv) |
+| 10–12  U1, U2, U3 | [Campo y propagación](UNIFORME.md) &nbsp; [Field and propagation](UNIFORME.md#english) | [ECG](results/uniforme/ondas/) &nbsp; [Campo / Field](results/uniforme/campo.csv) &nbsp; [PTB-XL](results/uniforme/validacion_campo.csv) |
+| 11–20  L2 | [Segunda bisección / Second bisection](UNIFORME.md) | [Resultados / Results](results/uniforme/comparacion.csv) &nbsp; [Sensibilidad / Sensitivity](results/uniforme/sensibilidad.csv) |
+| 11–20  Anatomías / Anatomies | [Comparación / Comparison](COMPARACION.md) &nbsp; [RM–TAC / MRI–CT](CRUCE.md) | [RMSE](results/espacial/comparacion.csv) &nbsp; [Interacción / Interaction](results/espacial/contrastes.csv) |
 
-[Permisos / Permissions](LICENSE) · [Derechos / Rights](DERECHOS.md) · [Datos / Data](mule/LICENCIAS.txt) · [BibTeX](mule/datos.bib) · [Avisos / Notices](mule/AVISOS.md)
+[Permisos / Permissions](LICENSE) &nbsp; [Derechos / Rights](DERECHOS.md) &nbsp; [Datos / Data](mule/LICENCIAS.txt) &nbsp; [BibTeX](mule/datos.bib) &nbsp; [Avisos / Notices](mule/AVISOS.md)
 
 ## Libros y cuadernos / Books and worked problems
 
@@ -59,7 +65,7 @@ Extract the ZIP and open `index.html`.
 
 *Biophysical Foundations and Numerical Methods*
 
-Alejandro Jesús Bermejo Valdés · MULE-M 1.1.1
+Alejandro Jesús Bermejo Valdés (edición para MULE-M 1.1.1 / edition for MULE-M 1.1.1)
 
 ¿Por qué cambia el modelo con menor error al añadir cuatro derivaciones si las predicciones se mantienen fijas? El capítulo 3 explica la inversión y la sección 13.5 permite comprobarla en MULE-M. La parte IV estudia la recuperación ventricular y la identificabilidad mediante ejemplos sintéticos.
 
@@ -67,9 +73,9 @@ Why does adding four leads change which model has the lower error when the predi
 
 | Material | Español | English |
 |---|---|---|
-| Libro / Book | [Manual · 110 páginas](manual/es/manual.pdf) | [Manual · 110 pages](manual/en/manual.pdf) |
-| Cuaderno / Workbook | [30 problemas resueltos · 38 páginas](manual/es/problemas.pdf) | [30 worked problems · 38 pages](manual/en/problemas.pdf) |
-| Anexo bilingüe / Bilingual appendix | [Análisis complementarios · pp. 1–2](manual/anexo/anexo.pdf) | [Supplementary analyses · pp. 3–4](manual/anexo/anexo.pdf#page=3) |
+| Libro / Book | [Manual (110 páginas)](manual/es/manual.pdf) | [Manual (110 pages)](manual/en/manual.pdf) |
+| Cuaderno / Workbook | [30 problemas resueltos (38 páginas)](manual/es/problemas.pdf) | [30 worked problems (38 pages)](manual/en/problemas.pdf) |
+| Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
 ## Fundamento científico / Scientific basis
@@ -80,7 +86,7 @@ Why does adding four leads change which model has the lower error when the predi
 
 **From heart to ECG.** The forward problem is to calculate what the electrodes would record given the electrical activity of the heart. In [module 08](GUIA.md#08), the torso model calculates the potentials at the skin. The colour scale runs from −85 to +25 mV for the myocardium and from −2.30 to +2.30 mV for the skin. At 202 ms, the potential difference between LL and RA gives lead II (LL − RA = −0.440 mV). The cell trace from module 01 is a separate example with its cursor at 120 ms.
 
-[KCL 01](KCL.md) · Shuang Qian & Martin J. Bishop · BodyParts3D © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
+[KCL 01](KCL.md)  Shuang Qian & Martin J. Bishop<br>BodyParts3D © The Database Center for Life Science  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) &nbsp; [Fuentes y adaptaciones / Sources and adaptations](mule/LICENCIAS.txt)
 
 ## Español
 
@@ -146,10 +152,12 @@ If you would like to contribute code, please wait for my written approval before
 
 ## Archivos / Files
 
-- `index.html` · Portada / Home page
-- `laboratorio.html` · Veinte módulos / Twenty modules · 34.7 MiB
-- [ECGDirectProblem.bib](ECGDirectProblem.bib) · Bibliografía / Bibliography
-- [SHA256SUMS.txt](SHA256SUMS.txt) · Huellas de la distribución / Distribution checksums
-- [mule/datos.sha256](mule/datos.sha256) · Huellas de los datos del proyecto fuente / Checksums of the data files in the source project
+- `investigacion.html`  Cotas y sensibilidad / Bounds and sensitivity
+- `identificabilidad.html`  Comparador y módulo 01 / Comparator and module 01
+- `index.html`  Portada / Home page
+- `laboratorio.html`  Veinte módulos / Twenty modules (34.8 MiB)
+- [ECGDirectProblem.bib](ECGDirectProblem.bib)  Bibliografía / Bibliography
+- [SHA256SUMS.txt](SHA256SUMS.txt)  Huellas de la distribución / Distribution checksums
+- [mule/datos.sha256](mule/datos.sha256)  Huellas de los datos del proyecto fuente / Checksums of the data files in the source project
 
 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) registra direcciones IP por seguridad. GitHub Pages logs visitor IP addresses for security.
