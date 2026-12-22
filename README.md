@@ -1,4 +1,6 @@
-# MULE-M 1.2.1
+# MULE-M 1.2.2
+
+<a id="mule-m-121"></a>
 
 [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
 
@@ -12,23 +14,29 @@
 **Alejandro Jesús Bermejo Valdés**<br>
 Investigador independiente / Independent Researcher
 
-**[Descargar MULE-M 1.2.1 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download MULE-M 1.2.1 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar MULE-M 1.2.2 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download MULE-M 1.2.2 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
 [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) &nbsp; [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) &nbsp; [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
 [Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) &nbsp; [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) &nbsp; [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
 
-La suma SHA-256 corresponde al ZIP adjunto a v1.2.1. GitHub genera las copias del código fuente por separado.<br>
-The SHA-256 checksum covers the ZIP attached to v1.2.1. GitHub generates separate source archives.
+La suma SHA-256 corresponde al ZIP adjunto a v1.2.2. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.2.2. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.
 
+Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.txt](SHA256SUMS.txt). Los inventarios de convergencia, resolución espacial y ajuste uniforme describen el archivo científico completo. El paquete contiene solo los resultados seleccionados para la aplicación.
+
+Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
+
+[Versión anterior / Previous release 1.2.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.1) &nbsp; [ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)
+
 [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP original / Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.2.1.
+Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.2.2.
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.2.1 package for Chapter 20 and Problems 31–42.
+Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.2.2 package for Chapter 20 and Problems 31–42.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -84,9 +92,9 @@ Chapter 3 explains why adding four leads can reverse the ranking of two models w
 | Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
-El paquete 1.2.1 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados.
+El paquete 1.2.2 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados.
 
-The 1.2.1 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers.
+The 1.2.2 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers.
 
 ## Fundamento científico / Scientific basis
 
@@ -102,7 +110,7 @@ The 1.2.1 package includes all five PDFs from the 1.2.0 edition, their sources a
 
 Laboratorio de electrocardiografía computacional con veinte módulos. La portada permite estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
 
-La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.2.1 enlazado arriba y abrir `index.html` en un navegador moderno.
+La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.2.2 enlazado arriba y abrir `index.html` en un navegador moderno.
 
 **Escala del ECG.** En la portada, cada cuadro representa 40 ms en horizontal y 0,5 mV en vertical. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
 
@@ -112,7 +120,7 @@ El [módulo 08](TORSO.md) incluye campos calculados sobre la malla original y cu
 
 En 11–20, KCL 01 es la opción inicial. La anatomía histórica y los resultados de ambas ramas están disponibles en cada módulo. En 14–20 se pueden cambiar por separado el modelo y las imágenes sintéticas. La [comparación cruzada](CRUCE.md) recoge las cuatro combinaciones y sus límites.
 
-**Acceso al motor de simulación.** En la [portada](GUIA.md#pesos) puedes variar el peso común de cuatro derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
+**Acceso al motor de simulación.** En la [portada](https://ajbermejov.github.io/MULE-M/index.html?lang=es#weights) puedes variar el peso común de cuatro derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
 
 **Uso y permisos.** El [código propio](LICENSE) tiene los derechos reservados. Para estudio, docencia e investigación sin fines comerciales puedes usar el laboratorio en el navegador, ejecutar localmente los verificadores de Python del anexo y compilar las fuentes LaTeX en tu equipo. El corazón de Gerach y colaboradores y las mallas que lo incorporan se distribuyen para fines no comerciales bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D y PTB-XL conservan sus licencias [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La distribución completa está destinada a docencia e investigación no comercial. Las [atribuciones](mule/LICENCIAS.txt) enumeran las fuentes y las adaptaciones.
 
@@ -130,7 +138,7 @@ Si quieres aportar código, espera mi autorización por escrito antes de empezar
 
 This computational electrocardiography laboratory contains twenty modules. The home page shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
 
-Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, extract the 1.2.1 ZIP linked above and open `index.html` in a modern browser.
+Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, extract the 1.2.2 ZIP linked above and open `index.html` in a modern browser.
 
 **ECG grid.** On the home page, each cell spans 40 ms horizontally and 0.5 mV vertically. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
 
@@ -140,7 +148,7 @@ Select **EN** on the home page or append `?lang=en` to its URL. In the laborator
 
 Modules 11–20 default to KCL 01. The historical anatomy and both sets of reference results are available in each module. Select the solver and synthetic scans separately in 14–20. The [crossed comparison](CRUCE.md) documents all four combinations and limitations.
 
-**Access to the simulation engine.** On the [home page](GUIA.md#pesos), you can vary the shared weight of four leads and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
+**Access to the simulation engine.** On the [home page](https://ajbermejov.github.io/MULE-M/index.html?lang=en#weights), you can vary the shared weight of four leads and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
 
 **Use and permissions.** The [terms of use](LICENSE) allow browser use, local execution of the Python checkers in the appendix and local compilation of the LaTeX sources for noncommercial study, teaching and research. The heart by Gerach et al. and meshes incorporating it are distributed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D and PTB-XL retain their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licences. The complete package is intended for noncommercial education and research. [Data credits](mule/LICENCIAS.txt) list sources and adaptations.
 

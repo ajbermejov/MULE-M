@@ -1,4 +1,4 @@
-"""MULE-M 1.2.1. Comprobación de exportaciones / Checks on exported arrays.
+"""MULE-M 1.2.2. Comprobación de exportaciones / Checks on exported arrays.
 Python >= 3.9. No simulation, optimisation or network access.
 """
 import argparse
@@ -14,7 +14,7 @@ def require(ok, field):
         raise ValueError("Revisar / Check: " + field)
 
 
-VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1")
+VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.2.2")
 PROFILES = ["endo", "M", "epi"]
 
 
@@ -165,6 +165,16 @@ def integrated_rms(mesh, delta, mass):
 
 
 def maps(data, override):
+    require(close(data["seeds"], [1101,1102,1103]), "seeds")
+    require(close(data["source"], {"type":"prescribed","rest_mV":-85,"peak_mV":15,"up_ms":6,
+                  "down_ms":60,"APD90_ms":280,"first_ms":30,"activation":"nearest focus",
+                  "initial":"rest","cycles":1}), "source")
+    case = data["verified"]
+    counts = {"candidate":8, "boundary":8, "contrast":1, "control":1}
+    checks = data["verification"]
+    require((case is False or case in counts) and isinstance(checks,list)
+            and len(checks)==counts.get(case,0)
+            and all(isinstance(row,dict) and row.get("case")==case for row in checks), "verification")
     for field, expected in (("protocol", "I11-A"), ("step_ms", 2),
                             ("late_ms", [180, 500]), ("full_ms", [0, 600]),
                             ("threshold_ms", 10), ("leads", LEADS)):
@@ -272,6 +282,12 @@ def peaks(data, override=None):
     require(data["version"] in VERSIONS and data["lead_order"] == LEADS
             and data["dt_ms"] == 2 and vector(data["window_ms"],2,"window_ms") in ([180,560],[20,140],[0,600]),
             "I11-ORd-fixed")
+    mesh, profiles = data["mesh"], data["profiles"]
+    require(mesh["info"]["sha256"] == "7757c208e921a7fd069ae263b9c4440665bf2c527ca2c8e3e4feecb47428aaad"
+            and len(mesh["xyz"])==2195 and len(mesh["tet"])==6066, "ORd mesh")
+    require(profiles["model"]=="O’Hara–Rudy 2011" and profiles["source"]=="CellML PMR e65b98c"
+            and [row["id"] for row in profiles["profiles"]]==PROFILES
+            and all(len(row["v"])==6501 for row in profiles["profiles"]), "ORd profiles")
     # The viewer always saves all three signals, even with one visible.
     signals = data["signals"]
     require(isinstance(signals,list) and len(signals) == 3 and

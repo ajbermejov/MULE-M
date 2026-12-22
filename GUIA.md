@@ -1,4 +1,6 @@
-# MULE-M 1.2.1
+# MULE-M 1.2.2
+
+<a id="mule-m-121"></a>
 
 [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
 
@@ -10,11 +12,21 @@ The ▲ symbol marks peaks of opposite polarity. In the overview, Δt compares t
 
 ## Inicio
 
+Identificabilidad y Cotas se abren con Q a 50 µV. En el comparador, «Reproducir Q a 50 µV» recupera este par y su margen. Para contrastar Q a 25 µV, ajusta solo el margen. Las cotas corresponden al conjunto archivado. A 25 µV se muestra P en esa vista.
+
+Identifiability and Bounds open with Q at 50 µV. In the comparator, “Reproduce Q at 50 µV” restores the pair and its margin. To examine Q at 25 µV, change only the margin. Bounds cover the archived set. At 25 µV that view shows P.
+
+Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.txt](SHA256SUMS.txt). Los inventarios de convergencia, resolución espacial y ajuste uniforme describen el archivo científico completo. El paquete contiene solo los resultados seleccionados para la aplicación.
+
+Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
+
+[ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)
+
 [Libros y ejercicios](manual/README.md) &nbsp; [Books and exercises](manual/README.en.md) &nbsp; [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0)
 
-El paquete 1.2.1 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
+El paquete 1.2.2 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
 
-Package 1.2.1 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
+Package 1.2.2 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 [Guía en español](#es) &nbsp;[English guide](#en)
 
@@ -64,9 +76,9 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Los capítulos 14–20 del manual y los problemas 21–42 del [cuaderno](manual/es/problemas.pdf) estudian la onda T y la recuperación ventricular. Para practicar la medición de la onda T, consulta los problemas 31–34. Para reproducir las cotas de I11-A, sigue la sección 20.6 y la [guía de lectura](manual/README.md).
 
-Descarga el [ZIP oficial de MULE-M 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+Descarga el [ZIP oficial de MULE-M 1.2.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
-Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
+Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. «Aplicar peso de empate» utiliza el valor calculado antes del redondeo. La opción aparece si el empate está entre 0 y 1, incluidos los extremos. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
 En 12 se conservan los [parámetros](results/seleccion/fijos.csv) elegidos en el grupo 9. El grupo 10 ya se había examinado. En 16 usa las filas l2, selected, 12 de [contrastes](results/uniforme/contrastes.csv). Promedia KG menos GG y KK menos GK por separado. La primera letra indica el modelo y la segunda la imagen sintética. Son ajustes individuales con otros intervalos temporales. En 10 distingue la transferencia prescrita de la evolución acoplada. La convergencia espacial sigue abierta. Los módulos 17–20 reutilizan registros o simulan entornos. Sin uso diagnóstico.
 
@@ -80,9 +92,9 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. Chapters 14–20 of the manual and Problems 21–42 in the [workbook](manual/en/problemas.pdf) cover the T wave and ventricular recovery. Use Problems 31–34 to practise measuring the T wave. To reproduce the I11-A bounds, follow Section 20.6 and the [reading guide](manual/README.en.md).
 
-Download the [official MULE-M 1.2.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+Download the [official MULE-M 1.2.2 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 
-Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. Separate pointwise medians across beats can violate II = I + III.
+Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. “Set tie weight” uses the calculated value before rounding. This option appears when the tie falls within [0, 1]. Separate pointwise medians across beats can violate II = I + III.
 
 Module 12 retains [parameters](results/seleccion/fijos.csv) selected on fold 9. Fold 10 had already been inspected. In 16 use l2, selected, 12 in [contrasts](results/uniforme/contrastes.csv). Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use different time windows. In 10 distinguish prescribed transfer from coupled evolution. Spatial convergence remains open. Modules 17–20 reuse recordings or simulate settings. Research and teaching only.
 

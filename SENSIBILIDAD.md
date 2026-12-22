@@ -1,4 +1,6 @@
-# MULE-M 1.2.1 (I11-A)
+# MULE-M 1.2.2 (I11-A)
+
+<a id="mule-m-121-i11-a"></a>
 
 [Libros y ejercicios](manual/README.md) &nbsp; [Books and exercises](manual/README.en.md) &nbsp; [v1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0)
 

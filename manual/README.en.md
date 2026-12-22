@@ -12,13 +12,15 @@ Can two models switch places in an ECG comparison even if their predictions stay
 | 42 worked problems (52 pages) | [Problem book](en/problemas.pdf) | [Cuaderno](es/problemas.pdf) |
 | Supplementary analyses (4 pages) | [Pages 3 and 4](anexo/anexo.pdf#page=3) | [Páginas 1 y 2](anexo/anexo.pdf) |
 
-The book and workbook retain their 1.2.0 edition. Package 1.2.1 includes the checkers used here. Use the same extracted folder for the application and exercises. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) is available without installing another version.
+The book and workbook retain their 1.2.0 edition. Package 1.2.2 includes the checkers used here. Use the same extracted folder for the application and exercises. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) is available without installing another version.
 
-**Offline use.** Open the [local practice guide](../guia.html#quickLinks) in the extracted folder. For Chapter 20 use the tools in package 1.2.1. If you already have this package, skip the historical download in Chapter 20. It contains the earlier tutorial. The views linked in the table open on the web.
+**Offline use.** Open the [local practice guide](../guia.html#quickLinks) in the extracted folder. For Chapter 20 use the tools in package 1.2.2. If you already have this package, skip the historical download in Chapter 20. It contains the earlier tutorial. The views linked in the table open on the web.
 
 <a id="reading-alongside-mule-m-10"></a>
 
-## Working with MULE-M 1.2.1
+<a id="working-with-mule-m-121"></a>
+
+## Working with MULE-M 1.2.2
 
 | Question | Chapters | Practical work |
 |---|---|---|
@@ -50,6 +52,10 @@ The [version 1.2.0 matrix file](https://github.com/ajbermejov/MULE-M/blob/v1.2.0
 
 [Protocol I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#en) uses a prescribed source distinct from the ORd cell profiles. The 56,635 synthetic comparisons in the four-axis design form a separate study from the five PTB-XL records. None of the pairs examined met both the 10 ms and 25 µV criteria. The finite search leaves the question open for other pairs.
 
+Identifiability and Bounds open with Q at 50 µV. In the comparator, “Reproduce Q at 50 µV” restores the pair and its margin. To examine Q at 25 µV, change only the margin. Bounds cover the archived set. At 25 µV that view shows P.
+
+For Section 20.2, set the margin to 25 µV before selecting P. Keep 25 µV when switching to Q, then raise the margin to 50 µV.
+
 Set the margin to 25 µV and export Q as JSON. From this directory, run the [checking script](anexo/comprobar11.py) with Python 3.9 or later. Replace Q.json with the path to your export.
 
     python3 anexo/comprobar11.py Q.json
@@ -68,15 +74,17 @@ The bilingual appendix presents four supplementary analyses of the archived pred
 
 <a id="reading-the-results-in-version-120"></a>
 
-### Reading the results in version 1.2.1
+<a id="reading-the-results-in-version-121"></a>
+
+### Reading the results in version 1.2.2
 
 In the A/B comparator, green requires electrical compatibility in all twelve leads and at least 10 ms under both spatial measures. Q meets two of the three conditions at 50 µV. The indicator stays amber. See the sensitivity table in Chapter 19 for changes in mesh and electrode placement.
 
-When importing a comparison from 1.1.0, 1.1.1, 1.2.0 or 1.2.1, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
+When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1 or 1.2.2, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
 
-The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0 and 1.2.1 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
+The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1 and 1.2.2 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
 
-[Complete 1.2.1 package](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[Complete 1.2.2 package](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 ## Data and scope
 
@@ -99,3 +107,7 @@ The [manual](en/manual.tex) and [problem book](en/problemas.tex) are written in 
 Building the books requires no clinical recordings. See the provenance section of the manual, [rights and attribution](../DERECHOS.md#english) and the [project licence](../LICENSE) for data sources and terms of use.
 
 Exercise sources [21–30](en/casos11.tex), [31–42](en/casos12.tex), [LaTeX IV](en/recuperacion.tex).
+
+Use the checkers in package 1.2.2 for its exports. They check numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+
+[ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)

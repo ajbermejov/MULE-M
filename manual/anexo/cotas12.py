@@ -1,4 +1,4 @@
-"""MULE-M 1.2.1 | Cotas integrales / Integral bounds, I11-A, KCL 01.
+"""MULE-M 1.2.2 | Cotas integrales / Integral bounds, I11-A, KCL 01.
 Python 3.9+. Uses only archived coefficients and matrices. Compatibility
 counts, electrical errors and nodal caps are inputs, not reconstructed ECGs.
 Usage: python3 cotas12.py cotas.json [--session study.json]
@@ -216,10 +216,25 @@ def integer(x):
     return finite(x) and x == int(x)
 
 
+# Per scenario, the joint recovery limits and the maxima of |delta|, gap and integral.
+# Computed from the archived mesh and parameters, independently of the map view.
+MAP_LIMITS = {'5': [308.9700608641475, 381.7616116524999, 1.3977485148937, 1.49310763e-05, 0.0001358045919],
+ '10': [308.9152508063548, 382.4604859099468, 2.7954970297875, 5.97243052e-05, 0.0005432183677],
+ '15': [307.0631840253586, 360.3803075926084, 3.5527126493826, 0.0006441927698, 0.0014829261371],
+ '20': [299.1988857787081, 362.5581056088812, 8.2065690688082, 0.0021751378775, 0.0051995081146],
+ '25': [305.4019509819914, 363.1986036389206, 19.8641834808534, 0.0068738480121, 0.0241084410186],
+ '35': [304.8075506087955, 363.3504167268223, 23.584914133378, 0.0096900738739, 0.0339857055385],
+ '50': [299.0860901337991, 360.3159618409983, 35.8879628963797, 0.0370217397532, 0.0980700076275],
+ '75': [300.5059397957929, 367.6620249972416, 62.2908034806183, 0.0782472044152, 0.2454641434707],
+ '100': [294.0438610199845, 365.1296749376272, 61.6303392886237, 0.0823984339451, 0.2800869657251],
+ '150': [287.1298725704739, 380.8703773899311, 81.6997884328526, 0.0886738612796, 0.396534640985],
+ 'inv': [300.9578494694953, 361.9552603116738, 56.5816358515172, 0.0704797940404, 0.2196947577616]}
+
+
 def session(a, s):
     """Check the archived numerical fields and study selection, not the rendering."""
     require(isinstance(s,dict) and s["format"]=="I11-study/1"
-            and s["version"] in ("1.2.0","1.2.1") and s["source"]==a["source"]
+            and s["version"] in ("1.2.0","1.2.1", "1.2.2") and s["source"]==a["source"]
             and s["i11_sha256"]==a["i11_sha256"]
             and s["mesh"]=={"case":"KCL 01","sha256":a["kcl_source"],"nodes":2195,"cells":6066}
             and s["leads"]==LEADS and s["window_ms"]==[180,500] and s["step_ms"]==2,
@@ -244,6 +259,10 @@ def session(a, s):
     k = str(int(scenario)) if integer(scenario) else str(scenario)
     inv = k=="inv"
     require(inv or (integer(scenario) and k in a["witnesses"]), "scenario")
+    low, high, peak_delta, gap, integral = MAP_LIMITS[k]
+    limits = {"gap":[0,gap], "integral":[0,integral], "delta":[-peak_delta,peak_delta],
+              "A":[low,high], "B":[low,high]}
+    require(equivalent(s["scale"], limits[field]), "map scale")
     ref = a["inverse_15ms"] if inv else a["witnesses"][k]
     require(s["margin_uV"]==(60 if inv else scenario) and s["minimum_lower_open"] is True
             and s["minimum_uV"]==a["minimum_uV"] and s["mean_allowance_uV"]==a["mean_allowance_uV"],
