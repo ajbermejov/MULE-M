@@ -54,6 +54,10 @@ Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el rató
 
 En 12 se conservan los [parámetros](results/seleccion/fijos.csv) elegidos en el grupo 9. El grupo 10 ya se había examinado. En 16 usa las filas l2, selected, 12 de [contrastes](results/uniforme/contrastes.csv). Promedia KG menos GG y KK menos GK por separado. La primera letra indica el modelo y la segunda la imagen sintética. Son ajustes individuales con otros intervalos temporales. En 10 distingue la transferencia prescrita de la evolución acoplada. La convergencia espacial sigue abierta. Los módulos 17–20 reutilizan registros o simulan entornos. Sin uso diagnóstico.
 
+En 05 y 07 puedes escribir el número de nodo para mover el electrodo o la sonda. En 16, despliega los valores de cada ECG bajo el gráfico.
+
+En 14, el nombre del archivo identifica el ejemplo elegido, al igual que demo_image_source cuando aparece. Una máscara local puede modificar el ejemplo. Antes de compartir datos, comprueba los campos de origen del volumen y los contornos de torso y corazón en los CSV o los comentarios del OBJ. El campo de contornos distingue el ejemplo original (reference), la máscara importada (local_mask), el umbral de intensidad (threshold) y el trazado manual (manual). El prefijo edited_ indica ediciones posteriores. El valor not_used indica que el ECG usó la geometría genérica. Protege también los archivos de versiones anteriores que carezcan de esos campos.
+
 Los controles recalculan magnitudes locales o consultan tablas según la vista. Los documentos y CSV se abren también sin conexión. El laboratorio procesa los archivos en el navegador. Usa datos anonimizados, protege las descargas y evita compartir capturas identificables. El alojamiento puede registrar las peticiones de página. Los enlaces externos tienen políticas propias.
 
 ## EN
@@ -63,6 +67,10 @@ On GitHub select Code → Download ZIP and extract the entire folder. Open guia.
 Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. Separate pointwise medians across beats can violate II = I + III.
 
 Module 12 retains [parameters](results/seleccion/fijos.csv) selected on fold 9. Fold 10 had already been inspected. In 16 use l2, selected, 12 in [contrasts](results/uniforme/contrastes.csv). Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use different time windows. In 10 distinguish prescribed transfer from coupled evolution. Spatial convergence remains open. Modules 17–20 reuse recordings or simulate settings. Research and teaching only.
+
+In 05 and 07, enter a node number to move the electrode or probe. In 16, expand the table below the plot to read the values for each ECG.
+
+In 14, the filename identifies the selected example, as does demo_image_source when present. A local mask can change its contours. Before sharing data, check the volume and contour sources for the torso and heart in the CSV fields or OBJ comments. Contour sources distinguish original contours (reference), an imported mask (local_mask), intensity thresholding (threshold) and manual tracing (manual). The edited_ prefix marks subsequent edits. The value not_used means the ECG used generic geometry. Protect earlier exports that lack these fields as well.
 
 Depending on the view, controls recompute values locally or display stored tables. Documents and CSVs also work offline. Files are processed in the browser. Use de-identified data, protect downloads and avoid sharing identifiable screenshots. Hosting providers may log page requests. External links have separate policies.
 

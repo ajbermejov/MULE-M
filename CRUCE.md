@@ -14,7 +14,7 @@ El origen de la imagen cambia qué modelo obtiene el menor error. Con la imagen 
 
 La primera letra identifica el **modelo** y la segunda las **imágenes**. G designa Gerach + BodyParts3D y K designa KCL 01. En la dirección de la aplicación, `anatomy=legacy` selecciona el modelo G y `images=gerach` selecciona la imagen G. La combinación `?anatomy=legacy&images=kcl#imagenes` abre GK.
 
-«Comparación cruzada · RM y TAC» muestra los ensayos del paquete. Los controles de la sesión no recalculan esa tabla. Las descargas de RM y TAC reproducen el ejemplo público original en NIfTI. El archivo JSON contiene los contornos de referencia sin modificaciones manuales. Los nombres de las descargas de sesión identifican el modelo y la selección del ejemplo. La columna `demo_image_source`, cuando figura en el CSV, describe ese ajuste del laboratorio. La procedencia de un estudio importado se consulta en sus campos de modalidad. Los formatos estrictos de intercambio mantienen sus identificadores de protocolo.
+«Comparación cruzada · RM y TAC» muestra los ensayos del paquete. Los controles de la sesión no recalculan esa tabla. Las descargas de RM y TAC reproducen el ejemplo público original en NIfTI. El archivo JSON contiene los contornos de referencia sin modificaciones manuales. Los nombres de las descargas de sesión identifican el modelo y la selección del ejemplo. La columna `demo_image_source`, cuando figura en el CSV, describe ese ajuste del laboratorio. En el módulo 14, los CSV de anatomía y ECG y los comentarios del OBJ indican por separado el origen del volumen y de los contornos de cada región. Una máscara local puede superponerse al ejemplo sintético. El nombre del archivo y la modalidad por sí solos no determinan la procedencia. Protege todas las exportaciones de sesión. Los formatos estrictos de intercambio mantienen sus identificadores de protocolo.
 
 ## Resultados
 
@@ -82,6 +82,8 @@ Los datos completos se organizan por `modelo-imagen` dentro de `results/cruce/`.
 ## English
 
 The first letter identifies the solver model and the second the synthetic image source. G is Gerach + BodyParts3D and K is KCL 01. “Switch model” holds the example scans fixed. “Switch images” keeps the model fixed. Both open an independent tab. KK is the default. The comparison panel contains fixed reference results and offers the original synthetic CT, MRI and contours for download. Local files and manual edits stay out of these downloads.
+
+In module 14, the anatomy and ECG session CSVs and the OBJ comments report volume and contour sources separately for the torso and heart. A local mask can be applied to a synthetic volume. The filename and the optional demo_image_source field refer to the selected example. Neither identifies the origin of the current contours. Protect all session exports.
 
 Both pairs use a 240 × 164 × 85 grid, 2 × 2 × 5 mm spacing and seed 2175. The channels have illustrative contrast. Contours are derived from anatomy, so these runs assess registration with known contours. KCL has 69 torso and 15 cardiac contours. The earlier model has 81 and 23. Module 15 withholds 12 torso slices and either five KCL or seven historical cardiac slices. KK permits full local correction in module 14 and 62.5% with training slices alone in module 15. The held-out cardiac distance P95 is 22.388 mm in KK.
 

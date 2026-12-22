@@ -26,7 +26,7 @@ En el ajuste individual de L2, 38 de las 300 propuestas, entre ellas 5 de las 20
 
 | Pregunta | Experimento | Interpretación |
 |---|---|---|
-| ¿Qué efecto tiene la ponderación? | Mantener fijas las dos predicciones. Variar juntas las cuatro derivaciones adicionales entre cero y uno. | El orden cambia sin repetir el ajuste. Los cinco participantes aportan 60 errores por derivación. |
+| ¿Qué efecto tiene la ponderación? | Mantener fijas las dos predicciones. Variar juntas las cuatro derivaciones adicionales entre cero y uno. | El orden cambia sin repetir el ajuste. Cada modelo aporta 60 errores en total, cinco por cada una de las doce derivaciones. |
 | ¿Cómo cambia la repolarización al variar la cinética de cierre? | Módulos 1 y 6. Fijar modelo, estímulo, duración y resto de parámetros. Comparar la duración del potencial de acción y el ECG al variar solo el tiempo de cierre. | Sensibilidad dentro del modelo celular. Una señal parecida puede proceder de combinaciones distintas. |
 | ¿Qué parte del cambio del ECG se debe al cálculo del campo? | Módulo 10. Aplicar los operadores de campo U1, U2 y U3 a la misma trayectoria cardíaca U1. Medir la norma relativa de las doce derivaciones en el reloj original. | Entre U2 y U3 se observa un 4,67 % en KCL 01 y un 1,98 % en Gerach. La propagación se mantiene fija. [Protocolo](UNIFORME.md). |
 | ¿Se mantiene el orden de los dos ajustes al cambiar la muestra? | Módulo 12. Excluir un registro de evaluación cada vez y considerar las doce derivaciones juntas. | El orden se invierte en dos de las cinco omisiones. El resultado depende de los registros incluidos. |
