@@ -1,8 +1,8 @@
 # MULE-M · Experimentos reproducibles
 
-[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para el capítulo 20 utiliza el paquete completo 1.2.2.
+[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para el capítulo 20 utiliza el paquete completo 1.2.3.
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.2.2 package for Chapter 20.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.2.3 package for Chapter 20.
 
 Esta guía conserva los experimentos y resultados de MULE-M 1.0. La comparación de perfiles celulares y el estudio de identificabilidad de la serie 1.1 se describen en el [protocolo I11-A](I11.md#es).
 

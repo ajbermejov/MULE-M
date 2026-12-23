@@ -1,5 +1,6 @@
-# MULE-M 1.2.2
+# MULE-M 1.2.3
 
+<a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
 
 [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
@@ -14,14 +15,14 @@
 **Alejandro Jesús Bermejo Valdés**<br>
 Investigador independiente / Independent Researcher
 
-**[Descargar MULE-M 1.2.2 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download MULE-M 1.2.2 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar MULE-M 1.2.3 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download MULE-M 1.2.3 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
 [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) &nbsp; [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) &nbsp; [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
 [Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) &nbsp; [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) &nbsp; [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
 
-La suma SHA-256 corresponde al ZIP adjunto a v1.2.2. GitHub genera las copias del código fuente por separado.<br>
-The SHA-256 checksum covers the ZIP attached to v1.2.2. GitHub generates separate source archives.
+La suma SHA-256 corresponde al ZIP adjunto a v1.2.3. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.2.3. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.
@@ -30,13 +31,15 @@ Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.t
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
-[Versión anterior / Previous release 1.2.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.1) &nbsp; [ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)
+[Versión anterior / Previous release 1.2.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.2) &nbsp; [ZIP 1.2.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256)
+
+[Versión / Release 1.2.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.1) &nbsp; [ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)
 
 [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP original / Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.2.2.
+Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.2.3.
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.2.2 package for Chapter 20 and Problems 31–42.
+Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.2.3 package for Chapter 20 and Problems 31–42.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -92,9 +95,9 @@ Chapter 3 explains why adding four leads can reverse the ranking of two models w
 | Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
-El paquete 1.2.2 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados.
+El paquete 1.2.3 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados. Cada libro y cuaderno tiene su propio identificador para guardar la posición de lectura por idioma.
 
-The 1.2.2 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers.
+The 1.2.3 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers. Each book and workbook has a distinct identifier so readers can save their place separately in each language.
 
 ## Fundamento científico / Scientific basis
 
@@ -110,7 +113,7 @@ The 1.2.2 package includes all five PDFs from the 1.2.0 edition, their sources a
 
 Laboratorio de electrocardiografía computacional con veinte módulos. La portada permite estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
 
-La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.2.2 enlazado arriba y abrir `index.html` en un navegador moderno.
+La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.2.3 enlazado arriba y abrir `index.html` en un navegador moderno.
 
 **Escala del ECG.** En la portada, cada cuadro representa 40 ms en horizontal y 0,5 mV en vertical. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
 
@@ -138,7 +141,7 @@ Si quieres aportar código, espera mi autorización por escrito antes de empezar
 
 This computational electrocardiography laboratory contains twenty modules. The home page shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
 
-Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, extract the 1.2.2 ZIP linked above and open `index.html` in a modern browser.
+Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, extract the 1.2.3 ZIP linked above and open `index.html` in a modern browser.
 
 **ECG grid.** On the home page, each cell spans 40 ms horizontally and 0.5 mV vertically. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
 
