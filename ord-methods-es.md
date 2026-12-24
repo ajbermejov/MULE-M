@@ -1,4 +1,4 @@
-# MULE-M 1.3.4 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.3.5 / Dirección de la integral bipolar en tejido ventricular acoplado
 
 ## Pregunta y alcance
 

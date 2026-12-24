@@ -12,13 +12,13 @@
 | 42 problemas resueltos (52 páginas) | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
 | Análisis complementarios (4 páginas) | [Páginas 1 y 2](anexo/anexo.pdf) | [Pages 3 and 4](anexo/anexo.pdf#page=3) |
 
-El libro y el cuaderno mantienen la edición 1.2.0. El paquete 1.3.4 incluye los verificadores de esta guía. Usa el mismo directorio extraído para la aplicación y las prácticas. El [estudio original](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) se puede consultar sin instalar otra versión.
+El libro y el cuaderno mantienen la edición 1.2.0. El paquete 1.3.5 incluye los verificadores de esta guía. Usa el mismo directorio extraído para la aplicación y las prácticas. El [estudio original](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) se puede consultar sin instalar otra versión.
 
-**Sin conexión.** Abre la [guía local de prácticas](../guia.html#quickLinks) desde la carpeta descomprimida. Para el capítulo 20 usa los programas del paquete 1.3.4. Si ya tienes este paquete, omite la descarga histórica del capítulo 20. Incluye el tutorial anterior. Las vistas enlazadas en la tabla se abren en la web.
+**Sin conexión.** Abre la [guía local de prácticas](../guia.html#quickLinks) desde la carpeta descomprimida. Para el capítulo 20 usa los programas del paquete 1.3.5. Si ya tienes este paquete, omite la descarga histórica del capítulo 20. Incluye el tutorial anterior. Las vistas enlazadas en la tabla se abren en la web.
 
 ## Del modelo a la aplicación
 
-| Quiero entender… | Capítulos | Práctica en MULE-M 1.3.4 |
+| Quiero entender… | Capítulos | Práctica en MULE-M 1.3.5 |
 |---|---|---|
 | Cómo llega la actividad cardíaca a los electrodos | 1 | [09 Multiescala](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#multiescala) y [08 Tórax](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#torax) |
 | Qué cambia al refinar la malla | 2 | [10 Campo](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es&view=resolution#bidominio3d) |
@@ -70,6 +70,7 @@ El anexo bilingüe reúne cuatro análisis complementarios de las predicciones a
 
 <a id="lectura-de-la-versión-120"></a>
 
+<a id="lectura-de-la-versión-134"></a>
 <a id="lectura-de-la-versión-133"></a>
 <a id="lectura-de-la-versión-132"></a>
 <a id="lectura-de-la-versión-131"></a>
@@ -78,15 +79,15 @@ El anexo bilingüe reúne cuatro análisis complementarios de las predicciones a
 <a id="lectura-de-la-versión-122"></a>
 <a id="lectura-de-la-versión-121"></a>
 
-### Lectura de la versión 1.3.4
+### Lectura de la versión 1.3.5
 
 En el comparador A/B, el verde exige compatibilidad en las doce derivaciones y al menos 10 ms con ambas medidas espaciales. En Q a 50 µV se cumplen dos de las tres condiciones. El indicador sigue en ámbar. Consulta la tabla de sensibilidad del capítulo 19 para comparar mallas y posiciones de los electrodos.
 
-Al importar una comparación de 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3 o 1.3.4, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. Con el mismo criterio de pico, el triángulo y el asterisco indican picos válidos de signos opuestos.
+Al importar una comparación de 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4 o 1.3.5, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. Con el mismo criterio de pico, el triángulo y el asterisco indican picos válidos de signos opuestos.
 
-La tabla general usa el mayor valor absoluto. En «Medir Δ» se puede elegir la polaridad. Para aVF en el tercio exterior con fondo Epi, M menos Endo da +82 ms con el mayor valor absoluto (con asterisco) y +6 ms con el pico positivo (sin asterisco). Comprueba el criterio que imprime el programa. Las sesiones de cotas 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3 y 1.3.4 se cotejan con las doce RMS archivadas, incluso si ocultas canales. El verificador comprueba cifras y selección, sin certificar la procedencia del archivo ni el aspecto de la pantalla.
+La tabla general usa el mayor valor absoluto. En «Medir Δ» se puede elegir la polaridad. Para aVF en el tercio exterior con fondo Epi, M menos Endo da +82 ms con el mayor valor absoluto (con asterisco) y +6 ms con el pico positivo (sin asterisco). Comprueba el criterio que imprime el programa. Las sesiones de cotas 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4 y 1.3.5 se cotejan con las doce RMS archivadas, incluso si ocultas canales. El verificador comprueba cifras y selección, sin certificar la procedencia del archivo ni el aspecto de la pantalla.
 
-[Paquete completo 1.3.4](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip.sha256)) y [aplicación citada 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[Paquete completo 1.3.5](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.5/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.5/MULE-M-GitHub-Pages.zip.sha256)) y [aplicación citada 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 ## Datos y alcance
 
@@ -110,7 +111,9 @@ La compilación no necesita los registros clínicos. Para consultar las fuentes 
 
 Fuentes de los ejercicios [21–30](es/casos11.tex), [31–42](es/casos12.tex), [LaTeX IV](es/recuperacion.tex).
 
-Usa los verificadores del paquete 1.3.4 para sus exportaciones. Comprueban los valores numéricos y los campos indicados. Para confirmar que se restaura una sesión completa, importa el JSON en la vista donde lo guardaste.
+Usa los verificadores del paquete 1.3.5 para sus exportaciones. Comprueban los valores numéricos y los campos indicados. Para confirmar que se restaura una sesión completa, importa el JSON en la vista donde lo guardaste.
+
+[ZIP 1.3.4](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip.sha256)
 
 [ZIP 1.3.3](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip.sha256)
 
