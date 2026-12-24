@@ -1,12 +1,45 @@
-# MULE-M 1.3.0
+# MULE-M 1.3.1
 
-[Gradiente ventricular en cuatro pasos](guia.html#svg-es) · [Ventricular gradient in four steps](guia.html#svg-en)
-
-[O’Hara–Rudy · 44 beats](ord.html) · [GKr](ord.html#gkr) · [Methods](ord-methods.md) · [Data](ord-beats.csv) · [Checks](ord-checks.csv)
-
+<a id="mule-m-130"></a>
 <a id="mule-m-123"></a>
 <a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
+
+## Gradiente ventricular en cuatro pasos
+
+[Abrir la guía interactiva](guia.html#svg-es)
+
+Gx es la integral con signo de una señal bipolar simulada en el eje X. Un valor positivo apunta a +X. Esta proyección no determina el vector tridimensional ni permite hacer un diagnóstico.
+
+1. [Potenciales prescritos con áreas uniformes](svg.html?lang=es&mode=prescribed&geo=ball&case=flat)  Cambia la secuencia de activación en la esfera. La señal puede variar durante el latido y su integral final se anula si todas las áreas son iguales. Compara los casos 04 y 05 para separar duración y área.
+2. [Células acopladas en las esferas A y B](svg.html?lang=es&mode=coupled&geo=ball&case=hidden&compare=simple)  En el modelo de Mitchell–Schaeffer, invierte el polo de estimulación en ambas esferas. Compara Gx con la duración media del potencial de acción hasta el 90 % de repolarización (APD90) en cada hemisferio.
+3. [Reconstrucción de la meseta](svg-replay.html?lang=es&lambda=1&act=fwd&H=0&control=plateau)  En B, estimula desde −X y sube H de 0 a 3 mV. Observa qué ocurre con Gx y la APD10 al mantener fijos el instante de activación, el pico y la APD90. Repite desde +X y comprueba la sensibilidad a la malla.
+4. [O’Hara–Rudy (44 latidos)](ord.html?lang=es)  Recorre las cuatro series precalculadas y compara ambos polos. Los latidos muestran adaptación. Ninguna serie confirma periodicidad iónica. La diferencia de APD90 se calcula como (−X) − (+X). El paso 03 invierte el orden para la media de APD90 y conserva este orden para el mínimo.
+
+[Cambios de B a I](ord.html?lang=es#pairs)  Compara la intervención I con el sustrato basal B en el mismo latido y polo. Alterna los dos marcadores de activación y observa si cambia la APD90. Las 88 comparaciones de las cuatro series no son independientes.
+
+**[Experimento independiente con GKr](ord.html?lang=es#gkr)**  Compara el primer latido precalculado desde cada polo con el mismo gradiente de conductancia. Gx es negativo en ambos casos. Al cambiar de polo, el hemisferio con la APD90 media más corta sigue siendo −X. El resultado no predice el estado estacionario.
+
+[Protocolo de los pasos 1–3](svg-protocol.md#español) &nbsp; [Métodos de O’Hara–Rudy](ord-methods-es.md) &nbsp; [Referencia (CSV)](svg-reference.csv) &nbsp; [Latidos (CSV)](ord-beats.csv) &nbsp; [Cambios de B a I (CSV)](ord-pairs.csv) &nbsp; [Controles numéricos (CSV)](ord-checks.csv) &nbsp; [GKr (CSV)](ord-gkr.csv)
+
+## Ventricular gradient in four steps
+
+[Open the interactive guide](guia.html#svg-en)
+
+Gx is the signed integral of a simulated bipolar signal along the X axis. A positive value points to +X. This single projection cannot determine the three-dimensional vector or provide a diagnosis.
+
+1. [Prescribed waveforms with uniform areas](svg.html?lang=en&mode=prescribed&geo=ball&case=flat)  Change the activation sequence in the sphere. The signal can vary during the beat and still integrate to zero when all areas are equal. Compare cases 04 and 05 to separate duration from area.
+2. [Coupled cells in spheres A and B](svg.html?lang=en&mode=coupled&geo=ball&case=hidden&compare=simple)  In the Mitchell–Schaeffer model, reverse the pacing site in both spheres. Compare Gx with the mean action potential duration to 90% repolarisation (APD90) in each hemisphere.
+3. [Plateau replay](svg-replay.html?lang=en&lambda=1&act=fwd&H=0&control=plateau)  Pace B from −X and raise H from 0 to 3 mV. Check Gx and APD10 while keeping activation time, peak and APD90 fixed. Repeat from +X and check sensitivity to grid spacing.
+4. [O’Hara–Rudy (44 beats)](ord.html?lang=en)  Explore the four precomputed runs and compare both pacing sites. The beats show adaptation. None of the runs confirms ionic periodicity. This step calculates the APD90 difference as (−X) − (+X). Step 03 reverses the order for mean APD90 and retains it for the minimum.
+
+[Changes from B to I](ord.html?lang=en#pairs)  Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.
+
+**[Separate GKr experiment](ord.html?lang=en#gkr)**  Compare the precomputed first beat from each pacing site with the same conductance gradient. Gx is negative in both cases. The pacing site switches, yet the shorter mean APD90 stays on −X. The result cannot predict steady state.
+
+[Steps 1–3 protocol](svg-protocol.md) &nbsp; [O’Hara–Rudy methods](ord-methods.md) &nbsp; [Reference (CSV)](svg-reference.csv) &nbsp; [Beats (CSV)](ord-beats.csv) &nbsp; [Changes from B to I (CSV)](ord-pairs.csv) &nbsp; [Numerical checks (CSV)](ord-checks.csv) &nbsp; [GKr (CSV)](ord-gkr.csv)
+
+## Células y ECG / Cells and ECG
 
 [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
 
@@ -26,6 +59,8 @@ Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.t
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
+[ZIP 1.3.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip.sha256)
+
 [ZIP 1.2.3](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256)
 
 [ZIP 1.2.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256)
@@ -34,9 +69,9 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Libros y ejercicios](manual/README.md) &nbsp; [Books and exercises](manual/README.en.md) &nbsp; [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0)
 
-El paquete 1.3.0 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
+El paquete 1.3.1 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
 
-Package 1.3.0 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
+Package 1.3.1 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 [Guía en español](#es) &nbsp;[English guide](#en)
 
@@ -86,7 +121,7 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Los capítulos 14–20 del manual y los problemas 21–42 del [cuaderno](manual/es/problemas.pdf) estudian la onda T y la recuperación ventricular. Para practicar la medición de la onda T, consulta los problemas 31–34. Para reproducir las cotas de I11-A, sigue la sección 20.6 y la [guía de lectura](manual/README.md).
 
-Descarga el [ZIP oficial de MULE-M 1.3.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+Descarga el [ZIP oficial de MULE-M 1.3.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
 Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. «Aplicar peso de empate» utiliza el valor calculado antes del redondeo. La opción aparece si el empate está entre 0 y 1, incluidos los extremos. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
@@ -102,7 +137,7 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. Chapters 14–20 of the manual and Problems 21–42 in the [workbook](manual/en/problemas.pdf) cover the T wave and ventricular recovery. Use Problems 31–34 to practise measuring the T wave. To reproduce the I11-A bounds, follow Section 20.6 and the [reading guide](manual/README.en.md).
 
-Download the [official MULE-M 1.3.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+Download the [official MULE-M 1.3.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
 
 Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. “Set tie weight” uses the calculated value before rounding. This option appears when the tie falls within [0, 1]. Separate pointwise medians across beats can violate II = I + III.
 
