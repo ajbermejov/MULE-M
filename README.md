@@ -3,6 +3,9 @@
 <a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
 
+**[Gradiente ventricular](https://ajbermejov.github.io/MULE-M/svg.html?lang=es)** · Extensión web de investigación. Compara los pseudo-ECG de una lámina y una esfera con potenciales prescritos o células acopladas. El ZIP de la versión 1.2.3 no incluye esta extensión.<br>
+**[Ventricular gradient](https://ajbermejov.github.io/MULE-M/svg.html?lang=en)** · Online research extension. Compare pseudo-ECGs from a sheet and a sphere using prescribed action potentials or coupled cells. This extension is separate from the 1.2.3 ZIP.
+
 [Cotas y sensibilidad](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Método / Methods](SENSIBILIDAD.md)
 
 [Células y ECG](I11.md#es) &nbsp; [Cells and ECG](I11.md#en) &nbsp; [Identificabilidad / Identifiability](I11.md)

@@ -1687,6 +1687,7 @@ figure figcaption .anat-link,figure figcaption a:hover{color:var(--tool)}
         <span class="release">1.2.3</span><span class="expanded" lang="en">Multiscale Laboratory for Electrocardiography</span>
         <nav>
           <a href="#modules" data-en="Modules">Módulos</a>
+          <a data-vg data-en="Ventricular gradient" href="svg.html?lang=es">Gradiente ventricular</a>
           <a data-i11="study" data-en="Bounds and sensitivity" href="investigacion.html?lang=es">Cotas y sensibilidad</a>
           <a href="#studies" data-en="Experiments">Ensayos</a>
           <a href="#books" data-en="Books">Libros</a>
@@ -1864,6 +1865,12 @@ figure figcaption .anat-link,figure figcaption a:hover{color:var(--tool)}
               <span class="read-study" data-en="Test by lead ↗">Analizar por derivación ↗</span>
             </a>
           </div>
+        <section class="study11" aria-labelledby="vgTitle">
+<div><small data-en="Online research extension · Mitchell–Schaeffer">Extensión web de investigación · Mitchell–Schaeffer</small>
+<h2 id="vgTitle" data-en="Ventricular gradient">Gradiente ventricular</h2>
+<p data-en="When do the QRS and T-wave areas cancel? Compare prescribed action potentials with electrically coupled cells in a sheet and a sphere. Inspect the X, Y and Z pseudo-ECGs.">¿Cuándo se cancelan las áreas del QRS y de la onda T? Compara potenciales de acción prescritos con células acopladas eléctricamente en una lámina y una esfera. Examina los pseudo-ECG de los ejes X, Y y Z.</p></div>
+<div><a href="svg.html?lang=es" data-en="Explore the ventricular gradient" data-vg>Explorar el gradiente ventricular</a></div>
+</section>
         <section class="study11" aria-labelledby="i11Title">
 <div><small>ORd 2011 (KCL 01)</small><h2 id="i11Title" data-en="Ventricular recovery">Recuperación ventricular</h2>
 <p data-en="Compare three action potentials and twelve leads, then test how much spatial variation a given signal margin allows.">Compara tres potenciales de acción y las doce derivaciones. Explora después cuánta variación espacial admite un margen de señal.</p></div>
@@ -2432,5 +2439,5 @@ el('weight').addEventListener('keydown',e=>{
 new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 update()
 })()
-</script><script>(()=>{function local(){const lang=document.documentElement.lang==='en'?'en':'es';document.getElementById('weightProtocol').href='guia.html#'+(lang==='en'?'english':'inicio');for(const a of document.querySelectorAll('[data-i11]'))a.href=(a.dataset.i11==='study'?'investigacion':'identificabilidad')+'.html?lang='+lang+(a.dataset.i11==='cell'?'&mode=cell':'')}new MutationObserver(local).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});local()})()</script></body>
+</script><script>(()=>{function local(){const lang=document.documentElement.lang==='en'?'en':'es';document.getElementById('weightProtocol').href='guia.html#'+(lang==='en'?'english':'inicio');for(const a of document.querySelectorAll('[data-vg]'))a.href='svg.html?lang='+lang;for(const a of document.querySelectorAll('[data-i11]'))a.href=(a.dataset.i11==='study'?'investigacion':'identificabilidad')+'.html?lang='+lang+(a.dataset.i11==='cell'?'&mode=cell':'')}new MutationObserver(local).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});local()})()</script></body>
 </html>
