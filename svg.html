@@ -516,7 +516,7 @@ function init(q,translate=false){
  txt('reverse',T('Reverse X pacing','Invertir estímulo X'));txt('stop',T('Stop','Detener'));
  txt('mapTitle',T('Tissue section','Corte del tejido'));txt('tissueTitle',T('Measured values','Resultados medidos'));
  txt('jump',T('Methods','Método'));txt('record',T('Numerical checks (CSV)','Verificación numérica (CSV)'));txt('method',T('Equations, assumptions and checks','Ecuaciones, supuestos y comprobaciones'));txt('csv',T('Export XYZ traces','Exportar trazados XYZ')+' (CSV)');txt('nodes',T('Export tissue','Exportar tejido')+' (CSV)');
- txt('footer',T('Experimental lead system. Results are simulated and have no clinical calibration.','Sistema experimental de derivaciones. Resultados simulados sin calibración clínica.')+' MULE-M 1.3.3, Alejandro Jesús Bermejo Valdés.');
+ txt('footer',T('Experimental lead system. Results are simulated and have no clinical calibration.','Sistema experimental de derivaciones. Resultados simulados sin calibración clínica.')+' MULE-M 1.3.4, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -592,7 +592,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.3.3',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.3.4',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{

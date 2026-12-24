@@ -1,4 +1,4 @@
-# MULE-M 1.3.3. Ventricular gradient
+# MULE-M 1.3.4. Ventricular gradient
 
 <a id="mule-m-131-ventricular-gradient"></a>
 

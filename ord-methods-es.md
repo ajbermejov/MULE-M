@@ -1,4 +1,4 @@
-# MULE-M 1.3.3 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.3.4 / Dirección de la integral bipolar en tejido ventricular acoplado
 
 ## Pregunta y alcance
 
@@ -9,6 +9,8 @@ La aplicación presenta datos archivados. Al reproducir una serie se avanza por 
 El comparador de los 88 pares recuerda el latido, el polo de estimulación y el criterio de activación que elijas. Al abrir el acceso general, recupera la última selección si el navegador permite almacenar datos para esa dirección. La web y la copia local mantienen preferencias independientes. «Restablecer» borra la selección guardada y devuelve el comparador a −X, latido 44 y Reposo + 50 mV.
 
 Para documentar una comparación, usa «Copiar enlace» en la cabecera. Los parámetros `pairPole`, `pairBeat` y `pairMarker` fijan la selección al abrir el enlace. Consultarlo deja intacta la preferencia guardada hasta que cambies un control del comparador. Sin conexión, abre la ruta copiada desde la carpeta que contiene `ord.html`.
+
+Los enlaces a casos admiten `pairPole` (minus o plus), `pairBeat` (enteros de 1 a 44) y `pairMarker` (threshold o slope). Si se repite un parámetro se lee su primera aparición. El panel identifica los campos no válidos o repetidos e indica la selección que muestra. Para recuperar la última preferencia, utiliza el acceso general de la portada o de la guía.
 
 ## Modelo y estimulación
 
@@ -63,6 +65,10 @@ APD90 y RT90_ATd identifican duraciones por umbral y pendiente. x, rho, r y sect
 ## Pares y descomposición
 
 Para ord-pairs.csv se emparejan B e I por polo y ciclo. El cambio siempre resta B a I. dG y dRaw comparan integrales corregida y bruta. ddAPD, ddSlope, ddRT y ddArea comparan contrastes hemisféricos de duración por umbral y pendiente, recuperación y área corregida. Gₓ aumenta en 88/88 pares. ΔAPD90 media disminuye en 87/88 con cada marcador. La excepción, primer latido desde −X, es sensible al refinamiento.
+
+El control del primer latido desde −X compara las mallas u (1/12 mm) y v (1/16 mm) con paso de voltaje de 0,00625 ms y bloque iónico de 0,10 ms. Se resta el contraste hemisférico medio de B al de I en cada malla. Por umbral, la diferencia pasa de +0,012 a −0,009 ms. Por pendiente, de +0,012 a −0,010 ms. Esta comparación solo comprende ese latido y polo. El recuento 87/88 corresponde a las series de 1/8 mm.
+
+La columna I − B y el cambio total de Gₓ se calculan antes de redondear. Por ello, la suma manual de las tres contribuciones mostradas puede diferir en 0,001 mV·ms del total.
 
 En cada anillo D es la duración seleccionada, P = Vp − V₀ la amplitud y F = A/(D P) el área normalizada. Se parte de los factores de B y se sustituyen uno a uno por los de I. Se atribuye cada cambio del producto al factor reemplazado. Se promedian los seis órdenes de sustitución y se proyecta cada contribución con los mismos pesos W. La contribución de D se expresa como
 

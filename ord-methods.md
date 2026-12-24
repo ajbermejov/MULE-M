@@ -1,4 +1,4 @@
-# MULE-M 1.3.3 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.3.4 / Direction of the bipolar integral in coupled ORd tissue
 
 ## Separate first-beat experiment / GKr gradient
 
@@ -59,6 +59,8 @@ The 88-pair comparison remembers the beat, pacing site and activation marker you
 
 Use “Copy link” in the header to document a comparison. The `pairPole`, `pairBeat` and `pairMarker` parameters determine the selection when you open the link. Your saved preference remains unchanged until you adjust a comparison control. Offline, open the copied path from the folder containing `ord.html`.
 
+Case links accept `pairPole` (minus or plus), `pairBeat` (integers from 1 to 44) and `pairMarker` (threshold or slope). The first occurrence of a repeated parameter takes precedence. The panel flags invalid or repeated fields and reports the selection in use. Open the comparison from the home page or guide to retrieve the last saved preference.
+
 In ord-beats.csv the fields AT, ATd, rt, lag, amp and area with suffix Minus or Plus denote volume-weighted means in each hemisphere. The corresponding units are ms for times and lag, mV for peak amplitude above local baseline and mV·ms for corrected area. RT90 is the time of 90% recovery measured from cycle start. Lag is ATd − AT. The sign of Gₓ agrees with the side of earlier mean RT90 in 0 of 176 records, even though it agrees with shorter mean APD90 in all 176. For ord-gkr.csv the added delta_rt and delta_ATd use the same subtraction. Activation and recovery do not describe the same event.
 
 In ord-beats.csv slopeX and slopeRho locate the shortest APD90 ring by slope in mm. lagMin and lagMax are signed extrema across rings. lag5Pct is the percentage of tissue volume with |ATd − AT| > 5 ms, an exploratory diagnostic. slopeDuringPulse counts rings with 5 ≤ ATd < 6 ms. An early stimulus-related rise and a later steep rise may compete. A local change of the steepest step need not imply a comparable change in recovery. In control v versus w for I paced at −X, ATd moved from 37.903 to 15.248 ms at x = −16.53125 mm and ρ = 10.46875 mm. AT differed by less than 0.01 ms. Identifying the mechanism would require local current traces. In ord-checks.csv x, rho, r and sector locate the global minimum. Lag at each hemispheric minimum uses the selected definition. The h, dt_ms and block_ms columns identify the mesh and steps. The p and u runs differ in more than mesh size.
@@ -68,6 +70,10 @@ The map rounds times to 0.01 ms, amplitude to 0.01 mV, area to 1 mV·ms and rela
 ## Paired changes and projection
 
 Pair B and I at the same pacing pole and cycle. In ord-pairs.csv pace is −1 or 1. A change always subtracts B from I. dG and dRaw compare corrected and raw lead integrals. ddAPD, ddSlope, ddRT and ddArea compare hemispheric contrasts of threshold duration, slope duration, recovery time and corrected voltage area, respectively. All 88 changes in Gₓ are positive. Changes in the APD90 contrast are negative in 87/88 with either marker. The exception at beat one from −X is sensitive to spatial refinement. Sign agreement within a run does not predict the response to switching substrates.
+
+For beat 1 paced from −X, the mesh check compares u (1/12 mm) and v (1/16 mm) at a voltage step of 0.00625 ms and an ionic block of 0.10 ms. Subtracting the mean hemispheric APD90 contrast in B from that in I on each mesh gives +0.012 and −0.009 ms with the threshold marker, and +0.012 and −0.010 ms with the slope marker. This comparison covers that beat and pacing site only. The 87/88 count refers to the series on the 1/8 mm mesh.
+
+The I − B column and the total change in Gₓ are calculated before rounding. Adding the three displayed contributions by hand can therefore give a result that differs from the total by 0.001 mV·ms.
 
 For each ring let D be the selected duration, P the peak amplitude relative to local rest and F = A/(D P) the normalised area. For each of the six possible orders, start with the three B factors, replace one at a time by its I counterpart and assign the change in the product to the replaced factor. Average the six allocations and project each with the same signed weights W. For example, the D contribution is
 

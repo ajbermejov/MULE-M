@@ -1,5 +1,6 @@
-# MULE-M 1.3.3
+# MULE-M 1.3.4
 
+<a id="mule-m-133"></a>
 <a id="mule-m-132"></a>
 <a id="mule-m-131"></a>
 <a id="mule-m-130"></a>
@@ -22,9 +23,9 @@ Investigador independiente / Independent Researcher
 3. [Modifica la meseta](https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=es&lambda=1&act=fwd&H=0&control=plateau). Observa el signo de Gx con la activación, el pico y la APD90 fijos.
 4. [Explora 44 latidos de O’Hara–Rudy](https://ajbermejov.github.io/MULE-M/ord.html?lang=es). Compara el [latido 44 de la serie basal desde −X](https://ajbermejov.github.io/MULE-M/ord.html?lang=es&pole=minus&case=B&beat=44) con el primero. Las cuatro series precalculadas muestran adaptación sin confirmar periodicidad iónica.
 
-**Novedades de 1.3.3**  Al volver a la [comparación de los 88 pares](https://ajbermejov.github.io/MULE-M/ord.html?lang=es#pairs), el visor recupera el último latido, polo de estimulación y criterio de activación que elegiste si el navegador permite el almacenamiento local. Puedes cerrar la pestaña y volver a abrir la misma dirección en ese navegador.
+**Novedades de 1.3.4**  La portada y la guía dan acceso directo a la [comparación de los 88 pares](https://ajbermejov.github.io/MULE-M/ord.html?lang=es#pairs). El panel avisa si un enlace contiene valores no válidos. El cambio total de Gₓ y sus tres componentes se redondean por separado. En el primer latido desde −X, la diferencia I − B en el contraste de APD90 media cambia de signo al refinar la malla de 1/12 a 1/16 mm.
 
-Si un enlace indica una selección, el visor la muestra sin cambiar tu preferencia. «Restablecer» borra la preferencia y vuelve al polo −X, al latido 44 y a «Reposo + 50 mV». La selección puede perderse en navegación privada, al borrar los datos del navegador o al mover la carpeta local.
+Para recuperar el último latido, polo y criterio de activación, abre el comparador desde la portada o la guía en el mismo navegador. Un enlace a un caso concreto tiene prioridad y conserva tu preferencia hasta que cambies un control del comparador. «Restablecer» borra la selección y vuelve a −X, latido 44 y Reposo + 50 mV. La memoria depende del almacenamiento local. Si borras los datos del navegador o mueves la carpeta, puedes perder la selección.
 
 Cada par compara la intervención I con el sustrato basal B para el mismo polo y latido. Las 88 comparaciones proceden de cuatro series y no son independientes. Consulta los [métodos de O’Hara–Rudy](ord-methods-es.md) para interpretar los mapas de activación, recuperación y área.
 
@@ -39,9 +40,9 @@ Cada par compara la intervención I con el sustrato basal B para el mismo polo y
 3. [Change the plateau](https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=en&lambda=1&act=fwd&H=0&control=plateau). Check the sign of Gx with activation, peak and APD90 fixed.
 4. [Explore 44 O’Hara–Rudy beats](https://ajbermejov.github.io/MULE-M/ord.html?lang=en). Compare [beat 44 of the baseline run paced from −X](https://ajbermejov.github.io/MULE-M/ord.html?lang=en&pole=minus&case=B&beat=44) with the first beat. Four precomputed runs show adaptation without confirming ionic periodicity.
 
-**New in 1.3.3**  When you return to the [comparison of 88 pairs](https://ajbermejov.github.io/MULE-M/ord.html?lang=en#pairs), the viewer restores your last beat, pacing site and activation marker if your browser allows local storage. You can close the tab and reopen the same address in that browser.
+**New in 1.3.4**  The home page and guide now link directly to the [comparison of 88 pairs](https://ajbermejov.github.io/MULE-M/ord.html?lang=en#pairs). The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.
 
-If a link specifies a selection, the viewer displays it without changing your preference. “Reset” clears the preference and restores −X, beat 44 and “Rest + 50 mV”. You may lose the selection in private browsing, when you clear browser data or when you move the local folder.
+To restore the last beat, pacing site and activation marker, open the comparison from the home page or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
 
 Each pair compares intervention I with baseline B for the same pacing site and beat. The 88 comparisons come from four runs and are not independent. See the [O’Hara–Rudy methods](ord-methods.md) for guidance on interpreting the activation, recovery and area maps.
 
@@ -51,8 +52,8 @@ Each pair compares intervention I with baseline B for the same pacing site and b
 
 [Suplemento de reproducibilidad / Reproducibility supplement (1.3.1, 740 MB)](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip.sha256)
 
-La versión 1.3.3 conserva los datos y métodos de la 1.3.1. El suplemento es opcional para usar el visor.<br>
-Version 1.3.3 retains the data and methods from 1.3.1. The viewer works without the supplement.
+La versión 1.3.4 conserva los datos y métodos de la 1.3.1. El suplemento es opcional para usar el visor.<br>
+Version 1.3.4 retains the data and methods from 1.3.1. The viewer works without the supplement.
 
 ## Aplicación y descargas / Application and downloads
 
@@ -64,14 +65,14 @@ Version 1.3.3 retains the data and methods from 1.3.1. The viewer works without 
 
 **[Tutorial en español](manual/README.md)**  **[Tutorial in English](manual/README.en.md)**
 
-**[Descargar MULE-M 1.3.3 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download MULE-M 1.3.3 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar MULE-M 1.3.4 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download MULE-M 1.3.4 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.4/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
 [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) &nbsp; [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) &nbsp; [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
 [Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) &nbsp; [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) &nbsp; [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
 
-La suma SHA-256 corresponde al ZIP adjunto a v1.3.3. GitHub genera las copias del código fuente por separado.<br>
-The SHA-256 checksum covers the ZIP attached to v1.3.3. GitHub generates separate source archives.
+La suma SHA-256 corresponde al ZIP adjunto a v1.3.4. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.3.4. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.
@@ -80,7 +81,9 @@ Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.t
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
-[Versión anterior / Previous release 1.3.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.3.2) &nbsp; [ZIP 1.3.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip.sha256)
+[Versión anterior / Previous release 1.3.3](https://github.com/ajbermejov/MULE-M/releases/tag/v1.3.3) &nbsp; [ZIP 1.3.3](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip.sha256)
+
+[Versión / Release 1.3.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.3.2) &nbsp; [ZIP 1.3.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip.sha256)
 
 [Versión / Release 1.3.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.3.1) &nbsp; [ZIP 1.3.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip.sha256)
 
@@ -94,9 +97,9 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP original / Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.3.3.
+Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.3.4.
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.3.3 package for Chapter 20 and Problems 31–42.
+Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.3.4 package for Chapter 20 and Problems 31–42.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -152,9 +155,9 @@ Chapter 3 explains why adding four leads can reverse the ranking of two models w
 | Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
-El paquete 1.3.3 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados. Cada libro y cuaderno tiene su propio identificador para guardar la posición de lectura por idioma.
+El paquete 1.3.4 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados. Cada libro y cuaderno tiene su propio identificador para guardar la posición de lectura por idioma.
 
-The 1.3.3 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers. Each book and workbook has a distinct identifier so readers can save their place separately in each language.
+The 1.3.4 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers. Each book and workbook has a distinct identifier so readers can save their place separately in each language.
 
 ## Fundamento científico / Scientific basis
 
@@ -170,7 +173,7 @@ The 1.3.3 package includes all five PDFs from the 1.2.0 edition, their sources a
 
 Laboratorio de electrocardiografía computacional con veinte módulos. La portada permite estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
 
-La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.3.3 enlazado arriba y abrir `index.html` en un navegador moderno.
+La portada abre en español. **EN** selecciona el inglés. Dentro del laboratorio, el enlace de idioma abre otra pestaña en el mismo módulo con los valores iniciales. La sesión original conserva los ajustes y los archivos importados. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.3.4 enlazado arriba y abrir `index.html` en un navegador moderno.
 
 **Escala del ECG.** En la portada, cada cuadro representa 40 ms en horizontal y 0,5 mV en vertical. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
 
@@ -198,7 +201,7 @@ Si quieres aportar código, espera mi autorización por escrito antes de empezar
 
 This computational electrocardiography laboratory contains twenty modules. The home page shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
 
-Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, extract the 1.3.3 ZIP linked above and open `index.html` in a modern browser.
+Select **EN** on the home page or append `?lang=en` to its URL. In the laboratory, the language link opens the same module in a new tab with initial settings. The original session retains its settings and local files. For offline use, extract the 1.3.4 ZIP linked above and open `index.html` in a modern browser.
 
 **ECG grid.** On the home page, each cell spans 40 ms horizontally and 0.5 mV vertically. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
 
