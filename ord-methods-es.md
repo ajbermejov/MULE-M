@@ -1,10 +1,12 @@
-# MULE-M 1.3.1 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.3.2 / Dirección de la integral bipolar en tejido ventricular acoplado
 
 ## Pregunta y alcance
 
 En una derivación bipolar fija, ¿coincide el signo de la integral del pseudo-ECG con el hemisferio de menor APD90 media o con el que contiene el mínimo local? El visor permite invertir el polo de estimulación manteniendo fijo el sustrato. Presenta cuatro series de 44 latidos y un ensayo independiente con un gradiente fijo de GKr. Los resultados corresponden a una proyección axial de una esfera idealizada. No permiten reconstruir el vector espacial completo ni establecer una regla clínica.
 
 La aplicación presenta datos archivados. Al reproducir una serie se avanza por sus registros. La velocidad solo afecta a la visualización. Para consultar el latido 44 de I desde +X se puede abrir ord.html?lang=es&pole=plus&case=I&beat=44. Los parámetros admiten minus o plus, B o I y enteros de 1 a 44. El mapa y la gráfica comparten marcador de activación. La comparación de series, los pares, los controles de malla y GKr tienen selectores propios.
+
+Al recargar la comparación de los 88 pares en la misma pestaña, se conservan el latido, el polo de estimulación y el criterio de activación. Al abrir el archivo local, «Copiar enlace» genera una ruta relativa a la carpeta de la aplicación. Para recuperar esa selección en otra pestaña, abre la ruta desde la misma carpeta.
 
 ## Modelo y estimulación
 
