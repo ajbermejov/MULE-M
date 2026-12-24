@@ -1,4 +1,4 @@
-"""MULE-M 1.2.3. Comprobación de exportaciones / Checks on exported arrays.
+"""MULE-M 1.3.0. Comprobación de exportaciones / Checks on exported arrays.
 Python >= 3.9. No simulation, optimisation or network access.
 """
 import argparse
@@ -14,7 +14,7 @@ def require(ok, field):
         raise ValueError("Revisar / Check: " + field)
 
 
-VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.2.2", "1.2.3")
+VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.3.0")
 PROFILES = ["endo", "M", "epi"]
 
 

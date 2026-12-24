@@ -27,15 +27,17 @@ svg{display:block;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
 canvas{image-rendering:pixelated;width:45%;max-width:215px;aspect-ratio:1;touch-action:pan-y}#mapField{width:auto;margin:0;padding:6px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #e1eaed;padding:7px 3px}th:first-child,td:first-child{text-align:left}#quality{white-space:pre-line;color:#415969;font-size:13px;margin:10px 0 0}#raw{max-width:100%;overflow-wrap:anywhere}#out{display:flex;gap:6px;flex-wrap:wrap}#modes button:hover{color:#006051}#runId{font-size:12px;color:#456174}.ctrl label{min-width:0}#notice{color:#8f301b}
 #overlay{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#684492;margin-top:10px}#copy{color:#005d53}
 @media(max-width:760px){#mapWrap{grid-template-columns:1fr}#modes button{font-size:14px;padding:6px}#modes a{margin-left:4px}#options{gap:8px}#options label{flex:1 1 43%;display:block}#options select{width:100%}#options button{margin-left:0}#choose{grid-template-columns:1fr 1fr}#choose span{display:none}header .tag{display:none}main{padding:10px}#copy,#lang,#reset{font-size:13px;padding:7px}article{padding:10px}table{font-size:13px}.ctrl{gap:8px}}
-</style>
+#sequence{display:flex;flex-wrap:wrap;gap:7px 18px;font-size:14px;font-weight:600;margin:12px 0 2px}#sequence a{color:#04665e;text-underline-offset:3px}#preset{color:#526774;font-size:13px;margin:6px 0 8px}#pairSwitch{font-size:13px}#pairSwitch[hidden]{display:none}</style>
 <main>
-<header><div><a id="home" href="./?lang=en">MULE-M</a><span id="brand" class="tag"></span></div><div class="right"><button id="copy"></button><button id="reset"></button><button id="lang">Español</button></div></header>
+<header><div><a id="home" href="index.html?lang=en">MULE-M</a><span id="brand" class="tag"></span></div><div class="right"><button id="copy"></button><button id="reset"></button><button id="lang">Español</button></div></header>
 <div id="feedback" aria-live="polite"></div>
 <h1 id="title"></h1><p id="sub"></p>
+<nav id="sequence" aria-label="MULE-M"><a id="known"></a><a id="pair"></a><a id="replay"></a><a id="ord" hreflang="en"></a></nav>
+<p id="preset"></p>
 <nav id="modes"><button id="coupled"></button><button id="prescribed"></button><a href="#method" id="jump"></a></nav>
 <div id="choose"></div>
 <div class="ctrl"><label><span id="lg"></span><select id="geo"></select></label><label><span id="la"></span><select id="act"></select></label><label><span id="ld"></span><select id="dist"></select></label><label><span id="lc"></span><select id="axis"><option>X</option><option>Y</option><option>Z</option></select></label></div>
-<div id="options"><label><span id="lD"></span><select id="diff"><option>0.12</option><option selected>0.2</option><option>0.3</option></select></label><label><span id="lB"></span><select id="beats"><option>3</option><option>5</option></select></label><label><span id="lT"></span><select id="step"><option>0.1</option><option>0.05</option></select></label><span id="runId"></span><button id="reverse"></button></div>
+<div id="options"><label><span id="lD"></span><select id="diff"><option>0.12</option><option selected>0.2</option><option>0.3</option></select></label><label><span id="lB"></span><select id="beats"><option>3</option><option>5</option></select></label><label><span id="lT"></span><select id="step"><option>0.1</option><option>0.05</option></select></label><span id="runId"></span><button id="reverse"></button><button id="pairSwitch" hidden></button></div>
 <div id="live" hidden><button id="stop"></button><span id="status" role="status"></span><progress id="progress" max="1"></progress></div><p id="notice" role="alert"></p>
 <div id="outputs" hidden>
 <section id="result" aria-live="polite"><div><small id="metric"></small><div id="stats"></div><div id="dim"></div></div><p id="explain"></p></section>
@@ -50,7 +52,7 @@ canvas{image-rendering:pixelated;width:45%;max-width:215px;aspect-ratio:1;touch-
 <div class="top"><div class="fine" id="raw"></div><div id="out"><button id="csv">CSV</button><button id="nodes"></button></div></div></div>
 <details id="methods"><summary id="method"></summary><p id="spec"></p>
 <p><a id="record" href="svg-verification.csv"></a> &nbsp; · &nbsp; <a href="https://doi.org/10.1016/S0092-8240(03)00041-7" target="_blank" rel="noopener">Mitchell &amp; Schaeffer (2003)</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1109/TBME.1983.325172" target="_blank" rel="noopener">Geselowitz (1983)</a> &nbsp; · &nbsp;
-<a href="https://doi.org/10.1016/j.jelectrocard.2016.07.025" target="_blank" rel="noopener">Waks &amp; Tereshchenko (2016)</a> &nbsp; · &nbsp;
+<a href="https://doi.org/10.1016/j.jelectrocard.2016.07.025" target="_blank" rel="noopener">Global electrical heterogeneity (2016)</a> &nbsp; · &nbsp;
 <a href="https://doi.org/10.2478/msr-2022-0005" target="_blank" rel="noopener">Aidu &amp; Trunov (2022)</a></p></details>
 <p id="footer" class="fine"></p>
 </main><script>
@@ -348,9 +350,9 @@ function tissue(){
 function render(){
  if(!data)return;
  const a=data,j=el('axis').selectedIndex,ax='XYZ'[j],G=a.G;
- txt('metric',T('SIGNED QRST AREAS','ÁREAS QRST CON SIGNO')+'  ·  mV·ms');
+ txt('metric',T('SIGNED FULL-BEAT AREAS','ÁREAS CON SIGNO DEL LATIDO')+'  ·  mV·ms');
  el('stats').innerHTML=G.map((v,k)=>'<b><span>'+('XYZ'[k])+'</span> '+number(v)+'</b>').join('');
- txt('dim',T('Lead vector direction','Dirección del vector de derivaciones')+'  '+unit(a.direct,1e-7));
+ txt('dim',T('Direction from projected areas','Dirección de las áreas proyectadas')+'  '+unit(a.direct,1e-7));
  txt('explain',message());
  txt('h1',T('Bipolar pseudo-ECG','Pseudo-ECG bipolar')+' · '+ax+' (mV)');
  txt('p1',T('Positive electrode minus negative electrode','Electrodo positivo menos electrodo negativo')+'   ·   ±'+a.d+' mm');
@@ -377,7 +379,7 @@ function render(){
   let local=[-20,20].map(x=>{let [D,h]=field(key,x,0,0);return Array.from({length:381},(_,i)=>vm(i-20,D,h))});
   chart(4,[[local[0],blue],[local[1],red,'6 4']],-20,360,-5,110,[0,80,160,240,320],[0,50,100],T('Time from local activation (ms)','Desde la activación local (ms)'),0);
  }
- txt('raw',T('Projected local areas','Proyección de áreas locales')+'   '+xyz(a.direct)+' mV·ms   •   ‖Δ‖ = '+a.err.toExponential(2)+' mV·ms');
+ txt('raw',T('Projected local areas','Proyección de áreas locales')+'   '+xyz(a.direct)+' mV·ms   •   ‖Δ‖ = '+a.err.toExponential(2)+' mV·ms'+(!paired&&Math.hypot(...a.direct)<1e-7?T(' · The projected integral is zero within tolerance. The sampled residual depends on the time step.',' · La integral proyectada es nula dentro de tolerancia. El residuo del trazado depende del paso temporal.') : ''));
  el('outputs').hidden=false;
 }
 function url(){
@@ -389,7 +391,25 @@ function url(){
  u.search=new URLSearchParams(args).toString();
  return u.href
 }
-function sync(){try{history.replaceState(null,'',url())}catch{}}
+function route(){
+ const lang=es?'es':'en',act=el('act').value==='rev'?'rev':'fwd';
+ el('known').href='svg.html?lang='+lang+'&mode=prescribed&case=flat&geo=ball';
+ txt('known',T('1 · Uniform waveforms','1 · Ondas uniformes'));
+ el('pair').href='svg.html?lang='+lang+'&case=hidden&compare=simple&act='+act;
+ txt('pair',T('2 · Coupled A/B','2 · A/B acopladas'));
+ el('replay').href='svg-replay.html?lang='+lang+'&act='+act+'&lambda=1&H=3&control=plateau';
+ txt('replay',T('3 · Replay B with a new plateau','3 · Reconstruir B con otra meseta'));
+ el('ord').href='ord.html?pole='+(act==='rev'?'plus':'minus');
+ txt('ord',T('4 · O’Hara–Rudy · 44 beats','4 · O’Hara–Rudy · 44 latidos (EN)'));
+ txt('preset',T('These links open reference settings. Step 3 uses the solid sphere, ±60 mm electrodes, diffusion 0.2 mm²/ms and beat 3. Step 4 opens a separate ionic experiment in English.','Estos enlaces abren ajustes de referencia. El paso 3 usa la esfera maciza, electrodos a ±60 mm, difusión de 0,2 mm²/ms y el tercer latido. El paso 4 abre otro experimento con un modelo iónico en inglés.'));
+ el('pairSwitch').hidden=!(paired&&['simple','hidden'].includes(key)&&['rev','fwd'].includes(el('act').value));
+ txt('pairSwitch',T('Reverse both A and B','Invertir en A y B'));
+ el('pairSwitch').onclick=()=>{
+  const q=new URL(url()).searchParams;
+  q.set('act',act==='rev'?'fwd':'rev');q.set('compare',key==='hidden'?'simple':'hidden');q.set('lead','X');init(q)
+ }
+}
+function sync(){route();try{history.replaceState(null,'',url())}catch{}}
 function halt(){
  task++;if(worker){worker.terminate();worker=null}
  el('live').hidden=true
@@ -440,7 +460,7 @@ function select(id,key){
 function init(q){
  halt();data=null;pinned=null;
  document.documentElement.lang=es?'es':'en';
- el('home').href='./?lang='+(es?'es':'en');
+ el('home').href='index.html?lang='+(es?'es':'en');
  txt('brand',T('Forward electrocardiography','Problema directo del ECG'));
  txt('title',T('Where does the ventricular gradient point?','¿Hacia dónde apunta el gradiente ventricular?'));
  txt('coupled',T('Coupled cells','Células acopladas'));txt('prescribed',T('Prescribed waveforms','Potenciales prescritos'));
@@ -459,7 +479,7 @@ function init(q){
  opt('geo',{ball:T('Sphere · R = 20 mm','Esfera · R = 20 mm'),sheet:T('Sheet · 40 × 40 × 2 mm','Lámina · 40 × 40 × 2 mm')});
  opt('act',paired?{fwd:T('−X cap','Extremo −X'),rev:T('+X cap','Extremo +X'),up:T('−Y cap','Extremo −Y'),sync:T('All sites','Todos los puntos')}:{fwd:T('Plane → +X','Plano → +X'),rev:T('Plane → −X','Plano → −X'),diag:T('Oblique plane','Plano oblicuo'),focus:T('Eccentric focus','Foco excéntrico')});
  opt('mapField',{apd:'APD90',at:T('Activation','Activación'),area:T('AP area','Área del PA'),tau:'τclose'});
- el('dist').replaceChildren(...[40,45,50,60,80,100,150].map(d=>new Option(d+' mm',d)));
+ el('dist').replaceChildren(...[40,45,50,60,80,90,100,150].map(d=>new Option(d+' mm',d)));
  for(const [id,k,b] of [['geo','geo','ball'],['act','act','fwd'],['dist','d','60'],['axis','lead','X'],['diff','diff','0.2'],['beats','beats','3'],['step','dt','0.1']]){
   select(id,b);select(id,q.get(k))
  }

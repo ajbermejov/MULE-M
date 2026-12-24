@@ -20,7 +20,7 @@ Para la bisección se propone la arista más larga de cada elemento. Se descarta
 
 ## Señales y estabilidad
 
-Cada uno de los [46 ECG sintéticos](results/espacial/ondas/) contiene 801 muestras por derivación entre 0 y 800 ms. El código `baseline` identifica el modelo basal y `frozen` el vector elegido en el ajuste poblacional anterior. Los 52 pares incluyen cambios de malla y de paso temporal. El cambio principal es $\|Y_c-Y_f\|_F/\|Y_f\|_F$, sin desplazar trazados, centrar ni ajustar ganancias. El campo `shifted_L2_diagnostic` usa el primer cruce ventricular y queda fuera de la decisión.
+Cada uno de los [46 ECG sintéticos](results/espacial/ondas/index.html) contiene 801 muestras por derivación entre 0 y 800 ms. El código `baseline` identifica el modelo basal y `frozen` el vector elegido en el ajuste poblacional anterior. Los 52 pares incluyen cambios de malla y de paso temporal. El cambio principal es $\|Y_c-Y_f\|_F/\|Y_f\|_F$, sin desplazar trazados, centrar ni ajustar ganancias. El campo `shifted_L2_diagnostic` usa el primer cruce ventricular y queda fuera de la decisión.
 
 | Par espacial | KCL · 0,25 ms | Gerach · 0,25 ms | KCL · 0,125 ms | Gerach · 0,125 ms |
 |---|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ $$
 
 separa el cambio de transferencia y el cambio en la evolución eléctrica, que incluye la respuesta a la realimentación extracelular. El resultado depende del orden de sustitución. Los porcentajes no se suman. Para reconstruir el cuadrado de la norma conjunta hay que añadir el producto cruzado normalizado, `cross_term`. El CSV directo redondea a precisión simple los potenciales nodales antes de muestrear los electrodos. El cálculo recíproco usa doble precisión. La diferencia se recoge en `reciprocity_L2`.
 
-[Diez sustituciones](results/espacial/transferencia.csv) · [Trazados intermedios](results/espacial/transferencia/)
+[Diez sustituciones](results/espacial/transferencia.csv) · [Trazados intermedios](results/espacial/transferencia/index.html)
 
 Entre L3 y L4, con un paso de 0,25 ms, la transferencia cambia un 3,49 % en KCL y un 1,40 % en Gerach. El término asociado a la evolución eléctrica tiene una norma relativa del 21,77 % y del 30,52 %, respectivamente. En los diez pares, ese término es el mayor. Una mayor precisión en la resolución del sistema lineal por sí sola resulta insuficiente.
 
@@ -76,9 +76,9 @@ Materials, fibres, skin stencils and pacing sites are inherited. Deformation pre
 | L3–L4 | 21.63% | 30.23% | 21.48% | 30.08% |
 | L0–U1 | 78.73% | 65.46% | 78.54% | 65.20% |
 
-The last two passive changes were 4.61% and 4.14% in KCL and 1.82% and 0.80% in Gerach. The latter result concerns passive refinement with a fixed myocardium. Each [waveform](results/espacial/ondas/) contains 801 samples per lead on a 1 ms clock. The [52 comparisons](results/espacial/convergencia.csv) use the finer signal in the denominator without centring, alignment or gain changes. The aligned column is diagnostic only. The previous population vectors remain fixed in `frozen` runs.
+The last two passive changes were 4.61% and 4.14% in KCL and 1.82% and 0.80% in Gerach. The latter result concerns passive refinement with a fixed myocardium. Each [waveform](results/espacial/ondas/index.html) contains 801 samples per lead on a 1 ms clock. The [52 comparisons](results/espacial/convergencia.csv) use the finer signal in the denominator without centring, alignment or gain changes. The aligned column is diagnostic only. The previous population vectors remain fixed in `frozen` runs.
 
-The [intermediate ECGs](results/espacial/transferencia/) project the coarse trajectory through the refined transfer map. The ordered substitution above separates changes in field transfer and electrical state. Extracellular feedback on propagation enters the state term. The two norms are not additive. The [decomposition](results/espacial/transferencia.csv) includes the normalised cross term and discrepancy between direct and reciprocal contact sampling. The state term is larger in all ten substitutions.
+The [intermediate ECGs](results/espacial/transferencia/index.html) project the coarse trajectory through the refined transfer map. The ordered substitution above separates changes in field transfer and electrical state. Extracellular feedback on propagation enters the state term. The two norms are not additive. The [decomposition](results/espacial/transferencia.csv) includes the normalised cross term and discrepancy between direct and reciprocal contact sampling. The state term is larger in all ten substitutions.
 
 Both 20-proposal searches selected the same population vectors on L1 and L0. After joint fitting, mean KCL minus Gerach RMSE was +2.18 µV with Gerach images and -20.01 µV with KCL images. Giving equal weight to the two sources gave -8.92 µV, compared with +2.24 µV originally and −9.88 µV on L0.
 

@@ -44,7 +44,7 @@ Para cada fuente se calcula `Y_j = H_j P₁⟶ⱼ V₁`. El estímulo se aplica 
 | KCL 01 | 6,18 % | 4,67 % | 5,07 µV |
 | Gerach | 2,66 % | 1,98 % | 2,98 µV |
 
-El denominador es la norma de Frobenius del segundo ECG. Cada par contiene 801 instantes por derivación, sin registrar las curvas entre sí ni cambiar su escala. [Señales simuladas](results/uniforme/ondas/) · [Parámetros numéricos](results/uniforme/series.csv) · [Cambios conjuntos](results/uniforme/campo.csv) · [Derivaciones](results/uniforme/por_derivacion.csv).
+El denominador es la norma de Frobenius del segundo ECG. Cada par contiene 801 instantes por derivación, sin registrar las curvas entre sí ni cambiar su escala. [Señales simuladas](results/uniforme/ondas/index.html) · [Parámetros numéricos](results/uniforme/series.csv) · [Cambios conjuntos](results/uniforme/campo.csv) · [Derivaciones](results/uniforme/por_derivacion.csv).
 
 El módulo 12 compara seis configuraciones de fuente con conductividades fijas. Los candidatos 0 y 1 usan la cinética basal y alturas de inserción de 0 y 15 mm. Los candidatos 2 y 3 conservan esas alturas con β = 8 000 m⁻¹, τᵢₙ = 0,22 ms y retardo AV de 95 ms. El candidato 4 añade τ de cierre de 175 ms al 3. El 5 reduce además τᵢₙ a 0,16 ms. Cada malla selecciona el coste mínimo en la partición 9 de PTB-XL. La ganancia del modelo basal se ajusta por separado. Ambos métodos se evalúan en la partición 10. Cada partición contiene cinco ECG ya examinados en otros ensayos.
 
