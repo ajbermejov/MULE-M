@@ -1,4 +1,4 @@
-# MULE-M 1.3.2 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.3.3 / Direction of the bipolar integral in coupled ORd tissue
 
 ## Separate first-beat experiment / GKr gradient
 
@@ -55,7 +55,9 @@ In this formulation, diffusion acts on voltage and the stimulus is accounted for
 
 The viewer and CSV files use the same archived runs as 1.3.0 with two additional archived control configurations, w and ax. Select the marker for the main map and its time series separately from the comparison, paired analysis, mesh controls and GKr test. For the latter, use #gkr and the parameters view=fine, krField=rt and krMarker=slope to share a refinement example. No simulation runs in this viewer.
 
-Reloading the 88-pair comparison in the same tab preserves the beat, pacing site and activation criterion. When the viewer runs from a local file, “Copy link” produces a path relative to the application folder. Open that path from the same folder to view the selection in another tab.
+The 88-pair comparison remembers the beat, pacing site and activation marker you choose. Opening the comparison without a specified selection restores your last choice if the browser allows storage for that address. The website and the local copy keep separate preferences. “Reset” clears the saved selection and returns the comparison to −X, beat 44 and Rest + 50 mV.
+
+Use “Copy link” in the header to document a comparison. The `pairPole`, `pairBeat` and `pairMarker` parameters determine the selection when you open the link. Your saved preference remains unchanged until you adjust a comparison control. Offline, open the copied path from the folder containing `ord.html`.
 
 In ord-beats.csv the fields AT, ATd, rt, lag, amp and area with suffix Minus or Plus denote volume-weighted means in each hemisphere. The corresponding units are ms for times and lag, mV for peak amplitude above local baseline and mV·ms for corrected area. RT90 is the time of 90% recovery measured from cycle start. Lag is ATd − AT. The sign of Gₓ agrees with the side of earlier mean RT90 in 0 of 176 records, even though it agrees with shorter mean APD90 in all 176. For ord-gkr.csv the added delta_rt and delta_ATd use the same subtraction. Activation and recovery do not describe the same event.
 

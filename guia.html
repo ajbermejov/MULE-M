@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102a43">
-<link rel="icon" href="data:,"><title>Guía y datos | MULE-M 1.3.2</title>
+<link rel="icon" href="data:,"><title>Guía y datos | MULE-M 1.3.3</title>
 <style>/* Shared screen and print colours. Plot scales and formula fonts are independent. */
 :root{
  --ui-navy:#102a43;--ui-blue:#064f9d;--ui-hover:#003e81;--ui-text:#142639;
@@ -109,7 +109,7 @@ header .languages{flex-wrap:wrap}
 #gradient .links{margin-bottom:0;font-size:14px;gap:6px 16px}
 #gradient+section{padding-top:22px}
 </style></head>
-<body><a class="skip-read" href="#gradient">Ir a la guía / Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html?lang=es" aria-label="MULE-M, inicio en español"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#FFA461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg> MULE-M <small>1.3.2</small></a>
+<body><a class="skip-read" href="#gradient">Ir a la guía / Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html?lang=es" aria-label="MULE-M, inicio en español"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#FFA461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg> MULE-M <small>1.3.3</small></a>
 <h1>Guía y datos <span lang="en">/ Guide</span></h1>
 <div class="languages"><a href="index.html?lang=en" lang="en">Home</a><a href="#svg-es">Español</a><a href="#svg-en" lang="en">English</a></div></nav></header>
 <main><aside><nav id="quickLinks" aria-label="MULE-M">
@@ -149,7 +149,8 @@ header .languages{flex-wrap:wrap}
 <li><a href="svg-replay.html?lang=es&amp;lambda=1&amp;act=fwd&amp;H=0&amp;control=plateau">Reconstrucción de la meseta</a> <span>En B, estimula desde −X y sube H de 0 a 3 mV. Observa qué ocurre con Gx y la APD10 al mantener fijos el instante de activación, el pico y la APD90. Repite desde +X y comprueba la sensibilidad a la malla.</span></li>
 <li><a href="ord.html?lang=es">O’Hara–Rudy (44 latidos)</a> <span>Recorre las cuatro series precalculadas y compara ambos polos. Los latidos muestran adaptación. Ninguna serie confirma periodicidad iónica. La diferencia de APD90 se calcula como (−X) − (+X). El paso 03 invierte el orden para la media de APD90 y conserva este orden para el mínimo.</span></li>
 </ol>
-<p><a href="ord.html?lang=es#pairs">Cambios de B a I</a>. Compara la intervención I con el sustrato basal B en el mismo latido y polo. Alterna los dos marcadores de activación y observa si cambia la APD90. Las 88 comparaciones de las cuatro series no son independientes. Al recargar la página en la misma pestaña, se conservan el latido, el polo de estimulación y el criterio de activación, incluso sin conexión.</p>
+<p><a href="ord.html?lang=es#pairs">Cambios de B a I</a>. Compara la intervención I con el sustrato basal B en el mismo latido y polo. Alterna los dos marcadores de activación y observa si cambia la APD90. Las 88 comparaciones de las cuatro series no son independientes.</p>
+<p>Si el navegador permite el almacenamiento local, el panel recuerda el último latido, polo de estimulación y criterio de activación que elegiste. Para recuperarlos, vuelve a abrir la misma dirección en ese navegador. Si un enlace indica una selección, el visor la muestra sin cambiar tu preferencia. «Restablecer» borra la preferencia y vuelve al polo −X, al latido 44 y a «Reposo + 50 mV». La selección puede perderse en navegación privada, al borrar los datos del navegador o al mover la carpeta local.</p>
 <h3><a href="ord.html?lang=es#gkr">Experimento independiente con GKr</a></h3>
 <p>Compara el primer latido precalculado desde cada polo con el mismo gradiente de conductancia. Gx es negativo en ambos casos. Al cambiar de polo, el hemisferio con la APD90 media más corta sigue siendo −X. El resultado no predice el estado estacionario.</p>
 <div class="links"><a href="svg-protocol.md#español">Protocolo de los pasos 1–3</a>
@@ -169,7 +170,8 @@ header .languages{flex-wrap:wrap}
 <li><a href="svg-replay.html?lang=en&amp;lambda=1&amp;act=fwd&amp;H=0&amp;control=plateau">Plateau replay</a> <span>Pace B from −X and raise H from 0 to 3 mV. Check Gx and APD10 while keeping activation time, peak and APD90 fixed. Repeat from +X and check sensitivity to grid spacing.</span></li>
 <li><a href="ord.html?lang=en">O’Hara–Rudy (44 beats)</a> <span>Explore the four precomputed runs and compare both pacing sites. The beats show adaptation. None of the runs confirms ionic periodicity. This step calculates the APD90 difference as (−X) − (+X). Step 03 reverses the order for mean APD90 and retains it for the minimum.</span></li>
 </ol>
-<p><a href="ord.html?lang=en#pairs">Changes from B to I</a>. Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations. Reloading the page in the same tab preserves the beat, pacing site and activation marker, even offline.</p>
+<p><a href="ord.html?lang=en#pairs">Changes from B to I</a>. Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.</p>
+<p>If your browser allows local storage, the panel remembers your last beat, pacing site and activation marker. Reopen the same address in that browser to restore them. If a link specifies a selection, the viewer displays it without changing your preference. “Reset” clears the preference and restores −X, beat 44 and “Rest + 50 mV”. You may lose the selection in private browsing, when you clear browser data or when you move the local folder.</p>
 <h3><a href="ord.html?lang=en#gkr">Separate GKr experiment</a></h3>
 <p>Compare the precomputed first beat from each pacing site with the same conductance gradient. Gx is negative in both cases. The pacing site switches, yet the shorter mean APD90 stays on −X. The result cannot predict steady state.</p>
 <div class="links"><a href="svg-protocol.md">Steps 1–3 protocol</a>
@@ -186,13 +188,13 @@ header .languages{flex-wrap:wrap}
 <div lang="es"><h2>Libros y ejercicios</h2>
 <p>Electrocardiografía computacional. Edición 1.2.0</p>
 <div class="links"><a href="manual/es/manual.pdf">Libro</a><a href="manual/es/problemas.pdf">Cuaderno</a><a href="manual/anexo/anexo.pdf">Anexo</a></div>
-<p><a href="manual/es/manual.pdf#page=125">Capítulo 20</a> y <a href="manual/es/problemas.pdf#page=40">problemas 31–42</a>. Si ya tienes el paquete 1.3.2, omite la descarga del capítulo 20. Usa esta misma carpeta sin conexión. La carpeta <code>manual/anexo</code> incluye los verificadores. Consulta las instrucciones del <a href="manual/README.md">índice en español</a>.</p>
+<p><a href="manual/es/manual.pdf#page=125">Capítulo 20</a> y <a href="manual/es/problemas.pdf#page=40">problemas 31–42</a>. Si ya tienes el paquete 1.3.3, omite la descarga del capítulo 20. Usa esta misma carpeta sin conexión. La carpeta <code>manual/anexo</code> incluye los verificadores. Consulta las instrucciones del <a href="manual/README.md">índice en español</a>.</p>
 <p>Para el apartado 20.2, fija el margen en 25 µV antes de seleccionar P. Conserva los 25 µV al elegir Q y después sube a 50 µV. <a href="identificabilidad.html?lang=es&amp;margin=25&amp;pair=1">Abrir P a 25 µV</a>.</p>
 <p>La <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0">versión citada 1.2.0</a> conserva el tutorial anterior. Para reproducir aquella versión descarga su <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip">ZIP original</a> y abre <code>index.html</code>.</p></div>
 <div lang="en"><h2>Books and exercises</h2>
 <p>Computational Electrocardiography. Edition 1.2.0</p>
 <div class="links"><a href="manual/en/manual.pdf">Book</a><a href="manual/en/problemas.pdf">Workbook</a><a href="manual/anexo/anexo.pdf#page=3">Appendix</a></div>
-<p><a href="manual/en/manual.pdf#page=125">Chapter 20</a> and <a href="manual/en/problemas.pdf#page=40">Problems 31–42</a>. If you have the 1.3.2 package, skip the download in Chapter 20. Use this folder offline. The checkers are in <code>manual/anexo</code>. See the <a href="manual/README.en.md">English reading guide</a> for instructions.</p>
+<p><a href="manual/en/manual.pdf#page=125">Chapter 20</a> and <a href="manual/en/problemas.pdf#page=40">Problems 31–42</a>. If you have the 1.3.3 package, skip the download in Chapter 20. Use this folder offline. The checkers are in <code>manual/anexo</code>. See the <a href="manual/README.en.md">English reading guide</a> for instructions.</p>
 <p>For Section 20.2, set the margin to 25 µV before selecting P. Keep 25 µV when switching to Q, then raise the margin to 50 µV. <a href="identificabilidad.html?lang=en&amp;margin=25&amp;pair=1">Open P at 25 µV</a>.</p>
 <p>The <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0">cited release 1.2.0</a> retains the earlier tutorial. To reproduce that version, download its <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip">original ZIP</a> and open <code>index.html</code>.</p></div>
 </div></section>
@@ -214,9 +216,10 @@ header .languages{flex-wrap:wrap}
 <section><div class="parallel"><div lang="es">
 <h2 id="inicio">Guía de uso</h2>
 <p>Identificabilidad y Cotas se abren con Q a 50 µV. En el comparador, «Reproducir Q a 50 µV» recupera este par y su margen. Para contrastar Q a 25 µV, ajusta solo el margen. Las cotas corresponden al conjunto archivado. A 25 µV se muestra P en esa vista.</p>
-<p>Extrae el ZIP completo de MULE-M 1.3.2 para utilizar todas las vistas sin conexión. Abre <a href="index.html?lang=es">index.html</a> para acceder a la portada o usa los enlaces de esta guía. La comparación de pesos solo usa errores archivados.</p>
-<p>MULE-M 1.3.2 &nbsp; <a data-package132 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip">ZIP completo</a> y <a data-package132 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
+<p>Extrae el ZIP completo de MULE-M 1.3.3 para utilizar todas las vistas sin conexión. Abre <a href="index.html?lang=es">index.html</a> para acceder a la portada o usa los enlaces de esta guía. La comparación de pesos solo usa errores archivados.</p>
+<p>MULE-M 1.3.3 &nbsp; <a data-package133 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip">ZIP completo</a> y <a data-package133 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
 <p lang="es">Para verificar la carpeta extraída, usa el manifiesto de la raíz <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Los inventarios de convergencia, resolución espacial y ajuste uniforme describen el archivo científico completo. El paquete contiene solo los resultados seleccionados para la aplicación.</p>
+<p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip">ZIP 1.3.2</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip">ZIP 1.3.1</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip">ZIP 1.3.0</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip">ZIP 1.2.3</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
@@ -230,9 +233,10 @@ header .languages{flex-wrap:wrap}
 </div><div lang="en">
 <h2 id="english" lang="en">User guide</h2>
 <p lang="en">Identifiability and Bounds open with Q at 50 µV. In the comparator, “Reproduce Q at 50 µV” restores the pair and its margin. To examine Q at 25 µV, change only the margin. Bounds cover the archived set. At 25 µV that view shows P.</p>
-<p lang="en">Extract the complete MULE-M 1.3.2 ZIP to use all views offline. Open <a href="index.html?lang=en">index.html</a> for the home page or use the links in this guide. The weighting comparison uses stored errors only.</p>
-<p lang="en">MULE-M 1.3.2 &nbsp; <a data-package132 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip">Complete ZIP</a> and <a data-package132 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
+<p lang="en">Extract the complete MULE-M 1.3.3 ZIP to use all views offline. Open <a href="index.html?lang=en">index.html</a> for the home page or use the links in this guide. The weighting comparison uses stored errors only.</p>
+<p lang="en">MULE-M 1.3.3 &nbsp; <a data-package133 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip">Complete ZIP</a> and <a data-package133 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.3/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
 <p lang="en">Check the extracted folder against <a href="SHA256SUMS.txt">SHA256SUMS.txt</a> at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.</p>
+<p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip">ZIP 1.3.2</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip">ZIP 1.3.1</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip">ZIP 1.3.0</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip">ZIP 1.2.3</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
@@ -266,8 +270,8 @@ header .languages{flex-wrap:wrap}
 <p lang="en">In <a href="results/seleccion/individual.csv">Individual assessment</a> match selected_trial to trial in candidates.csv by model, image and record. For each cell take the square root of the mean squared RMSE_mV across eight or twelve leads and multiply by 1000. Use initial_trial and initial_RMSE_mV for the start. The tie radius starts from twelve unit weights. Sum K² minus G² across included records for each lead. Divide the absolute total by the sum of absolute lead contributions. Omitting a record changes the radius. The slider changes only four weights.</p>
 </div></div></section>
 </article></main><footer>© Alejandro Jesús Bermejo Valdés</footer><script>
-if (location.protocol==='file:' && /\/MULE-M-1\.3\.2\/Aplicacion\/(?:index|guia)\.html$/.test(location.pathname)) {
-  for (const link of document.querySelectorAll('a[data-package132]')) {
+if (location.protocol==='file:' && /\/MULE-M-1\.3\.3\/Aplicacion\/(?:index|guia)\.html$/.test(location.pathname)) {
+  for (const link of document.querySelectorAll('a[data-package133]')) {
     const file=link.pathname.split('/').pop();
     link.href='../'+file;
     link.download=file;

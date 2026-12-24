@@ -1,4 +1,4 @@
-# MULE-M 1.3.2 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.3.3 / Dirección de la integral bipolar en tejido ventricular acoplado
 
 ## Pregunta y alcance
 
@@ -6,7 +6,9 @@ En una derivación bipolar fija, ¿coincide el signo de la integral del pseudo-E
 
 La aplicación presenta datos archivados. Al reproducir una serie se avanza por sus registros. La velocidad solo afecta a la visualización. Para consultar el latido 44 de I desde +X se puede abrir ord.html?lang=es&pole=plus&case=I&beat=44. Los parámetros admiten minus o plus, B o I y enteros de 1 a 44. El mapa y la gráfica comparten marcador de activación. La comparación de series, los pares, los controles de malla y GKr tienen selectores propios.
 
-Al recargar la comparación de los 88 pares en la misma pestaña, se conservan el latido, el polo de estimulación y el criterio de activación. Al abrir el archivo local, «Copiar enlace» genera una ruta relativa a la carpeta de la aplicación. Para recuperar esa selección en otra pestaña, abre la ruta desde la misma carpeta.
+El comparador de los 88 pares recuerda el latido, el polo de estimulación y el criterio de activación que elijas. Al abrir el acceso general, recupera la última selección si el navegador permite almacenar datos para esa dirección. La web y la copia local mantienen preferencias independientes. «Restablecer» borra la selección guardada y devuelve el comparador a −X, latido 44 y Reposo + 50 mV.
+
+Para documentar una comparación, usa «Copiar enlace» en la cabecera. Los parámetros `pairPole`, `pairBeat` y `pairMarker` fijan la selección al abrir el enlace. Consultarlo deja intacta la preferencia guardada hasta que cambies un control del comparador. Sin conexión, abre la ruta copiada desde la carpeta que contiene `ord.html`.
 
 ## Modelo y estimulación
 
