@@ -83,7 +83,7 @@ function idioma(){
  lbl:txt('Caso','Case'),lbref:txt('Referencia','Reference'),ttlGrid:txt('Doce derivaciones','Twelve leads'),
  beat:txt('Complejo','Complex'),focus:txt('Detalle ST','ST detail'),lt:txt('Inicio','Start'),tm:txt('Cómo se han medido las señales y qué límites tienen','How the signals were measured and what limits apply')};
  for(const [k,v] of Object.entries(textos))$(k).textContent=v;
- document.title='STAFF III | MULE-M 1.4.0';
+ document.title='STAFF III | MULE-M 1.4.1';
  $('lang').lang=en?'es':'en';
  const query='?lang='+document.documentElement.lang;
  $('home').setAttribute('href','../index.html'+query);
@@ -117,7 +117,7 @@ function idioma(){
  '<p><b>Scope.</b> Surface ECG alone cannot separate diastolic shifts from plateau changes. Estimates are exploratory and lack clinical adjudication. This selected sample cannot establish prevalence, lesion location or causality.</p>');
  $('credito').innerHTML=txt('Uso docente y de investigación. Sin validación clínica. El archivo local contiene información de ','For teaching and research. No clinical validation. The local file contains information from ')+
  '<a href="https://physionet.org/content/staffiii/1.0.0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">STAFF III Database 1.0.0</a> (Leif Sörnmo, PhysioNet, 2017)'+txt(' bajo ',' under ')+
- '<a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ODC-By 1.0</a>. <a href="datos/AVISO.txt" target="_blank" rel="noopener noreferrer">'+txt('Adaptación y referencias','Adaptation and references')+'</a>.<br>MULE-M 1.4.0 © 2026 Alejandro Jesús Bermejo Valdés.';
+ '<a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ODC-By 1.0</a>. <a href="datos/AVISO.txt" target="_blank" rel="noopener noreferrer">'+txt('Adaptación y referencias','Adaptation and references')+'</a>.<br>MULE-M 1.4.1 © 2026 Alejandro Jesús Bermejo Valdés.';
 }
 function alertas(){
  const a={j:txt('punto J incierto','uncertain J point'),hetero:txt('ritmo y morfología variables','variable rhythm and morphology'),umbral:txt('final del QRS sensible al criterio','QRS end varies by criterion'),ruido:txt('ruido focal','local noise'),deriva:txt('referencia variable','variable reference'),disp:txt('dispersión entre latidos','beat-to-beat spread'),base:txt('sensibilidad a la referencia','reference sensitivity'),n:txt('pocos latidos comparables','few comparable beats'),serie:txt('variación sistemática entre latidos','systematic beat-to-beat variation'),morf:txt('dos complejos distintos','two different complexes')};

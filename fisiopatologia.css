@@ -7,7 +7,7 @@ a:hover,.link:hover{text-decoration:underline}
 button,select,.modes>*{border:1px solid #aebfce;background:white;border-radius:4px;padding:5px 11px;font-size:14px;min-height:32px}
 button:hover,select:hover,.modes a:hover{background:var(--light)}
 :focus-visible{outline:3px solid #df702d;outline-offset:3px;z-index:2}
-button[aria-pressed=true]:not(.legend *,#leads *),.modes span{color:white;background:var(--blue);border-color:var(--blue)}
+button[aria-pressed=true]:not(.legend *,#leads *),.modes>[aria-current="page"]{color:white;background:var(--blue);border-color:var(--blue)}
 .link{background:none;border:0;padding:4px 1px;font-weight:500;min-height:30px}
 .wrap{width:min(1360px,96%);margin:auto}
 header{background:var(--navy);color:white}
@@ -26,8 +26,8 @@ h1{font-size:25px;line-height:1.26;letter-spacing:-.55px;font-weight:620}
 h2{font-size:18px;line-height:1.3;letter-spacing:-.24px;font-weight:600}
 p{color:var(--muted)}
 .heading p{margin-top:4px}
-.modes a,.modes span{font-weight:550;text-decoration:none;padding:7px 13px}
-.modes a{border-color:var(--blue);text-align:center}
+.modes>*{font-weight:550;text-decoration:none;padding:7px 13px}
+.modes>a{display:flex;flex-direction:column;justify-content:center;gap:2px;border-color:var(--blue);text-align:center}
 .modes>span{display:flex;align-items:center;justify-content:center}
 .modes small{display:block;color:var(--muted);font-size:12px;font-weight:450}
 .seg,.modes{display:flex;align-items:stretch}
