@@ -1,4 +1,4 @@
-# MULE-M 1.6.0 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.7.0 / Direction of the bipolar integral in coupled ORd tissue
 
 <a id="mule-m-152--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-151--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
@@ -64,7 +64,7 @@ The 88-pair comparison remembers the beat, pacing site and activation marker you
 
 Use “Copy link” in the header to document a comparison. The `pairPole`, `pairBeat` and `pairMarker` parameters determine the selection when you open the link. Your saved preference remains unchanged until you adjust a comparison control. Offline, open the copied path from the folder containing `ord.html`.
 
-Case links accept `pairPole` (minus or plus), `pairBeat` (integers from 1 to 44) and `pairMarker` (threshold or slope). The first occurrence of a repeated parameter takes precedence. The panel flags invalid or repeated fields and reports the selection in use. Open the comparison from the home page or guide to retrieve the last saved preference.
+Case links accept `pairPole` (minus or plus), `pairBeat` (integers from 1 to 44) and `pairMarker` (threshold or slope). The first occurrence of a repeated parameter takes precedence. The panel flags invalid or repeated fields and reports the selection in use. Open the comparison from the navigation menu or guide to retrieve the last saved preference.
 
 In ord-beats.csv the fields AT, ATd, rt, lag, amp and area with suffix Minus or Plus denote volume-weighted means in each hemisphere. The corresponding units are ms for times and lag, mV for peak amplitude above local baseline and mV·ms for corrected area. RT90 is the time of 90% recovery measured from cycle start. Lag is ATd − AT. The sign of Gₓ agrees with the side of earlier mean RT90 in 0 of 176 records, even though it agrees with shorter mean APD90 in all 176. For ord-gkr.csv the added delta_rt and delta_ATd use the same subtraction. Activation and recovery do not describe the same event.
 

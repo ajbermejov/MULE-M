@@ -1,4 +1,4 @@
-"""MULE-M 1.6.0 | Cotas integrales / Integral bounds, I11-A, KCL 01.
+"""MULE-M 1.7.0 | Cotas integrales / Integral bounds, I11-A, KCL 01.
 Python 3.9+. Uses only archived coefficients and matrices. Compatibility
 counts, electrical errors and nodal caps are inputs, not reconstructed ECGs.
 Usage: python3 cotas12.py cotas.json [--session study.json]
@@ -234,7 +234,7 @@ MAP_LIMITS = {'5': [308.9700608641475, 381.7616116524999, 1.3977485148937, 1.493
 def session(a, s):
     """Check the archived numerical fields and study selection, not the rendering."""
     require(isinstance(s,dict) and s["format"]=="I11-study/1"
-            and s["version"] in ("1.2.0","1.2.1", "1.2.2", "1.2.3", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.3.4", "1.3.5", "1.4.0", "1.4.1", "1.4.2", "1.5.0", "1.5.1", "1.5.2", "1.6.0") and s["source"]==a["source"]
+            and s["version"] in ("1.2.0","1.2.1", "1.2.2", "1.2.3", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.3.4", "1.3.5", "1.4.0", "1.4.1", "1.4.2", "1.5.0", "1.5.1", "1.5.2", "1.6.0", "1.6.1", "1.7.0") and s["source"]==a["source"]
             and s["i11_sha256"]==a["i11_sha256"]
             and s["mesh"]=={"case":"KCL 01","sha256":a["kcl_source"],"nodes":2195,"cells":6066}
             and s["leads"]==LEADS and s["window_ms"]==[180,500] and s["step_ms"]==2,

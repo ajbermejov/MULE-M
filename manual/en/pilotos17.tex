@@ -1,0 +1,81 @@
+\begingroup\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\chapter{The J point in the Brugada pattern}\label{cap:huca}
+\section{A one-sample shift}
+In the first \href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{Brugada diagram}, the J marker is at 260 ms. Advancing by one sample reduces the amplitude in V1 from 310 to 285\,$\mu$V. The trace has not changed. How much does sample selection affect the result?
+Let $v_i$ denote voltage in mV on one lead, $r$ the reference sample and $j$ the sample chosen as the end of the QRS. At 100 Hz, 40 and 80 ms correspond to four and eight samples. For $k=0,4,8$, amplitude in $\mu$V is
+\[
+ A_k(j;r)=1000\,(v_{j+k}-v_r).
+\]
+The secant between J and the point 80 ms later has slope
+\[
+ S(j)=\frac{A_8-A_0}{80}=12.5\,(v_{j+8}-v_j)
+ \quad [\mu\mathrm{V}/\mathrm{ms}].
+\]
+The reference cancels in the subtraction. Changing $r$ shifts the three amplitudes equally. Moving $j$ changes both ends of the secant.
+\begin{center}
+\begin{tikzpicture}[x=.033cm,y=3.45cm,font=\small]
+\draw[gray] (160,0)--(520,0) node[right]{ms};
+\draw[gray] (160,-.35)--(160,.55) node[above]{mV};
+\foreach \x in {180,260,340,420,500}{\draw[gray!45] (\x,-.35)--(\x,.52);\node[below] at (\x,-.35){\x};}
+\draw[kk,very thick] (160,0)--(180,0)--(200,.24)--(220,-.32)--(240,.46)--(260,.31)--(300,.21)--(340,.12)--(400,-.05)--(470,-.19)--(510,-.14);
+\draw[gk,dashed,thick] (260,.31)--(340,.12);
+\foreach \x/\y/\a in {260/.31/J,300/.21/{+40},340/.12/{+80}}{\fill[gk] (\x,\y) circle(1.7pt);\node[above right] at (\x,\y){\a};}
+\node[above] at (450,.33){V1};
+\end{tikzpicture}
+\end{center}
+{\small Geometric diagram of V1. The dashed line joins the two endpoints of the secant. With the reference at 160 ms the values at J, 40 and 80 ms are 310, 210 and 120\,$\mu$V. V2 reproduces the same curve multiplied by $1.26$.}
+\clearpage
+\section{Reading simultaneous leads}
+Open \path{brugada.html} in the extracted folder. To study a recorded trace, select a local copy of Brugada-HUCA 2.0.0. Each record contains twelve seconds of twelve-lead ECG. The channels share a time axis. Each vertical axis has its own scale.
+If QRS termination is difficult to identify in V1, inspect the same beat in a limb lead such as II or a lateral lead such as V6. Return to V1 and V2 and check the isoelectric level in each. \href{https://doi.org/10.1093/europace/euaf067}{Figure 4 of the EHRA consensus statement} illustrates the distinction between QRS termination and the maximum deflection.
+Repeat the measurement one sample earlier and later. With $r=16$ and $j=26$, the diagram gives $385$, $310$ and $285\,\mu$V in V1. The changes are asymmetric. Their $100\,\mu$V range describes three cursor positions and has no probability interpretation. A dash indicates a missing or invalid measurement. The T marker identifies a point chosen by the reader.
+\section{Baseline pattern and recorded diagnosis}
+\begin{center}\begin{tabular}{lrr}\toprule
+HUCA baseline category & With diagnosis & Without diagnosis\\\midrule
+Prominent type I &7&0\\
+Abnormal, subtype unspecified &27&0\\
+No abnormal pattern &128&201\\\midrule
+Total &162&201\\\bottomrule
+\end{tabular}\end{center}
+“Prominent” is a qualitative label. The table does not specify drug provocation for each trace. The 128 records in the third row with a diagnosis illustrate why the two labels differ. Record selection and the absence of an independent blinded reading preclude treating this table as diagnostic validation.
+\vfill\hrule\smallskip
+{\small Problems 55--57. Counts by category from Costa Cortez and Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. Table aggregated for this edition under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\chapter{Measuring ventricular tachycardia}\label{cap:tv}
+\section{Three intervals on one trace}
+Open \href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{Ventricular tachycardia}. The diagram has twelve beat markers spaced 280 ms apart. The initial A--B interval is 158 ms. The shaded region lasts 3.360 s. The three values answer different questions.
+\begin{center}
+\begin{tikzpicture}[x=.00325cm,y=1cm,font=\small]
+\fill[kk!10] (0,0) rectangle (3360,1.35);
+\draw[gray] (-120,0)--(3510,0);
+\foreach \j in {0,...,11}{\draw[kk,thick] ({68+280*\j},.26)--({68+280*\j},1.1);}
+\draw[thick] (0,0)--(0,1.55) node[above]{$s$};
+\draw[thick,dashed] (3360,0)--(3360,1.55) node[above]{$e$};
+\draw[<->] (68,-.32)--(3148,-.32) node[midway,below]{$11\times 280=3080$ ms};
+\draw[gk,thick] (0,.12)--(158,.12);
+\node[gk,above] at (1480,1.43){A--B = 158 ms};
+\end{tikzpicture}
+\end{center}
+The shaded region represents $[s,e)$. The episode includes its onset and excludes its end. The orange segment marks A--B. Green ticks are used to measure cycle length. The first is 68 ms after the onset of the schematic tachycardia.
+For sampling frequency $f_s$ in Hz, with boundaries and beat positions $b_1,\ldots,b_n$ in samples, the durations in ms are
+\[
+ D=\frac{1000(e-s)}{f_s},\quad
+ \overline{C}=\frac{1000(b_n-b_1)}{f_s(n-1)},\quad
+ T_{AB}=\frac{1000(B-A)}{f_s}.
+\]
+In the diagram $D=3360$ ms and $b_{12}-b_1$ spans 3080 ms. The ratio $60\,000/\overline{C}$ is $214.3$ beats per minute. When cycle lengths vary, averaging instantaneous rates generally yields a different value.
+Place A and B at the onset and end of the same surface complex. At 500 Hz, moving A one sample later reduces the interval by 2 ms if B is fixed. In the diagram II is a copy of V1 multiplied by $-0.68$. The two channels have the same underlying shape.
+\clearpage
+\section{Eight episodes in one recording}
+Record x108 comes from a Leipzig Heart Center series of electrophysiology studies involving stimulation. All eight episodes belong to a single recording. The rhythm label alone cannot distinguish a spontaneous episode from an induced one or identify the anatomical substrate.
+In \path{tv.html}, select \path{x108.hea}, \path{x108.dat} and \path{x108.atr} together. The reader retains the original 977 Hz sampling rate. One sample spans $1000/977\simeq1.024$ ms. The recording contains twelve surface leads and two intracardiac electrograms. In ABL12 and RVA12 the A--B interval is a local measurement. To estimate QRS duration return to a surface lead and place both markers again.
+\section{The influence of long episodes}
+\begin{center}\begin{tabular}{lrrrrrrrrr}\toprule
+Episode &1&2&3&4&5&6&7&8&Total\\\midrule
+Markers &114&7&19&4&708&13&6&12&883\\
+Intervals &113&6&18&3&707&12&5&11&875\\\bottomrule
+\end{tabular}\end{center}
+With equal weight per interval, episode five accounts for $707/875=80.8\%$ of the average. With equal weight per episode, its share drops to $1/8=12.5\%$. The choice depends on whether the target is a randomly selected interval or a randomly selected episode in this recording. Neither average describes a population of patients.
+Select episode five and pan without moving the markers. Statistics remain tied to the selected episode even when the window shows another segment. Select “Return to marker” to recover a marked position. Close the recording before screen sharing. Use the diagrams for demonstrations.
+\vfill\hrule\smallskip
+{\small Problems 58--60. Counts derived from Klehs et al., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025, \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. \href{https://doi.org/10.1088/1361-6579/ae9033}{Study report}, 2026.}
+\endgroup

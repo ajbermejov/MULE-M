@@ -4,7 +4,7 @@
 \usepackage[paperwidth=170mm,paperheight=234mm,left=19mm,right=19mm,top=21mm,bottom=20mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,tikz,libertinus,libertinust1math,microtype,fancyhdr,xurl,hyperref,bookmark}
 \definecolor{navy}{HTML}{151515}\definecolor{ink}{HTML}{151515}\definecolor{sea}{HTML}{151515}\definecolor{rust}{HTML}{30343A}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Cuaderno de problemas resueltos (MULE-M 1.6.0)},pdfsubject={Cincuenta y cuatro problemas resueltos de electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III},pdflang={es-ES}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Cuaderno de problemas resueltos (MULE-M 1.7.0)},pdfsubject={Sesenta problemas resueltos de electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III, Brugada, HUCA, Leipzig},pdflang={es-ES}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
 \raggedbottom\pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape Electrocardiografía computacional\qquad \hyperref[index]{Índice}}
@@ -21,7 +21,7 @@
 \newcommand{\source}[1]{\vfill{\color{sea}\hrule}\smallskip{\small\raggedright #1\par}}
 \definecolor{kk}{HTML}{007571}
 \definecolor{gk}{HTML}{B0541D}
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.6.0/manual/es/problemas}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.7.0/manual/es/problemas}\fi
 \begin{document}
 \thispagestyle{empty}
 \begingroup\centering\setlength{\parskip}{0pt}
@@ -42,7 +42,7 @@
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Versión 1.6.0\par}
+{\small Versión 1.7.0\par}
 \vspace{3mm}
 \endgroup
 \clearpage
@@ -80,6 +80,7 @@
 \hyperref[recidx]{Problemas 21--30. Recuperación ventricular}\hfill\pageref*{recidx}\par
 \hyperref[new12]{Problemas 31--42. Medición y cotas}\hfill\pageref*{new12}\par
 \hyperref[new15]{Problemas 43--54. Gradiente ventricular y ST}\hfill\pageref*{new15}\par
+\hyperref[new17]{Problemas 55--60. Patrón de Brugada y taquicardia ventricular}\hfill\pageref*{new17}\par
 \endgroup
 \clearpage\pdfbookmark[0]{El estudio}{start}\phantomsection\label{opening}\bigtitle{La comparación de partida}
 En los cinco registros de evaluación, KCL 01 obtuvo el menor RMSE agrupado con I, II y V1--V6. Con las doce derivaciones, el menor error correspondió al modelo basado en Gerach. El primer problema del cuaderno examina si una nueva ponderación de las derivaciones equivale a volver a ajustar los modelos.
@@ -430,15 +431,16 @@ En una cohorte nueva fijaría por adelantado la dirección $\Delta(0)<0<\Delta(1
 \clearpage\phantomsection\label{records}\bigtitle{Fuentes y condiciones de reproducción}
 \proofhead{Manuscrito de referencia}
 Alejandro Jesús Bermejo Valdés. \emph{Lead weighting and rank reversal in a forward ECG comparison. A retrospective analysis of two heart--torso models in MULE-M}. \texttt{ESM\_1.zip}.
-Las ecuaciones (1)--(13) conservan la numeración del artículo. Para los problemas 1--20 consulta las tablas de MULE-M 1.0 y el capítulo indicado en cada encabezado. Los problemas 21--42 remiten a la parte IV. Los problemas 43--54 desarrollan la parte V.
+Las ecuaciones (1)--(13) conservan la numeración del artículo. Para los problemas 1--20 consulta las tablas de MULE-M 1.0 y el capítulo indicado en cada encabezado. Los problemas 21--42 remiten a la parte IV. Los problemas 43--54 desarrollan la parte V. La parte VI corresponde a los problemas 55--60.
 \proofhead{Resultados que se pueden volver a calcular}
 El suplemento contiene catorce tablas CSV. Con \path{seleccion/errores.csv} se reconstruye la figura de la página 4. Las tablas \path{seleccion/robustness.csv} y \path{seleccion/pairs.csv} permiten contrastar omisiones y parejas. Para el análisis individual se cruzan \path{seleccion/individual.csv} y \path{uniforme/contrastes.csv}.
 El anexo bilingüe detalla los análisis que requieren las ondas de evaluación, además de las tablas. En la portada, V6 del registro 00057 aparece en negro (observación), verde azulado (KK) y naranja (GK). GK reproduce mejor la altura del pico y KK tiene menor RMSE en la ventana completa.
 \proofhead{Datos del estudio y atribución}
-PTB-XL 1.0.3, Wagner et al., \href{https://doi.org/10.13026/kfzx-aw45}{PhysioNet}. KCL 01, Qian \& Bishop, \href{https://doi.org/10.5281/zenodo.7253863}{Whole Torso Computational Models}. Gerach et al., \href{https://doi.org/10.5281/zenodo.10526554}{Heart model 1.1}. BodyParts3D, \textcopyright{} The Database Center for Life Science. CC BY 4.0 (PTB-XL, KCL, BodyParts3D), CC BY-NC 4.0 (Gerach).
+PTB-XL 1.0.3, Wagner et al., \href{https://doi.org/10.13026/kfzx-aw45}{PhysioNet}. KCL 01, Qian \& Bishop, \href{https://doi.org/10.5281/zenodo.7253863}{Whole Torso Computational Models}. Gerach et al., \href{https://doi.org/10.5281/zenodo.10526554}{Heart model 1.1}. BodyParts3D, \textcopyright{} The Database Center for Life Science. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} (PTB-XL, KCL, BodyParts3D), \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0} (Gerach).
 \source{Alejandro Jesús Bermejo Valdés desarrolló MULE-M. La \href{https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md}{guía de la versión 1.0} describe los módulos y las tablas de resultados.}
 \input{casos11}
 \input{casos12}
 \input{indice15}
 \input{casos15}
+\input{casos17}
 \end{document}

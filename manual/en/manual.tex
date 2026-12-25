@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{151515}
 \definecolor{ink}{HTML}{151515}
 \definecolor{clay}{HTML}{242424}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Biophysical Foundations and Numerical Methods (MULE-M 1.6.0)},pdfsubject={Principles and methods of computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III},pdflang={en-GB}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Biophysical Foundations and Numerical Methods (MULE-M 1.7.0)},pdfsubject={Principles and methods of computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III, Brugada, HUCA, Leipzig},pdflang={en-GB}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{2pt}
@@ -30,7 +30,7 @@
 \raggedbottom
 \definecolor{kk}{HTML}{007571}
 \definecolor{gk}{HTML}{B0541D}
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.6.0/manual/en/manual}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.7.0/manual/en/manual}\fi
 \begin{document}
 \frontmatter
 \begin{titlepage}
@@ -54,7 +54,7 @@
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Version 1.6.0\par}
+{\small Version 1.7.0\par}
 \vspace{3mm}
 \endgroup
 \end{titlepage}
@@ -68,6 +68,8 @@ Chapters 1--4 develop the methods and findings of my study \emph{Lead weighting 
 Chapters 14--20 examine ventricular recovery. Protocol I11-A holds activation fixed. Section 17.6 asks how far recovery maps can differ while meeting all twelve electrical limits.
 
 In \hyperref[part:vg]{Part V}, Chapters 21 and 22 compare the integral of a bipolar lead with action potential duration and shape. Chapters 23 and 24 examine how the choice of baseline affects ST measurements in synthetic traces and in the STAFF III pilot study.
+
+\hyperref[part:pilots]{Part VI} examines the J point in the Brugada pattern and timing measurements in ventricular tachycardia. Problems 55--60 can be solved without downloading recordings.
 
 \section*{Sign convention}
 To compare KCL 01 (K) with the Gerach-based model (G), I subtract the root mean square error (RMSE) of G from that of K.
@@ -1982,6 +1984,8 @@ Here we measured the distance from each prediction to an observed ECG. In \hyper
 \part{Ventricular gradient and ST segment}\label{part:vg}
 \input{gradiente}
 \input{isquemia}
+\part{Measurements in ventricular recordings}\label{part:pilots}
+\input{pilotos17}
 \backmatter
 
 \chapter{Notation and data sources}
@@ -2022,7 +2026,7 @@ The data sources are PTB-XL 1.0.3 \cite{ptbdata}, KCL case 01 \cite{kcl}, the Ge
 
 \section*{Software and data}\href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0} includes the application, user guide and result tables. The \path{results/} directory preserves the paths used in the supplement. Repeating the sample-level analyses in Chapters 5--12 also requires the assessment waveforms. The published figures let readers inspect the traces but cannot recover every sample.
 
-In Part IV, $d_R$ measures the separation of two maps in ms and $e_W$ is the largest lead RMS in $\mu$V. \hyperref[rec:20]{Chapter 20} explains how to check both values in exports from MULE-M 1.6.0. Problems 21--42 in the problem book accompany this part.
+In Part IV, $d_R$ measures the separation of two maps in ms and $e_W$ is the largest lead RMS in $\mu$V. \hyperref[rec:20]{Chapter 20} explains how to check both values in exports from MULE-M 1.7.0. Problems 21--42 in the problem book accompany this part.
 
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{Bibliography}\bibliographystyle{plain}
 \bibliography{refs}

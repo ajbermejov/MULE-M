@@ -1,0 +1,79 @@
+\clearpage\pdfbookmark[0]{Mediciones en registros ventriculares}{new17}\phantomsection\label{new17}\bigtitle{Mediciones en registros ventriculares}
+Los seis problemas se resuelven con las cifras que figuran en el enunciado. Los enlaces permiten repetir las medidas en los esquemas docentes.
+\bigskip\groupname{25\enspace Patrón de Brugada}
+\entry{55}{Desplazamiento de la marca J}
+\entry{56}{Referencia de voltaje y pendiente}
+\entry{57}{Dos categorías de un mismo registro}
+\bigskip\groupname{26\enspace Taquicardia ventricular}
+\entry{58}{Resolución temporal de dos marcas}
+\entry{59}{Doce marcas y once ciclos}
+\entry{60}{El peso del quinto episodio}
+\bigskip\proofhead{Unidades y redondeo}
+Conserva los índices de muestra y la frecuencia de muestreo hasta el último paso. En el capítulo 25 las amplitudes se expresan en microvoltios. En el capítulo 26 las duraciones se expresan en milisegundos.
+\proofhead{Registros de referencia}
+El anexo explica cómo abrir los archivos originales en el equipo del lector. Los esquemas del laboratorio son construcciones geométricas y las tablas de recuentos se refieren a los conjuntos citados.
+\casepage{55}{Patrón de Brugada}{Desplazamiento de la marca J}{25}
+\objection{¿Cuánto cambia la amplitud en V1 si dos lectores sitúan J a una muestra de distancia?}
+Con la referencia fija en 160 ms, el primer esquema docente da estos valores a 100 Hz. La columna central corresponde a la posición inicial.
+\begin{center}\begin{tabular}{lrrr}\toprule
+$t_J$ (ms)&250&260&270\\
+$A_0$ ($\mu$V)&385&310&285\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Variaciones respecto a la posición inicial}
+Una muestra dura $1000/100=10$ ms. Al anticipar o retrasar la marca en el mismo intervalo, las diferencias de amplitud tienen signos opuestos y módulos distintos.
+\[385-310=+75\uv,\qquad 285-310=-25\uv.\]
+El recorrido es $385-285=100\uv$. Los extremos distan dos muestras. Para dos elecciones contiguas de esta tabla la mayor diferencia absoluta es $75\uv$.
+\reply{El recorrido describe una prueba de sensibilidad. Para estimar la variabilidad entre lectores habría que recoger lecturas independientes.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=es}{MULE-M 1.7.0. Patrón de Brugada.} V1, primer esquema a 100 Hz.}
+\casepage{56}{Patrón de Brugada}{Referencia de voltaje y pendiente}{25}
+\objection{Si el nivel de referencia aumenta $40\uv$, ¿cambia la pendiente de la secante del ST?}
+Mantén J en 260 ms y conserva las tres muestras de V1. Al restar la nueva referencia, todas las amplitudes disminuyen en la misma cantidad.
+\begin{center}\begin{tabular}{lrrr}\toprule
+$\Delta r$ ($\mu$V)&J&J $+40$ ms&J $+80$ ms\\\midrule
+$0$&310&210&120\\
+$+40$&270&170&80\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Diferencia entre los dos extremos}
+\[\frac{120-310}{80}=\frac{80-270}{80}=-2{,}375\;\mu\mathrm{V/ms}.\]
+La pantalla muestra el resultado con dos decimales. Para una referencia constante $c$, el numerador se reduce a $(A_8-c)-(A_0-c)=A_8-A_0$. Con una deriva de $16\uv$ entre los dos extremos, el sesgo en la pendiente sería $16/80=0{,}2\;\mu\mathrm{V/ms}$.
+\reply{El cambio de referencia conserva la pendiente si el desplazamiento es constante. Al desplazar J también cambian las muestras que delimitan la secante.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=es}{MULE-M 1.7.0. Patrón de Brugada.} Desplazamiento hipotético de la referencia.}
+\casepage{57}{Patrón de Brugada}{Dos categorías de un mismo registro}{25}
+\objection{¿Qué fracción de los registros sin patrón patológico basal tiene un diagnóstico consignado?}
+En la tabla del capítulo 25, los grupos de tipo I prominente y de patrón patológico sin subtipo reúnen 7 y 27 casos. Otros 128 tienen diagnóstico sin patrón patológico basal y 201 carecen de ambas etiquetas.
+\proofhead{Elección del denominador}
+De los 363 registros, $7+27=34$ tienen un patrón basal patológico. Quedan $363-34=329$ en el grupo que plantea la pregunta.
+\[\frac{128}{128+201}\times100\simeq38{,}91\%.\]
+Al condicionar por diagnóstico se obtiene una pregunta distinta. Entre los $34+128=162$ registros con diagnóstico, la fracción sin patrón patológico basal asciende a $128/162\simeq79{,}01\%$.
+\reply{Ambas cifras describen la selección de HUCA. Las etiquetas disponibles no permiten estimar el rendimiento diagnóstico de una nueva lectura ni la prevalencia poblacional.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=es}{MULE-M 1.7.0. Patrón de Brugada.} Recuento adaptado de Costa Cortez \& Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\casepage{58}{Taquicardia ventricular}{Resolución temporal de dos marcas}{26}
+\objection{¿Qué diferencia produce el desplazamiento de una sola marca?}
+Considera dos índices de ejemplo, $A=1000$ y $B=1079$, para una señal a 500 Hz. El intervalo depende de la diferencia de índices. Contar ambos extremos daría 80 muestras pero solo hay 79 separaciones.
+\[T_{AB}=(1079-1000)\frac{1000}{500}=158\ \mathrm{ms}.\]
+\proofhead{Desplazamiento de A y de B}
+Al retrasar A una muestra con B fija, quedan 78 separaciones, es decir, 156 ms. Al retrasar ambas marcas una muestra se recuperan los 158 ms. En el registro de Leipzig, a 977 Hz, las mismas 79 separaciones equivaldrían a otra duración.
+\[\frac{79\,000}{977}\simeq80{,}86\ \mathrm{ms}.\]
+\reply{Para medir un QRS en una derivación de superficie hay que identificar su inicio y su final en el mismo latido. En un electrograma intracardíaco se debe describir el intervalo local elegido.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=es}{MULE-M 1.7.0. Taquicardia ventricular.} Índices ilustrativos.}
+\casepage{59}{Taquicardia ventricular}{Doce marcas y once ciclos}{26}
+\objection{¿Se puede calcular el ciclo medio dividiendo el tiempo entre la primera y la última marca por doce?}
+En el esquema docente la franja dura 3360 ms. Entre la primera marca y la última transcurren 3080 ms. Los doce instantes delimitan once intervalos completos.
+\[\overline C=\frac{3080}{12-1}=280\ \mathrm{ms},\qquad
+\frac{60\,000}{280}\simeq214{,}3\ \mathrm{min}^{-1}.\]
+Dividir 3080 por doce daría $256{,}7$ ms. El cociente $3360/12$ coincide aquí con 280 ms por la posición de los bordes de la franja. Un cambio de borde puede alterar este cociente sin mover las marcas.
+\proofhead{Dos ciclos de distinta duración}
+Para 240 y 320 ms la media sigue siendo 280 ms. En cambio, la media de las frecuencias instantáneas es $(250+187{,}5)/2=218{,}75$ latidos por minuto.
+\reply{Al indicar la frecuencia, especifica si se ha invertido la duración media o se han promediado las frecuencias de cada ciclo.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=es}{MULE-M 1.7.0. Taquicardia ventricular.} Esquema docente a 500 Hz.}
+\casepage{60}{Taquicardia ventricular}{El peso del quinto episodio}{26}
+\objection{¿Cuánto contribuye el quinto episodio a la media de los intervalos en el registro de Leipzig?}
+Los ocho episodios contienen 114, 7, 19, 4, 708, 13, 6 y 12 marcas. Se excluyen las separaciones entre el final de un episodio y el comienzo del siguiente.
+\[\sum_{k=1}^8(n_k-1)=883-8=875.\]
+\proofhead{Dos promedios posibles}
+Sea $m_k$ la duración media de los ciclos del episodio $k$. Si cada intervalo recibe el mismo peso, el coeficiente de $m_5$ es $707/875$. Si cada episodio recibe el mismo peso, el coeficiente es $1/8$.
+\[\sum_{k=1}^8\frac{n_k-1}{875}m_k,\qquad
+\frac{1}{8}\sum_{k=1}^8m_k.\]
+Un aumento hipotético de 10 ms en $m_5$, con los demás promedios fijos, elevaría el primer resultado en $8{,}08$ ms y el segundo en $1{,}25$ ms.
+\reply{La unidad de ponderación cambia la interpretación. Los ocho episodios proceden de un único registro y no proporcionan ocho observaciones independientes de pacientes.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=es}{MULE-M 1.7.0. Taquicardia ventricular.} Klehs et al., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025. \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}.}

@@ -1,5 +1,14 @@
-# MULE-M 1.6.0
+# MULE-M 1.7.0
 
+[Inicio interactivo](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#torax) / [Interactive home](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax)  
+[Documentación](index.html#anatomy) / [Documentation](index.html?lang=en#anatomy)
+
+[Patrón de Brugada](https://ajbermejov.github.io/MULE-M/brugada.html?lang=es) / [Brugada pattern](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en)  
+[Taquicardia ventricular](https://ajbermejov.github.io/MULE-M/tv.html?lang=es) / [Ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html?lang=en)  
+[Métodos y licencias / Methods and licences](PILOTOS.md)
+
+
+<a id="mule-m-160"></a>
 <a id="mule-m-152"></a>
 <a id="mule-m-151"></a>
 <a id="mule-m-150"></a>
@@ -37,13 +46,13 @@ Investigador independiente / Independent Researcher
 3. [Cambios de la meseta con APD90 fija](https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=es&lambda=1&act=fwd&H=0&control=plateau). Observa el signo de Gx con la activación, el pico y la APD90 fijos.
 4. [Serie de 44 latidos del modelo de O’Hara–Rudy](https://ajbermejov.github.io/MULE-M/ord.html?lang=es). Compara el [latido 44 de la serie basal desde −X](https://ajbermejov.github.io/MULE-M/ord.html?lang=es&pole=minus&case=B&beat=44) con el primero. Las cuatro series precalculadas muestran adaptación sin confirmar periodicidad iónica.
 
-**Isquemia transitoria en 1.6.0**  «Método» abre las ecuaciones y las ventanas de medida. Al retroceder o avanzar en el historial, el idioma se ajusta al enlace y se conservan los parámetros del trazado. En el [laboratorio docente](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=es) puedes invertir el vector y comparar el ST en doce derivaciones sintéticas. Funciona sin conexión. El [visor local de STAFF III](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=es) se entrega vacío. Solo admite el archivo verificado del piloto privado. El ZIP público excluye los ECG de STAFF III y su importador. [Selección y medición](staff/METODO.md). [Ejemplo en doce derivaciones, captura de la versión 1.4.2](mule/portada.png).
+**Isquemia transitoria en 1.7.0**  «Método» abre las ecuaciones y las ventanas de medida. Al retroceder o avanzar en el historial, el idioma se ajusta al enlace y se conservan los parámetros del trazado. En el [laboratorio docente](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=es) puedes invertir el vector y comparar el ST en doce derivaciones sintéticas. Funciona sin conexión. El [visor local de STAFF III](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=es) se entrega vacío. Solo admite el archivo verificado del piloto privado. El ZIP público excluye los ECG de STAFF III y su importador. [Selección y medición](staff/METODO.md). [Ejemplo en doce derivaciones, captura de la versión 1.4.2](mule/portada.png).
 
 **Comparación de latidos de O’Hara–Rudy**  Al recargar la página durante el arrastre del deslizador se recupera el último latido mostrado, incluso con una conexión lenta.
 
-La portada y la guía dan acceso directo a la [comparación de los 88 pares](https://ajbermejov.github.io/MULE-M/ord.html?lang=es#pairs). El panel avisa si un enlace contiene valores no válidos. El cambio total de Gₓ y sus tres componentes se redondean por separado. En el primer latido desde −X, la diferencia I − B en el contraste de APD90 media cambia de signo al refinar la malla de 1/12 a 1/16 mm.
+El menú lateral y la guía dan acceso directo a la [comparación de los 88 pares](https://ajbermejov.github.io/MULE-M/ord.html?lang=es#pairs). El panel avisa si un enlace contiene valores no válidos. El cambio total de Gₓ y sus tres componentes se redondean por separado. En el primer latido desde −X, la diferencia I − B en el contraste de APD90 media cambia de signo al refinar la malla de 1/12 a 1/16 mm.
 
-Para recuperar el último latido, polo y criterio de activación, abre el comparador desde la portada o la guía en el mismo navegador. Un enlace a un caso concreto tiene prioridad y conserva tu preferencia hasta que cambies un control del comparador. «Restablecer» borra la selección y vuelve a −X, latido 44 y Reposo + 50 mV. La memoria depende del almacenamiento local. Si borras los datos del navegador o mueves la carpeta, puedes perder la selección.
+Para recuperar el último latido, polo y criterio de activación, abre el comparador desde el menú lateral o la guía en el mismo navegador. Un enlace a un caso concreto tiene prioridad y conserva tu preferencia hasta que cambies un control del comparador. «Restablecer» borra la selección y vuelve a −X, latido 44 y Reposo + 50 mV. La memoria depende del almacenamiento local. Si borras los datos del navegador o mueves la carpeta, puedes perder la selección.
 
 Cada par compara la intervención I con el sustrato basal B para el mismo polo y latido. Las 88 comparaciones proceden de cuatro series y no son independientes. Consulta los [métodos de O’Hara–Rudy](ord-methods-es.md) para interpretar los mapas de activación, recuperación y área.
 
@@ -60,13 +69,13 @@ Cada par compara la intervención I con el sustrato basal B para el mismo polo y
 3. [Plateau changes at fixed APD90](https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=en&lambda=1&act=fwd&H=0&control=plateau). Check the sign of Gx with activation, peak and APD90 fixed.
 4. [44 beats of the O’Hara–Rudy model](https://ajbermejov.github.io/MULE-M/ord.html?lang=en). Compare [beat 44 of the baseline run paced from −X](https://ajbermejov.github.io/MULE-M/ord.html?lang=en&pole=minus&case=B&beat=44) with the first beat. Four precomputed runs show adaptation without confirming ionic periodicity.
 
-**Transient ischaemia in 1.6.0**  “Method” displays the equations and measurement windows. Back and Forward restore the language specified in the link and preserve the trace settings. In the [teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=en) you can reverse the vector and compare ST changes in twelve synthetic leads offline. The [local STAFF III viewer](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=en) is supplied empty. It accepts only the verified private pilot file. The public ZIP excludes STAFF III recordings and the importer. [Selection and measurement](staff/METODO.md). [Twelve-lead example captured in version 1.4.2](mule/portada.png).
+**Transient ischaemia in 1.7.0**  “Method” displays the equations and measurement windows. Back and Forward restore the language specified in the link and preserve the trace settings. In the [teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=en) you can reverse the vector and compare ST changes in twelve synthetic leads offline. The [local STAFF III viewer](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=en) is supplied empty. It accepts only the verified private pilot file. The public ZIP excludes STAFF III recordings and the importer. [Selection and measurement](staff/METODO.md). [Twelve-lead example captured in version 1.4.2](mule/portada.png).
 
 **O’Hara–Rudy beat comparison**  Reloading the page while dragging the slider restores the last beat displayed, even on a slow connection.
 
-The home page and guide link directly to the [comparison of 88 pairs](https://ajbermejov.github.io/MULE-M/ord.html?lang=en#pairs). The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.
+The navigation menu and the guide link directly to the [comparison of 88 pairs](https://ajbermejov.github.io/MULE-M/ord.html?lang=en#pairs). The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.
 
-To restore the last beat, pacing site and activation marker, open the comparison from the home page or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
+To restore the last beat, pacing site and activation marker, open the comparison from the navigation menu or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
 
 Each pair compares intervention I with baseline B for the same pacing site and beat. The 88 comparisons come from four runs and are not independent. See the [O’Hara–Rudy methods](ord-methods.md) for guidance on interpreting the activation, recovery and area maps.
 
@@ -76,8 +85,8 @@ Each pair compares intervention I with baseline B for the same pacing site and b
 
 [Suplemento de reproducibilidad / Reproducibility supplement (1.3.1, 740 MB)](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip.sha256)
 
-La versión 1.6.0 conserva los datos y métodos de la 1.3.1. El suplemento es opcional para usar el visor.<br>
-Version 1.6.0 retains the data and methods from 1.3.1. The viewer works without the supplement.
+La versión 1.7.0 conserva los datos y métodos de la 1.3.1. El suplemento es opcional para usar el visor.<br>
+Version 1.7.0 retains the data and methods from 1.3.1. The viewer works without the supplement.
 
 ## Aplicación y descargas / Application and downloads
 
@@ -89,14 +98,14 @@ Version 1.6.0 retains the data and methods from 1.3.1. The viewer works without 
 
 **[Tutorial en español](manual/README.md)**  **[Tutorial in English](manual/README.en.md)**
 
-**[Descargar MULE-M 1.6.0 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download MULE-M 1.6.0 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar MULE-M 1.7.0 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download MULE-M 1.7.0 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
 [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) &nbsp; [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) &nbsp; [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
 [Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) &nbsp; [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) &nbsp; [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
 
-La suma SHA-256 corresponde al ZIP adjunto a v1.6.0. GitHub genera las copias del código fuente por separado.<br>
-The SHA-256 checksum covers the ZIP attached to v1.6.0. GitHub generates separate source archives.
+La suma SHA-256 corresponde al ZIP adjunto a v1.7.0. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.7.0. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.
@@ -105,7 +114,9 @@ Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.t
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
-[Versión anterior / Previous release 1.5.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.5.2) &nbsp; [ZIP 1.5.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip.sha256)
+[Versión / Release 1.6.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.6.0) &nbsp; [ZIP 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256)
+
+[Versión / Release 1.5.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.5.2) &nbsp; [ZIP 1.5.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip.sha256)
 
 [Versión / Release 1.5.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.5.1) &nbsp; [ZIP 1.5.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.1/MULE-M-GitHub-Pages.zip.sha256)
 
@@ -137,9 +148,9 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP original / Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–54 utiliza el paquete 1.6.0.
+Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–54 utiliza el paquete 1.7.0.
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.6.0 package for Chapter 20 and Problems 31–54.
+Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.7.0 package for Chapter 20 and Problems 31–54.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -174,8 +185,8 @@ Use the original ZIP to reproduce the cited software. It contains the earlier tu
 
 ## Libros y cuadernos / Books and worked problems
 
-Edición 1.6.0 con 24 capítulos por idioma. [Guía de prácticas](guia.html#reading)  
-Edition 1.6.0 with 24 chapters per language. [Exercise guide](guia.html#reading-en)
+Edición 1.7.0 con 26 capítulos por idioma. [Guía de prácticas](guia.html#reading)  
+Edition 1.7.0 with 26 chapters per language. [Exercise guide](guia.html#reading-en)
 
 **Electrocardiografía computacional**
 
@@ -193,14 +204,18 @@ Chapter 3 explains why adding four leads can reverse the ranking of two models w
 
 | Material | Español | English |
 |---|---|---|
-| Libro / Book | [Manual (168 páginas)](manual/es/manual.pdf) | [Manual (168 pages)](manual/en/manual.pdf) |
-| Cuaderno / Workbook | [54 problemas resueltos (65 páginas)](manual/es/problemas.pdf) | [54 worked problems (65 pages)](manual/en/problemas.pdf) |
+| Libro / Book | [Manual (174 páginas)](manual/es/manual.pdf) | [Manual (174 pages)](manual/en/manual.pdf) |
+| Cuaderno / Workbook | [60 problemas resueltos (72 páginas)](manual/es/problemas.pdf) | [60 worked problems (72 pages)](manual/en/problemas.pdf) |
 | Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
 La parte V desarrolla cuatro experimentos sobre el gradiente ventricular y dos capítulos sobre el segmento ST. Los [problemas 43–54](manual/es/problemas.pdf#page=53) utilizan las tablas archivadas, ejemplos sintéticos y recuentos públicos. El [anexo E–F](manual/anexo/anexo.pdf#page=5) explica cómo comprobar las tablas de ORd y reconstruir los denominadores de STAFF III con los recuentos públicos.
 
 Part V covers four ventricular gradient experiments and two chapters on the ST segment. [Problems 43–54](manual/en/problemas.pdf#page=53) use archived tables, synthetic examples and public counts. [Appendix E–F](manual/anexo/anexo.pdf#page=6) explains how to check the ORd tables and reconstruct STAFF III denominators from public counts.
+
+La parte VI estudia [el punto J en el patrón de Brugada](manual/es/manual.pdf#page=166) y [las medidas en la taquicardia ventricular](manual/es/manual.pdf#page=168). Los [problemas 55–60](manual/es/problemas.pdf#page=66) y los [controles del anexo](manual/anexo/anexo.pdf#page=7) se resuelven con los esquemas docentes y los recuentos agregados de las fuentes citadas.
+
+Part VI covers [the J point in the Brugada pattern](manual/en/manual.pdf#page=166) and [measurements in ventricular tachycardia](manual/en/manual.pdf#page=168). The teaching diagrams provide the examples for [Problems 55–60](manual/en/problemas.pdf#page=66) and the [appendix checks](manual/anexo/anexo.pdf#page=8). The workbook includes aggregate counts from the cited sources.
 
 ## Fundamento científico / Scientific basis
 
@@ -214,11 +229,11 @@ Part V covers four ventricular gradient experiments and two chapters on the ST s
 
 ## Español
 
-MULE-M reúne veinte módulos de electrocardiología computacional. La portada muestra el tórax KCL 01 y el ECG simulado a los 202 ms. «Explorar el tórax 3D» abre el módulo 08. En «Mapa de potenciales de superficie (05)» se puede estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
+MULE-M reúne veinte módulos de electrocardiología computacional. El módulo 08 se abre directamente con el tórax KCL 01 y el ECG simulado a los 202 ms. Arrastra el tórax para girarlo y cualquier trazado para cambiar el instante. En «Mapa de potenciales de superficie (05)» se puede estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
 
-La portada abre en español. **EN** selecciona el inglés. En el laboratorio principal, el enlace de idioma abre el mismo módulo en otra pestaña con los valores iniciales. La pestaña original conserva los ajustes y los archivos importados. En el laboratorio de isquemia transitoria y en el visor de STAFF III, el idioma cambia en la misma pestaña y se conserva la selección. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.6.0 enlazado arriba y abrir `index.html` en un navegador moderno.
+El laboratorio abre en español. **English** selecciona el inglés. En el laboratorio principal, el enlace de idioma abre el mismo módulo en otra pestaña con los valores iniciales. La pestaña original conserva los ajustes y los archivos importados. En el laboratorio de isquemia transitoria y en el visor de STAFF III, el idioma cambia en la misma pestaña y se conserva la selección. Para trabajar sin conexión basta con descomprimir el ZIP de esta versión y abrir `index.html` en un navegador moderno.
 
-**Escala del ECG.** En la vista anatómica de la portada, las líneas de la cuadrícula están separadas por 100 ms en horizontal y 1 mV en vertical. En el mapa del torso idealizado (05), cada cuadro del trazado principal representa 40 ms y 0,5 mV. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
+**Escala del ECG.** En el mapa del torso idealizado (05), cada cuadro del trazado principal representa 40 ms y 0,5 mV. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
 
 El [módulo 08](TORSO.md) incluye campos calculados sobre la malla original y cuatro registros de PhysioNet. En el módulo 10, con la misma fuente prescrita, el ECG cambió un 4,67 % para KCL 01 y un 1,98 % para Gerach entre U2 y U3. Ningún modelo cumplió el criterio de dos cambios sucesivos inferiores al 2 %. Consulta el [método de refinamiento](UNIFORME.md) y la [tabla de cambios](results/uniforme/campo.csv).
 
@@ -226,7 +241,7 @@ El [módulo 08](TORSO.md) incluye campos calculados sobre la malla original y cu
 
 En 11–20, KCL 01 es la opción inicial. La anatomía histórica y los resultados de ambas ramas están disponibles en cada módulo. En 14–20 se pueden cambiar por separado el modelo y las imágenes sintéticas. La [comparación cruzada](CRUCE.md) recoge las cuatro combinaciones y sus límites.
 
-**Acceso al motor de simulación.** En la [portada](https://ajbermejov.github.io/MULE-M/index.html?lang=es#weights) puedes variar el peso común de cuatro derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
+**Acceso al motor de simulación.** En [Sensibilidad del RMSE](https://ajbermejov.github.io/MULE-M/index.html?lang=es#weights) puedes variar el peso común de cuatro derivaciones y recalcular la comparación a partir de los [errores por derivación](results/seleccion/errores.csv). El código fuente del motor de simulación de MULE-M y el archivo de búsqueda original quedan fuera de esta distribución. El autor de correspondencia del artículo facilita el código del motor previa solicitud razonable, con las restricciones que impongan las licencias de terceros.
 
 **Uso y permisos.** El [código propio](LICENSE) tiene los derechos reservados. Para estudio, docencia e investigación sin fines comerciales puedes usar el laboratorio en el navegador, ejecutar localmente los verificadores de Python del anexo y compilar las fuentes LaTeX en tu equipo. El corazón de Gerach y colaboradores y las mallas que lo incorporan se distribuyen para fines no comerciales bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D y PTB-XL conservan sus licencias [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La distribución completa está destinada a docencia e investigación no comercial. Las [atribuciones](mule/LICENCIAS.txt) enumeran las fuentes y las adaptaciones.
 
@@ -242,11 +257,11 @@ Si quieres aportar código, espera mi autorización por escrito antes de empezar
 
 ## English
 
-MULE-M comprises twenty computational electrocardiology modules. The home page shows the KCL 01 thorax and the simulated ECG at 202 ms. “Explore the 3D thorax” opens module 08. “Surface potential map (05)” shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
+MULE-M comprises twenty computational electrocardiology modules. Module 08 opens with the KCL 01 thorax and the simulated ECG at 202 ms. Drag the thorax to rotate it or drag any trace to change the time. “Surface potential map (05)” shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
 
-Select **EN** on the home page or append `?lang=en` to its URL. In the main laboratory, the language link opens the same module in a new tab with the initial settings. The original tab retains its settings and imported files. In the transient ischaemia lab and the STAFF III viewer, changing the language keeps the current tab and selection. For offline use, extract the 1.6.0 ZIP linked above and open `index.html` in a modern browser.
+Select **English** in module 08 or append `?lang=en` to its URL. In the main laboratory, the language link opens the same module in a new tab with the initial settings. The original tab retains its settings and imported files. In the transient ischaemia lab and the STAFF III viewer, changing the language keeps the current tab and selection. For offline use, extract the ZIP for this version and open `index.html` in a modern browser.
 
-**ECG grid.** In the anatomical preview, grid lines are spaced 100 ms apart horizontally and 1 mV apart vertically. In the idealised torso view (05), each grid square in the main trace spans 40 ms and 0.5 mV. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
+**ECG grid.** In the idealised torso view (05), each grid square in the main trace spans 40 ms and 0.5 mV. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
 
 [Module 08](TORSO.md#english) includes fields computed on the original mesh and four PhysioNet recordings. In module 10, with the source held fixed, the ECG changed by 4.67% for KCL 01 and 1.98% for Gerach from U2 to U3. Neither model met the criterion of two successive changes below 2%. See the [refinement method](UNIFORME.md#english) and [changes by mesh](results/uniforme/campo.csv).
 
@@ -254,7 +269,7 @@ Select **EN** on the home page or append `?lang=en` to its URL. In the main labo
 
 Modules 11–20 default to KCL 01. The historical anatomy and both sets of reference results are available in each module. Select the solver and synthetic scans separately in 14–20. The [crossed comparison](CRUCE.md) documents all four combinations and limitations.
 
-**Access to the simulation engine.** On the [home page](https://ajbermejov.github.io/MULE-M/index.html?lang=en#weights), you can vary the shared weight of four leads and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
+**Access to the simulation engine.** Under [RMSE sensitivity](https://ajbermejov.github.io/MULE-M/index.html?lang=en#weights), you can vary the shared weight of four leads and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
 
 **Use and permissions.** The [terms of use](LICENSE) allow browser use, local execution of the Python checkers in the appendix and local compilation of the LaTeX sources for noncommercial study, teaching and research. The heart by Gerach et al. and meshes incorporating it are distributed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D and PTB-XL retain their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licences. The complete package is intended for noncommercial education and research. [Data credits](mule/LICENCIAS.txt) list sources and adaptations.
 
@@ -279,7 +294,7 @@ If you would like to contribute code, please wait for my written approval before
 - [Guía y acceso a los libros](https://ajbermejov.github.io/MULE-M/guia.html#reading) / [Guide and reading list](https://ajbermejov.github.io/MULE-M/guia.html#reading-en)
 - `investigacion.html`  Cotas y sensibilidad / Bounds and sensitivity
 - `identificabilidad.html`  Comparador y módulo 01 / Comparator and module 01
-- `index.html`  Portada / Home page
+- `index.html`  Inicio interactivo y documentación / Interactive home and documentation
 - `laboratorio.html`  Veinte módulos / Twenty modules (34.8 MiB)
 - [ECGDirectProblem.bib](ECGDirectProblem.bib)  Bibliografía / Bibliography
 - [SHA256SUMS.txt](SHA256SUMS.txt)  Huellas de la distribución / Distribution checksums

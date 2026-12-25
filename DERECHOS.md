@@ -120,3 +120,16 @@ The [dicom-parser note](mule/AVISOS.md#dicom-parser1821) explains why package 1.
 Para las superficies OBJ, los comentarios identifican la procedencia de las capas de referencia o extraídas por umbral de un volumen sintético. Se conservan las indicaciones de edición. Las máscaras y los contornos locales no adquieren la licencia del ejemplo. Mantén el aviso del ejemplo al trazar sobre él, aunque dibujes un contorno de nuevo.
 
 CSV exports of measured PTB-XL waveforms must travel with the [data credits in section 3](mule/LICENCIAS.txt). Some session tables identify only the pairing. The licence for PTB-XL does not apply to a local recording. OBJ comments identify reference layers and contours thresholded from a synthetic volume, including edits. Local contours and masks are excluded. Retain the example credits when tracing a new contour over the example.
+
+
+## Pilotos de fisiopatología ventricular / Ventricular pathophysiology pilots
+
+[Brugada](brugada.html) y [taquicardia ventricular](tv.html). Esquemas docentes originales y lectores locales. El ZIP excluye las señales y anotaciones de HUCA y Leipzig. [Método, fuentes y licencias](PILOTOS.md).
+
+[Brugada pattern](brugada.html?lang=en) and [ventricular tachycardia](tv.html?lang=en). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licences](PILOTOS.md).
+
+## Distribución y atribuciones / Distribution and attribution
+
+Las adaptaciones del corazón de Gerach conservan la licencia [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). El alojamiento y las copias del repositorio no conceden una sublicencia ni amplían los derechos de uso del material ajeno. Al compartir un documento o una figura por separado, conserva la atribución y las condiciones aplicables a sus componentes. Consulta las [licencias de los materiales](mule/LICENCIAS.txt), el [aviso de STAFF III](staff/datos/AVISO.txt) y las [fuentes de los pilotos](PILOTOS.md).
+
+Adaptations of the Gerach heart model remain subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Hosting or copying the repository does not sublicense third-party material or extend its permitted uses. When sharing a document or figure separately, retain the applicable credits and terms for its components. See the [material licences](mule/LICENCIAS.txt), [STAFF III notice](staff/datos/AVISO.txt) and [pilot sources](PILOTOS.md).

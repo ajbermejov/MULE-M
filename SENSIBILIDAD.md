@@ -1,4 +1,4 @@
-# MULE-M 1.6.0 (I11-A)
+# MULE-M 1.7.0 (I11-A)
 
 <a id="mule-m-152-i11-a"></a>
 <a id="mule-m-151-i11-a"></a>

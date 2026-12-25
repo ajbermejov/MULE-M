@@ -1,8 +1,8 @@
 # MULE-M · Experimentos reproducibles
 
-[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para los capítulos 20–24 utiliza el paquete completo 1.6.0.
+[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para los capítulos 20–24 utiliza el paquete completo 1.7.0.
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.6.0 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.7.0 package for Chapters 20–24.
 
 ## Isquemia transitoria
 
@@ -36,7 +36,7 @@ This guide retains the experiments and results from MULE-M 1.0. The [I11-A proto
 
 **¿Puede invertirse el orden de los modelos al añadir cuatro derivaciones sin modificar las predicciones?** En los cinco ECG de evaluación de PTB-XL, sí. Con I, II y V1–V6, KCL 01 presenta un valor menor de la raíz del error cuadrático medio (RMSE) que Gerach. Al añadir III, aVR, aVL y aVF con el mismo peso que las anteriores, el orden se invierte. La diferencia de RMSE conjunto (KCL 01 menos Gerach) pasa de −2,382 a +1,864 µV. Solo 00079 cambia de orden al analizar cada ECG por separado.
 
-**Cómo repetirlo.** En la portada, abre «Ensayos» y busca «¿Cuándo empatan los modelos?». El deslizador aplica un peso común a las cuatro derivaciones añadidas. El empate se produce cerca de 0,494117. Si cada uno de los doce pesos puede desviarse de uno de forma independiente, basta un límite aproximado de ±8,94 % para que exista alguna combinación que permita empatar. Son dos preguntas distintas. El límite se calcula a partir de las tablas y solo cambia al excluir un registro.
+**Cómo repetirlo.** En el menú lateral, abre «Investigación» y «Sensibilidad del RMSE» y busca «¿Cuándo empatan los modelos?». El deslizador aplica un peso común a las cuatro derivaciones añadidas. El empate se produce cerca de 0,494117. Si cada uno de los doce pesos puede desviarse de uno de forma independiente, basta un límite aproximado de ±8,94 % para que exista alguna combinación que permita empatar. Son dos preguntas distintas. El límite se calcula a partir de las tablas y solo cambia al excluir un registro.
 
 **Experimento complementario.** En el módulo 16 cambiamos el origen de las imágenes sintéticas y volvemos a ajustar cada modelo. Las imágenes proceden de otras anatomías. La [repetición de L2](LATIDOS.md) produjo 553 trayectorias y reprodujo los 260 archivos cotejados con la misma implementación. Los cinco registros de evaluación ya se habían examinado. Este análisis exploratorio no valida el uso clínico del laboratorio.
 
@@ -72,7 +72,7 @@ Para reproducir el análisis, anotar versión, huellas de los CSV, anatomía, mo
 
 **Can adding four leads reverse the ranking of two models if their predictions stay fixed?** It does in the five PTB-XL evaluation ECGs. KCL 01 has the lower pooled root mean square error (RMSE) with I, II and V1–V6. Including III, aVR, aVL and aVF at unit weight reverses the order. The pooled RMSE difference (KCL 01 minus Gerach) changes from −2.382 to +1.864 µV. Only record 00079 changes its individual ranking.
 
-**How to repeat the comparison.** On the home page select Experiments and find “When do the models tie?”. The slider varies one shared weight for the four added leads. The tie occurs near 0.494117. A separate calculation lets each of the twelve weights vary independently around one. A bound of approximately ±8.94% permits at least one combination that yields a tie. The bound depends on which records are included and stays fixed as you move the slider.
+**How to repeat the comparison.** In the navigation menu select Research and RMSE sensitivity and find “When do the models tie?”. The slider varies one shared weight for the four added leads. The tie occurs near 0.494117. A separate calculation lets each of the twelve weights vary independently around one. A bound of approximately ±8.94% permits at least one combination that yields a tie. The bound depends on which records are included and stays fixed as you move the slider.
 
 **Complementary experiment.** In module 16 we change the source of the synthetic images and refit each model. The images come from unrelated anatomies. The [L2 rerun](LATIDOS.md#english) produced 553 trajectories and matched all 260 files compared using the same implementation. The five evaluation recordings had been inspected before this analysis. These exploratory results do not establish clinical validity.
 
@@ -127,3 +127,10 @@ El cálculo crea un directorio nuevo. Un archivo `PAUSE` dentro de ese directori
 `validacion.csv` · RMSE en mV para latidos completos / RMSE in mV for complete beats.  
 `decision.csv` · Comparaciones espaciales / Spatial comparisons.  
 `python3 -B scripts/fixed_report.py ./fixed-study ./first16 --stop 16` · Exportación del intervalo inicial a un directorio nuevo / Export of the initial interval to a fresh directory.
+
+
+## Pilotos de fisiopatología ventricular / Ventricular pathophysiology pilots
+
+[Brugada](brugada.html) y [taquicardia ventricular](tv.html). Esquemas docentes originales y lectores locales. El ZIP excluye las señales y anotaciones de HUCA y Leipzig. [Método, fuentes y licencias](PILOTOS.md).
+
+[Brugada pattern](brugada.html?lang=en) and [ventricular tachycardia](tv.html?lang=en). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licences](PILOTOS.md).

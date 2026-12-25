@@ -1,5 +1,6 @@
-# Datos y privacidad en MULE-M 1.6.0
+# Datos y privacidad en MULE-M 1.7.0
 
+<a id="datos-y-privacidad-en-mule-m-160"></a>
 <a id="datos-y-privacidad-en-mule-m-152"></a>
 <a id="datos-y-privacidad-en-mule-m-151"></a>
 <a id="datos-y-privacidad-en-mule-m-150"></a>
@@ -8,7 +9,7 @@
 
 <a id="datos-y-privacidad-en-mule-m-140"></a>
 
-[English](#data-and-privacy-in-mule-m-160)
+[English](#data-and-privacy-in-mule-m-170)
 
 ## Qué contiene la aplicación
 
@@ -30,6 +31,7 @@ Las señales y geometrías pueden relacionarse con sus fuentes. Una clave de reg
 
 Uso docente y de investigación. Sin validación clínica. [Perfil del autor](https://github.com/ajbermejov).
 
+<a id="data-and-privacy-in-mule-m-160"></a>
 <a id="data-and-privacy-in-mule-m-152"></a>
 <a id="data-and-privacy-in-mule-m-151"></a>
 <a id="data-and-privacy-in-mule-m-150"></a>
@@ -38,7 +40,7 @@ Uso docente y de investigación. Sin validación clínica. [Perfil del autor](ht
 
 <a id="data-and-privacy-in-mule-m-140"></a>
 
-## Data and privacy in MULE-M 1.6.0
+## Data and privacy in MULE-M 1.7.0
 
 | Source | Content and purpose |
 |---|---|
@@ -57,3 +59,10 @@ Signals and geometries can be linked to their sources. A record key or file fing
 - [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitors’ IP addresses. External links lead to sites with their own terms. The viewer processes the selected ECG file in the browser without sending it to the host.
 
 For education and research only. No clinical validation. [Author profile](https://github.com/ajbermejov).
+
+
+## Pilotos de fisiopatología ventricular / Ventricular pathophysiology pilots
+
+[Brugada](brugada.html) y [taquicardia ventricular](tv.html). Esquemas docentes originales y lectores locales. El ZIP excluye las señales y anotaciones de HUCA y Leipzig. [Método, fuentes y licencias](PILOTOS.md).
+
+[Brugada pattern](brugada.html?lang=en) and [ventricular tachycardia](tv.html?lang=en). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licences](PILOTOS.md).

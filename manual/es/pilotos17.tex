@@ -1,0 +1,81 @@
+\begingroup\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\chapter{El punto J en el patrón de Brugada}\label{cap:huca}
+\section{Una muestra de diferencia}
+En el primer \href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=es}{esquema de Brugada}, la marca J está en 260 ms. Al pulsar una vez el botón de avance, la amplitud baja de 310 a 285\,$\mu$V en V1. La señal sigue siendo la misma. ¿Qué parte del resultado depende de la elección de la muestra?
+Sea $v_i$ el voltaje en mV de una derivación, $r$ la muestra de referencia y $j$ la elegida como final del QRS. A 100 Hz, 40 y 80 ms corresponden a cuatro y ocho muestras. Para $k=0,4,8$, la amplitud en $\mu$V es
+\[
+ A_k(j;r)=1000\,(v_{j+k}-v_r).
+\]
+La secante entre J y J más 80 ms tiene pendiente
+\[
+ S(j)=\frac{A_8-A_0}{80}=12{,}5\,(v_{j+8}-v_j)
+ \quad [\mu\mathrm{V}/\mathrm{ms}].
+\]
+La referencia se cancela en la resta. Cambiar $r$ desplaza las tres amplitudes por igual. Mover $j$ modifica los dos extremos de la secante.
+\begin{center}
+\begin{tikzpicture}[x=.033cm,y=3.45cm,font=\small]
+\draw[gray] (160,0)--(520,0) node[right]{ms};
+\draw[gray] (160,-.35)--(160,.55) node[above]{mV};
+\foreach \x in {180,260,340,420,500}{\draw[gray!45] (\x,-.35)--(\x,.52);\node[below] at (\x,-.35){\x};}
+\draw[kk,very thick] (160,0)--(180,0)--(200,.24)--(220,-.32)--(240,.46)--(260,.31)--(300,.21)--(340,.12)--(400,-.05)--(470,-.19)--(510,-.14);
+\draw[gk,dashed,thick] (260,.31)--(340,.12);
+\foreach \x/\y/\a in {260/.31/J,300/.21/{+40},340/.12/{+80}}{\fill[gk] (\x,\y) circle(1.7pt);\node[above right] at (\x,\y){\a};}
+\node[above] at (450,.33){V1};
+\end{tikzpicture}
+\end{center}
+{\small Esquema geométrico de V1. La línea discontinua une los extremos de la secante. Los puntos en J, a 40 y a 80 ms valen 310, 210 y 120\,$\mu$V con la referencia en 160 ms. V2 reproduce la misma curva multiplicada por $1{,}26$.}
+\clearpage
+\section{Lectura simultánea de varias derivaciones}
+Abre \path{brugada.html} desde la carpeta descomprimida. Para estudiar una señal real, selecciona una copia local de Brugada-HUCA 2.0.0. Cada registro dura doce segundos y contiene doce derivaciones. El tiempo es común a los canales. Cada eje vertical tiene su propia escala.
+Si cuesta situar el final del QRS en V1, examina el mismo latido en una derivación de miembros como II o en una lateral como V6. Al volver a V1 y V2, revisa el nivel isoeléctrico en cada una. La \href{https://doi.org/10.1093/europace/euaf067}{figura 4 del consenso EHRA} ilustra la diferencia entre el final del QRS y el máximo de la deflexión.
+Repite la medida en las dos muestras contiguas. Con $r=16$ y $j=26$, el esquema da $385$, $310$ y $285\,\mu$V en V1. Las variaciones son asimétricas. Su recorrido de $100\,\mu$V describe tres elecciones del cursor y carece de interpretación probabilística. Una raya indica que falta una muestra válida. El marcador de T corresponde al punto que elige el lector.
+\section{Patrón basal y diagnóstico registrado}
+\begin{center}\begin{tabular}{lrr}\toprule
+Categoría basal de HUCA & Con diagnóstico & Sin diagnóstico\\\midrule
+Tipo I prominente &7&0\\
+Patológico sin subtipo &27&0\\
+Sin patrón patológico &128&201\\\midrule
+Total &162&201\\\bottomrule
+\end{tabular}\end{center}
+«Prominente» es una categoría cualitativa. La tabla no indica para cada trazado si hubo provocación farmacológica. Los 128 casos de la tercera fila con diagnóstico muestran por qué las dos etiquetas no son intercambiables. La selección de los registros y la ausencia de una lectura ciega independiente impiden interpretar esta tabla como validación diagnóstica.
+\vfill\hrule\smallskip
+{\small Problemas 55--57. Recuento de las categorías de Costa Cortez y Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. Tabla agregada para esta edición bajo \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\chapter{Medidas en la taquicardia ventricular}\label{cap:tv}
+\section{Tres intervalos en un mismo trazado}
+Abre \href{https://ajbermejov.github.io/MULE-M/tv.html?lang=es}{Taquicardia ventricular}. El esquema contiene doce marcas de latido. La separación entre marcas es de 280 ms. El intervalo A--B inicial mide 158 ms. La franja sombreada dura 3{,}360 s. Las tres cifras responden a preguntas diferentes.
+\begin{center}
+\begin{tikzpicture}[x=.00325cm,y=1cm,font=\small]
+\fill[kk!10] (0,0) rectangle (3360,1.35);
+\draw[gray] (-120,0)--(3510,0);
+\foreach \j in {0,...,11}{\draw[kk,thick] ({68+280*\j},.26)--({68+280*\j},1.1);}
+\draw[thick] (0,0)--(0,1.55) node[above]{$s$};
+\draw[thick,dashed] (3360,0)--(3360,1.55) node[above]{$e$};
+\draw[<->] (68,-.32)--(3148,-.32) node[midway,below]{$11\times 280=3080$ ms};
+\draw[gk,thick] (0,.12)--(158,.12);
+\node[gk,above] at (1480,1.43){A--B = 158 ms};
+\end{tikzpicture}
+\end{center}
+La franja representa $[s,e)$. El inicio pertenece al episodio y la terminación queda excluida. El trazo naranja señala A--B. Las marcas verdes sirven para medir el ciclo. La primera se sitúa 68 ms después del inicio de la taquicardia del esquema.
+Para una frecuencia de muestreo $f_s$ en Hz, con límites y posiciones $b_1,\ldots,b_n$ en muestras, las duraciones en ms son
+\[
+ D=\frac{1000(e-s)}{f_s},\quad
+ \overline{C}=\frac{1000(b_n-b_1)}{f_s(n-1)},\quad
+ T_{AB}=\frac{1000(B-A)}{f_s}.
+\]
+En el esquema $D=3360$ ms y $b_{12}-b_1$ equivale a 3080 ms. El cociente $60\,000/\overline{C}$ vale $214{,}3$ latidos por minuto. Si los ciclos varían, promediar sus frecuencias instantáneas da, en general, otra cifra.
+Sitúa A y B en el inicio y final del mismo complejo de superficie. A 500 Hz, mover A una muestra hacia la derecha reduce el intervalo en 2 ms si B queda fijo. En el esquema II reproduce V1 multiplicada por $-0{,}68$. Los canales carecen de independencia morfológica.
+\clearpage
+\section{Ocho episodios en una grabación}
+El registro x108 procede de una serie de estudios electrofisiológicos del Leipzig Heart Center en la que se utilizó estimulación. Los ocho episodios pertenecen a una única grabación. La etiqueta de ritmo por sí sola no distingue un episodio espontáneo de uno inducido, ni identifica el sustrato anatómico.
+En \path{tv.html}, selecciona juntos \path{x108.hea}, \path{x108.dat} y \path{x108.atr}. El lector conserva la frecuencia original de 977 Hz. Una muestra equivale a $1000/977\simeq1{,}024$ ms. Se muestran doce canales de superficie y dos electrogramas intracardíacos. En ABL12 y RVA12 el intervalo A--B es una medida local. Para estimar la duración del QRS hay que volver a una derivación de superficie y marcar ambos límites de nuevo.
+\section{Peso de los episodios largos}
+\begin{center}\begin{tabular}{lrrrrrrrrr}\toprule
+Episodio &1&2&3&4&5&6&7&8&Total\\\midrule
+Marcas &114&7&19&4&708&13&6&12&883\\
+Intervalos &113&6&18&3&707&12&5&11&875\\\bottomrule
+\end{tabular}\end{center}
+Si se pondera cada intervalo por igual, el quinto episodio representa $707/875=80{,}8\%$ del promedio. Si se pondera cada episodio por igual, su peso baja a $1/8=12{,}5\%$. La elección depende de si se quiere describir un intervalo elegido al azar o un episodio elegido al azar dentro del registro. Ninguno de los dos promedios describe una población de pacientes.
+Elige el quinto episodio y desplaza la ventana sin mover las marcas. El panel mantiene las cifras del episodio seleccionado aunque se vea otro tramo. Para retomar una posición ya fijada pulsa «Volver a la marca». Cierra los registros antes de compartir pantalla. Para las demostraciones utiliza los esquemas docentes.
+\vfill\hrule\smallskip
+{\small Problemas 58--60. Recuentos calculados a partir de Klehs y cols., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025, \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. \href{https://doi.org/10.1088/1361-6579/ae9033}{Artículo de la serie}, 2026.}
+\endgroup

@@ -1,0 +1,79 @@
+\clearpage\pdfbookmark[0]{Measurements in ventricular recordings}{new17}\phantomsection\label{new17}\bigtitle{Measurements in ventricular recordings}
+All six problems use values supplied in the text. Follow the links to repeat the measurements in the teaching diagrams.
+\bigskip\groupname{25\enspace Brugada pattern}
+\entry{55}{Moving the J marker}
+\entry{56}{Voltage reference and slope}
+\entry{57}{Two labels for one recording}
+\bigskip\groupname{26\enspace Ventricular tachycardia}
+\entry{58}{Timing resolution of two markers}
+\entry{59}{Twelve markers and eleven cycles}
+\entry{60}{The weight of episode five}
+\bigskip\proofhead{Units and rounding}
+Keep sample indices and sampling rate until the last step. Chapter 25 uses microvolts for amplitude. Chapter 26 uses milliseconds for duration.
+\proofhead{Reference recordings}
+The appendix explains how to open original files locally. The laboratory diagrams use geometric constructions. Count tables refer to the cited datasets.
+\casepage{55}{Brugada pattern}{Moving the J marker}{25}
+\objection{How far apart can the V1 amplitudes be when two readers mark J one sample apart?}
+With the reference fixed at 160 ms, the first teaching diagram gives the following values at 100 Hz. The middle column is the initial position.
+\begin{center}\begin{tabular}{lrrr}\toprule
+$t_J$ (ms)&250&260&270\\
+$A_0$ ($\mu$V)&385&310&285\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Changes from the initial position}
+One sample spans $1000/100=10$ ms. Moving by this interval in either direction produces amplitude differences of opposite sign and unequal magnitude.
+\[385-310=+75\uv,\qquad 285-310=-25\uv.\]
+The range is $385-285=100\uv$. The endpoints are two samples apart. For adjacent choices in this table the largest absolute difference is $75\uv$.
+\reply{The range describes a sensitivity check. Estimating interobserver variability would require independent readings.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.7.0. Brugada pattern.} V1, first diagram at 100 Hz.}
+\casepage{56}{Brugada pattern}{Voltage reference and slope}{25}
+\objection{If the reference level increases by $40\uv$, does the ST secant slope change?}
+Keep J at 260 ms and retain the same three V1 samples. Subtracting the new reference reduces all amplitudes by the same amount.
+\begin{center}\begin{tabular}{lrrr}\toprule
+$\Delta r$ ($\mu$V)&J&J $+40$ ms&J $+80$ ms\\\midrule
+$0$&310&210&120\\
+$+40$&270&170&80\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Endpoint difference}
+\[\frac{120-310}{80}=\frac{80-270}{80}=-2.375\;\mu\mathrm{V/ms}.\]
+The display rounds the result to two decimal places. For a constant reference $c$, the numerator reduces to $(A_8-c)-(A_0-c)=A_8-A_0$. A drift of $16\uv$ between the endpoints would bias the slope by $16/80=0.2\;\mu\mathrm{V/ms}$.
+\reply{A constant reference shift preserves the slope. Moving J also changes the samples that define the secant.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.7.0. Brugada pattern.} Hypothetical reference shift.}
+\casepage{57}{Brugada pattern}{Two labels for one recording}{25}
+\objection{What fraction of recordings without a pathological baseline pattern carry a recorded diagnosis?}
+In the table in Chapter 25 the prominent type I and unspecified pathological pattern groups contain 7 and 27 cases. Another 128 have a diagnosis without a pathological baseline pattern, and 201 have neither label.
+\proofhead{Choosing the denominator}
+Of the 363 recordings, $7+27=34$ have a pathological baseline pattern. This leaves $363-34=329$ in the group of interest.
+\[\frac{128}{128+201}\times100\simeq38.91\%.\]
+Conditioning on diagnosis changes the question. Among the $34+128=162$ recordings with a diagnosis, the share without a pathological baseline pattern is $128/162\simeq79.01\%$.
+\reply{Both figures describe the HUCA sample. The available labels cannot establish the diagnostic performance of a new reading or population prevalence.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.7.0. Brugada pattern.} Counts adapted from Costa Cortez \& Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\casepage{58}{Ventricular tachycardia}{Timing resolution of two markers}{26}
+\objection{How much does moving one marker change the interval?}
+Consider example indices $A=1000$ and $B=1079$ at 500 Hz. The interval depends on the index difference. Including both endpoints gives 80 samples but only 79 gaps.
+\[T_{AB}=(1079-1000)\frac{1000}{500}=158\ \mathrm{ms}.\]
+\proofhead{Moving A and B}
+Moving A one sample later with B fixed leaves 78 gaps, or 156 ms. Moving both markers one sample later restores 158 ms. At 977 Hz in the Leipzig recording, the same 79 gaps would span a different duration.
+\[\frac{79\,000}{977}\simeq80.86\ \mathrm{ms}.\]
+\reply{Measuring a QRS in a surface lead requires locating its onset and end within one beat. In an intracardiac electrogram, report the local interval selected.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.7.0. Ventricular tachycardia.} Illustrative indices.}
+\casepage{59}{Ventricular tachycardia}{Twelve markers and eleven cycles}{26}
+\objection{Can mean cycle length be obtained by dividing the first-to-last marker span by twelve?}
+In the teaching diagram the shaded region spans 3360 ms. The first and last markers are 3080 ms apart. Twelve time points delimit eleven complete intervals.
+\[\overline C=\frac{3080}{12-1}=280\ \mathrm{ms},\qquad
+\frac{60\,000}{280}\simeq214.3\ \mathrm{min}^{-1}.\]
+Dividing 3080 by twelve would give $256.7$ ms. Here $3360/12$ equals 280 ms because of the location of the region boundaries. Moving a boundary can change that ratio without moving the markers.
+\proofhead{Two unequal cycles}
+For 240 and 320 ms the mean remains 280 ms. The mean instantaneous rate is $(250+187.5)/2=218.75$ beats per minute.
+\reply{When reporting rate, state whether the calculation inverts mean cycle length or averages the rates of individual cycles.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.7.0. Ventricular tachycardia.} Teaching diagram at 500 Hz.}
+\casepage{60}{Ventricular tachycardia}{The weight of episode five}{26}
+\objection{How much does episode five contribute to the mean interval in the Leipzig recording?}
+The eight episodes contain 114, 7, 19, 4, 708, 13, 6 and 12 markers. Gaps between the end of one episode and the start of the next are excluded.
+\[\sum_{k=1}^8(n_k-1)=883-8=875.\]
+\proofhead{Two possible averages}
+Let $m_k$ denote the mean cycle length of episode $k$. With equal weight per interval, the coefficient of $m_5$ is $707/875$. With equal weight per episode, the coefficient is $1/8$.
+\[\sum_{k=1}^8\frac{n_k-1}{875}m_k,\qquad
+\frac{1}{8}\sum_{k=1}^8m_k.\]
+A hypothetical 10 ms increase in $m_5$, holding the other means constant, would raise the first result by $8.08$ ms and the second by $1.25$ ms.
+\reply{The weighting unit changes the interpretation. All eight episodes come from one recording and cannot supply eight independent patient observations.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.7.0. Ventricular tachycardia.} Klehs et al., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025. \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}.}

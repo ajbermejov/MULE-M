@@ -1,4 +1,4 @@
-# MULE-M 1.6.0 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.7.0 / Dirección de la integral bipolar en tejido ventricular acoplado
 
 <a id="mule-m-152--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 <a id="mule-m-151--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
@@ -15,7 +15,7 @@ El comparador de los 88 pares recuerda el latido, el polo de estimulación y el 
 
 Para documentar una comparación, usa «Copiar enlace» en la cabecera. Los parámetros `pairPole`, `pairBeat` y `pairMarker` fijan la selección al abrir el enlace. Consultarlo deja intacta la preferencia guardada hasta que cambies un control del comparador. Sin conexión, abre la ruta copiada desde la carpeta que contiene `ord.html`.
 
-Los enlaces a casos admiten `pairPole` (minus o plus), `pairBeat` (enteros de 1 a 44) y `pairMarker` (threshold o slope). Si se repite un parámetro se lee su primera aparición. El panel identifica los campos no válidos o repetidos e indica la selección que muestra. Para recuperar la última preferencia, utiliza el acceso general de la portada o de la guía.
+Los enlaces a casos admiten `pairPole` (minus o plus), `pairBeat` (enteros de 1 a 44) y `pairMarker` (threshold o slope). Si se repite un parámetro se lee su primera aparición. El panel identifica los campos no válidos o repetidos e indica la selección que muestra. Para recuperar la última preferencia, utiliza el acceso general del menú lateral o de la guía.
 
 ## Modelo y estimulación
 

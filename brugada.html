@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="piloto.css"><title>Patrón de Brugada | MULE-M 1.7.0</title><link rel="stylesheet" href="mule/shell.css"></head>
+<body data-kind="br"><header><a id="lab" href="laboratorio.html#torax">MULE-M <small>1.7.0</small></a><span id="area"></span><button id="lang" type="button">English</button></header>
+<main><div class="top"><div><h1 id="title"></h1><p id="aim"></p></div><div id="badge"></div></div>
+<div class="tools"><label><span id="which"></span><select autocomplete="off" id="case"></select></label><label><span id="channels"></span><select autocomplete="off" id="lead"></select></label><label><span id="scale"></span><select autocomplete="off" id="zoom"></select></label>
+<button id="start"></button><button id="end"></button><button id="reset"></button></div>
+<div class="body"><section class="trace"><div class="caption"><strong id="source"></strong><span id="sampling"></span></div>
+<div id="plot"></div>
+<label id="position" for="seek"></label><input id="seek" type="range" autocomplete="off" min="0" step="1">
+<div class="ruler"><label><span id="role"></span><select autocomplete="off" id="marker"></select></label><button id="minus">−</button><input id="move" type="range" autocomplete="off" min="0" step="1"><button type="button" id="recenter" hidden></button><button id="plus">+</button><output id="time" for="move"></output></div>
+<p id="help"></p></section>
+<aside><h2 id="measure"></h2><dl id="values"></dl><p id="warning" role="status" hidden></p><p id="explain"></p><p id="limits"></p></aside></div>
+<section class="import"><h2 id="local"></h2><p id="how"></p>
+<div class="actions"><button id="open"></button><input type="file" id="input" multiple hidden webkitdirectory><button id="subset"></button><input id="parts" type="file" multiple hidden accept=".txt,.csv,.dat,.hea"><button id="clear" hidden></button><span role="status" id="status"></span></div>
+<p id="privacy"></p><p class="cite"><span id="author"></span> <a href="https://physionet.org/content/brugada-huca/2.0.0/" rel="noopener noreferrer" target="_blank">Brugada-HUCA 2.0.0</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></p></section>
+<footer><span id="notice"></span><a id="other" href="tv.html"></a></footer>
+</main><script src="lectura.js"></script><script src="piloto.js"></script><script src="mule/menu.js"></script></body></html>

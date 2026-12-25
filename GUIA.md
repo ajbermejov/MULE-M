@@ -1,5 +1,13 @@
-# MULE-M 1.6.0
+# MULE-M 1.7.0
 
+El inicio abre el [módulo 08](laboratorio.html#torax). Gira el tórax y arrastra el cursor en cualquier derivación. En el menú lateral, despliega los grupos de módulos, los laboratorios y la documentación. En pantallas estrechas pulsa Navegación.
+
+The application opens [module 08](laboratorio.html?lang=en#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
+
+[Capítulos 25 y 26, problemas 55–60 y controles de lectura](manual/README.md#parte-vi-mediciones-en-registros-ventriculares)  
+[Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
+
+<a id="mule-m-160"></a>
 <a id="mule-m-152"></a>
 <a id="mule-m-151"></a>
 <a id="mule-m-150"></a>
@@ -45,7 +53,7 @@ Gx es la integral con signo de una señal bipolar simulada en el eje X. Un valor
 
 El panel avisa si un enlace contiene valores no válidos. El cambio total de Gₓ y sus tres componentes se redondean por separado. En el primer latido desde −X, la diferencia I − B en el contraste de APD90 media cambia de signo al refinar la malla de 1/12 a 1/16 mm.
 
-Si recargas la página mientras arrastras el deslizador de latidos, el comparador recupera el último latido mostrado, incluso con una conexión lenta. Para recuperar el último latido, polo y criterio de activación, abre el comparador desde la portada o la guía en el mismo navegador. Un enlace a un caso concreto tiene prioridad y conserva tu preferencia hasta que cambies un control del comparador. «Restablecer» borra la selección y vuelve a −X, latido 44 y Reposo + 50 mV. La memoria depende del almacenamiento local. Si borras los datos del navegador o mueves la carpeta, puedes perder la selección.
+Si recargas la página mientras arrastras el deslizador de latidos, el comparador recupera el último latido mostrado, incluso con una conexión lenta. Para recuperar el último latido, polo y criterio de activación, abre el comparador desde el menú lateral o la guía en el mismo navegador. Un enlace a un caso concreto tiene prioridad y conserva tu preferencia hasta que cambies un control del comparador. «Restablecer» borra la selección y vuelve a −X, latido 44 y Reposo + 50 mV. La memoria depende del almacenamiento local. Si borras los datos del navegador o mueves la carpeta, puedes perder la selección.
 
 **[Experimento independiente con GKr](ord.html?lang=es#gkr)**  Compara el primer latido precalculado desde cada polo con el mismo gradiente de conductancia. Gx es negativo en ambos casos. Al cambiar de polo, el hemisferio con la APD90 media más corta sigue siendo −X. El resultado no predice el estado estacionario.
 
@@ -68,7 +76,7 @@ Gx is the signed integral of a simulated bipolar signal along the X axis. A posi
 
 The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.
 
-If you reload the page while dragging the beat slider, the comparison restores the last beat displayed, even on a slow connection. To restore the last beat, pacing site and activation marker, open the comparison from the home page or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
+If you reload the page while dragging the beat slider, the comparison restores the last beat displayed, even on a slow connection. To restore the last beat, pacing site and activation marker, open the comparison from the navigation menu or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
 
 **[Separate GKr experiment](ord.html?lang=en#gkr)**  Compare the precomputed first beat from each pacing site with the same conductance gradient. Gx is negative in both cases. The pacing site switches, yet the shorter mean APD90 stays on −X. The result cannot predict steady state.
 
@@ -93,6 +101,10 @@ Identifiability and Bounds open with Q at 50 µV. In the comparator, “Reproduc
 Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.txt](SHA256SUMS.txt). Los inventarios de convergencia, resolución espacial y ajuste uniforme describen el archivo científico completo. El paquete contiene solo los resultados seleccionados para la aplicación.
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
+
+[ZIP 1.7.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)
+
+[ZIP 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256)
 
 [ZIP 1.5.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip.sha256)
 
@@ -124,11 +136,11 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)
 
-[Libros y ejercicios](manual/README.md) &nbsp; [Books and exercises](manual/README.en.md) &nbsp; [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0)
+[Libros y ejercicios](manual/README.md) &nbsp; [Books and exercises](manual/README.en.md) &nbsp; [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip)
 
-Los capítulos 21–24 y los problemas 43–54 cubren los cuatro experimentos del gradiente ventricular, el ST sintético y el piloto de STAFF III. El paquete 1.6.0 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
+Los capítulos 21–24 y los problemas 43–54 cubren los cuatro experimentos del gradiente ventricular, el ST sintético y el piloto de STAFF III. El paquete 1.7.0 reúne la aplicación y las herramientas del capítulo 20. El ZIP original 1.2.0 conserva el tutorial 1.1.1 y carece de esas herramientas.
 
-Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.6.0 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
+Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.7.0 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 [Guía en español](#es) &nbsp;[English guide](#en)
 
@@ -150,7 +162,7 @@ Extract the ZIP and open `index.html`. To go straight to a module, open `guia.ht
 
 ## Pesos
 
-En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?». / On the home page choose Experiments and find “When do the models tie?”.
+En el menú lateral, abre «Investigación» y «Sensibilidad del RMSE» y busca «¿Cuándo empatan los modelos?». / In the navigation menu choose Research and RMSE sensitivity and find “When do the models tie?”.
 
 [Errores / Errors](results/seleccion/errores.csv) &nbsp; [Umbrales / Thresholds](results/seleccion/robustness.csv) &nbsp; [Parejas / Pairs](results/seleccion/pairs.csv) &nbsp; [Latido mediano / Median beat](results/seleccion/medians.csv)
 
@@ -178,9 +190,9 @@ En la portada, selecciona «Ensayos» y busca «¿Cuándo empatan los modelos?»
 
 El [manual de electrocardiografía computacional](manual/es/manual.pdf) explica el cálculo del ECG y la comparación de modelos. Los capítulos 14–20 del manual y los problemas 21–42 del [cuaderno](manual/es/problemas.pdf) estudian la onda T y la recuperación ventricular. Para practicar la medición de la onda T, consulta los problemas 31–34. Para reproducir las cotas de I11-A, sigue la sección 20.6 y la [guía de lectura](manual/README.md).
 
-Descarga el [ZIP oficial de MULE-M 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip), comprueba su [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256) y extrae la carpeta completa. Abre guia.html para acceder a las vistas con un clic o index.html para empezar en la portada. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
+Extrae el ZIP completo de esta versión. Abre guia.html para acceder a las vistas con un clic o index.html para entrar en el módulo 08. Las imágenes del README son capturas de la aplicación. La comparación de pesos solo usa errores archivados.
 
-Abre index.html. En Ensayos, mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. «Aplicar peso de empate» utiliza el valor calculado antes del redondeo. La opción aparece si el empate está entre 0 y 1, incluidos los extremos. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
+En el menú lateral, entra en Investigación y Sensibilidad del RMSE. Después mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los [errores por derivación en µV](results/seleccion/errores.csv), con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. «Aplicar peso de empate» utiliza el valor calculado antes del redondeo. La opción aparece si el empate está entre 0 y 1, incluidos los extremos. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.
 
 En 12 se conservan los [parámetros](results/seleccion/fijos.csv) elegidos en el grupo 9. El grupo 10 ya se había examinado. En 16 usa las filas l2, selected, 12 de [contrastes](results/uniforme/contrastes.csv). Promedia KG menos GG y KK menos GK por separado. La primera letra indica el modelo y la segunda la imagen sintética. Son ajustes individuales con otros intervalos temporales. En 10 distingue la transferencia prescrita de la evolución acoplada. Los ensayos realizados aún no demuestran la convergencia espacial del latido acoplado. Los módulos 17–20 reutilizan registros o simulan entornos. Sin uso diagnóstico.
 
@@ -194,9 +206,9 @@ Los controles recalculan magnitudes locales o consultan tablas según la vista. 
 
 The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. Chapters 14–20 of the manual and Problems 21–42 in the [workbook](manual/en/problemas.pdf) cover the T wave and ventricular recovery. Use Problems 31–34 to practise measuring the T wave. To reproduce the I11-A bounds, follow Section 20.6 and the [reading guide](manual/README.en.md).
 
-Download the [official MULE-M 1.6.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip), check its [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256) and extract the entire folder. Open guia.html for direct links to each view or index.html for the home page. The README images are screenshots. The weighting comparison uses stored errors only.
+Extract the entire ZIP for this version. Open guia.html for direct links to each view or index.html for module 08. The README images are screenshots. The weighting comparison uses stored errors only.
 
-Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. “Set tie weight” uses the calculated value before rounding. This option appears when the tie falls within [0, 1]. Separate pointwise medians across beats can violate II = I + III.
+Open Research and RMSE sensitivity. Then move the weight from 0 to 1. For each model sum the squared [lead errors in µV](results/seleccion/errores.csv), assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. “Set tie weight” uses the calculated value before rounding. This option appears when the tie falls within [0, 1]. Separate pointwise medians across beats can violate II = I + III.
 
 Module 12 retains [parameters](results/seleccion/fijos.csv) selected on fold 9. Fold 10 had already been inspected. In 16 use l2, selected, 12 in [contrasts](results/uniforme/contrastes.csv). Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use different time windows. In 10 distinguish prescribed transfer from coupled evolution. The tests performed so far have not established spatial convergence for the coupled beat. Modules 17–20 reuse recordings or simulate settings. Research and teaching only.
 
@@ -233,3 +245,10 @@ En [Evaluación individual](results/seleccion/individual.csv) une selected_trial
 The observed_anchors_ms values are relative to the first sample. Add the initial time in ms to locate them in the CSV. Above 500 Hz use band-limited inputs before downsampling. The importer adds no anti-alias filter. The Central and Late windows share the sample at +100 ms.
 
 In [Individual assessment](results/seleccion/individual.csv) match selected_trial to trial in candidates.csv by model, image and record. For each cell take the square root of the mean squared RMSE_mV across eight or twelve leads and multiply by 1000. Use initial_trial and initial_RMSE_mV for the start. The tie radius starts from twelve unit weights. Sum K² minus G² across included records for each lead. Divide the absolute total by the sum of absolute lead contributions. Omitting a record changes the radius. The slider changes only four weights.
+
+
+## Pilotos de fisiopatología ventricular / Ventricular pathophysiology pilots
+
+[Brugada](brugada.html) y [taquicardia ventricular](tv.html). Esquemas docentes originales y lectores locales. El ZIP excluye las señales y anotaciones de HUCA y Leipzig. [Método, fuentes y licencias](PILOTOS.md).
+
+[Brugada pattern](brugada.html?lang=en) and [ventricular tachycardia](tv.html?lang=en). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licences](PILOTOS.md).
