@@ -1,5 +1,6 @@
-# MULE-M 1.5.1 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.5.2 / Direction of the bipolar integral in coupled ORd tissue
 
+<a id="mule-m-151--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-150--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-142--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 

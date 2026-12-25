@@ -12,15 +12,15 @@ Si mantenemos fijas las predicciones, ¿puede invertirse el orden de los modelos
 | 54 problemas resueltos (65 páginas) | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
 | Análisis complementarios (6 páginas) | [Páginas 1 y 2](anexo/anexo.pdf) y [5](anexo/anexo.pdf#page=5) | [Pages 3 and 4](anexo/anexo.pdf#page=3) and [6](anexo/anexo.pdf#page=6) |
 
-La edición 1.5.1 reúne 24 capítulos y 54 problemas resueltos. La parte V estudia el gradiente ventricular, el desnivel del ST en trazados sintéticos y el piloto de STAFF III. Se conserva el acceso al [estudio original](https://github.com/ajbermejov/MULE-M/tree/v1.0.0).
+La edición 1.5.2 reúne 24 capítulos y 54 problemas resueltos. La parte V estudia el gradiente ventricular, el desnivel del ST en trazados sintéticos y el piloto de STAFF III. Se conserva el acceso al [estudio original](https://github.com/ajbermejov/MULE-M/tree/v1.0.0).
 
-**Sin conexión.** Descomprime el paquete 1.5.1 completo. Abre [la guía](../guia.html#reading) y conserva la carpeta `manual/anexo` en su sitio para las prácticas del capítulo 20. El ZIP histórico 1.2.0 contiene el tutorial 1.1.1 y carece de estos verificadores.
+**Sin conexión.** Descomprime el paquete 1.5.2 completo. Abre [la guía](../guia.html#reading) y conserva la carpeta `manual/anexo` en su sitio para las prácticas del capítulo 20. El ZIP histórico 1.2.0 contiene el tutorial 1.1.1 y carece de estos verificadores.
 
 <a id="del-modelo-a-la-aplicación"></a>
 
 ## Capítulos y prácticas en MULE-M
 
-| Quiero entender… | Capítulos | Práctica en MULE-M 1.5.1 |
+| Quiero entender… | Capítulos | Práctica en MULE-M 1.5.2 |
 |---|---|---|
 | Cómo llega la actividad cardíaca a los electrodos | 1 | [09 Multiescala](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#multiescala) y [08 Tórax](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#torax) |
 | Qué cambia al refinar la malla | 2 | [10 Campo](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es&view=resolution#bidominio3d) |
@@ -85,6 +85,7 @@ El anexo bilingüe reúne cuatro análisis complementarios de las predicciones a
 
 <a id="lectura-de-la-versión-120"></a>
 
+<a id="lectura-de-la-versión-151"></a>
 <a id="lectura-de-la-versión-150"></a>
 <a id="lectura-de-la-versión-142"></a>
 <a id="lectura-de-la-versión-141"></a>
@@ -99,15 +100,15 @@ El anexo bilingüe reúne cuatro análisis complementarios de las predicciones a
 <a id="lectura-de-la-versión-122"></a>
 <a id="lectura-de-la-versión-121"></a>
 
-### Lectura de la versión 1.5.1
+### Lectura de la versión 1.5.2
 
 En el comparador A/B, el verde exige compatibilidad en las doce derivaciones y al menos 10 ms con ambas medidas espaciales. En Q a 50 µV se cumplen dos de las tres condiciones. El indicador sigue en ámbar. Consulta la tabla de sensibilidad del capítulo 19 para comparar mallas y posiciones de los electrodos.
 
-Al importar una comparación de 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0 o 1.5.1, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. Con el mismo criterio de pico, el triángulo y el asterisco indican picos válidos de signos opuestos.
+Al importar una comparación de 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1 o 1.5.2, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. Con el mismo criterio de pico, el triángulo y el asterisco indican picos válidos de signos opuestos.
 
-La tabla general usa el mayor valor absoluto. En «Medir Δ» se puede elegir la polaridad. Para aVF en el tercio exterior con fondo Epi, M menos Endo da +82 ms con el mayor valor absoluto (con asterisco) y +6 ms con el pico positivo (sin asterisco). Comprueba el criterio que imprime el programa. Las sesiones de cotas 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0 y 1.5.1 se cotejan con las doce RMS archivadas, incluso si ocultas canales. El verificador comprueba cifras y selección, sin certificar la procedencia del archivo ni el aspecto de la pantalla.
+La tabla general usa el mayor valor absoluto. En «Medir Δ» se puede elegir la polaridad. Para aVF en el tercio exterior con fondo Epi, M menos Endo da +82 ms con el mayor valor absoluto (con asterisco) y +6 ms con el pico positivo (sin asterisco). Comprueba el criterio que imprime el programa. Las sesiones de cotas 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1 y 1.5.2 se cotejan con las doce RMS archivadas, incluso si ocultas canales. El verificador comprueba cifras y selección, sin certificar la procedencia del archivo ni el aspecto de la pantalla.
 
-[Paquete completo 1.5.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.1/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.1/MULE-M-GitHub-Pages.zip.sha256)) y [aplicación citada 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[Paquete completo 1.5.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.2/MULE-M-GitHub-Pages.zip.sha256)) y [aplicación citada 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 ## Datos y alcance
 
@@ -133,7 +134,9 @@ Fuentes de los problemas [21–30](es/casos11.tex), [31–42](es/casos12.tex) y 
 
 Fuentes de los capítulos [14–20](es/recuperacion.tex), [21–22](es/gradiente.tex) y [23–24](es/isquemia.tex).
 
-Usa los verificadores del paquete 1.5.1 para sus exportaciones. Comprueban los valores numéricos y los campos indicados. Para confirmar que se restaura una sesión completa, importa el JSON en la vista donde lo guardaste.
+Usa los verificadores del paquete 1.5.2 para sus exportaciones. Comprueban los valores numéricos y los campos indicados. Para confirmar que se restaura una sesión completa, importa el JSON en la vista donde lo guardaste.
+
+[ZIP 1.5.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.1/MULE-M-GitHub-Pages.zip.sha256)
 
 [ZIP 1.5.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip.sha256)
 

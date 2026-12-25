@@ -1,4 +1,4 @@
-MULE-M 1.5.1    Visor local de STAFF III
+MULE-M 1.5.2    Visor local de STAFF III
 
 El ZIP público incluye el visor vacío. Para practicar sin archivo, abre
 ../fisiopatologia.html. La ficha METODO.md explica la selección, los
@@ -35,7 +35,7 @@ Privacidad y contacto en ../index.html?lang=es#privacy.
 Fuente, modificaciones y condiciones en datos/AVISO.txt.
 Solo para docencia e investigación. Sin validación clínica.
 
-MULE-M 1.5.1    Local STAFF III viewer
+MULE-M 1.5.2    Local STAFF III viewer
 
 The public ZIP includes an empty viewer. Open ../fisiopatologia.html?lang=en
 to practise without a file. METODO.md describes selection, counts and

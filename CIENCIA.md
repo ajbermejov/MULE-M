@@ -1,8 +1,8 @@
 # MULE-M · Experimentos reproducibles
 
-[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para los capítulos 20–24 utiliza el paquete completo 1.5.1.
+[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para los capítulos 20–24 utiliza el paquete completo 1.5.2.
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.5.1 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.5.2 package for Chapters 20–24.
 
 ## Isquemia transitoria
 
