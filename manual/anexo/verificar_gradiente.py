@@ -1,4 +1,4 @@
-"""MULE-M 1.5.2. Verificación de tablas ORd / ORd table verification."""
+"""MULE-M 1.6.0. Verificación de tablas ORd / ORd table verification."""
 import csv
 import hashlib
 import math

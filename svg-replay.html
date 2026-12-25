@@ -9142,9 +9142,9 @@ function bindArchive(){
 function openArchive(){
  const lang=es?'es':'en',next=es?'en':'es';
  const heading=tr('APD10 in sphere B','APD10 en la esfera B');
- document.title=heading+' | MULE-M 1.5.2';
+ document.title=heading+' | MULE-M 1.6.0';
  document.documentElement.lang=lang;
- $('lab').innerHTML=`<header><div class="group"><a href="index.html?lang=${lang}"><b>MULE-M</b></a><span class="brand">1.5.2</span></div><a lang="${next}" href="svg-replay.html?lang=${next}&view=apd10">${es?'English':'Español'}</a></header>
+ $('lab').innerHTML=`<header><div class="group"><a href="index.html?lang=${lang}"><b>MULE-M</b></a><span class="brand">1.6.0</span></div><a lang="${next}" href="svg-replay.html?lang=${next}&view=apd10">${es?'English':'Español'}</a></header>
  <h1>${heading}</h1>
  <p class="lead">${tr('Archived results only. APD10 and APD90 run from activation to the falling crossings of 90% and 10% of the local peak, respectively. Compare the probe with the site of the largest APD10 decrease.','Resultados archivados. La APD10 y la APD90 se miden desde la activación hasta los cruces descendentes del 90 % y del 10 % del pico local, respectivamente. Compara la sonda con el punto de mayor reducción de la APD10.')}</p>
  <article class="box block" id="archive"><h2>${tr('Pacing from −X and +X at H = 0 and 3 mV','Estímulos desde −X y +X con H = 0 y 3 mV')}</h2><div id="archiveContent"></div></article>
@@ -9178,7 +9178,7 @@ function init(translate=false){
  <div class="box block"><details id="additional"><summary>${tr('Distance and waveform tests in sphere B','Pruebas de distancia y forma de onda en la esfera B')}</summary><div id="trials"></div></details></div>
  <div class="box block"><details id="methods"><summary>${tr('Methods, equations and limitations','Métodos, ecuaciones y límites')}</summary><div id="method"></div></details>
  <div class="export buttons"><button id="trace" disabled>${tr('Traces','Trazados')} CSV</button><button id="vox" disabled>${tr('Cell data','Datos celulares')} CSV</button><button id="scan">${tr('All reference runs','Simulaciones de referencia')} CSV</button><button id="reset">${tr('Reset','Reiniciar')}</button></div><p class="sm" id="checks"></p></div>
- <footer class="sm">${tr('MULE-M 1.5.2. Idealized model without patient data or clinical validation.','MULE-M 1.5.2. Modelo idealizado sin datos de pacientes ni validación clínica.')} <a id="public" target="_blank" rel="noopener">${tr('Open coupled A/B','Abrir A/B acopladas')} ↗</a></footer>`;
+ <footer class="sm">${tr('MULE-M 1.6.0. Idealized model without patient data or clinical validation.','MULE-M 1.6.0. Modelo idealizado sin datos de pacientes ni validación clínica.')} <a id="public" target="_blank" rel="noopener">${tr('Open coupled A/B','Abrir A/B acopladas')} ↗</a></footer>`;
  $('copy').onclick=async()=>{
   const url=new URL(link()),local=url.protocol==='file:',v=local?'svg-replay.html'+url.search:url.href;
   try{
@@ -9219,7 +9219,7 @@ function save(kind,header,rows){
    rows=rows.map(row=>[...row,idx/20,H,dir===1?'negative':'positive',1,.1,3,60]);
  }
  const prefix=kind==='reference'?'sweep':(dir===1?'from_negX':'from_posX')+'_lambda'+(idx/20).toFixed(2)+'_H'+H.toFixed(1);
- download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.5.2_'+prefix+'_'+kind+'.csv')
+ download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.6.0_'+prefix+'_'+kind+'.csv')
 }
 function download(csv,name){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
