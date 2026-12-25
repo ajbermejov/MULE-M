@@ -1,4 +1,4 @@
-# MULE-M 1.4.1 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.4.2 / Direction of the bipolar integral in coupled ORd tissue
 
 ## Separate first-beat experiment / GKr gradient
 

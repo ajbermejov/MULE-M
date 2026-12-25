@@ -4,8 +4,8 @@ const $=id=>document.getElementById(id);
 const {leads,ranges,initial,compute}=STModel;
 const colors=['#15579d','#bd4312','#00715e'],dash=['6 4','','2 4'];
 const names={amp:['Amplitud A','Amplitude A',' µV'],theta:['Ángulo frontal θ','Frontal angle θ','°'],beta:['Inclinación anterior β','Anterior tilt β','°'],f:['Componente diastólico','Diastolic share',' %'],recovery:['Recuperación','Recovery',' %']};
-const search=new URLSearchParams(location.search);
-let en=search.get('lang')==='en',p={...initial},lead=1,zoom=false,offset=20,show=[true,true,true],data=[];
+const english=()=>new URLSearchParams(location.search).get('lang')==='en';
+let en=english(),p={...initial},lead=1,zoom=false,offset=20,show=[true,true,true],data=[];
 let oppositeTheta=null;
 const tr=(a,b)=>en?b:a;
 const textNodes=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent]);
@@ -73,14 +73,25 @@ function settings(){
     const [a,b]=zoom?[50,155]:[-220,380],value=a+(e.clientX-left-48)/(width-65)*(b-a);
     if(value>=45 && value<=135){ offset=Math.max(0,Math.min(3,Math.round((value-60)/20)))*20;refresh() }
   };
-  document.querySelector('a[href="#method"]').onclick=()=>$('method').querySelector('details').open=true;
+  document.querySelector('a[href="#method"]').onclick=openMethod;
+  window.addEventListener('popstate',restoreView);
+  window.addEventListener('hashchange',restoreView);
+  window.addEventListener('pageshow',restoreView);
+}
+function openMethod(){
+  $('model').open=true;
+}
+function restoreView(){
+  const next=english();
+  if(next!==en){en=next;language()}
+  if(location.hash==='#method')openMethod();
 }
 function language(){
   const lng=en?'en':'es';
   document.documentElement.lang=lng;
   for(const [el,es] of textNodes)el.textContent=tr(es,el.dataset.en);
   $('lang').textContent=tr('English','Español');$('lang').lang=tr('en','es');
-  document.title=tr('Laboratorio ST','ST teaching lab')+' | MULE-M 1.4.1';
+  document.title=tr('Laboratorio ST','ST teaching lab')+' | MULE-M 1.4.2';
   for(const key of Object.keys(names))$('params').querySelector('label[for="'+key+'"]').textContent=names[key][+en];
   for(const key of ['staff','research','home','back'])$(key).href=(key==='home'||key==='back'?'index.html':'staff/index.html')+'?lang='+lng;
   refresh();
@@ -178,22 +189,23 @@ function refresh(){
   const phaseLabel=current+(show[which]?'':tr(' (curva oculta)',' (trace hidden)'));
   const entries=[phaseLabel,field(tr('Nivel en ','Level at ')+point,f.sample-f.ref+ref),field(tr('Referencia','Baseline'),ref),field('ΔST',f.st-data[lead][0].st)];
   $('caption').replaceChildren(...entries.map(t=>{const el=document.createElement('span');el.textContent=t;return el}));
-  $('interpret').textContent=$('align').checked?tr('Al alinear cada fase se resta su referencia previa al QRS. La fracción diastólica deja de distinguirse.','Aligning each phase subtracts its pre-QRS baseline. The diastolic share can no longer be distinguished.'):tr('Mueve el componente diastólico. La referencia previa al QRS y el ST se desplazan juntos. ¿Cambia el desnivel medido?','Vary the diastolic share. The pre-QRS baseline and ST move together. Does the measured difference change?');
+  $('interpret').textContent=$('align').checked?tr('Al alinear cada fase se resta su referencia previa al QRS. La fracción diastólica deja de distinguirse.','Aligning each phase subtracts its pre-QRS baseline. The diastolic share can no longer be distinguished.'):tr('Al variar la fracción diastólica, el nivel del ST y la referencia previa al QRS se desplazan por igual. Su diferencia se mantiene.','Varying the diastolic fraction shifts the ST level and the pre-QRS baseline equally. Their difference remains constant.');
   dial();draw();
 }
 function csv(){
   const rows=[['version','source','lead','A_uV','theta_deg','beta_deg','diastolic_pct','recovery_pct','J_offset_ms','before_uV','inflation_uV','after_uV','inflation_minus_before_uV','after_minus_before_uV']];
   data.forEach((v,i)=>{
     const a=v.map(z=>z.st);
-    rows.push(['1.4.1','synthetic',leads[i],p.amp,p.theta,p.beta,p.f,p.recovery,offset,...[...a,a[1]-a[0],a[2]-a[0]].map(x=>rounded(x,5))]);
+    rows.push(['1.4.2','synthetic',leads[i],p.amp,p.theta,p.beta,p.f,p.recovery,offset,...[...a,a[1]-a[0],a[2]-a[0]].map(x=>rounded(x,5))]);
   });
   const anchor=document.createElement('a');
   const url=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-  anchor.href=url;anchor.download='MULE-M_1.4.1_ST_synthetic.csv';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  anchor.href=url;anchor.download='MULE-M_1.4.2_ST_synthetic.csv';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 settings();
 $('align').checked=false;
 $('phase').selectedIndex=0;
 language();
+restoreView();
 new ResizeObserver(draw).observe(document.querySelector('.plot'));
 })();

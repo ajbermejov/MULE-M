@@ -6,7 +6,7 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Laboratorio ST | MULE-M 1.4.1</title>
+<title>Laboratorio ST | MULE-M 1.4.2</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fisiopatologia.css">
 <script defer src="segmento-st.js"></script>
@@ -15,14 +15,14 @@
 <body>
 <header><div class="wrap top">
 <a id="home" class="brand" href="index.html?lang=es"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M</a>
-<span class="ver">1.4.1</span><span class="division" data-en="Ventricular pathophysiology">Fisiopatología ventricular</span>
+<span class="ver">1.4.2</span><span class="division" data-en="Ventricular pathophysiology">Fisiopatología ventricular</span>
 <nav><a id="back" href="index.html?lang=es" data-en="Home">Portada</a><a href="#method" data-en="Method">Método</a><button type="button" id="lang" lang="en">English</button></nav>
 </div></header>
 <main class="wrap">
 <noscript>Activa JavaScript para ver los trazados. Enable JavaScript to display the tracings.</noscript>
 <section class="heading row">
 <div><h1 data-en="Transient ischaemia">Isquemia transitoria</h1>
-<p data-en="Compare ST levels in synthetic traces before, during and after coronary balloon inflation.">Compara el ST en trazados sintéticos antes, durante y después del inflado de un balón coronario.</p></div>
+<p data-en="ST-segment displacement in synthetic ECG traces before, during and after coronary balloon inflation.">Desnivel del segmento ST en trazados sintéticos antes, durante y después del inflado de un balón coronario.</p></div>
 <nav class="modes"><span aria-current="page" data-en="Teaching lab">Laboratorio docente</span><a id="staff" href="staff/index.html?lang=es"><span data-en="Local STAFF III viewer →">Visor local de STAFF III →</span><small data-en="Requires the private pilot file">Requiere el archivo privado del piloto</small></a></nav>
 </section>
 <div class="layout">
@@ -72,7 +72,7 @@
 </div>
 <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4853261/" target="_blank" rel="noopener noreferrer">Aras et al. (2016). Spatial Organization of Acute Myocardial Ischemia</a></p>
 </details>
-<details><summary data-en="Model, measurements and limitations">Modelo, medidas y límites</summary>
+<details id="model"><summary data-en="Model, measurements and limitations">Modelo, medidas y límites</summary>
 <div lang="es">
 <p>El ejemplo superpone una perturbación analítica a un latido esquemático. Las tres fases son escenarios independientes. No se resuelven corrientes iónicas ni la conducción en el torso. La intensidad, el reparto diastólico y la recuperación se prescriben. El sentido del vector no localiza una arteria.</p>
 <p>Los ejes x, y, z apuntan respectivamente a la izquierda del sujeto, hacia los pies y hacia delante. El ángulo θ se mide de I hacia aVF. La inclinación β se mide desde el plano frontal hacia delante. La contribución en una derivación con eje e es A⟨e, u⟩, con u = (cos β cos θ, cos β sen θ, sen β). El diagrama muestra la dirección y amplitud frontales. Los ejes de I, II y III forman 0°, 60° y 120°. Las aumentadas se obtienen por las identidades de Goldberger. Los ejes torácicos son ilustrativos, con ángulos de 120°, 100°, 75°, 50°, 25° y 0° en el plano xz desde x hacia z.</p>
@@ -88,7 +88,7 @@
 <p>At 1 kHz, ST is the median of 11 samples centred at the chosen time minus the median from −80 to −60 ms, right endpoint excluded. Shading marks the measurement windows. ΔST subtracts the initial value for the same lead. The CSV includes all phases and both differences even when traces are hidden.</p>
 </div>
 </details>
-<details><summary data-en="From a synthetic beat to STAFF III">Del latido sintético a STAFF III</summary>
+<details><summary data-en="ST measurements in the STAFF III pilot study">Medición del ST en el estudio piloto de STAFF III</summary>
 <p data-en="The 16 participants contributed 48 ten-second windows. ST could be estimated in 44. Six had no technical flags, 14 had only supplementary flags and 24 warranted caution on the primary check. Four inflation windows retained only the tracing. The missing measurements may bias the comparison.">Las 16 personas aportaron 48 ventanas de diez segundos. Se estimó el ST en 44. Seis quedaron sin avisos técnicos, 14 recibieron solo avisos complementarios y 24 exigieron cautela en el control principal. En cuatro inflados se conservó solo el trazado. Estas ausencias pueden sesgar la comparación.</p>
 <p data-en="All 12 available comparisons between baseline and inflation had at least one flag in either phase. A flag may concern a single lead. These exploratory measurements lack clinical adjudication and do not validate the teaching model.">Las 12 comparaciones disponibles entre el previo y el inflado tuvieron al menos un aviso en alguna de las dos fases. Un aviso puede afectar a una sola derivación. Las medidas son exploratorias, carecen de adjudicación clínica y no validan el modelo docente.</p>
 <p data-en="The public ZIP includes an empty viewer. The pilot file and importer are private.">El ZIP público incluye el visor vacío. El archivo del piloto y el importador son privados.</p>
@@ -97,5 +97,5 @@
 <p lang="en">Contains information from <a href="https://physionet.org/content/staffiii/1.0.0/" target="_blank" rel="noopener noreferrer">STAFF III Database 1.0.0</a> (Leif Sörnmo, PhysioNet, 2017) made available under <a href="https://opendatacommons.org/licenses/by/1-0/" rel="noopener noreferrer" target="_blank">ODC-By 1.0</a>.</p>
 </details>
 </section>
-</main><footer class="wrap row"><span>MULE-M 1.4.1</span><span data-en="Teaching and research only. No clinical use.">Solo para docencia e investigación. Sin uso clínico.</span><span>Alejandro Jesús Bermejo Valdés</span></footer>
+</main><footer class="wrap row"><span>MULE-M 1.4.2</span><span data-en="Teaching and research only. No clinical use.">Solo para docencia e investigación. Sin uso clínico.</span><span>Alejandro Jesús Bermejo Valdés</span></footer>
 </body></html>

@@ -1,5 +1,6 @@
-# MULE-M 1.4.1. Ventricular gradient
+# MULE-M 1.4.2. Ventricular gradient
 
+<a id="mule-m-141-ventricular-gradient"></a>
 <a id="mule-m-140-ventricular-gradient"></a>
 <a id="mule-m-131-ventricular-gradient"></a>
 
@@ -114,7 +115,7 @@ Gx es la integral de φ(+60 mm) − φ(−60 mm) durante los 800 ms del tercer l
 1. Comprueba la cancelación con ondas idénticas desplazadas en el tiempo. En los casos 04 y 05, observa cómo pueden variar por separado duración y área. En este paso el pulso de meseta tiene una anchura equivalente de 90 ms.
 2. En la esfera de 20 mm de radio, el modelo de monodominio de Mitchell–Schaeffer recibe estímulos en x < −17 mm o en x > 17 mm, con un ciclo de 800 ms. Compara los perfiles A (λ = 0) y B (λ = 1). Aunque τclose solo cambia en el interior, el acoplamiento puede alterar los potenciales del borde. En B desde −X, tanto la menor media como el mínimo de APD90 están en +X y Gx es negativo.
 3. En B, cambia H de 0 a 3 mV sin cambiar el latido acoplado. Desde −X la integral se invierte. Desde +X, ambos valores son negativos. Compara la plantilla común, el área uniforme y la recuperación de las áreas originales. Cambiar el estímulo genera otro latido acoplado.
-4. Explora λ en pasos de 0,05. Por encima de 1 se extrapola la perturbación interior de B. Las flechas del teclado recorren la gráfica. Inicio y Fin seleccionan los extremos. Los intervalos entre muestras se refieren a esta malla y a este estímulo.
+4. Varía λ en pasos de 0,05. Por encima de 1 se extrapola la perturbación interior de B. Las flechas del teclado recorren la gráfica. Inicio y Fin seleccionan los extremos. Los intervalos entre muestras se refieren a esta malla y a este estímulo.
 
 ### Esfera B con borde definido por vecinos ausentes
 

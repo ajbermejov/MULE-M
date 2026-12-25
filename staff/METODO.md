@@ -1,5 +1,6 @@
-# MULE-M 1.4.1 | STAFF III
+# MULE-M 1.4.2 | STAFF III
 
+<a id="mule-m-141--staff-iii"></a>
 <a id="mule-m-140--staff-iii"></a>
 
 [Español](#español) / [English](#english)
@@ -8,7 +9,7 @@
 
 ### Qué se puede comprobar
 
-El laboratorio docente utiliza latidos sintéticos. El visor local permite explorar cambios del ST en registros reales de angioplastia coronaria. El ZIP público incluye el código de las dos vistas y esta descripción agregada. Para reproducir el piloto se necesitan los registros de origen y el importador privado con las decisiones de lectura. El visor solo acepta el archivo exacto del piloto. La comprobación de su huella acredita la identidad del archivo. La selección y las medidas carecen de adjudicación clínica independiente.
+El laboratorio docente utiliza latidos sintéticos. El visor local permite medir cambios del ST en registros reales de angioplastia coronaria. El ZIP público incluye el código de las dos vistas y esta descripción agregada. Para reproducir el piloto se necesitan los registros de origen y el importador privado con las decisiones de lectura. El visor solo acepta el archivo exacto del piloto. La comprobación de su huella acredita la identidad del archivo. La selección y las medidas carecen de adjudicación clínica independiente.
 
 ### Selección de la muestra
 
@@ -39,7 +40,9 @@ Los intervalos se fijaron antes de medir el cambio de ST. El origen temporal es 
 
 Cuatro episodios siguieron a otro inflado. Los inflados duraron de 209 a 319 s. La ventana tardía corresponde a tiempos de exposición distintos. La posterior no demuestra recuperación ni reperfusión. El control adicional empleó solo el procedimiento A.
 
-### De las muestras a la medida
+<a id="de-las-muestras-a-la-medida"></a>
+
+### Procesamiento de la señal y medición del ST
 
 1. **Adquisición.** Se conservan I, II, III y V1 a V6 a 1.000 Hz, con 0,625 µV por unidad y montaje Mason–Likar en miembros. La III adquirida puede diferir de II − I. Antes de calcular medianas se obtienen aVR = −(I + II)/2, aVL = I − II/2 y aVF = II − I/2 muestra a muestra. Las medianas por canal pueden alterar esas identidades. Las amplitudes usan las muestras calibradas sin filtrar ni remuestrear.
 2. **Procedimiento A.** Para detectar QRS en I, II y V1 a V6 se aplica una banda de 9 a 32 Hz en ambos sentidos, con energía multicanal integrada en 32 ms y separación mínima de 290 ms. Para alinear cada complejo se busca en ±44 ms la mayor similitud normalizada con un complejo representativo de la ventana. Se redondea el coeficiente a cuatro decimales antes de exigir un mínimo de 0,90.
@@ -71,7 +74,7 @@ La unidad de observación es la persona. Las fases, derivaciones y ajustes son m
 
 ### What can be checked
 
-The teaching lab uses synthetic beats. The local viewer explores ST changes in real coronary angioplasty recordings. The public ZIP includes the code for both views and this aggregate description. Reproducing the pilot requires the source recordings and the private importer with the retained reading decisions. The viewer accepts only the exact pilot file. Its fingerprint verifies file identity. Selection and measurements lack independent clinical adjudication.
+The teaching lab uses synthetic beats. The local viewer measures ST changes in real coronary angioplasty recordings. The public ZIP includes the code for both views and this aggregate description. Reproducing the pilot requires the source recordings and the private importer with the retained reading decisions. The viewer accepts only the exact pilot file. Its fingerprint verifies file identity. Selection and measurements lack independent clinical adjudication.
 
 ### Participant selection
 
@@ -102,7 +105,9 @@ Intervals were set before measuring ST changes. Timing follows the annotation sh
 
 Four episodes followed another inflation. Inflations lasted 209 to 319 s, so the late window represents different exposure times. The final window does not establish recovery or reperfusion. The additional control used procedure A alone.
 
-### From samples to measurements
+<a id="from-samples-to-measurements"></a>
+
+### Signal processing and ST measurement
 
 1. **Acquisition.** The pilot retains I, II, III and V1 to V6 at 1,000 Hz, with 0.625 µV per unit and Mason–Likar limb placement. Recorded III can differ from II − I. Before calculating medians, the viewer derives aVR = −(I + II)/2, aVL = I − II/2 and aVF = II − I/2 sample by sample. Channel medians need not preserve these identities. Amplitudes use calibrated samples without filtering or resampling.
 2. **Procedure A.** QRS detection in I, II and V1 to V6 uses a bidirectional 9 to 32 Hz bandpass, multichannel energy integrated over 32 ms and a minimum separation of 290 ms. Alignment searches within ±44 ms for maximum normalised similarity to a representative complex in the window. The coefficient is rounded to four decimals before applying the 0.90 minimum.

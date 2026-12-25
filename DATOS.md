@@ -1,8 +1,10 @@
-# Datos y privacidad en MULE-M 1.4.1
+# Datos y privacidad en MULE-M 1.4.2
+
+<a id="datos-y-privacidad-en-mule-m-141"></a>
 
 <a id="datos-y-privacidad-en-mule-m-140"></a>
 
-[English](#data-and-privacy-in-mule-m-141)
+[English](#data-and-privacy-in-mule-m-142)
 
 ## Qué contiene la aplicación
 
@@ -24,9 +26,11 @@ Las señales y geometrías pueden relacionarse con sus fuentes. Una clave de reg
 
 Uso docente y de investigación. Sin validación clínica. [Perfil del autor](https://github.com/ajbermejov).
 
+<a id="data-and-privacy-in-mule-m-141"></a>
+
 <a id="data-and-privacy-in-mule-m-140"></a>
 
-## Data and privacy in MULE-M 1.4.1
+## Data and privacy in MULE-M 1.4.2
 
 | Source | Content and purpose |
 |---|---|

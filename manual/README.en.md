@@ -12,12 +12,13 @@ Can two models switch places in an ECG comparison even if their predictions stay
 | 42 worked problems (52 pages) | [Problem book](en/problemas.pdf) | [Cuaderno](es/problemas.pdf) |
 | Supplementary analyses (4 pages) | [Pages 3 and 4](anexo/anexo.pdf#page=3) | [Páginas 1 y 2](anexo/anexo.pdf) |
 
-The book and workbook retain their 1.2.0 edition. Package 1.4.1 includes the checkers used here. Use the same extracted folder for the application and exercises. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) is available without installing another version.
+The book and workbook retain the results and pagination of the 1.2.0 edition. Five section headings have been revised in each language. Package 1.4.2 includes the checkers used here. Use the same extracted folder for the application and exercises. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) is available without installing another version.
 
-**Offline use.** Open the [local practice guide](../guia.html#quickLinks) in the extracted folder. For Chapter 20 use the tools in package 1.4.1. If you already have this package, skip the historical download in Chapter 20. It contains the earlier tutorial. The views linked in the table open on the web.
+**Offline use.** Open the [local practice guide](../guia.html#quickLinks) in the extracted folder. For Chapter 20 use the tools in package 1.4.2. If you already have this package, skip the historical download in Chapter 20. It contains the earlier tutorial. The views linked in the table open on the web.
 
 <a id="reading-alongside-mule-m-10"></a>
 
+<a id="working-with-mule-m-141"></a>
 <a id="working-with-mule-m-140"></a>
 <a id="working-with-mule-m-135"></a>
 <a id="working-with-mule-m-134"></a>
@@ -29,7 +30,7 @@ The book and workbook retain their 1.2.0 edition. Package 1.4.1 includes the che
 <a id="working-with-mule-m-122"></a>
 <a id="working-with-mule-m-121"></a>
 
-## Working with MULE-M 1.4.1
+## Working with MULE-M 1.4.2
 
 | Question | Chapters | Practical work |
 |---|---|---|
@@ -83,6 +84,7 @@ The bilingual appendix presents four supplementary analyses of the archived pred
 
 <a id="reading-the-results-in-version-120"></a>
 
+<a id="reading-the-results-in-version-141"></a>
 <a id="reading-the-results-in-version-140"></a>
 <a id="reading-the-results-in-version-135"></a>
 <a id="reading-the-results-in-version-134"></a>
@@ -94,15 +96,15 @@ The bilingual appendix presents four supplementary analyses of the archived pred
 <a id="reading-the-results-in-version-122"></a>
 <a id="reading-the-results-in-version-121"></a>
 
-### Reading the results in version 1.4.1
+### Reading the results in version 1.4.2
 
 In the A/B comparator, green requires electrical compatibility in all twelve leads and at least 10 ms under both spatial measures. Q meets two of the three conditions at 50 µV. The indicator stays amber. See the sensitivity table in Chapter 19 for changes in mesh and electrode placement.
 
-When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0 or 1.4.1, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
+When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1 or 1.4.2, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
 
-The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0 and 1.4.1 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
+The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1 and 1.4.2 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
 
-[Complete 1.4.1 package](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[Complete 1.4.2 package](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 ## Data and scope
 
@@ -126,7 +128,9 @@ Building the books requires no clinical recordings. See the provenance section o
 
 Exercise sources [21–30](en/casos11.tex), [31–42](en/casos12.tex), [LaTeX IV](en/recuperacion.tex).
 
-Use the checkers in package 1.4.1 for its exports. They check numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+Use the checkers in package 1.4.2 for its exports. They check numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+
+[ZIP 1.4.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256)
 
 [ZIP 1.4.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip.sha256)
 

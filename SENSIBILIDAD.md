@@ -1,5 +1,6 @@
-# MULE-M 1.4.1 (I11-A)
+# MULE-M 1.4.2 (I11-A)
 
+<a id="mule-m-141-i11-a"></a>
 <a id="mule-m-140-i11-a"></a>
 <a id="mule-m-131-i11-a"></a>
 <a id="mule-m-122-i11-a"></a>
@@ -13,7 +14,7 @@
 
 ## Cotas y sensibilidad
 
-[Explorar los pares](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Medir la onda T](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell)
+[Comparar los pares](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=es) &nbsp; [Medir la onda T](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell)
 
 La pregunta se refiere al conjunto finito de cuatro ejes de I11-A, sobre KCL 01 y con activación común. Buscamos si dos mapas pueden diferir en al menos 10 ms de RMS integral de recuperación y, a la vez, respetar el margen de RMS eléctrica en **cada** una de las doce derivaciones. Las señales se comparan en 161 muestras de 180 a 500 ms, incluidos ambos extremos. Los umbrales son exploratorios y carecen de interpretación clínica directa.
 
@@ -80,7 +81,7 @@ El estudio lee los resúmenes de 1.1.1 y las trazas de P y Q conservadas en sesi
 
 ## Bounds and sensitivity
 
-[Explore pairs](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Measure the T wave](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell)
+[Compare pairs](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) &nbsp; [Measure the T wave](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell)
 
 For the finite four-axis I11-A set on KCL 01 with shared activation, can two maps have an integral recovery RMS difference of at least 10 ms while keeping electrical RMS within the margin in **every** lead? The electrical window contains 161 samples from 180 to 500 ms inclusive. These exploratory criteria have no direct clinical interpretation.
 
