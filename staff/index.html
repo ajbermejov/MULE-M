@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>STAFF III | MULE-M 1.4.0</title><link rel="icon" href="data:,"><link rel="stylesheet" href="estilo.css">
+</head><body>
+<header><div class="wrap">
+  <div class="brand"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M <small>1.4.0</small></div>
+  <div class="crumb" id="area"></div>
+  <nav><a href="../index.html?lang=es" id="home">Inicio</a><a href="../fisiopatologia.html?lang=es" id="lab">Laboratorio docente</a></nav>
+  <button id="lang" type="button" lang="en">English</button>
+</div></header>
+<main class="wrap">
+<div class="intro">
+  <div><h1 id="titulo" tabindex="-1">Isquemia transitoria</h1><p id="desc"></p></div>
+  <button id="cerrar" type="button" hidden></button>
+</div>
+<noscript>Activa JavaScript para consultar las señales. JavaScript is required.</noscript>
+<section id="acceso" aria-labelledby="lectura" hidden>
+  <div class="local">
+    <h2 id="lectura"></h2>
+    <p id="sinDatos"></p>
+    <p id="avisoRed"></p>
+    <p class="nombre" id="nombre"><code>STAFFIII_48.js</code></p>
+    <label class="elegir"><span id="elegir"></span>
+      <input type="file" id="file" accept=".js" aria-describedby="sinDatos avisoRed nombre privacidad mensaje" autocomplete="off">
+    </label>
+    <p id="mensaje" role="status" aria-atomic="true"></p>
+    <p id="privacidad"></p>
+    <p><a id="contacto" href="../index.html?lang=es#privacy"></a></p>
+  </div>
+  <div class="pasos">
+    <h2 id="instrucciones"></h2>
+    <ol>
+      <li><span id="fuente"></span> <a href="https://physionet.org/content/staffiii/1.0.0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">STAFF III Database 1.0.0 (PhysioNet)</a>.</li>
+      <li id="importador"></li>
+      <li id="comprobar"></li>
+    </ol>
+    <p><a id="alternativa" href="../fisiopatologia.html?lang=es"></a></p>
+  </div>
+</section>
+<div id="visor" hidden>
+<div class="seleccion">
+<div class="caso"><button id="prev" type="button">‹</button><label><span id="lbl"></span> <select id="casos" autocomplete="off"></select></label><button id="next" type="button">›</button></div>
+<p id="info"></p>
+</div>
+<div class="barra">
+<div id="fases"></div>
+<div id="opts"><label for="ref" id="lbref"></label><select id="ref" autocomplete="off"><option value="0">−80 / −60 ms</option><option value="1">−95 / −75 ms</option></select>
+<label for="momento">ST</label><select id="momento" autocomplete="off"><option value="0">J</option><option value="1" selected>J + 20 ms</option><option value="2">J + 40 ms</option><option value="3">J + 60 ms</option></select></div>
+</div>
+<div id="estado" role="status" aria-atomic="true"></div>
+<section class="principal">
+<div><div class="fila"><h2 id="ttlGrid"></h2><span id="delta"></span></div>
+<div id="leads"></div><p class="pie" id="hint"></p></div>
+<div class="detalle">
+<div class="fila"><h2 id="dest"></h2><div class="seg"><button id="beat" aria-pressed="true"></button><button id="focus" aria-pressed="false"></button></div></div>
+<svg id="plot" role="img" viewBox="0 0 480 233"></svg>
+<table id="tabla" aria-describedby="criterio sensibilidad leyenda"></table>
+<p id="sensibilidad" role="status" aria-atomic="true"></p>
+<p id="criterio" class="pie"></p>
+<p id="leyenda" class="pie"></p>
+</div></section>
+<div class="fila"><h2 id="original"></h2><div class="seg"><button id="zoomout" aria-pressed="true">10 s</button><button id="zoomin" aria-pressed="false">2 s</button></div></div>
+<div id="pan" hidden><label for="t" id="lt"></label><input id="t" autocomplete="off" type="range" min="0" max="8000" step="50" value="4000"><output id="tr" for="t"></output></div>
+<div id="tiras"></div>
+<p class="pie" id="nota"></p>
+</div>
+<details id="met"><summary id="tm"></summary><div id="metodo"></div></details>
+<p class="fuentes"><a href="METODO.md" id="protocolo"></a><a href="LEEME.txt" id="ayuda"></a></p>
+<footer id="credito"></footer>
+</main><script src="visor.js"></script>
+</body></html>

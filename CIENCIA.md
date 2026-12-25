@@ -1,8 +1,20 @@
 # MULE-M · Experimentos reproducibles
 
-[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para el capítulo 20 utiliza el paquete completo 1.3.5.
+[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para el capítulo 20 utiliza el paquete completo 1.4.0.
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.3.5 package for Chapter 20.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.4.0 package for Chapter 20.
+
+## Isquemia transitoria
+
+[Laboratorio docente](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=es) y [visor de investigación](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=es). En el laboratorio, invierte el vector y observa el cambio de signo del ST en las doce derivaciones. Compara los niveles con una referencia común y tras alinear las líneas de base. Los trazados son sintéticos y funcionan sin conexión.
+
+El visor se entrega vacío. Requiere el archivo verificado de los 16 casos del piloto privado. El ZIP público excluye el importador y los ECG de STAFF III. Para trabajar sin conexión, abre `fisiopatologia.html` o `staff/index.html` en la carpeta extraída. [Método](staff/METODO.md) y [condiciones de uso](staff/LEEME.txt).
+
+## Transient ischaemia
+
+[Teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=en) and [research viewer](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=en). In the lab, reverse the vector and examine the sign of the ST change across twelve leads. Compare the levels using a common reference and after aligning the baselines. All teaching traces are synthetic and work offline.
+
+The viewer is supplied empty. It requires the verified file for the 16 private pilot cases. The public ZIP excludes the importer and STAFF III recordings. For offline use open `fisiopatologia.html` or `staff/index.html` in the extracted folder. See the [method](staff/METODO.md) and [terms](staff/LEEME.txt).
 
 Esta guía conserva los experimentos y resultados de MULE-M 1.0. La comparación de perfiles celulares y el estudio de identificabilidad de la serie 1.1 se describen en el [protocolo I11-A](I11.md#es).
 

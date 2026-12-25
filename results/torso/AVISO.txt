@@ -1,0 +1,67 @@
+MULE-M 1.4.0 | Módulo 08 / Module 08
+Procedencia de las tablas / Table provenance
+
+Glasgow
+Contiene información de la base PhysioNet/CinC Challenge 2007, versión 1.0.0,
+disponible bajo la licencia Open Data Commons Attribution License 1.0.
+Contains information from Electrocardiographic Imaging of Myocardial Infarction,
+PhysioNet/CinC Challenge 2007, v1.0.0, made available under the Open Data
+Commons Attribution License 1.0 (ODC-By).
+https://physionet.org/content/challenge-2007/1.0.0/
+https://opendatacommons.org/licenses/by/1-0/
+
+VVRED, MALT, Milan Horáček, Galen Wagner, John Foster, Adriaan van Oosterom.
+Fady Dawoud, Dalhousie University (geometría del caso 3 / case 3 geometry).
+Jim Warren (formato y derivaciones / format and leads).
+https://physionet.org/files/challenge-2007/1.0.0/data/readme.txt
+
+KCL
+Shuang Qian and Martin J. Bishop, King's College London.
+Whole Torso Computational Models, Zenodo, v1.0 (2022). CC BY 4.0.
+https://doi.org/10.5281/zenodo.7253863
+https://creativecommons.org/licenses/by/4.0/
+
+Uso de las fuentes / How the sources were used
+
+Glasgow
+  shell.csv
+    Refinamiento de la envolvente radial a partir de la geometría del caso 3.
+    Radial shell refinement using case 3 geometry.
+  spatial.csv
+    Errores de predicción espacial en cuatro ciclos promediados. Se usaron
+    los 120 sitios del caso 3 como referencia para los cuatro casos.
+    Spatial prediction errors for four averaged beats. The 120 sites from
+    case 3 served as a reference for all four cases.
+
+Glasgow y KCL 01 / Glasgow and KCL 01
+  registration_initial.csv, registration.csv, displacements.csv
+    Distancias y desplazamientos al ajustar KCL 01 a la geometría del caso 3.
+    Distances and displacements when fitting KCL 01 to case 3 geometry.
+  registered.csv
+    Predicción en el caso 3 con KCL 01 registrado y con el modelo de Glasgow.
+    Case 3 prediction with registered KCL 01 and the Glasgow model.
+
+KCL
+  native.csv, cohort.csv, dynamic.csv
+    Operadores de transferencia de KCL 01 y de los cinco modelos, y ensayo
+    dinámico con KCL 01, respectivamente.
+    Transfer operators for KCL 01 and for all five models, and a dynamic
+    study of KCL 01, respectively.
+
+Control analítico / Analytical control
+  sphere.csv
+    Esferas concéntricas sin datos de Glasgow ni de KCL.
+    Concentric spheres independent of Glasgow and KCL data.
+
+physionet.sha256 identifica los nueve archivos de entrada de Glasgow.
+Los CSV de esta carpeta recogen resultados de MULE-M. Al separar una tabla,
+conserva este aviso con las atribuciones pertinentes. La licencia de la base
+no resuelve los derechos sobre contenidos individuales ni determina por sí
+sola la licencia de cada métrica. Consulta TORSO.md y mule/LICENCIAS.txt en
+la raíz de la aplicación.
+
+physionet.sha256 identifies the nine Glasgow input files. The CSVs in this
+folder report MULE-M results. Keep this notice with the relevant credits
+when sharing a table separately. Database terms do not settle individual
+content rights or automatically determine the licence of each metric.
+See TORSO.md and mule/LICENCIAS.txt at the application root.

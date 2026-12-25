@@ -1,0 +1,51 @@
+MULE-M 1.4    STAFF III    Colección derivada para el piloto local
+MULE-M 1.4    STAFF III    Derived database for the local pilot
+
+Fuente / Source
+Leif Sörnmo (2017). STAFF III Database, version 1.0.0, PhysioNet.
+https://physionet.org/content/staffiii/1.0.0/
+https://doi.org/10.13026/C20P4H
+Preparación original / Original preparation
+Pablo Laguna, Leif Sörnmo, Juan Pablo Martínez.
+
+La base derivada conserva la licencia Open Data Commons Attribution License
+1.0 (ODC-By). Las condiciones de MULE-M para su software no se extienden a
+esta base. Se conservan los derechos y avisos de origen. Sin aval de la fuente.
+Esta licencia sobre la base no resuelve los derechos individuales ni la
+protección de datos de los participantes.
+https://physionet.org/content/staffiii/view-license/1.0.0/
+https://opendatacommons.org/licenses/by/1-0/
+https://archive.physionet.org/copying.shtml
+
+Adaptación técnica para MULE-M por Alejandro Jesús Bermejo Valdés.
+Selección de 48 fragmentos de 10 s de 16 registros. Se extraen y recodifican
+las muestras digitales de V1 a V6, I, II y III, sin filtrar ni remuestrear.
+Se omiten cabeceras, calendario, datos demográficos, identificadores originales
+y hojas clínicas. Se añaden códigos locales, etiqueta de vaso de la hoja,
+ordinal de inflado, indicador de margen, marcas técnicas y medidas exploratorias.
+El visor calcula aVR, aVL y aVF a partir de I y II y presenta plantillas
+medianas además de los trazados originales. El recorte, las referencias,
+las marcas y las estimaciones son propios de esta adaptación.
+
+Contains information from STAFF III Database v1.0.0 which is made available
+under the ODC Attribution License 1.0. This modified subset is a derivative
+database under ODC-By 1.0. The software terms do not apply to this database.
+The license does not clear individual rights or data protection obligations.
+No endorsement by the source is implied. URLs above apply throughout.
+The 48 extracts retain nine recorded channels at 1 kHz without resampling
+or filtering. Headers, dates, demographics, original identifiers and clinical
+sheets have been removed. The adaptation adds new case codes, vessel and
+inflation labels, technical annotations and exploratory measurements.
+Three augmented leads and median waveforms are computed for display.
+
+Citas / References
+Martínez JP, Pahlm O, Ringborn M, Warren S, Laguna P, Sörnmo L.
+The STAFF III Database: ECGs Recorded During Acutely Induced Myocardial Ischemia.
+Computing in Cardiology. 2017, 44. https://doi.org/10.22489/CinC.2017.266-133
+Pollard T et al. PhysioNet as a global platform for biomedical research.
+Nature Health. 2026. https://doi.org/10.1038/s44360-026-00096-z
+Pettersson J et al. Spatial, individual, and temporal variation of the high-frequency
+QRS amplitudes in the 12 standard electrocardiographic leads. American Heart
+Journal. 2000. https://doi.org/10.1067/mhj.2000.101782
+Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation.
+2000. https://doi.org/10.1161/01.CIR.101.23.e215

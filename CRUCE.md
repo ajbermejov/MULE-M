@@ -16,6 +16,14 @@ La primera letra identifica el **modelo** y la segunda las **imágenes**. G desi
 
 «Comparación cruzada · RM y TAC» muestra los ensayos del paquete. Los controles de la sesión no recalculan esa tabla. Las descargas de RM y TAC reproducen el ejemplo público original en NIfTI. El archivo JSON contiene los contornos de referencia sin modificaciones manuales. Los nombres de las descargas de sesión identifican el modelo y la selección del ejemplo. La columna `demo_image_source`, cuando figura en el CSV, describe ese ajuste del laboratorio. En el módulo 14, los CSV de anatomía y ECG y los comentarios del OBJ indican por separado el origen del volumen y de los contornos de cada región. Una máscara local puede superponerse al ejemplo sintético. El nombre del archivo y la modalidad por sí solos no determinan la procedencia. Protege todas las exportaciones de sesión. Los formatos estrictos de intercambio mantienen sus identificadores de protocolo.
 
+### Créditos y verificación de las descargas
+
+Cada descarga de ejemplo conserva la atribución de la fuente de imagen, con los cambios y enlaces de [licencia](mule/LICENCIAS.txt). KCL 01 procede de Qian y Bishop, CC BY 4.0. El ejemplo histórico combina el corazón de Gerach, CC BY-NC 4.0, y BodyParts3D, CC BY 4.0. Conserva los créditos al convertir los archivos. El origen de las imágenes puede diferir del modelo de cálculo.
+
+Los contornos JSON añaden el campo `attribution` y mantienen las coordenadas originales. Los NIfTI añaden una extensión de texto con el mismo crédito en JSON (`ecode = 6`). La rejilla, la transformación `sform` y los vóxeles se conservan. Cambian la posición de inicio de los vóxeles y la huella del archivo completo.
+
+Para comprobar una descarga `.nii`, elige en [series.csv](results/cruce/volumenes/series.csv) la fila de la fuente y modalidad. Lee `vox_offset` en la cabecera y calcula SHA-256 desde esa posición sobre los `4 × ni × nj × nk` bytes de vóxeles Float32 en orden little-endian. Compara el resultado con `sha256_voxels_le`. La columna `sha256_nii` corresponde al archivo completo descomprimido del ensayo original, con los vóxeles a partir del byte 352. Los controles del proyecto fuente siguen usando sus archivos originales.
+
 ## Resultados
 
 | Medida | GG | KG | GK | KK |
@@ -82,6 +90,12 @@ Los datos completos se organizan por `modelo-imagen` dentro de `results/cruce/`.
 ## English
 
 The first letter identifies the solver model and the second the synthetic image source. G is Gerach + BodyParts3D and K is KCL 01. “Switch model” holds the example scans fixed. “Switch images” keeps the model fixed. Both open an independent tab. KK is the default. The comparison panel contains fixed reference results and offers the original synthetic CT, MRI and contours for download. Local files and manual edits stay out of these downloads.
+
+**Download credits and verification.** Each example download includes the selected image source, changes and [licence links](mule/LICENCIAS.txt). KCL 01 comes from Qian and Bishop under CC BY 4.0. The historical example combines the Gerach heart under CC BY-NC 4.0 with BodyParts3D under CC BY 4.0. Keep the credits when converting files.
+
+The JSON contour file adds an `attribution` field and retains the original coordinates. NIfTI files include the same credit as JSON in a text extension (`ecode = 6`). The grid, `sform` and voxel values are unchanged. The voxel offset and whole-file hash change.
+
+For a downloaded `.nii`, select the image source and modality in [series.csv](results/cruce/volumenes/series.csv). Starting at the header’s `vox_offset`, compute SHA-256 over the `4 × ni × nj × nk` bytes of little-endian Float32 voxels. Compare the result with `sha256_voxels_le`. The `sha256_nii` column covers the original uncompressed study files with voxel data at byte offset 352. The source project checks still use those original files.
 
 In module 14, the anatomy and ECG session CSVs and the OBJ comments report volume and contour sources separately for the torso and heart. A local mask can be applied to a synthetic volume. The filename and the optional demo_image_source field refer to the selected example. Neither identifies the origin of the current contours. Protect all session exports.
 
