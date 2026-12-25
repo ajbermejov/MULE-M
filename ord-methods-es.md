@@ -1,5 +1,6 @@
-# MULE-M 1.5.0 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.5.1 / Dirección de la integral bipolar en tejido ventricular acoplado
 
+<a id="mule-m-150--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 <a id="mule-m-142--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 
 ## Pregunta y alcance
@@ -66,7 +67,7 @@ APD90 y RT90_ATd identifican duraciones por umbral y pendiente. x, rho, r y sect
 
 ## Pares y descomposición
 
-Para ord-pairs.csv se emparejan B e I por polo y ciclo. El cambio siempre resta B a I. dG y dRaw comparan integrales corregida y bruta. ddAPD, ddSlope, ddRT y ddArea comparan contrastes hemisféricos de duración por umbral y pendiente, recuperación y área corregida. Gₓ aumenta en 88/88 pares. ΔAPD90 media disminuye en 87/88 con cada marcador. La excepción, primer latido desde −X, es sensible al refinamiento.
+Para ord-pairs.csv se emparejan B e I por polo y ciclo. Cada diferencia se calcula como I − B. dG y dRaw comparan integrales corregida y bruta. ddAPD, ddSlope, ddRT y ddArea comparan contrastes hemisféricos de duración por umbral y pendiente, recuperación y área corregida. Gₓ aumenta en 88/88 pares. ΔAPD90 media disminuye en 87/88 con cada marcador. La excepción, primer latido desde −X, es sensible al refinamiento.
 
 El control del primer latido desde −X compara las mallas u (1/12 mm) y v (1/16 mm) con paso de voltaje de 0,00625 ms y bloque iónico de 0,10 ms. Se resta el contraste hemisférico medio de B al de I en cada malla. Por umbral, la diferencia pasa de +0,012 a −0,009 ms. Por pendiente, de +0,012 a −0,010 ms. Esta comparación solo comprende ese latido y polo. El recuento 87/88 corresponde a las series de 1/8 mm.
 

@@ -102,7 +102,7 @@ We start from $(v,g)=(0,1)$ with zero normal flux. From 5 to 6 ms of each 800 ms
  \tau_{\rm close}=150+5u-16\lambda(1-r^2/R^2)(1+u)\,\mathbf 1_{\rm int}.
 \]
 
-A corresponds to $\lambda=0$ and B to $\lambda=1$. On the 1 mm grid, $\mathbf 1_{\rm int}$ equals one if a voxel has all six neighbours. A missing neighbour protects the parameter and sets the flux through that face to zero. Current can still flow through the other faces. Beat three at a step of 0.1 ms gives the following values.
+A corresponds to $\lambda=0$ and B to $\lambda=1$. On the 1 mm grid, $\mathbf 1_{\rm int}$ equals one if a voxel has all six neighbours. If a neighbour is missing, $\tau_{\rm close}$ has the same value in A and B, and the flux through that face is zero. Current can still flow through faces shared with neighbouring voxels. Beat three at a step of 0.1 ms gives the following values.
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
 Profile and pacing & $\bar D_-$ & $\bar D_+$ & $\min D_-$ & $\min D_+$ & $G_x$\\
@@ -116,7 +116,7 @@ B,\ $+X$ & $272.426$ & $274.247$ & $259.907$ & $257.831$ & $-21.611$\\
 
 Subscripts denote hemispheres. Durations are in ms and $G_x$ in $\gunit$. In B paced from $-X$, both the shorter volume-weighted mean and the minimum lie in $+X$. Yet the integral points to $-X$. Even on the $+X$ boundary the mean falls from 283.738 ms in A to 276.132 ms in B. Diffusion has altered the surface waveform.
 
-Even the two duration summaries diverge in B paced from $+X$. The minimum lies in $+X$ and the mean is shorter in $-X$. Checking this requires distinguishing the lowest single voxel value from the sum of all durations divided by the number of voxels in the hemisphere.
+When B is paced from $+X$, the minimum lies in $+X$ and the mean is shorter in $-X$. In each hemisphere the minimum is the shortest duration recorded in any voxel. The mean is the sum of the durations divided by the number of voxels.
 
 In the finite volume calculation each internal face contributes the difference of adjacent voltages times face area and the normal derivative of the kernel at the face centre, with factor $-\kappa/(4\pi)$. The coefficient enters with opposite signs in the two voxels. This gives $\sum_i W_i=0$.
 
@@ -537,7 +537,7 @@ Times in \path{ord-gkr.csv} are in ms and $G_x$ in $\gunit$. Subscript d denotes
 
 \subsection{A directional test on two grids}
 
-Only the pole that put the predictions in conflict underwent refinement. The grid changed from 40\,226 to 90\,480 rings and from $h=1/8$ to $1/12$ mm, at a voltage step of 0.010 ms and an ionic block of 0.100 ms. Each quantity $z$ had to retain its sign and satisfy $|z_{\rm fine}|>2|z_{\rm fine}-z_{\rm initial}|$.
+We refined the grid only for pacing from $-X$, where the two predictions differed. The grid changed from 40\,226 to 90\,480 rings and from $h=1/8$ to $1/12$ mm, at a voltage step of 0.010 ms and an ionic block of 0.100 ms. Each quantity $z$ had to retain its sign and satisfy $|z_{\rm fine}|>2|z_{\rm fine}-z_{\rm initial}|$.
 
 For $G_x$ compare 42.034 with 1.923 in $\gunit$. For durations compare 14.905 with 1.032 ms by threshold and 15.026 with 0.853 ms by slope. All three pass.
 
@@ -573,7 +573,7 @@ In this formulation the potassium balance accounts for the stimulus. Let $Q$ be 
 \[
  L U=[V(T)-V(0)]-[Q(T)-Q(0)],\qquad U=\int_0^T V\,dt .
 \]
-If $V$ and $Q$ repeat at each ring and integration is exact, $LU=0$. On a connected grid this requires constant $U$. Since $\sum_i W_i=0$, the raw integral would vanish. By equation~\eqref{grad:baseline}, the corrected integral would retain the term $-T\sum_i W_i V_{0i}$. The adapting records leave the periodic sign undetermined.
+If $V$ and $Q$ repeat at each ring and integration is exact, $LU=0$. On a connected grid this requires constant $U$. Since $\sum_i W_i=0$, the raw integral would vanish. By equation~\eqref{grad:baseline}, the corrected integral would retain the term $-T\sum_i W_i V_{0i}$. Measurements taken while the tissue is adapting cannot establish the sign of the corrected integral at periodic steady state.
 
 \gradNote{The CSV files allow checks of the archived quantities described in \path{ord-methods.md}. The viewer lacks the complete native voltage traces and restart states. The axial lead of the sphere cannot reconstruct a clinical spatial ventricular gradient.}
 \clearpage

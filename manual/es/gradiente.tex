@@ -102,7 +102,7 @@ Partimos de $(v,g)=(0,1)$ con flujo normal nulo. De 5 a 6 ms de cada ciclo de 80
  \tau_{\rm close}=150+5u-16\lambda(1-r^2/R^2)(1+u)\,\mathbf 1_{\rm int}.
 \]
 
-A corresponde a $\lambda=0$ y B a $\lambda=1$. En la malla de 1 mm, $\mathbf 1_{\rm int}$ vale uno si el vóxel tiene los seis vecinos. La ausencia de un vecino protege el parámetro y anula el flujo por esa cara. Las demás caras siguen intercambiando corriente. La tabla recoge el tercer latido con paso de 0,1 ms.
+A corresponde a $\lambda=0$ y B a $\lambda=1$. En la malla de 1 mm, $\mathbf 1_{\rm int}$ vale uno si el vóxel tiene los seis vecinos. Si falta un vecino, $\tau_{\rm close}$ tiene el mismo valor en A y B y el flujo por esa cara es nulo. La corriente puede circular por las caras con vecino. La tabla recoge el tercer latido con paso de 0,1 ms.
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
 Perfil y estímulo & $\bar D_-$ & $\bar D_+$ & $\min D_-$ & $\min D_+$ & $G_x$\\
@@ -116,7 +116,7 @@ B,\ $+X$ & $272{,}426$ & $274{,}247$ & $259{,}907$ & $257{,}831$ & $-21{,}611$\\
 
 Los subíndices indican hemisferios. Las duraciones están en ms y $G_x$ en $\gunit$. En B desde $-X$, tanto la menor media por volumen como el mínimo están en $+X$. Sin embargo, la integral apunta a $-X$. Incluso en el borde de $+X$ la media pasa de 283,738 ms en A a 276,132 ms en B. La difusión ha modificado la onda en la superficie.
 
-En B desde $+X$ se separan incluso los dos resúmenes de duración. El mínimo está en $+X$ y la media es menor en $-X$. Para verificarlo se necesita distinguir el menor valor registrado en un solo vóxel de la suma de todas las duraciones dividida por el número de vóxeles del hemisferio.
+En B, al estimular desde $+X$, el mínimo está en $+X$ y la media es menor en $-X$. En cada hemisferio, el mínimo corresponde a la menor duración de un vóxel. La media se obtiene dividiendo la suma de las duraciones por el número de vóxeles.
 
 En el cálculo por volúmenes finitos cada cara interna aporta una diferencia de voltajes vecinos multiplicada por el área de la cara y la derivada normal del núcleo en su centro, con el factor $-\kappa/(4\pi)$. El coeficiente entra con signos opuestos en los dos vóxeles. Así se obtiene $\sum_i W_i=0$.
 
@@ -537,7 +537,7 @@ Los tiempos de \path{ord-gkr.csv} están en ms y $G_x$ en $\gunit$. El subíndic
 
 \subsection{Prueba direccional en dos mallas}
 
-Solo se refinó el polo que enfrentaba ambas predicciones. Se pasó de 40\,226 a 90\,480 anillos y de $h=1/8$ a $1/12$ mm, con paso de voltaje de 0,010 ms y bloque iónico de 0,100 ms. Para cada magnitud $z$ se exigió conservar el signo y satisfacer $|z_{\rm fino}|>2|z_{\rm fino}-z_{\rm inicial}|$.
+Solo se refinó la malla para la estimulación desde $-X$, donde las dos predicciones diferían. Se pasó de 40\,226 a 90\,480 anillos y de $h=1/8$ a $1/12$ mm, con paso de voltaje de 0,010 ms y bloque iónico de 0,100 ms. Para cada magnitud $z$ se exigió conservar el signo y satisfacer $|z_{\rm fino}|>2|z_{\rm fino}-z_{\rm inicial}|$.
 
 Para $G_x$ se compara 42,034 con 1,923 en $\gunit$. Para las duraciones se compara 14,905 con 1,032 ms por umbral y 15,026 con 0,853 ms por pendiente. Las tres pasan la prueba.
 
@@ -548,7 +548,7 @@ El contraste de área en \texttt{left} es $-1\,396{,}07\,\gunit$ y en \texttt{ri
 \clearpage
 \section{Qué faltaría para afirmar que el tejido es periódico}
 
-Una curva de $G_x$ que se aplana puede ocultar cambios lentos de concentración. En \path{ord-beats.csv}, \texttt{drift} es la mayor variación fraccionaria absoluta de ocho concentraciones de sodio, potasio y calcio en sus compartimentos, entre todos los anillos. Para expresarla en porcentaje hay que multiplicar por cien.
+Aunque $G_x$ parezca estable, las concentraciones pueden seguir cambiando lentamente. En \path{ord-beats.csv}, \texttt{drift} es la mayor variación fraccionaria absoluta de ocho concentraciones de sodio, potasio y calcio en sus compartimentos, entre todos los anillos. Para expresarla en porcentaje hay que multiplicar por cien.
 
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
@@ -573,7 +573,7 @@ En esta formulación el estímulo se contabiliza en el potasio. Sea $Q$ la carga
 \[
  L U=[V(T)-V(0)]-[Q(T)-Q(0)],\qquad U=\int_0^T V\,dt .
 \]
-Si $V$ y $Q$ se repiten en cada anillo y la integración es exacta, $LU=0$. En la malla conexa esto exige $U$ constante. Como $\sum_i W_i=0$, la integral bruta se anularía. Por la ecuación~\eqref{grad:baseline}, la corregida conservaría el término $-T\sum_i W_i V_{0i}$. Los datos en adaptación dejan indeterminado el signo en régimen periódico.
+Si $V$ y $Q$ se repiten en cada anillo y la integración es exacta, $LU=0$. En la malla conexa esto exige $U$ constante. Como $\sum_i W_i=0$, la integral bruta se anularía. Por la ecuación~\eqref{grad:baseline}, la corregida conservaría el término $-T\sum_i W_i V_{0i}$. Las mediciones durante la adaptación del tejido no permiten determinar el signo de la integral corregida en régimen periódico.
 
 \gradNote{Los CSV permiten contrastar las magnitudes archivadas que describe \path{ord-methods-es.md}. El visor carece de los voltajes nativos completos y de los estados de reinicio. La derivación axial de la esfera tampoco permite reconstruir un gradiente espacial clínico.}
 \clearpage

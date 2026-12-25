@@ -1,8 +1,8 @@
 # MULE-M · Experimentos reproducibles
 
-[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para los capítulos 20–24 utiliza el paquete completo 1.5.0.
+[Cotas de recuperación en I11-A](SENSIBILIDAD.md#es) y [libros y ejercicios](manual/README.md). Para los capítulos 20–24 utiliza el paquete completo 1.5.1.
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.5.0 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.5.1 package for Chapters 20–24.
 
 ## Isquemia transitoria
 
@@ -34,7 +34,7 @@ This guide retains the experiments and results from MULE-M 1.0. The [I11-A proto
 
 ## Preguntas y alcance
 
-**¿Puede cambiar el modelo con menor error sin cambiar ninguna predicción?** En los cinco ECG de evaluación de PTB-XL, sí. Con I, II y V1–V6, KCL 01 presenta un valor menor de la raíz del error cuadrático medio (RMSE) que Gerach. Al añadir III, aVR, aVL y aVF con el mismo peso que las anteriores, el orden se invierte. La diferencia de RMSE conjunto (KCL 01 menos Gerach) pasa de −2,382 a +1,864 µV. Solo 00079 cambia de orden al analizar cada ECG por separado.
+**¿Puede invertirse el orden de los modelos al añadir cuatro derivaciones sin modificar las predicciones?** En los cinco ECG de evaluación de PTB-XL, sí. Con I, II y V1–V6, KCL 01 presenta un valor menor de la raíz del error cuadrático medio (RMSE) que Gerach. Al añadir III, aVR, aVL y aVF con el mismo peso que las anteriores, el orden se invierte. La diferencia de RMSE conjunto (KCL 01 menos Gerach) pasa de −2,382 a +1,864 µV. Solo 00079 cambia de orden al analizar cada ECG por separado.
 
 **Cómo repetirlo.** En la portada, abre «Ensayos» y busca «¿Cuándo empatan los modelos?». El deslizador aplica un peso común a las cuatro derivaciones añadidas. El empate se produce cerca de 0,494117. Si cada uno de los doce pesos puede desviarse de uno de forma independiente, basta un límite aproximado de ±8,94 % para que exista alguna combinación que permita empatar. Son dos preguntas distintas. El límite se calcula a partir de las tablas y solo cambia al excluir un registro.
 
@@ -50,7 +50,7 @@ En el ajuste individual de L2, 38 de las 300 propuestas, entre ellas 5 de las 20
 | ¿Cómo cambia la repolarización al variar la cinética de cierre? | Módulos 1 y 6. Fijar modelo, estímulo, duración y resto de parámetros. Comparar la duración del potencial de acción y el ECG al variar solo el tiempo de cierre. | Sensibilidad dentro del modelo celular. Una señal parecida puede proceder de combinaciones distintas. |
 | ¿Qué parte del cambio del ECG se debe al cálculo del campo? | Módulo 10. Aplicar los operadores de campo U1, U2 y U3 a la misma trayectoria cardíaca U1. Medir la norma relativa de las doce derivaciones en el reloj original. | Entre U2 y U3 se observa un 4,67 % en KCL 01 y un 1,98 % en Gerach. La propagación se mantiene fija. [Protocolo](UNIFORME.md). |
 | ¿Se mantiene el orden de los dos ajustes al cambiar la muestra? | Módulo 12. Excluir un registro de evaluación cada vez y considerar las doce derivaciones juntas. | El orden se invierte en dos de las cinco omisiones. El resultado depende de los registros incluidos. |
-| ¿Qué cambia al cambiar el origen de las imágenes sintéticas? | Módulo 16. Cruzar ambas anatomías con los dos pares RM/TAC, manteniendo los mismos cinco ECG y el presupuesto de búsqueda. | En L2 la diferencia media KCL 01 menos Gerach es +4,52 µV con imágenes de Gerach y −19,12 µV con imágenes de KCL 01. Es un experimento de ajuste individual condicionado por la imagen. |
+| ¿Qué modelo obtiene el menor RMSE medio con las imágenes sintéticas de Gerach y cuál con las de KCL 01? | Módulo 16. Cruzar ambas anatomías con los dos pares RM/TAC, manteniendo los mismos cinco ECG y el presupuesto de búsqueda. | En L2 la diferencia media KCL 01 menos Gerach es +4,52 µV con imágenes de Gerach y −19,12 µV con imágenes de KCL 01. Es un experimento de ajuste individual condicionado por la imagen. |
 | ¿Se conserva la predicción de L2 al refinar el bidominio completo? | Conservar el vector de cada anatomía. Comparar latidos completos acoplados U1, U2 y U3 con el mismo paso temporal y observar el error respecto a PTB-XL. | Pregunta abierta. La comparación de campo, las primeras muestras y el residuo del sistema lineal por separado son insuficientes para contestarla. |
 
 ## Reproducción del análisis de influencia
@@ -70,7 +70,7 @@ Para reproducir el análisis, anotar versión, huellas de los CSV, anatomía, mo
 
 ## English
 
-**Can the model with the smaller error change while both predictions stay fixed?** It does in the five PTB-XL evaluation ECGs. KCL 01 has the lower pooled root mean square error (RMSE) with I, II and V1–V6. Including III, aVR, aVL and aVF at unit weight reverses the order. The pooled RMSE difference (KCL 01 minus Gerach) changes from −2.382 to +1.864 µV. Only record 00079 changes its individual ranking.
+**Can adding four leads reverse the ranking of two models if their predictions stay fixed?** It does in the five PTB-XL evaluation ECGs. KCL 01 has the lower pooled root mean square error (RMSE) with I, II and V1–V6. Including III, aVR, aVL and aVF at unit weight reverses the order. The pooled RMSE difference (KCL 01 minus Gerach) changes from −2.382 to +1.864 µV. Only record 00079 changes its individual ranking.
 
 **How to repeat the comparison.** On the home page select Experiments and find “When do the models tie?”. The slider varies one shared weight for the four added leads. The tie occurs near 0.494117. A separate calculation lets each of the twelve weights vary independently around one. A bound of approximately ±8.94% permits at least one combination that yields a tie. The bound depends on which records are included and stays fixed as you move the slider.
 
@@ -88,7 +88,7 @@ In individual L2 fitting, 38 of 300 proposals, including 5 of the 20 selected fi
 | How does closing kinetics affect repolarisation? | In modules 1 and 6 vary the closing time alone. Keep pacing, duration, model and other parameters fixed. Compare action potential duration and the ECG. Similar waveforms may arise from different combinations. |
 | How much does field resolution change the ECG? | In module 10 impose the same U1 membrane trajectory on U1, U2 and U3 field operators. Relative ECG changes between U2 and U3 are 4.67% for KCL 01 and 1.98% for Gerach. Propagation stays fixed. [Protocol](UNIFORME.md#english). |
 | Does the sample change the ranking of population fits? | In module 12 omit each fold 10 record in turn with both fits fixed. Two of five omissions reverse the ranking. |
-| Does synthetic image source change the comparison? | In module 16 cross both anatomies with both MRI/CT pairs on the same five ECGs with equal search budgets. The mean L2 difference in individual errors (KCL 01 minus Gerach) is +4.52 µV for Gerach images and −19.12 µV for KCL 01 images. |
+| Which model has the lower mean RMSE with synthetic images from Gerach, and which with images from KCL 01? | In module 16 cross both anatomies with both MRI/CT pairs on the same five ECGs with equal search budgets. The mean L2 difference in individual errors (KCL 01 minus Gerach) is +4.52 µV for Gerach images and −19.12 µV for KCL 01 images. |
 | Do L2 predictions persist under coupled refinement? | Keep each vector fixed, compare complete coupled U1, U2 and U3 beats at a common time step and score against PTB-XL. This remains open. Initial samples, field projection and solver residuals cannot establish convergence. |
 
 ### Replicating the population analysis

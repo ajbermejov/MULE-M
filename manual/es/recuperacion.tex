@@ -564,11 +564,11 @@ Con $\sigma=20\,\mu$V, la raíz de la esperanza del cuadrado de la diferencia de
 
 \nuevoDiecinueve
 
-\chapter{Prácticas con MULE-M 1.5.0}\label{rec:20}
+\chapter{Prácticas con MULE-M 1.5.1}\label{rec:20}
 
 \section{Potencial de acción y pico de la onda T en V1}
 
-Abre \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell}{Células y ECG}. Sin conexión, abre \path{index.html} del paquete 1.5.0 y elige «Células y ECG» en «Recuperación ventricular». Usa la carpeta \path{manual/anexo/} del mismo paquete para las comprobaciones. El ZIP histórico 1.2.0 carece de los verificadores de estas prácticas.
+Abre \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell}{Células y ECG}. Sin conexión, abre \path{index.html} del paquete 1.5.1 y elige «Células y ECG» en «Recuperación ventricular». Usa la carpeta \path{manual/anexo/} del mismo paquete para las comprobaciones. El ZIP histórico 1.2.0 carece de los verificadores de estas prácticas.
 
 \textbf{1. Fija el experimento.} Elige ambos ventrículos, escala común y los tres perfiles. Antes de leer la tabla, ordena las curvas según su APD$_{90}$. De menor a mayor deberías obtener Epi, Endo y M. Anota si el extremo de la onda T sigue el mismo orden temporal en V1.
 
@@ -599,7 +599,7 @@ Eleva el margen a $50\,\mu$V sin modificar los gradientes. En Q pasan de tres a 
 
 \clearpage\section{Verificación independiente de los datos exportados}
 
-Exporta Q a $50\,\mu$V. El comparador admite archivos JSON de las versiones publicadas entre 1.1.0 y 1.5.0, ambas incluidas. Las claves de los objetos pueden cambiar de orden. Conserva el orden de las muestras y derivaciones. Desde \path{manual/}, usa Python 3.9 o posterior y sustituye \path{Q.json} por tu archivo.
+Exporta Q a $50\,\mu$V. El comparador admite archivos JSON de las versiones publicadas entre 1.1.0 y 1.5.1, ambas incluidas. Las claves de los objetos pueden cambiar de orden. Conserva el orden de las muestras y derivaciones. Desde \path{manual/}, usa Python 3.9 o posterior y sustituye \path{Q.json} por tu archivo.
 
 \begin{center}\small\texttt{python3 anexo/comprobar11.py Q.json}\end{center}
 

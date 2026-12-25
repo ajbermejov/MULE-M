@@ -4,7 +4,7 @@
 \usepackage[paperwidth=170mm,paperheight=234mm,left=19mm,right=19mm,top=21mm,bottom=20mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,tikz,libertinus,libertinust1math,microtype,fancyhdr,xurl,hyperref,bookmark}
 \definecolor{navy}{HTML}{151515}\definecolor{ink}{HTML}{151515}\definecolor{sea}{HTML}{151515}\definecolor{rust}{HTML}{30343A}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Worked Problems (MULE-M 1.5.0)},pdfsubject={Fifty-four worked problems in computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III},pdflang={en-GB}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Worked Problems (MULE-M 1.5.1)},pdfsubject={Fifty-four worked problems in computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III},pdflang={en-GB}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
 \raggedbottom\pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape Computational Electrocardiography\qquad \hyperref[index]{Contents}}
@@ -21,7 +21,7 @@
 \newcommand{\source}[1]{\vfill{\color{sea}\hrule}\smallskip{\small\raggedright #1\par}}
 \definecolor{kk}{HTML}{007571}
 \definecolor{gk}{HTML}{B0541D}
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.5.0/manual/en/problemas}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.5.1/manual/en/problemas}\fi
 \begin{document}
 \thispagestyle{empty}
 \begingroup\centering\setlength{\parskip}{0pt}
@@ -42,7 +42,7 @@
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Version 1.5.0\par}
+{\small Version 1.5.1\par}
 \vspace{3mm}
 \endgroup
 \clearpage
@@ -301,7 +301,7 @@ Median from $-100$ to $-82$ ms&$-124.157$&$+120.000$\\\bottomrule
 The first local baseline falls within the central analysis region. I use it to explain the trace. The second is the operational baseline for locating the dominant lobe. Their $5.545\uv$ difference quantifies how much the reading changes with the signal held fixed.
 \reply{I would describe an elevation relative to both local baselines. To argue that it reflects atrial activity I would seek independent annotations and check agreement across leads.}
 \par\smallskip{\small\textbf{Does the original RMSE change?} I use the local baseline when interpreting amplitudes. The error calculation retains the archived traces.\par}
-\source{Local archive, \path{00057-curvas.csv}, assessment phase, \texttt{II\_measured\_mV}. Multiply by one thousand for $\mu$V.}
+\source{Local archive, \path{00057-curvas.csv}, assessment phase, \texttt{II\_measured\_mV}. Multiply by 1,000 to convert mV to $\mu$V. The file is not distributed with MULE-M. The table gives all the values needed to solve the problem.}
 \casepage{14}{Interpreting the ECG}{Deflection duration with incomplete boundaries}{9}
 \objection{If the central contrast retains its sign, can we trust the estimated QRS duration?}
 I tested sensitivity to detector settings. Each of five observed beats was assessed with three smoothing widths, three threshold multipliers and three baseline positions. The 135 outputs per band are repeated measurements on five signals.

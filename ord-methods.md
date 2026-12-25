@@ -1,5 +1,6 @@
-# MULE-M 1.5.0 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.5.1 / Direction of the bipolar integral in coupled ORd tissue
 
+<a id="mule-m-150--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-142--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 
 ## Separate first-beat experiment / GKr gradient
@@ -71,7 +72,7 @@ The map rounds times to 0.01 ms, amplitude to 0.01 mV, area to 1 mV·ms and rela
 
 ## Paired changes and projection
 
-Pair B and I at the same pacing pole and cycle. In ord-pairs.csv pace is −1 or 1. A change always subtracts B from I. dG and dRaw compare corrected and raw lead integrals. ddAPD, ddSlope, ddRT and ddArea compare hemispheric contrasts of threshold duration, slope duration, recovery time and corrected voltage area, respectively. All 88 changes in Gₓ are positive. Changes in the APD90 contrast are negative in 87/88 with either marker. The exception at beat one from −X is sensitive to spatial refinement. Sign agreement within a run does not predict the response to switching substrates.
+Pair B and I at the same pacing pole and cycle. In ord-pairs.csv pace is −1 or 1. Each difference is calculated as I − B. dG and dRaw compare corrected and raw lead integrals. ddAPD, ddSlope, ddRT and ddArea compare hemispheric contrasts of threshold duration, slope duration, recovery time and corrected voltage area, respectively. All 88 changes in Gₓ are positive. Changes in the APD90 contrast are negative in 87/88 with either marker. The exception at beat one from −X is sensitive to spatial refinement. Sign agreement within a run does not predict the response to switching substrates.
 
 For beat 1 paced from −X, the mesh check compares u (1/12 mm) and v (1/16 mm) at a voltage step of 0.00625 ms and an ionic block of 0.10 ms. Subtracting the mean hemispheric APD90 contrast in B from that in I on each mesh gives +0.012 and −0.009 ms with the threshold marker, and +0.012 and −0.010 ms with the slope marker. This comparison covers that beat and pacing site only. The 87/88 count refers to the series on the 1/8 mm mesh.
 
