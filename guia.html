@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102a43">
-<link rel="icon" href="data:,"><title>Guía y datos | MULE-M 1.4.2</title>
+<link rel="icon" href="data:,"><title>Guía y datos | MULE-M 1.5.0</title>
 <style>/* Shared screen and print colours. Plot scales and formula fonts are independent. */
 :root{
  --ui-navy:#102a43;--ui-blue:#064f9d;--ui-hover:#003e81;--ui-text:#142639;
@@ -110,7 +110,7 @@ header .languages{flex-wrap:wrap}
 #gradient .links{margin-bottom:0;font-size:14px;gap:6px 16px}
 #gradient+section{padding-top:22px}
 </style></head>
-<body><a class="skip-read" href="#st">Ir a la guía / Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html?lang=es" aria-label="MULE-M, inicio en español"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#FFA461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg> MULE-M <small>1.4.2</small></a>
+<body><a class="skip-read" href="#st">Ir a la guía / Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html?lang=es" aria-label="MULE-M, inicio en español"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#FFA461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg> MULE-M <small>1.5.0</small></a>
 <h1>Guía y datos <span lang="en">/ Guide</span></h1>
 <div class="languages"><a href="index.html?lang=en" lang="en">Home</a><a href="#st-es">Español</a><a href="#st-en" lang="en">English</a></div></nav></header>
 <main><aside><nav id="quickLinks" tabindex="-1" aria-label="MULE-M">
@@ -118,7 +118,7 @@ header .languages{flex-wrap:wrap}
 <p><a href="#svg-es">Gradiente ventricular</a><a href="#svg-en" lang="en">Ventricular gradient</a></p>
 <p><a href="#st-es">Isquemia transitoria</a><a href="#st-en" lang="en">Transient ischaemia</a></p>
 <p><a href="svg.html?lang=es&amp;mode=prescribed&amp;geo=ball&amp;case=flat">Áreas uniformes</a><a href="svg.html?lang=en&amp;mode=prescribed&amp;geo=ball&amp;case=flat" lang="en">Uniform areas</a></p>
-<p><a href="ord.html?lang=es#pairs" aria-label="Cambios de B a I (88 pares)">88 pares</a><a href="ord.html?lang=en#pairs" lang="en" aria-label="Changes from B to I (88 pairs)">88 pairs</a></p>
+<p><a href="ord.html?lang=es#pairs" aria-label="Diferencias I − B (88 pares)">I − B (88 pares)</a><a href="ord.html?lang=en#pairs" lang="en" aria-label="I − B differences (88 pairs)">I − B (88 pairs)</a></p>
 <p><a href="ord.html?lang=es#gkr">GKr (ES)</a><a href="ord.html?lang=en#gkr" lang="en">GKr (EN)</a></p>
 <p><a href="#i11-es">Módulo 01</a><a href="#i11-en" lang="en">Module 01</a></p>
 <p><a href="identificabilidad.html?lang=es&amp;mode=cell">Células y ECG</a><a href="identificabilidad.html?lang=en&amp;mode=cell" lang="en">Cells and ECG</a></p>
@@ -168,7 +168,7 @@ header .languages{flex-wrap:wrap}
 <li><a href="svg-replay.html?lang=es&amp;lambda=1&amp;act=fwd&amp;H=0&amp;control=plateau">Reconstrucción de la meseta</a> <span>En B, estimula desde −X y sube H de 0 a 3 mV. Observa qué ocurre con Gx y la APD10 al mantener fijos el instante de activación, el pico y la APD90. Repite desde +X y comprueba la sensibilidad a la malla.</span></li>
 <li><a href="ord.html?lang=es">O’Hara–Rudy (44 latidos)</a> <span>Compara los dos polos de estimulación en las cuatro series precalculadas. Los latidos muestran adaptación. Ninguna serie confirma periodicidad iónica. La diferencia de APD90 se calcula como (−X) − (+X). El paso 03 invierte el orden para la media de APD90 y conserva este orden para el mínimo.</span></li>
 </ol>
-<p><a href="ord.html?lang=es#pairs">Cambios de B a I</a>. Compara la intervención I con el sustrato basal B en el mismo latido y polo. Alterna los dos marcadores de activación y observa si cambia la APD90. Las 88 comparaciones de las cuatro series no son independientes.</p>
+<p><a href="ord.html?lang=es#pairs">Diferencias I − B</a>. Compara la intervención I con el sustrato basal B en el mismo latido y polo. Alterna los dos marcadores de activación y observa si cambia la APD90. Las 88 comparaciones de las cuatro series no son independientes.</p>
 <p>El panel avisa si un enlace contiene valores no válidos. El cambio total de Gₓ y sus tres componentes se redondean por separado. En el primer latido desde −X, la diferencia I − B en el contraste de APD90 media cambia de signo al refinar la malla de 1/12 a 1/16 mm.</p>
 <p>Si recargas la página mientras arrastras el deslizador de latidos, el comparador recupera el último latido mostrado, incluso con una conexión lenta. Para recuperar el último latido, polo y criterio de activación, abre el comparador desde la portada o la guía en el mismo navegador. Un enlace a un caso concreto tiene prioridad y conserva tu preferencia hasta que cambies un control del comparador. «Restablecer» borra la selección y vuelve a −X, latido 44 y Reposo + 50 mV. La memoria depende del almacenamiento local. Si borras los datos del navegador o mueves la carpeta, puedes perder la selección.</p>
 <h3><a href="ord.html?lang=es#gkr">Experimento independiente con GKr</a></h3>
@@ -177,7 +177,7 @@ header .languages{flex-wrap:wrap}
 <a href="ord-methods-es.md">Métodos de O’Hara–Rudy</a>
 <a href="svg-reference.csv">Referencia (CSV)</a>
 <a href="ord-beats.csv">Latidos (CSV)</a>
-<a href="ord-pairs.csv">Cambios de B a I (CSV)</a>
+<a href="ord-pairs.csv">Diferencias I − B (CSV)</a>
 <a href="ord-checks.csv">Controles numéricos (CSV)</a>
 <a href="ord-gkr.csv">GKr (CSV)</a></div>
 </div>
@@ -190,7 +190,7 @@ header .languages{flex-wrap:wrap}
 <li><a href="svg-replay.html?lang=en&amp;lambda=1&amp;act=fwd&amp;H=0&amp;control=plateau">Plateau replay</a> <span>Pace B from −X and raise H from 0 to 3 mV. Check Gx and APD10 while keeping activation time, peak and APD90 fixed. Repeat from +X and check sensitivity to grid spacing.</span></li>
 <li><a href="ord.html?lang=en">O’Hara–Rudy (44 beats)</a> <span>Compare the two pacing sites across the four precomputed runs. The beats show adaptation. None of the runs confirms ionic periodicity. This step calculates the APD90 difference as (−X) − (+X). Step 03 reverses the order for mean APD90 and retains it for the minimum.</span></li>
 </ol>
-<p><a href="ord.html?lang=en#pairs">Changes from B to I</a>. Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.</p>
+<p><a href="ord.html?lang=en#pairs">I − B differences</a>. Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.</p>
 <p>The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.</p>
 <p>If you reload the page while dragging the beat slider, the comparison restores the last beat displayed, even on a slow connection. To restore the last beat, pacing site and activation marker, open the comparison from the home page or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.</p>
 <h3><a href="ord.html?lang=en#gkr">Separate GKr experiment</a></h3>
@@ -199,7 +199,7 @@ header .languages{flex-wrap:wrap}
 <a href="ord-methods.md">O’Hara–Rudy methods</a>
 <a href="svg-reference.csv">Reference (CSV)</a>
 <a href="ord-beats.csv">Beats (CSV)</a>
-<a href="ord-pairs.csv">Changes from B to I (CSV)</a>
+<a href="ord-pairs.csv">I − B differences (CSV)</a>
 <a href="ord-checks.csv">Numerical checks (CSV)</a>
 <a href="ord-gkr.csv">GKr (CSV)</a></div>
 </div>
@@ -207,15 +207,19 @@ header .languages{flex-wrap:wrap}
 </section>
 <section id="reading" tabindex="-1"><div class="parallel">
 <div lang="es"><h2>Libros y ejercicios</h2>
-<p>Electrocardiografía computacional. Edición 1.2.0 con títulos de sección revisados</p>
+<p>Electrocardiografía computacional. Edición 1.5.0 con 24 capítulos y 54 problemas resueltos</p>
 <div class="links"><a href="manual/es/manual.pdf">Libro</a><a href="manual/es/problemas.pdf">Cuaderno</a><a href="manual/anexo/anexo.pdf">Anexo</a></div>
-<p><a href="manual/es/manual.pdf#page=125">Capítulo 20</a> y <a href="manual/es/problemas.pdf#page=40">problemas 31–42</a>. Si ya tienes el paquete 1.4.2, omite la descarga del capítulo 20. Usa esta misma carpeta sin conexión. La carpeta <code>manual/anexo</code> incluye los verificadores. Consulta las instrucciones del <a href="manual/README.md">índice en español</a>.</p>
+<p><a href="manual/es/manual.pdf#page=125">Capítulo 20</a> y <a href="manual/es/problemas.pdf#page=40">problemas 31–42</a>. Utiliza los verificadores de <code>manual/anexo</code> en el paquete 1.5.0. El <a href="manual/README.md">índice en español</a> describe las prácticas sin conexión.</p>
+<p><a href="manual/es/manual.pdf#page=134">21. Área del potencial de acción</a> y <a href="manual/es/manual.pdf#page=142">22. Adaptación en ORd</a>. En la raíz del paquete, <code>python3 manual/anexo/verificar_gradiente.py</code> permite comprobar los 88 pares con las tablas archivadas.</p>
+<p><a href="manual/es/manual.pdf#page=150">23. Desnivel del ST</a> y <a href="manual/es/manual.pdf#page=156">24. Piloto de STAFF III</a>. Los <a href="manual/es/problemas.pdf#page=53">problemas 43–54</a> y los <a href="manual/anexo/anexo.pdf#page=5">controles E y F</a> se resuelven sin registros privados.</p>
 <p>Para el apartado 20.2, fija el margen en 25 µV antes de seleccionar P. Conserva los 25 µV al elegir Q y después sube a 50 µV. <a href="identificabilidad.html?lang=es&amp;margin=25&amp;pair=1">Abrir P a 25 µV</a>.</p>
 <p>La <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0">versión citada 1.2.0</a> conserva el tutorial anterior. Para reproducir aquella versión descarga su <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip">ZIP original</a> y abre <code>index.html</code>.</p></div>
 <div lang="en"><h2>Books and exercises</h2>
-<p>Computational Electrocardiography. Edition 1.2.0 with revised section headings</p>
+<p>Computational Electrocardiography. Edition 1.5.0 with 24 chapters and 54 worked problems</p>
 <div class="links"><a href="manual/en/manual.pdf">Book</a><a href="manual/en/problemas.pdf">Workbook</a><a href="manual/anexo/anexo.pdf#page=3">Appendix</a></div>
-<p><a href="manual/en/manual.pdf#page=125">Chapter 20</a> and <a href="manual/en/problemas.pdf#page=40">Problems 31–42</a>. If you have the 1.4.2 package, skip the download in Chapter 20. Use this folder offline. The checkers are in <code>manual/anexo</code>. See the <a href="manual/README.en.md">English reading guide</a> for instructions.</p>
+<p><a href="manual/en/manual.pdf#page=125">Chapter 20</a> and <a href="manual/en/problemas.pdf#page=40">Problems 31–42</a>. Use the checkers in <code>manual/anexo</code> in package 1.5.0. The <a href="manual/README.en.md">English reading guide</a> describes the offline exercises.</p>
+<p><a href="manual/en/manual.pdf#page=134">21. Action potential area</a> and <a href="manual/en/manual.pdf#page=142">22. Adaptation in ORd</a>. In the main folder, run <code>python3 manual/anexo/verificar_gradiente.py</code> to check all 88 pairs against the archived tables.</p>
+<p><a href="manual/en/manual.pdf#page=150">23. ST displacement</a> and <a href="manual/en/manual.pdf#page=156">24. STAFF III pilot study</a>. The <a href="manual/en/problemas.pdf#page=53">worked problems 43–54</a> and <a href="manual/anexo/anexo.pdf#page=6">checks E and F</a> require no private recordings.</p>
 <p>For Section 20.2, set the margin to 25 µV before selecting P. Keep 25 µV when switching to Q, then raise the margin to 50 µV. <a href="identificabilidad.html?lang=en&amp;margin=25&amp;pair=1">Open P at 25 µV</a>.</p>
 <p>The <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0">cited release 1.2.0</a> retains the earlier tutorial. To reproduce that version, download its <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip">original ZIP</a> and open <code>index.html</code>.</p></div>
 </div></section>
@@ -237,9 +241,10 @@ header .languages{flex-wrap:wrap}
 <section><div class="parallel"><div lang="es">
 <h2 id="inicio">Guía de uso</h2>
 <p>Identificabilidad y Cotas se abren con Q a 50 µV. En el comparador, «Reproducir Q a 50 µV» recupera este par y su margen. Para contrastar Q a 25 µV, ajusta solo el margen. Las cotas corresponden al conjunto archivado. A 25 µV se muestra P en esa vista.</p>
-<p>Extrae el ZIP completo de MULE-M 1.4.2 para trabajar sin conexión. El visor de STAFF III requiere además el archivo privado del piloto. Abre <a href="index.html?lang=es">index.html</a> para acceder a la portada o usa los enlaces de esta guía. La comparación de pesos solo usa errores archivados.</p>
-<p>MULE-M 1.4.2 &nbsp; <a data-package142 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip">ZIP completo</a> y <a data-package142 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
+<p>Extrae el ZIP completo de MULE-M 1.5.0 para trabajar sin conexión. El visor de STAFF III requiere además el archivo privado del piloto. Abre <a href="index.html?lang=es">index.html</a> para acceder a la portada o usa los enlaces de esta guía. La comparación de pesos solo usa errores archivados.</p>
+<p>MULE-M 1.5.0 &nbsp; <a data-package150 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip">ZIP completo</a> y <a data-package150 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
 <p lang="es">Para verificar la carpeta extraída, usa el manifiesto de la raíz <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Los inventarios de convergencia, resolución espacial y ajuste uniforme describen el archivo científico completo. El paquete contiene solo los resultados seleccionados para la aplicación.</p>
+<p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip">ZIP 1.4.2</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip">ZIP 1.4.1</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip">ZIP 1.4.0</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.5/MULE-M-GitHub-Pages.zip">ZIP 1.3.5</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.5/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
@@ -251,17 +256,19 @@ header .languages{flex-wrap:wrap}
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip">ZIP 1.2.3</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip">ZIP 1.2.2</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="es"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip">ZIP 1.2.1</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
+<h3 id="peso-es" tabindex="-1">Ponderación de las derivaciones y diferencia de RMSE</h3>
 <p>En «Ensayos», mueve el peso entre 0 y 1 con el teclado o el ratón. En cada modelo suma los cuadrados de los <a href="results/seleccion/errores.csv">errores por derivación en µV</a>, con peso uno para I, II y V1–V6 y el peso elegido para las otras cuatro. Divide entre el número de registros incluidos por (8 + 4 × peso) y toma la raíz. Resta Gerach de KCL. Con los cinco ECG, pulsa las flechas del teclado para pasar de 0,494 a 0,495. La diferencia cambia de signo. El empate calculado (≈ 0,494117) queda entre esas dos posiciones del deslizador. «Aplicar peso de empate» utiliza el valor calculado antes del redondeo. La opción aparece si el empate está entre 0 y 1, incluidos los extremos. En cada instante se toma la mediana de los latidos alineados por separado para cada derivación. Esta operación puede romper la identidad II = I + III.</p>
-<p>En 12 se conservan los <a href="results/seleccion/fijos.csv">parámetros</a> elegidos en el grupo 9. El grupo 10 ya se había examinado. En 16 usa las filas l2, selected, 12 de <a href="results/uniforme/contrastes.csv">contrastes</a>. Promedia KG menos GG y KK menos GK por separado. La primera letra indica el modelo y la segunda la imagen sintética. Son ajustes individuales con otros intervalos temporales. En 10 distingue la transferencia prescrita de la evolución acoplada. La convergencia espacial sigue abierta. Los módulos 17–20 reutilizan registros o simulan entornos. Sin uso diagnóstico.</p>
+<p>En 12 se conservan los <a href="results/seleccion/fijos.csv">parámetros</a> elegidos en el grupo 9. El grupo 10 ya se había examinado. En 16 usa las filas l2, selected, 12 de <a href="results/uniforme/contrastes.csv">contrastes</a>. Promedia KG menos GG y KK menos GK por separado. La primera letra indica el modelo y la segunda la imagen sintética. Son ajustes individuales con otros intervalos temporales. En 10 distingue la transferencia prescrita de la evolución acoplada. Los ensayos realizados aún no demuestran la convergencia espacial del latido acoplado. Los módulos 17–20 reutilizan registros o simulan entornos. Sin uso diagnóstico.</p>
 <p>En 05 y 07 puedes escribir el número de nodo para mover el electrodo o la sonda. En 16, despliega los valores de cada ECG bajo el gráfico.</p>
 <p>En 14, el nombre del archivo identifica el ejemplo elegido, al igual que demo_image_source cuando aparece. Una máscara local puede modificar el ejemplo. Antes de compartir datos, comprueba los campos de origen del volumen y los contornos de torso y corazón en los CSV o los comentarios del OBJ. El campo de contornos distingue el ejemplo original (reference), la máscara importada (local_mask), el umbral de intensidad (threshold) y el trazado manual (manual). El prefijo edited_ indica ediciones posteriores. El valor not_used indica que el ECG usó la geometría genérica. Protege también los archivos de versiones anteriores que carezcan de esos campos.</p>
 <p>Los controles recalculan magnitudes locales o consultan tablas según la vista. Los documentos y CSV se abren también sin conexión. El laboratorio procesa los archivos en el navegador. Usa datos anonimizados, protege las descargas y evita compartir capturas identificables. El alojamiento puede registrar las peticiones de página. Los enlaces externos tienen políticas propias.</p>
 </div><div lang="en">
 <h2 id="english" lang="en">User guide</h2>
 <p lang="en">Identifiability and Bounds open with Q at 50 µV. In the comparator, “Reproduce Q at 50 µV” restores the pair and its margin. To examine Q at 25 µV, change only the margin. Bounds cover the archived set. At 25 µV that view shows P.</p>
-<p lang="en">Extract the complete MULE-M 1.4.2 ZIP for offline use. The STAFF III viewer also requires the private pilot file. Open <a href="index.html?lang=en">index.html</a> for the home page or use the links in this guide. The weighting comparison uses stored errors only.</p>
-<p lang="en">MULE-M 1.4.2 &nbsp; <a data-package142 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip">Complete ZIP</a> and <a data-package142 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
+<p lang="en">Extract the complete MULE-M 1.5.0 ZIP for offline use. The STAFF III viewer also requires the private pilot file. Open <a href="index.html?lang=en">index.html</a> for the home page or use the links in this guide. The weighting comparison uses stored errors only.</p>
+<p lang="en">MULE-M 1.5.0 &nbsp; <a data-package150 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip">Complete ZIP</a> and <a data-package150 href="https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>.</p>
 <p lang="en">Check the extracted folder against <a href="SHA256SUMS.txt">SHA256SUMS.txt</a> at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.</p>
+<p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip">ZIP 1.4.2</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip">ZIP 1.4.1</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip">ZIP 1.4.0</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.5/MULE-M-GitHub-Pages.zip">ZIP 1.3.5</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.3.5/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
@@ -273,8 +280,9 @@ header .languages{flex-wrap:wrap}
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip">ZIP 1.2.3</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.3/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip">ZIP 1.2.2</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.2/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip">ZIP 1.2.1</a> &nbsp; <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a></p>
+<h3 id="peso-en" tabindex="-1" lang="en">Lead weighting and RMSE difference</h3>
 <p lang="en">Open index.html and select EN. Under Experiments, move the weight from 0 to 1. For each model sum the squared <a href="results/seleccion/errores.csv">lead errors in µV</a>, assigning unit weight to I, II and V1–V6 and the chosen weight to the other four. Divide by the number of included records times (8 + 4 × weight) and take the square root. Subtract Gerach from KCL. With all five ECGs included, use the arrow keys to move from 0.494 to 0.495. The difference changes sign. The calculated tie (≈ 0.494117) lies between those two slider positions. “Set tie weight” uses the calculated value before rounding. This option appears when the tie falls within [0, 1]. Separate pointwise medians across beats can violate II = I + III.</p>
-<p lang="en">Module 12 retains <a href="results/seleccion/fijos.csv">parameters</a> selected on fold 9. Fold 10 had already been inspected. In 16 use l2, selected, 12 in <a href="results/uniforme/contrastes.csv">contrasts</a>. Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use different time windows. In 10 distinguish prescribed transfer from coupled evolution. Spatial convergence remains open. Modules 17–20 reuse recordings or simulate settings. Research and teaching only.</p>
+<p lang="en">Module 12 retains <a href="results/seleccion/fijos.csv">parameters</a> selected on fold 9. Fold 10 had already been inspected. In 16 use l2, selected, 12 in <a href="results/uniforme/contrastes.csv">contrasts</a>. Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use different time windows. In 10 distinguish prescribed transfer from coupled evolution. The tests performed so far have not established spatial convergence for the coupled beat. Modules 17–20 reuse recordings or simulate settings. Research and teaching only.</p>
 <p lang="en">In 05 and 07, enter a node number to move the electrode or probe. In 16, expand the table below the plot to read the values for each ECG.</p>
 <p lang="en">In 14, the filename identifies the selected example, as does demo_image_source when present. A local mask can change its contours. Before sharing data, check the volume and contour sources for the torso and heart in the CSV fields or OBJ comments. Contour sources distinguish original contours (reference), an imported mask (local_mask), intensity thresholding (threshold) and manual tracing (manual). The edited_ prefix marks subsequent edits. The value not_used means the ECG used generic geometry. Protect earlier exports that lack these fields as well.</p>
 <p lang="en">Depending on the view, controls recompute values locally or display stored tables. Documents and CSVs also work offline. Files are processed in the browser. Use de-identified data, protect downloads and avoid sharing identifiable screenshots. Hosting providers may log page requests. External links have separate policies.</p>
@@ -313,7 +321,7 @@ function orderGuide(){
 narrow.addEventListener('change',orderGuide);
 orderGuide();
 if (location.protocol==='file:'){
-  for(const a of document.querySelectorAll('a[data-package142]')){
+  for(const a of document.querySelectorAll('a[data-package150]')){
     a.closest('p').remove();
   }
 }

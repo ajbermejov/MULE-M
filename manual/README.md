@@ -4,29 +4,42 @@
 
 **Alejandro Jesús Bermejo Valdés** | [English edition](README.en.md) | [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/)
 
-¿Puede cambiar el modelo que mejor reproduce un electrocardiograma aunque ninguna de las dos predicciones haya cambiado? En los cinco registros de evaluación de PTB-XL, KCL 01 obtuvo el menor RMSE agrupado con I, II y V1–V6. Al añadir III, aVR, aVL y aVF con peso unitario, el modelo basado en Gerach obtuvo el menor error. Este manual explica cómo se calculan los voltajes, cómo se evalúan las predicciones y por qué cambia el resultado.
+¿Puede cambiar el modelo que mejor reproduce un electrocardiograma aunque ninguna de las dos predicciones haya cambiado? En los cinco registros de evaluación de PTB-XL, KCL 01 obtuvo el menor RMSE agrupado con I, II y V1–V6. Al añadir III, aVR, aVL y aVF con peso unitario, el modelo basado en Gerach obtuvo el menor error. El manual explica cómo se calculan los potenciales de superficie y cómo influye la medida del error en la comparación de los modelos.
 
 | Lectura | Español | English |
 |---|---|---|
-| Fundamentos y métodos (136 páginas) | [Manual](es/manual.pdf) | [Manual](en/manual.pdf) |
-| 42 problemas resueltos (52 páginas) | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
-| Análisis complementarios (4 páginas) | [Páginas 1 y 2](anexo/anexo.pdf) | [Pages 3 and 4](anexo/anexo.pdf#page=3) |
+| Fundamentos y métodos (168 páginas) | [Manual](es/manual.pdf) | [Manual](en/manual.pdf) |
+| 54 problemas resueltos (65 páginas) | [Cuaderno](es/problemas.pdf) | [Problem book](en/problemas.pdf) |
+| Análisis complementarios (6 páginas) | [Páginas 1 y 2](anexo/anexo.pdf) y [5](anexo/anexo.pdf#page=5) | [Pages 3 and 4](anexo/anexo.pdf#page=3) and [6](anexo/anexo.pdf#page=6) |
 
-El libro y el cuaderno conservan los resultados y la paginación de la edición 1.2.0. Se han revisado los títulos de cinco apartados por idioma. El paquete 1.4.2 incluye los verificadores de esta guía. Usa el mismo directorio extraído para la aplicación y las prácticas. El [estudio original](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) se puede consultar sin instalar otra versión.
+La edición 1.5.0 reúne 24 capítulos y 54 problemas resueltos. La parte V estudia el gradiente ventricular, el desnivel del ST en trazados sintéticos y el piloto de STAFF III. Se conserva el acceso al [estudio original](https://github.com/ajbermejov/MULE-M/tree/v1.0.0).
 
-**Sin conexión.** Abre la [guía local de prácticas](../guia.html#quickLinks) desde la carpeta descomprimida. Para el capítulo 20 usa los programas del paquete 1.4.2. Si ya tienes este paquete, omite la descarga histórica del capítulo 20. Incluye el tutorial anterior. Las vistas enlazadas en la tabla se abren en la web.
+**Sin conexión.** Descomprime el paquete 1.5.0 completo. Abre [la guía](../guia.html#reading) y conserva la carpeta `manual/anexo` en su sitio para las prácticas del capítulo 20. El ZIP histórico 1.2.0 contiene el tutorial 1.1.1 y carece de estos verificadores.
 
 <a id="del-modelo-a-la-aplicación"></a>
 
 ## Capítulos y prácticas en MULE-M
 
-| Quiero entender… | Capítulos | Práctica en MULE-M 1.4.2 |
+| Quiero entender… | Capítulos | Práctica en MULE-M 1.5.0 |
 |---|---|---|
 | Cómo llega la actividad cardíaca a los electrodos | 1 | [09 Multiescala](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#multiescala) y [08 Tórax](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es#torax) |
 | Qué cambia al refinar la malla | 2 | [10 Campo](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es&view=resolution#bidominio3d) |
 | Por qué se invierte el orden y qué registro influye más | 3 y 13 | [Peso de las derivaciones](https://ajbermejov.github.io/MULE-M/index.html?lang=es#weights) y [12 Influencia](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es&view=influence#optimizacion) |
 | Cómo influye el origen de las imágenes sintéticas | 4 y 5 | [16 Imágenes](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=es&view=comparison#optimizacion3d) y atlas de doce derivaciones |
 | Qué ocurre al cambiar los pesos, el tiempo o la observación | 6–12 | Problemas 9–16 y 19–20, con el anexo |
+
+## Parte V. Gradiente ventricular y segmento ST
+
+| Capítulo | Práctica | Cuaderno |
+|---|---|---|
+| [21. Área del potencial de acción](es/manual.pdf#page=134) | [Fuentes prescritas, acoplamiento y reconstrucción](../guia.html#svg-es) | [43–45](es/problemas.pdf#page=54) |
+| [22. Adaptación en ORd](es/manual.pdf#page=142) | [Diferencias I − B](../ord.html?lang=es#pairs) y [GKr](../ord.html?lang=es#gkr) | [46–48](es/problemas.pdf#page=57) |
+| [23. Desnivel del ST](es/manual.pdf#page=150) | [Trazados sintéticos](../fisiopatologia.html?lang=es#method) | [49–51](es/problemas.pdf#page=60) |
+| [24. Piloto de STAFF III](es/manual.pdf#page=156) | [Selección, medidas y valores ausentes](../staff/METODO.md#español) | [52–54](es/problemas.pdf#page=63) |
+
+Desde la carpeta principal ejecuta `python3 manual/anexo/verificar_gradiente.py`. El [verificador](anexo/verificar_gradiente.py) lee tres tablas archivadas de ORd. El [anexo E–F](anexo/anexo.pdf#page=5) distingue la comprobación numérica de la interpretación de recuentos agregados. Se puede trabajar sin el archivo privado del piloto.
+
+## Ponderación de las derivaciones
 
 Para una primera comprobación, abre **Ensayos** y busca la opción «**¿Cuándo empatan los modelos?**». Lleva el peso común de III, aVR, aVL y aVF de cero a uno. La diferencia de RMSE agrupado, K menos G, pasa de −2,382 a +1,864 µV. En la sección 13.5 del manual se reproduce el cálculo a ambos lados del empate.
 
@@ -48,7 +61,7 @@ El [archivo de matrices de la versión 1.2.0](https://github.com/ajbermejov/MULE
 
 La [parte IV](es/manual.pdf#page=73) comprende los capítulos 14–20. En [Células y ECG](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell), compara el tiempo y el voltaje del pico tardío en V1 para los perfiles Endo y M. Después abre el [comparador de mapas](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es) y examina las parejas P y Q. Los [problemas 21–30](es/problemas.pdf#page=29) comienzan tras el índice de la página 28.
 
-El [protocolo I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#es) emplea una fuente prescrita distinta de las curvas celulares ORd. Las 56.635 comparaciones sintéticas del diseño de cuatro ejes pertenecen a un estudio independiente de los cinco registros de PTB-XL. Ninguna pareja examinada cumplió simultáneamente los límites de 10 ms y 25 µV. La búsqueda finita deja abierta la cuestión para otras parejas.
+El [protocolo I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#es) emplea una fuente prescrita distinta de las curvas celulares ORd. Las 56.635 comparaciones sintéticas del diseño de cuatro ejes pertenecen a un estudio independiente de los cinco registros de PTB-XL. Ninguna pareja cumplió simultáneamente los límites de 10 ms y 25 µV. El resultado se limita a las parejas examinadas.
 
 Identificabilidad y Cotas se abren con Q a 50 µV. En el comparador, «Reproducir Q a 50 µV» recupera este par y su margen. Para contrastar Q a 25 µV, ajusta solo el margen. Las cotas corresponden al conjunto archivado. A 25 µV se muestra P en esa vista.
 
@@ -72,6 +85,7 @@ El anexo bilingüe reúne cuatro análisis complementarios de las predicciones a
 
 <a id="lectura-de-la-versión-120"></a>
 
+<a id="lectura-de-la-versión-142"></a>
 <a id="lectura-de-la-versión-141"></a>
 <a id="lectura-de-la-versión-140"></a>
 <a id="lectura-de-la-versión-135"></a>
@@ -84,15 +98,15 @@ El anexo bilingüe reúne cuatro análisis complementarios de las predicciones a
 <a id="lectura-de-la-versión-122"></a>
 <a id="lectura-de-la-versión-121"></a>
 
-### Lectura de la versión 1.4.2
+### Lectura de la versión 1.5.0
 
 En el comparador A/B, el verde exige compatibilidad en las doce derivaciones y al menos 10 ms con ambas medidas espaciales. En Q a 50 µV se cumplen dos de las tres condiciones. El indicador sigue en ámbar. Consulta la tabla de sensibilidad del capítulo 19 para comparar mallas y posiciones de los electrodos.
 
-Al importar una comparación de 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1 o 1.4.2, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. Con el mismo criterio de pico, el triángulo y el asterisco indican picos válidos de signos opuestos.
+Al importar una comparación de 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2 o 1.5.0, conserva el orden de las derivaciones y de las muestras. El orden de las claves de cada objeto JSON es indiferente. Los problemas 22, 26, 29 y 30 explican la polaridad, las decisiones y la sensibilidad. Con el mismo criterio de pico, el triángulo y el asterisco indican picos válidos de signos opuestos.
 
-La tabla general usa el mayor valor absoluto. En «Medir Δ» se puede elegir la polaridad. Para aVF en el tercio exterior con fondo Epi, M menos Endo da +82 ms con el mayor valor absoluto (con asterisco) y +6 ms con el pico positivo (sin asterisco). Comprueba el criterio que imprime el programa. Las sesiones de cotas 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1 y 1.4.2 se cotejan con las doce RMS archivadas, incluso si ocultas canales. El verificador comprueba cifras y selección, sin certificar la procedencia del archivo ni el aspecto de la pantalla.
+La tabla general usa el mayor valor absoluto. En «Medir Δ» se puede elegir la polaridad. Para aVF en el tercio exterior con fondo Epi, M menos Endo da +82 ms con el mayor valor absoluto (con asterisco) y +6 ms con el pico positivo (sin asterisco). Comprueba el criterio que imprime el programa. Las sesiones de cotas 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2 y 1.5.0 se cotejan con las doce RMS archivadas, incluso si ocultas canales. El verificador comprueba cifras y selección, sin certificar la procedencia del archivo ni el aspecto de la pantalla.
 
-[Paquete completo 1.4.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256)) y [aplicación citada 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[Paquete completo 1.5.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip.sha256)) y [aplicación citada 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 ## Datos y alcance
 
@@ -114,9 +128,13 @@ El [manual](es/manual.tex) y el [cuaderno](es/problemas.tex) están escritos en 
 
 La compilación no necesita los registros clínicos. Para consultar las fuentes de datos y condiciones de uso, véanse el apartado de procedencia del manual, [Derechos y atribuciones](../DERECHOS.md) y la [licencia del proyecto](../LICENSE).
 
-Fuentes de los ejercicios [21–30](es/casos11.tex), [31–42](es/casos12.tex), [LaTeX IV](es/recuperacion.tex).
+Fuentes de los problemas [21–30](es/casos11.tex), [31–42](es/casos12.tex) y [43–54](es/casos15.tex).
 
-Usa los verificadores del paquete 1.4.2 para sus exportaciones. Comprueban los valores numéricos y los campos indicados. Para confirmar que se restaura una sesión completa, importa el JSON en la vista donde lo guardaste.
+Fuentes de los capítulos [14–20](es/recuperacion.tex), [21–22](es/gradiente.tex) y [23–24](es/isquemia.tex).
+
+Usa los verificadores del paquete 1.5.0 para sus exportaciones. Comprueban los valores numéricos y los campos indicados. Para confirmar que se restaura una sesión completa, importa el JSON en la vista donde lo guardaste.
+
+[ZIP 1.4.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256)
 
 [ZIP 1.4.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256)
 

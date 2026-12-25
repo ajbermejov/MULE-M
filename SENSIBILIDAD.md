@@ -1,5 +1,6 @@
-# MULE-M 1.4.2 (I11-A)
+# MULE-M 1.5.0 (I11-A)
 
+<a id="mule-m-142-i11-a"></a>
 <a id="mule-m-141-i11-a"></a>
 <a id="mule-m-140-i11-a"></a>
 <a id="mule-m-131-i11-a"></a>
@@ -18,7 +19,9 @@
 
 La pregunta se refiere al conjunto finito de cuatro ejes de I11-A, sobre KCL 01 y con activación común. Buscamos si dos mapas pueden diferir en al menos 10 ms de RMS integral de recuperación y, a la vez, respetar el margen de RMS eléctrica en **cada** una de las doce derivaciones. Las señales se comparan en 161 muestras de 180 a 500 ms, incluidos ambos extremos. Los umbrales son exploratorios y carecen de interpretación clínica directa.
 
-### Qué se sabe sobre el máximo
+<a id="qué-se-sabe-sobre-el-máximo"></a>
+
+### Cotas de la RMS integral máxima para cada margen eléctrico
 
 M es la mayor RMS integral entre los pares compatibles. Para cada par, D es la RMS nodal ponderada y H la RMS integral. La tabla muestra ambas medidas aproximadas para el par compatible con mayor D. El intervalo de M se redondea hacia fuera.
 
@@ -85,7 +88,9 @@ El estudio lee los resúmenes de 1.1.1 y las trazas de P y Q conservadas en sesi
 
 For the finite four-axis I11-A set on KCL 01 with shared activation, can two maps have an integral recovery RMS difference of at least 10 ms while keeping electrical RMS within the margin in **every** lead? The electrical window contains 161 samples from 180 to 500 ms inclusive. These exploratory criteria have no direct clinical interpretation.
 
-### What the maximum tells us
+<a id="what-the-maximum-tells-us"></a>
+
+### Bounds on the maximum integral RMS at each electrical tolerance
 
 M denotes the highest integral RMS among compatible pairs. For each pair, D is the weighted nodal RMS and H is the integral RMS. The table gives both approximate values for the compatible pair with the largest D. The bounds on M are rounded outwards.
 

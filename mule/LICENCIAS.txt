@@ -107,7 +107,7 @@ The new volume meshes are resamplings of KCL 01 under CC BY 4.0. The browser inc
 
 
 
-7. MULE-M 1.4.2 | Identificabilidad y perfiles celulares / Identifiability and cell profiles
+7. MULE-M 1.5.0 | Identificabilidad y perfiles celulares / Identifiability and cell profiles
 
 O’Hara, Virág, Varró & Rudy (2011) | ORd | https://doi.org/10.1371/journal.pcbi.1002061
 The ORd human ventricular action potential model | Physiome Model Repository, SAN-ORd e65b98c

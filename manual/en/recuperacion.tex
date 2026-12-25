@@ -345,7 +345,7 @@ Chapter 3 varies a weighted sum. Here the intersection of feasible regions chang
 \reviewnote{Omission counts do not add. A pair may violate two constraints and remain excluded when just one is removed.}
 
 \input{cotas17}
-\addtocontents{toc}{\protect\newpage}
+
 
 \chapter{Sensitivity and identifiability}\label{rec:18}
 
@@ -564,11 +564,11 @@ At $\sigma=20\,\mu$V the square root of the expected squared noise difference is
 
 \nuevoDiecinueve
 
-\chapter{Practical work with MULE-M 1.2.0}\label{rec:20}
+\chapter{Practical work with MULE-M 1.5.0}\label{rec:20}
 
 \section{Action potential and T-wave peak in V1}
 
-Open \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell}{Cells and ECG}. To work offline use \href{https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0}{version 1.2.0}, open module 01 and select “Compare three cells and 12 leads”.
+Open \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell}{Cells and ECG}. Offline, open \path{index.html} in the 1.5.0 package and select “Cells and ECG” under “Ventricular recovery”. Use \path{manual/anexo/} in that package for the checks. The historical 1.2.0 ZIP lacks the checkers for these exercises.
 
 \textbf{1. Fix the experiment.} Select both ventricles, a common scale and all three profiles. Before reading the table, rank the curves by APD$_{90}$. In ascending order you should obtain Epi, Endo and M. Check whether the T-wave extremum follows the same time order in V1.
 
@@ -599,7 +599,7 @@ Raise the margin to $50\,\mu$V without changing the gradients. For Q the number 
 
 \clearpage\section{Independent verification of exported data}
 
-Export Q at $50\,\mu$V. The comparator accepts JSON files from 1.1.0, 1.1.1 and 1.2.0. Object keys may appear in any order. Keep samples and leads in their original order. From \path{manual/}, use Python 3.9 or later and replace \path{Q.json} with your filename.
+Export Q at $50\,\mu$V. The comparator accepts JSON files from releases 1.1.0 through 1.5.0. Object keys may appear in any order. Keep samples and leads in their original order. From \path{manual/}, use Python 3.9 or later and replace \path{Q.json} with your filename.
 
 \begin{center}\small\texttt{python3 anexo/comprobar11.py Q.json}\end{center}
 
@@ -609,7 +609,7 @@ For a manual check, read \texttt{mesh.mass} and the time arrays \texttt{A.R} and
 
 In \texttt{A.leads} and \texttt{B.leads} take zero-based indices 90 through 250 inclusive. Compute the RMS difference for each lead and retain the largest. If Q gives $36.29\,\mu$V, check whether you used all 301 samples of the complete beat.
 
-\reviewnote{For Q at $50\,\mu$V in 1.2.0, \texttt{marginMet} and \texttt{criteriaMet} are true. The field \texttt{integralCriteriaMet} is false because $d_{\rm lin}=8.93757$ ms. The script checks exported arrays. Certifying the operator requires additional data.}
+\reviewnote{For Q at $50\,\mu$V, \texttt{marginMet} and \texttt{criteriaMet} are true. The field \texttt{integralCriteriaMet} is false because $d_{\rm lin}=8.93757$ ms. The script checks exported arrays. Certifying the operator requires additional data.}
 
 \clearpage\section{Scope of the result and criteria for falsification}
 

@@ -1,0 +1,255 @@
+\casepage{43}{Gradiente ventricular}{Cancelación de áreas desiguales}{21}
+\objection{Si la integral bipolar vale cero, ¿tienen que ser iguales todas las áreas locales?}
+Considera tres pulsos rectangulares de 200 ms, con alturas de 100, 110 y 120 mV sobre el reposo. Empiezan a los 0, 40 y 80 ms, respectivamente. La derivación combina los voltajes como $e=V_1-2V_2+V_3$. Calcula su integral en los primeros 280 ms y repite el cálculo si el registro termina a los 240 ms.
+\proofhead{La señal entre dos cambios de nivel}
+En los primeros 40 ms solo contribuye el primer pulso. Al entrar el segundo, la señal pasa a $100-2(110)=-120$ mV. Entre 80 y 200 ms coinciden los tres y la suma se anula.
+\begin{center}\begin{tikzpicture}[x=.034cm,y=.009cm,font=\footnotesize]
+\draw[gray] (-10,0)--(294,0) node[right] {ms};
+\draw[gray] (0,-135)--(0,137) node[above] {mV};
+\foreach \x in {0,40,80,200,240,280}{
+\draw[gray!65,dashed] (\x,-135)--(\x,130);
+\node[below] at (\x,-135) {\x};}
+\draw[kk,thick] (-8,0)--(0,0)--(0,100)--(40,100)--(40,-120)--(80,-120)--(80,0)--(200,0)--(200,-100)--(240,-100)--(240,120)--(280,120)--(280,0)--(290,0);
+\node at (20,62) {$100$}; \node at (60,-70) {$-120$};
+\node at (220,-58) {$-100$}; \node at (260,70) {$120$};
+\end{tikzpicture}\end{center}
+\proofhead{Integración antes de combinar los voltajes}
+Con los tres pulsos completos, las áreas son $20\,000$, $22\,000$ y $24\,000$ en $\mathrm{mV\,ms}$. Al aplicar los pesos de la derivación se obtiene
+\[
+ G_x=20\,000-2(22\,000)+24\,000=0.
+\]
+El último intervalo aporta $40(120)=4800\ \mathrm{mV\,ms}$. Al omitirlo queda una integral de $-4800\ \mathrm{mV\,ms}$.
+\reply{Como los pesos suman cero, un área común bastaría para la cancelación. Este ejemplo muestra que también pueden cancelarse áreas desiguales. Acortar la ventana cambia las áreas que llegan a la suma.}
+\source{Ejemplo construido con tres pesos. Véase la comprobación analítica de \path{svg-protocol.md} para la derivación de la esfera.}
+
+\casepage{44}{Gradiente ventricular}{El efecto del acoplamiento en el borde}{21}
+\objection{Si el parámetro de cierre solo cambia en el interior, ¿cuánto varía la duración media en el borde?}
+En las esferas acopladas A y B, toma el tercer latido con estímulo desde $-X$. La tabla muestra medias de APD90 en ms. Las dos primeras columnas incluyen todo el volumen de cada hemisferio. Las dos últimas solo incluyen vóxeles a los que falta algún vecino.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Hemisferio}&\multicolumn{2}{c}{Borde}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Esfera&$-X$&$+X$&$-X$&$+X$\\\midrule
+A ($\lambda=0$)&281{,}8973&285{,}8265&280{,}7994&283{,}7378\\
+B ($\lambda=1$)&274{,}3441&272{,}3224&277{,}5045&276{,}1317\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Cambio de sustrato a lado fijo}
+Resta A a B dentro de cada columna de borde. En $-X$ se obtienen $277{,}5045-280{,}7994=-3{,}2949$ ms. En $+X$ se obtienen $276{,}1317-283{,}7378=-7{,}6061$ ms. La difusión acopla los voltajes de vóxeles vecinos. Mantener fijo $\tau_{\rm close}$ en el borde deja que su voltaje responda a los cambios del interior.
+\proofhead{Cambio de lado a sustrato fijo}
+En este experimento el contraste de medias resta $-X$ a $+X$. Con las columnas de volumen y las cifras originales,
+\[
+ \Delta_{\rm A}\simeq+3{,}9292\ \mathrm{ms},\qquad
+ \Delta_{\rm B}\simeq-2{,}0218\ \mathrm{ms}.
+\]
+En A la media menor está en $-X$ y en B está en $+X$. En cambio, la integral bipolar conserva el signo negativo y pasa de $-14{,}786$ a $-5{,}337\ \mathrm{mV\,ms}$.
+\reply{El cambio de lado de la media no obliga a la integral a invertir su sentido. Para predecirla hacen falta las áreas locales y los pesos de la derivación.}
+\source{\path{svg-reference.csv}. Filtra por \texttt{direction} $=1$, \texttt{shell\_mm} $=0$, paso espacial de 1 mm y temporal de $0{,}1$ ms. Cada esfera tiene 4064 vóxeles de borde.}
+
+\casepage{45}{Gradiente ventricular}{Inversión de la integral al reducir la meseta}{21}
+\objection{¿Por qué una misma reducción de meseta invierte la integral con un estímulo y conserva el signo con el otro?}
+En la esfera B se reconstruye por separado el tercer latido de cada estímulo. Los electrodos permanecen en $\pm60$ mm. Determina si hay un cruce por cero para $0<H<3$ mV a partir de las integrales en $\mathrm{mV\,ms}$.
+\begin{center}\begin{tabular}{lrr}\toprule
+Estímulo desde&$G_x(0)$&$G_x(3)$\\\midrule
+$-X$&$-5{,}337309$&$+2{,}668793$\\
+$+X$&$-21{,}611492$&$-13{,}605389$\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Pendiente de la reconstrucción}
+El pulso unitario tiene área de 150 ms y en cada vóxel se multiplica por $H(1+x_i/R)/2$ antes de restarlo. Al proyectar el cambio de área con los pesos fijos $W_i$ resulta
+\[
+ G_x(H)=G_x(0)+KH,\qquad K=-75\,\mathrm{ms}\sum_i W_i(1+x_i/R).
+\]
+La diferencia entre columnas dividida por 3 mV da $K\simeq2{,}66870$ ms en las dos filas. Solo la primera cumple $-3\,\mathrm{mV}\,K<G_x(0)<0$. Su cruce está en $H_*=-G_x(0)/K\simeq2{,}000\,\mathrm{mV}$.
+\proofhead{Una lectura cerca de cero}
+Con los datos sin redondear, a 2 mV la primera fila da apenas $+0{,}000093\ \mathrm{mV\,ms}$. Para mostrar el sentido, la magnitud debe superar tanto $0{,}0005\ \mathrm{mV\,ms}$ como la mayor desviación respecto a la malla de referencia. Los cruces de las seis configuraciones abarcan de $1{,}783$ a $2{,}184$ mV.
+\reply{A 2 mV el signo depende de la configuración. A 3 mV la inversión desde $-X$ se mantiene en las seis. El cambio de meseta se aplica al voltaje ya calculado y conserva la APD90 del latido elegido.}
+\source{\path{svg-controls.csv}, filas \texttt{fwd} y \texttt{rev} a 60 mm, columnas \texttt{G0\_mVms} y \texttt{G1\_mVms} ($H=3$ mV). Para la sensibilidad usa \path{svg-reference.csv} con $\lambda=1$ y \texttt{direction=1}.}
+
+\casepage{46}{O’Hara--Rudy}{Prueba de periodicidad en series de 44 latidos}{22}
+\objection{¿Basta con que el voltaje de reposo apenas cambie al final de la serie?}
+Las cuatro series combinan los sustratos B e I con estímulos desde $-X$ o $+X$. Cada ciclo dura 800 ms. Cuenta las comparaciones completas y aplica el criterio de periodicidad al latido 44 de B desde $-X$.
+\proofhead{Ciclos que entran en la prueba}
+Cada serie cubre $44(0{,}8)=35{,}2$ s. Los doce primeros ciclos ya están incluidos. Los ciclos 1 y 13 carecen del par de medidas necesario para comparar el estado previo al estímulo con el final del ciclo. El 13 sí permite comparar duración y reposo con el 12. Al exigir \texttt{preCompared} $=1$ quedan
+\[
+ 4\big[(12-2+1)+(44-14+1)\big]=4(11+31)=168
+\]
+comparaciones completas. El ciclo 13 interrumpe cualquier secuencia de comparaciones válidas.
+\proofhead{Tres desigualdades simultáneas}
+En la fila \texttt{B-1}, latido 44, compara cada valor con su límite estricto. La deriva fraccionaria mide el mayor cambio relativo absoluto entre ocho concentraciones. Multiplicarla por cien da $0{,}410$\,\% aproximadamente.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Magnitud&Valor aproximado&Límite&¿Cumple?\\\midrule
+Deriva fraccionaria&$0{,}004099$&$0{,}0001$&No\\
+Cambio de APD90 (ms)&$0{,}124397$&$0{,}1$&No\\
+Cambio de reposo (mV)&$0{,}000882$&$0{,}1$&Sí\\\bottomrule
+\end{tabular}\end{center}
+\reply{Se necesitan diez comparaciones consecutivas que cumplan los tres límites y los controles de estado, captura y recuperación. En las 168 filas completas ninguna cumple siquiera los tres límites. Las series describen tejido en adaptación. Estas series no permiten determinar si se alcanzará la periodicidad ni cuándo.}
+\source{\path{ord-beats.csv}. Filtra \texttt{preCompared} y exige a la vez los límites de \texttt{drift}, \texttt{dAPD} y \texttt{dRest}. El criterio de duración usa el umbral de reposo más 50 mV.}
+
+\casepage{47}{O’Hara--Rudy}{Descomposición del cambio en 88 pares}{22}
+\objection{¿Cómo puede aumentar la integral cuando disminuye el contraste de duración?}
+Empareja B e I por polo y ciclo. Los dos polos y los 44 ciclos dan 88 pares. Para el latido 44 desde $-X$, calcula I menos B por el umbral de reposo más 50 mV. Aquí el contraste $\Delta$ resta el hemisferio $+X$ al hemisferio $-X$.
+\begin{center}\begin{tabular}{lrrr}\toprule
+&APD90 media $-X$ (ms)&APD90 media $+X$ (ms)&$G_x$ ($\mathrm{mV\,ms}$)\\\midrule
+B&252{,}15936&245{,}26948&10{,}96349\\
+I&252{,}56544&246{,}00963&15{,}53835\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Dos restas distintas}
+Las dos medias aumentan, pero la de $+X$ aumenta más. Con las cifras de la tabla el contraste pasa de $6{,}88988$ a $6{,}55581$ ms. Así, $\Delta_{\rm I}-\Delta_{\rm B}\simeq-0{,}33407$ ms y $G_{x,\rm I}-G_{x,\rm B}\simeq+4{,}575\ \mathrm{mV\,ms}$.
+\proofhead{Contribuciones al cambio de área}
+En cada anillo se escribe el área como $A=DPF$, con duración $D$, amplitud $P$ y forma normalizada $F=A/(DP)$. Al sustituir los factores de B por los de I, los tres incrementos de cada orden suman $A_{\rm I}-A_{\rm B}$. Promediar los seis órdenes y proyectar con los mismos pesos conserva la suma. En $\mathrm{mV\,ms}$ se obtiene
+\[
+ \underbrace{-1{,}571551}_{D}
+ +\underbrace{3{,}780906}_{P}
+ +\underbrace{2{,}365496}_{F}
+ \simeq4{,}574851.
+\]
+En este par, las contribuciones de amplitud y forma compensan con creces la contribución negativa de duración. Como $F$ depende de $D$ y $P$, el reparto no permite atribuir efectos causales independientes.
+\reply{En los 88 pares aumenta $G_x$ y en 87 disminuye el contraste medio de duración. El primer latido desde $-X$ es la excepción en esta malla. El signo de su cambio de contraste varía al refinarla.}
+\source{\path{ord-beats.csv} y \path{ord-pairs.csv}. Para repetir el recuento compara con cero \texttt{dG} y \texttt{ddAPD}. Para la suma usa las tres columnas \texttt{thresholdD}, \texttt{thresholdP} y \texttt{thresholdF}. En \path{ord-checks.csv}, compara \texttt{dmean} de I-1 menos B-1 por umbral en las mallas u y v.}
+
+\casepage{48}{O’Hara--Rudy}{Gradiente de GKr y refinamiento de la malla}{22}
+\objection{¿Qué polo permite distinguir entre la predicción de la menor duración media y la del lado opuesto al estímulo?}
+En el ensayo independiente del primer latido, el multiplicador de GKr vale $1{,}10$ en $-20$ mm y $0{,}90$ en $+20$ mm. Cambia el polo estimulado y conserva ese perfil. Compara los signos de $G_x$ y de los contrastes medios de APD90 por umbral y por pendiente. Ambos contrastes restan $+X$ a $-X$.
+\begin{center}\begin{tabular}{llrrr}\toprule
+Polo&$h$ (mm)&$G_x$ ($\mathrm{mV\,ms}$)&Umbral (ms)&Pendiente (ms)\\\midrule
+$-X$&$1/8$&$-42{,}996$&$-14{,}388$&$-14{,}599$\\
+$+X$&$1/8$&$-79{,}946$&$-25{,}965$&$-25{,}795$\\
+$-X$&$1/12$&$-42{,}034$&$-14{,}905$&$-15{,}026$\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Predicciones que se separan}
+Los contrastes negativos sitúan la media menor en $-X$. Al estimular $+X$, las dos predicciones coinciden. Al estimular $-X$, el polo opuesto sería $+X$ y la integral negativa apunta hacia el hemisferio estimulado.
+\proofhead{Prueba con dos mallas para el estímulo desde $-X$}
+Para cada magnitud $q$ se exige conservar el signo y que $|q_{\rm fina}|>2|q_{\rm fina}-q_{\rm gruesa}|$. Con los valores originales, las tres comparaciones, en las unidades de cada columna, son
+\[
+ 42{,}034>1{,}923,\qquad14{,}905>1{,}032,\qquad15{,}026>0{,}853.
+\]
+\reply{Las tres magnitudes superan la prueba. El signo se conserva en las dos mallas del ensayo. Dos mallas no bastan para demostrar convergencia asintótica. El mínimo local también cae en $-X$, por lo que aquí no se distingue del lado de la media menor.}
+\source{\path{ord-gkr.csv}. Compara \texttt{left} y \texttt{right} para cambiar de polo. Compara \texttt{left} y \texttt{fine} para refinar la malla con los mismos pasos de tiempo.}
+
+\casepage{49}{Segmento ST}{La ventana de medida en el punto J}{23}
+\objection{Si el perfil empieza a descender justo después de J, ¿cuánto reduce la mediana de la ventana el valor de su meseta?}
+Selecciona la derivación I en el laboratorio docente. Fija $A=200\uv$, $\theta=\beta=0^\circ$ y la fracción diastólica en cero. Calcula el cambio durante el inflado respecto al previo en J y a los 20, 40 y 60 ms siguientes.
+\proofhead{Qué muestras intervienen}
+El origen es el centro de la onda R y J está en $t=60$ ms. A 1 kHz la referencia $[-80,-60)$ ms contiene 20 muestras. La ventana centrada en J incluye las once muestras de 55 a 65 ms. En este latido sintético, la señal previa vale cero en todas las ventanas de medida y de referencia.
+\begin{center}\begin{tikzpicture}[x=.132cm,y=1cm,font=\footnotesize]
+\foreach \a/\b in {0/10,20/30,40/50,60/70}{
+\fill[kk!10] (\a,0) rectangle (\b,1.93);}
+\draw[gray] (-2,2.1) node[left] {$g$}--(-2,0)--(74,0) node[right] {ms};
+\foreach \y/\lab in {0/0{,}80,.45/0{,}85,.9/0{,}90,1.35/0{,}95,1.8/1{,}00}{
+\draw[gray!45] (-2,\y) node[left,text=black] {$\lab$}--(70,\y);}
+\draw[kk,thick] (0,1.8)--(5,1.8)--(70,.3375);
+\foreach \x/\y/\lab/\t in {5/1.8/J/60,25/1.35/{J+20}/80,45/.9/{J+40}/100,65/.45/{J+60}/120}{
+\draw[dashed] (\x,0) node[below] {\t}--(\x,\y);
+\fill[kk] (\x,\y) circle(1.6pt) node[above=1pt,text=black] {\lab};}
+\end{tikzpicture}\end{center}
+\proofhead{La sexta observación ordenada}
+De 55 a 60 ms hay seis valores iguales a uno y después hay cinco menores. La mediana del perfil $g$ en J es uno. En las otras tres ventanas $g$ es lineal y decreciente. La sexta muestra ordenada coincide con la central. Para un retraso $d$ en ms,
+\[
+ \Delta\mathrm{ST}(J+d)=200(1-d/400)\uv,\quad d\in\{0,20,40,60\}.
+\]
+\reply{Los cambios son $200$, $190$, $180$ y $170\uv$. En J la mediana conserva la meseta. La diferencia de $30\uv$ entre la primera y la última lectura se debe al instante elegido en un mismo latido.}
+\source{\path{fisiopatologia.html}, opción «Inflado $-$ previo». Comprueba las cuatro lecturas con los botones de tiempo. El esquema amplía el inicio del descenso de $g$.}
+
+\casepage{50}{Segmento ST}{La fracción diastólica y la referencia}{23}
+\objection{¿Permite un cambio de $190\uv$ a J+20 ms determinar qué fracción procede del desplazamiento diastólico?}
+En I usa $A=200\uv$, $\theta=\beta=0^\circ$ y una recuperación del 75\,\%. Desactiva «Alinear referencias». Compara las fracciones diastólicas $f=0{,}40$ y $f=0{,}80$ a J+20 ms durante el inflado y en la fase posterior.
+\proofhead{Dos niveles antes de restar}
+El factor $k$ vale 1 durante el inflado y $1-0{,}75=0{,}25$ después. En ambas ventanas el latido previo aporta cero. El perfil tiene mediana cero en la referencia y $0{,}95$ en la ventana de medida. Por tanto, en $\mu$V,
+\[
+ R=-200kf,\qquad L=200k(0{,}95-f),\qquad \mathrm{ST}=L-R.
+\]
+Para $f=0{,}40$ durante el inflado se obtiene $R=-80$ y $L=110$. Completa las demás filas con el mismo cálculo.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Fase&$f$&$R$ ($\mu$V)&$L$ ($\mu$V)&$L-R$ ($\mu$V)\\\midrule
+Inflado&$0{,}40$&$-80$&$110$&$190$\\
+Inflado&$0{,}80$&$-160$&$30$&$190$\\
+Posterior&$0{,}40$&$-20$&$27{,}5$&$47{,}5$\\
+Posterior&$0{,}80$&$-40$&$7{,}5$&$47{,}5$\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Al alinear las referencias}
+Sumar una constante a todas las muestras desplaza su mediana en esa misma cantidad. Al restar $R$ de cada curva desaparece el término $-200kf$ en todos los instantes.
+\reply{Con cualquier fracción permitida se observa $190k\uv$. La referencia y el nivel por separado distinguen los dos repartos de este modelo. Su diferencia pierde esa información.}
+\source{\path{segmento-st.js}, función \texttt{compute}. Activa «Alinear referencias» y cambia $f$. En el laboratorio los porcentajes se expresan de 0 a 100.}
+
+\casepage{51}{Segmento ST}{Inversión del vector en tres dimensiones}{23}
+\objection{¿Por qué girar el ángulo frontal $180^\circ$ puede producir un cambio del ST en V1 que desaparece al invertir el vector completo?}
+Ajusta $A=200\uv$, $\theta=0^\circ$ y $\beta=30^\circ$. Mide en J el cambio durante el inflado respecto al previo. Predice los resultados en I y V1 al cambiar solo $\theta$ a $180^\circ$ y al pulsar «Invertir vector» desde la configuración inicial del ejercicio.
+\proofhead{Dos componentes visibles en V1}
+En J, $\Delta\mathrm{ST}=A\,e^\top u$. El eje de I es $(1,0,0)$ y el de V1 forma $120^\circ$ con $x$ en el plano $xz$. La dirección inicial y el eje torácico son
+\[
+ u=(\sqrt3/2,0,1/2),\qquad e_{\rm V1}=(-1/2,0,\sqrt3/2).
+\]
+Los términos de la proyección en V1 se anulan entre sí. El giro frontal solo cambia el signo de $x$ en este ejemplo. La suma pasa a ser $\sqrt3/4+\sqrt3/4=\sqrt3/2$. La inversión completa cambia también el signo de $z$.
+\begin{center}\begin{tikzpicture}[font=\footnotesize]
+\foreach \s/\a/\lab in {0/30/Inicial,4/150/Giro frontal,8/210/Inversión completa}{
+\begin{scope}[xshift=\s cm]
+\draw[gray,->] (-1.25,0)--(1.25,0) node[right] {$x$};
+\draw[gray,->] (0,-.7)--(0,1.08) node[above] {$z$};
+\draw[dashed,->] (0,0)--(120:1.04) node[above left] {V1};
+\draw[kk,very thick,->] (0,0)--(\a:1.04);
+\node at (0,-.97) {\lab};
+\end{scope}}
+\end{tikzpicture}\end{center}
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Ajuste&$\theta$&$\beta$&I ($\mu$V)&V1 ($\mu$V)\\\midrule
+Inicial&$0^\circ$&$30^\circ$&$+173{,}2$&$0$\\
+Giro frontal&$180^\circ$&$30^\circ$&$-173{,}2$&$+173{,}2$\\
+Inversión completa&$180^\circ$&$-30^\circ$&$-173{,}2$&$0$\\\bottomrule
+\end{tabular}\end{center}
+\reply{Las seis derivaciones de miembros tienen componente $z$ nula y dan la misma lectura con ambos giros. V1 distingue las dos operaciones. Al invertir $u$ todas las proyecciones cambian de signo y las nulas siguen siendo nulas.}
+\source{\path{fisiopatologia.html}, ejes ilustrativos del laboratorio. Antes de usar «Invertir vector», vuelve a $\theta=0^\circ$. La dirección del ejemplo carece de valor localizador.}
+
+\casepage{52}{STAFF III}{Inflados repetidos por participante}{24}
+\objection{Si cada archivo contiene un único inflado, ¿por qué aún quedan más inflados que personas?}
+La tabla pública da recuentos acumulados. Determina cuántas personas aportan dos inflados justo antes del último filtro y cuántas dejan de estar representadas al aplicarlo.
+\begin{center}\begin{tabular}{lrr}\toprule
+Etapa&Inflados&Personas\\\midrule
+Hoja original&152&104\\
+Un solo inflado por archivo, tras exclusiones&126&92\\
+Tiempo suficiente en las tres fases&51&48\\
+Sin marca de inyección en el intervalo fijado&22&21\\
+Duraciones de cabecera y hoja a 2 s o menos&16&16\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Recuento de repeticiones}
+Sea $n_i$ el número de inflados de la persona $i$ en el conjunto de 22 candidatos. Cada una de las 21 personas aporta al menos uno. Los sumandos siguientes son enteros no negativos,
+\[
+ \sum_{i=1}^{21}(n_i-1)=22-21=1.
+\]
+Solo cabe un sumando igual a uno y los demás son cero. Una persona aporta dos inflados y veinte aportan uno. Una misma persona puede figurar en archivos distintos.
+\proofhead{Lo que se pierde en el último filtro}
+Se eliminan seis inflados y cinco personas quedan fuera de la muestra. Si la persona que aportaba dos inflados queda fuera, se han excluido sus dos inflados y cuatro de otras personas. Si permanece, se han excluido uno de sus inflados y cinco de otras personas.
+\reply{Los totales admiten ambas historias. La muestra final aporta un inflado por persona y conserva $16/104\simeq15{,}4$\,\% de las personas de origen. El cociente $16/152\simeq10{,}5$\,\% mide la retención de inflados.}
+\source{\path{staff/METODO.md}, selección de la muestra. Datos agregados de STAFF III 1.0.0, Leif Sörnmo, PhysioNet, 2017, ODC-By 1.0. La ausencia de una marca no descarta que hubiera una inyección.}
+
+\casepage{53}{STAFF III}{Orden de las medianas en el grupo}{24}
+\objection{¿Se obtiene el mismo resumen si se reúnen todas las derivaciones antes de calcular la mediana?}
+En este ejemplo ficticio cada entrada es el ST del inflado tardío menos el previo en $\mu$V, con el mismo instante y referencia. Calcula la mediana de las magnitudes por persona y luego la del grupo. Compara el resultado con la mediana de las 24 magnitudes juntas.
+\begin{center}\begin{tabular}{lrrrrrrrr}\toprule
+Persona&I&II&V1&V2&V3&V4&V5&V6\\\midrule
+A&0&0&0&0&0&40&$-40$&40\\
+B&$-5$&5&5&$-5$&15&15&$-15$&15\\
+C&20&20&$-20$&20&20&$-20$&20&20\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Una magnitud por persona}
+Primero toma el valor absoluto de cada cambio. Al ordenar las ocho magnitudes de cada fila, la mediana es el promedio de la cuarta y la quinta. En A ambas valen cero. En B son 5 y 15. En C ambas valen 20. El redondeo a cuatro decimales deja los valores intactos y resulta
+\[
+ \operatorname{mediana}(0,10,20)=10\uv.
+\]
+\proofhead{Las 24 magnitudes juntas}
+Hay cinco ceros, cuatro cincos, cuatro quinces, ocho veintes y tres cuarentas. Los quinces ocupan los puestos 10 a 13. Por tanto, las dos posiciones centrales, 12 y 13, dan $15\uv$.
+\reply{Todas las personas aportan el mismo número de derivaciones y aun así los resultados difieren. El primer cálculo resume la magnitud típica de cada persona. El segundo mezcla los cambios de las distintas derivaciones antes de resumirlos. Ambos pierden el signo del cambio.}
+\source{\path{staff/METODO.md}, diferencia y redondeo. La tabla es un ejemplo de cálculo. Los ceros representan medidas disponibles. Una comparación ausente quedaría sin valor.}
+
+\casepage{54}{STAFF III}{Contrastes sin divulgar trazados}{24}
+\objection{¿Cuántos contrastes entre el previo y el inflado tardío se pueden formar y cuántos quedan libres de avisos en ambas fases?}
+Usa solo el resumen público. Se definieron tres ventanas por persona, cada una de diez segundos. La columna de cautela principal incluye los casos que además tienen un aviso del procedimiento B.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Fase&Sin avisos&Solo B&Cautela principal&Sin ST\\\midrule
+Previa&5&5&6&0\\
+Inflado tardío&1&2&9&4\\
+Posterior&0&7&9&0\\\bottomrule
+\end{tabular}\end{center}
+\proofhead{Emparejamiento por persona}
+Se dispone de $16+12+16=44$ estimaciones de ventana. Cada contraste necesita sus dos fases en la misma persona. Como todas tienen previo, se pueden calcular 12 cambios durante el inflado y 16 posteriores. Cuatro ausencias en el inflado impiden calcular otros tantos cambios y pueden sesgar el resumen.
+\proofhead{Qué aporta el recuento conjunto}
+Hay cinco previos sin avisos y un único inflado sin avisos. Solo con esos totales, la intersección podría tener cero o una persona. La ficha añade que las 12 comparaciones tienen algún aviso en al menos una fase. Por tanto, la persona con inflado sin avisos tiene un aviso en el previo y la intersección es vacía.
+\reply{En un informe basta con dar los recuentos, el criterio de emparejamiento y la limitación por ausencias. El resumen público permite comprobar esos cálculos. Para volver a medir el ST harían falta los registros de origen y las decisiones de lectura del importador privado.}
+\source{\path{staff/METODO.md} y \path{staff/LEEME.txt}. La huella comprueba la identidad del archivo. Los ECG aún pueden vincularse con el origen. Mantén fuera de informes públicos los archivos y las capturas con señales.}

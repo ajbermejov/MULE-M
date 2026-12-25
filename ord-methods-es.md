@@ -1,4 +1,6 @@
-# MULE-M 1.4.2 / Dirección de la integral bipolar en tejido ventricular acoplado
+# MULE-M 1.5.0 / Dirección de la integral bipolar en tejido ventricular acoplado
+
+<a id="mule-m-142--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 
 ## Pregunta y alcance
 
@@ -24,7 +26,7 @@ Con x en mm, el multiplicador relativo es GKr(x) = 1 − 0,10 tanh(x/4) / tanh(5
 
 Los dos ensayos principales tienen 40.226 anillos con h = 1/8 mm. El criterio previo elegía para el refinamiento el polo estimulado con menor media en su propio hemisferio. Se daba prioridad a −X en caso de dos candidatos o de ninguno. Solo −X enfrentó las predicciones y se repitió a h = 1/12 mm con 90.480 anillos. Los tres registros emplean el mismo integrador explícito, paso de voltaje de 0,010 ms y bloque iónico de 0,100 ms. Cada anillo mostró una activación y una recuperación.
 
-Se exigió que Gₓ y los contrastes medios con ambos marcadores mantuvieran el signo y que cada magnitud fina superara el doble del cambio absoluto entre mallas. Las proyecciones por caras, contorno exterior y superficie esférica coincidieron en signo. Se comprobó sensibilidad direccional en dos mallas. La convergencia asintótica sigue abierta.
+Se exigió que Gₓ y los contrastes medios con ambos marcadores mantuvieran el signo y que cada magnitud fina superara el doble del cambio absoluto entre mallas. Las proyecciones por caras, contorno exterior y superficie esférica coincidieron en signo. El contraste en dos mallas evalúa la estabilidad del signo sin demostrar convergencia asintótica.
 
 En −X la media menor se encuentra en el hemisferio estimulado. La predicción del polo opuesto sería +X. La integral negativa apunta hacia −X. Al estimular +X coinciden las dos predicciones. La inversión del estímulo altera el orden de las activaciones medias y la magnitud de Gₓ. El mínimo local también se encuentra en −X en los tres registros. Este ensayo discrimina las predicciones regional y de polo opuesto, pero no separa la media del mínimo. GKr puede modificar la duración, la forma y el área.
 

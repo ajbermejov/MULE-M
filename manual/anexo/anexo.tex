@@ -4,7 +4,7 @@
 \usepackage[paperwidth=188mm,paperheight=252mm,margin=21mm,headheight=15pt]{geometry}
 \usepackage{amsmath,booktabs,xcolor,libertinus,libertinust1math,microtype,fancyhdr}
 \definecolor{sea}{HTML}{151515}\definecolor{ink}{HTML}{151515}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{sea}\rmfamily MULE-M\quad\textperiodcentered\quad  Alejandro Jesús Bermejo Valdés}\fancyhead[R]{\rmfamily\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{sea}\rmfamily MULE-M 1.5.0\qquad  Alejandro Jesús Bermejo Valdés}\fancyhead[R]{\rmfamily\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.15}
 \newif\ifES
 \newcommand{\bi}[2]{\ifES#1\else#2\fi}
@@ -61,9 +61,37 @@ T* &93&135&131&89&1/20\\\bottomrule
 \par\smallskip\hrule\smallskip
 {\small\bi{El apartado A se puede repetir con las tablas de MULE-M 1.0 y \texttt{remuestreo.py}. Los apartados B--D requieren también las curvas y los resultados intermedios del análisis de las ondas, que no se distribuyen con este manual.}{Section A can be repeated with the MULE-M 1.0 tables and \texttt{remuestreo.py}. Sections B--D also require the waveforms and intermediate results of waveform analysis, which are not distributed with this manual.}}
 }
-\usepackage{hyperref}\hypersetup{pdftitle={MULE-M. Análisis complementarios / Supplementary analyses},pdfauthor={Alejandro Jesús Bermejo Valdés},pdfsubject={ECG, PTB-XL, RMSE}}
+\usepackage{hyperref}\hypersetup{pdftitle={MULE-M 1.5.0. Análisis complementarios / Supplementary analyses},pdfauthor={Alejandro Jesús Bermejo Valdés},pdfsubject={ECG, PTB-XL, RMSE}}
+
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.5.0/manual/anexo}\fi
+\newcommand{\control}{
+\titulo{\bi{Controles de los capítulos 21--24}{Checks for Chapters 21--24}}
+\tema{\bi{E \quad Signo de la integral y cambio emparejado}{E \quad Integral sign and paired change}}
+\bi{Con la polaridad $+X$ menos $-X$, sea $\Delta a=a_{-}-a_{+}$ el contraste de duración entre hemisferios. Si $G_x\Delta a>0$, la integral apunta al hemisferio de menor duración. El producto nulo no asigna dirección. La media y el mínimo de APD90 dan resultados opuestos en las mismas cuatro series de 44 latidos.}{For a lead with polarity $+X$ minus $-X$, let $\Delta a=a_{-}-a_{+}$ denote the duration contrast between hemispheres. If $G_x\Delta a>0$, the integral points towards the hemisphere with shorter duration. A zero product assigns no direction. Mean and minimum APD90 give opposite results in the same four series of 44 beats.}
+\begin{center}\small\begin{tabular}{lll}\toprule
+\bi{Archivo}{File}&\bi{Comprobación}{Check}&\bi{Resultado}{Result}\\\midrule
+\texttt{ord-beats.csv}& $G_x\Delta a>0$ \bi{con la media por umbral}{with threshold mean}&176/176\\
+ & $G_x\Delta a>0$ \bi{con el mínimo por umbral}{with threshold minimum}&0/176\\
+\texttt{ord-pairs.csv}& $G_x^{I}-G_x^{B}>0$&88/88\\
+ & $\Delta a^{I}-\Delta a^{B}<0$ \bi{para la media}{for the mean}&87/88\\
+\texttt{ord-gkr.csv}& $G_x<0$, \texttt{left}, \texttt{right}, \texttt{fine}&3/3\\\bottomrule
+\end{tabular}\end{center}
+\bi{Se emparejan B e I por polo y número de latido. La excepción en la diferencia de medias corresponde al primer latido estimulado en $-X$, tanto por umbral como por pendiente. Ese recuento depende de la malla de $1/8$ mm. Los latidos consecutivos comparten historia iónica.}{Match B and I by pacing pole and beat number. For both activation markers the exception in the mean contrast occurs on the first beat paced at $-X$. This count applies to the $1/8$ mm mesh. Consecutive beats share an ionic history.}
+\bi{Desde la carpeta que contiene \texttt{index.html}, con Python 3.9 o posterior, ejecuta}{In the folder containing \texttt{index.html}, run the following command using Python 3.9 or later}\par
+\centerline{\small\texttt{python3 manual/anexo/verificar\_gradiente.py}}
+\bi{El programa coteja los tres CSV con el manifiesto y comprueba el cierre de la descomposición en ambos marcadores a $10^{-9}$ mV\,ms. Esta tolerancia es aritmética. No estima el error del modelo ni el de discretización.}{The script matches the three CSV files to the manifest and checks closure of the decomposition for both markers to $10^{-9}$ mV\,ms. This numerical tolerance does not estimate model or discretisation error.}
+\tema{\bi{F \quad Disponibilidad de la medida del ST}{F \quad Availability of ST measurements}}
+\bi{El piloto seleccionó 16 personas con tres ventanas por persona. Se pudo medir el ST en 16 ventanas previas, 12 de inflado tardío y 16 posteriores. Por tanto, $44/48$ mide la disponibilidad por ventana y $12/16$ la disponibilidad del contraste entre inflado y fase previa. Cada uno de esos doce contrastes tenía algún aviso.}{The pilot selected 16 participants with three windows each. ST could be measured in 16 baseline, 12 late inflation and 16 post-deflation windows. Thus $44/48$ quantifies window availability and $12/16$ the availability of the inflation versus baseline contrast. All twelve contrasts carried at least one flag.}
+\bi{El programa solo verifica E. El archivo \texttt{staff/METODO.md} permite reconstruir los denominadores. Sustituir por cero los cuatro cambios ausentes alteraría la distribución observada. Los resúmenes públicos no permiten recalcular las medidas individuales.}{The script checks E only. The denominators can be reconstructed from \texttt{staff/METODO.md}. Setting the four missing changes to zero would alter the observed distribution. The published summaries do not allow individual measurements to be recomputed.}
+\par\smallskip\hrule\smallskip
+{\small L. Sörnmo. \emph{STAFF III Database} 1.0.0, PhysioNet, 2017. \href{https://doi.org/10.13026/C20P4H}{DOI 10.13026/C20P4H}. ODC-By 1.0.\par}
+}
 \begin{document}
-\EStrue\selectlanguage{spanish}\analisis
+\EStrue\selectlanguage{spanish}\pdfbookmark[0]{Análisis complementarios}{aes}\analisis
 \clearpage
-\ESfalse\selectlanguage{british}\analisis
+\ESfalse\selectlanguage{british}\pdfbookmark[0]{Supplementary analyses}{aen}\analisis
+\clearpage
+\EStrue\selectlanguage{spanish}\pdfbookmark[0]{Controles de los capítulos 21--24}{ces}\control
+\clearpage
+\ESfalse\selectlanguage{british}\pdfbookmark[0]{Checks for Chapters 21--24}{cen}\control
 \end{document}

@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{151515}
 \definecolor{ink}{HTML}{151515}
 \definecolor{clay}{HTML}{242424}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Fundamentos biofísicos y métodos numéricos (MULE-M 1.2.0)},pdfsubject={Fundamentos y métodos de la electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE},pdflang={es-ES}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Fundamentos biofísicos y métodos numéricos (MULE-M 1.5.0)},pdfsubject={Fundamentos y métodos de la electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III},pdflang={es-ES}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{2pt}
@@ -36,7 +36,7 @@
 \setlength{\textfloatsep}{9pt}}
 \definecolor{kk}{HTML}{007571}
 \definecolor{gk}{HTML}{B0541D}
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.2.0/manual/es/manual}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.5.0/manual/es/manual}\fi
 \begin{document}
 \frontmatter
 \begin{titlepage}
@@ -56,11 +56,11 @@
 \input{figures/v6}
 \end{tikzpicture}}\par
 \vspace{4mm}
-{\small\itshape Derivación V6\enspace$\cdot$\enspace Registro\,00057\par}
+{\small\itshape Derivación V6\qquad Registro\,00057\par}
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Versión 1.2.0\par}
+{\small Versión 1.5.0\par}
 \vspace{3mm}
 \endgroup
 \end{titlepage}
@@ -71,7 +71,9 @@ Al comparar cinco registros en MULE-M observé otra inversión. Con I, II y las 
 
 Los capítulos 1--4 desarrollan los métodos y resultados de mi estudio \emph{Lead weighting and rank reversal in a forward ECG comparison}. Las ecuaciones (1)--(13) mantienen la numeración del artículo. Los capítulos 5--12 vuelven a los registros para estudiar cómo influyen el tiempo, la amplitud y la incertidumbre de la observación. El capítulo 13 permite comprobar el cálculo con la aplicación o una hoja de cálculo.
 
-Los capítulos 14--20 estudian la recuperación ventricular con MULE-M 1.2.0. En I11-A se mantiene fija la activación. La sección 17.6 pregunta qué diferencias de recuperación admiten los doce límites eléctricos.
+Los capítulos 14--20 estudian la recuperación ventricular. En el protocolo I11-A se mantiene fija la activación. La sección 17.6 pregunta qué diferencias de recuperación admiten los doce límites eléctricos.
+
+En la \hyperref[part:vg]{parte V}, los capítulos 21 y 22 contrastan la integral de una derivación bipolar con la duración y la forma de los potenciales de acción. Los capítulos 23 y 24 examinan cómo influye la elección de referencia en la medida del ST en trazados sintéticos y en el piloto de STAFF III.
 
 \section*{Convención de signos}
 Para comparar KCL 01 (K) con el modelo basado en Gerach (G), resto la raíz del error cuadrático medio (RMSE) de G a la de K.
@@ -81,10 +83,10 @@ Para comparar KCL 01 (K) con el modelo basado en Gerach (G), resto la raíz del 
 \]
 En el capítulo~\ref{ch:group} se puede seguir el cambio de signo al variar el peso de las derivaciones. La comparación no permite decidir qué derivaciones registrar en la práctica clínica.
 
-\medskip\noindent\textrm{\hyperref[atlas:index]{Atlas de ECG} \quad\textperiodcentered\quad \hyperref[exam]{Preguntas de repaso} \quad\textperiodcentered\quad \hyperref[finder]{Índice de ecuaciones}}\par
+\medskip\noindent\textrm{\hyperref[atlas:index]{Atlas de ECG} \qquad \hyperref[exam]{Preguntas de repaso} \qquad \hyperref[finder]{Índice de ecuaciones}}\par
 
 \smallskip{\noindent\small Portada. Derivación V6 del registro 00057. En negro, el latido mediano observado en la evaluación. En verde azulado y naranja, las predicciones seleccionadas de KK y GK, respectivamente. Las tres curvas abarcan 560\,ms y comparten la escala de amplitud.\par}
-\begingroup\small\tableofcontents\endgroup
+\begingroup\small\setlength{\parskip}{0pt}\linespread{0.965}\selectfont\tableofcontents\endgroup
 \mainmatter
 \part{Modelos cardíacos y criterios de comparación}
 
@@ -596,57 +598,57 @@ Registro&K&G&KK&GK&KG&GG\\\midrule
 
 \clearpage
 \clearpage\endgroup
-\phantomsection\label{plate:1A}\noindent{\large\rmfamily\color{sea}Lámina 1A\quad\textperiodcentered\quad Registro 00057\quad\textperiodcentered\quad Imágenes K}\par
+\phantomsection\label{plate:1A}\noindent{\large\rmfamily\color{sea}Lámina 1A\qquad Registro 00057\qquad Imágenes K}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00057.pdf}
 \par\smallskip\noindent\small Compara GK y KK en la vertiente descendente de V6. En V2, utiliza las guías horizontales para estimar la amplitud pico a pico.\normalsize
 
 \clearpage
-\phantomsection\label{plate:1B}\noindent{\large\rmfamily\color{sea}Lámina 1B\quad\textperiodcentered\quad Registro 00057\quad\textperiodcentered\quad Imágenes G}\par
+\phantomsection\label{plate:1B}\noindent{\large\rmfamily\color{sea}Lámina 1B\qquad Registro 00057\qquad Imágenes G}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00057G.pdf}
 \par\smallskip\noindent\small Compara aVL con V6. La diferencia de RMSE (KG menos GG) es de $+54{,}53\,\mu\mathrm V$ en aVL y de $-48{,}12\,\mu\mathrm V$ en V6. Busca en V6 un tramo donde el registro quede entre ambas predicciones.\normalsize
 \clearpage
-\phantomsection\label{plate:2A}\noindent{\large\rmfamily\color{sea}Lámina 2A\quad\textperiodcentered\quad Registro 00079\quad\textperiodcentered\quad Imágenes K}\par
+\phantomsection\label{plate:2A}\noindent{\large\rmfamily\color{sea}Lámina 2A\qquad Registro 00079\qquad Imágenes K}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00079.pdf}
 \par\smallskip\noindent\small Lee I y II antes de examinar III. ¿Qué errores se amplifican al restar las dos señales?\normalsize
 
 \clearpage
-\phantomsection\label{plate:2B}\noindent{\large\rmfamily\color{sea}Lámina 2B\quad\textperiodcentered\quad Registro 00079\quad\textperiodcentered\quad Imágenes G}\par
+\phantomsection\label{plate:2B}\noindent{\large\rmfamily\color{sea}Lámina 2B\qquad Registro 00079\qquad Imágenes G}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00079G.pdf}
 \par\smallskip\noindent\small Compara V4 con V6. La diferencia de RMSE (KG menos GG) es de $+27{,}86\,\mu\mathrm V$ en V4 y de $-49{,}92\,\mu\mathrm V$ en V6. Localiza las dos vertientes de la deflexión dominante de V4 respecto al instante del pico.\normalsize
 \clearpage
-\phantomsection\label{plate:3A}\noindent{\large\rmfamily\color{sea}Lámina 3A\quad\textperiodcentered\quad Registro 00129\quad\textperiodcentered\quad Imágenes K}\par
+\phantomsection\label{plate:3A}\noindent{\large\rmfamily\color{sea}Lámina 3A\qquad Registro 00129\qquad Imágenes K}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00129.pdf}
 \par\smallskip\noindent\small Sigue la progresión de V1 a V6. Para cada trazado, señala la primera derivación en que la deflexión positiva supera en magnitud a la negativa.\normalsize
 
 \clearpage
-\phantomsection\label{plate:3B}\noindent{\large\rmfamily\color{sea}Lámina 3B\quad\textperiodcentered\quad Registro 00129\quad\textperiodcentered\quad Imágenes G}\par
+\phantomsection\label{plate:3B}\noindent{\large\rmfamily\color{sea}Lámina 3B\qquad Registro 00129\qquad Imágenes G}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00129G.pdf}
 \par\smallskip\noindent\small Compara aVL con V6. La diferencia de RMSE (KG menos GG) es de $+55{,}72\,\mu\mathrm V$ en aVL y de $-46{,}59\,\mu\mathrm V$ en V6. Vuelve a la lámina 3A. ¿Qué modelo tiene allí menor error en V6?\normalsize
 \clearpage
-\phantomsection\label{plate:4A}\noindent{\large\rmfamily\color{sea}Lámina 4A\quad\textperiodcentered\quad Registro 00201\quad\textperiodcentered\quad Imágenes K}\par
+\phantomsection\label{plate:4A}\noindent{\large\rmfamily\color{sea}Lámina 4A\qquad Registro 00201\qquad Imágenes K}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00201.pdf}
 \par\smallskip\noindent\small Tapa la región central. Decide si ambas predicciones omiten el mismo rasgo tardío y repite la comparación a la vista del latido completo.\normalsize
 
 \clearpage
-\phantomsection\label{plate:4B}\noindent{\large\rmfamily\color{sea}Lámina 4B\quad\textperiodcentered\quad Registro 00201\quad\textperiodcentered\quad Imágenes G}\par
+\phantomsection\label{plate:4B}\noindent{\large\rmfamily\color{sea}Lámina 4B\qquad Registro 00201\qquad Imágenes G}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00201G.pdf}
 \par\smallskip\noindent\small Compara V4 con V6. La diferencia de RMSE (KG menos GG) es de $+67{,}38\,\mu\mathrm V$ en V4 y de $-60{,}06\,\mu\mathrm V$ en V6. Compara los instantes del mínimo más profundo en V2 y de la mayor deflexión en V4.\normalsize
 \clearpage
-\phantomsection\label{plate:5A}\noindent{\large\rmfamily\color{sea}Lámina 5A\quad\textperiodcentered\quad Registro 00203\quad\textperiodcentered\quad Imágenes K}\par
+\phantomsection\label{plate:5A}\noindent{\large\rmfamily\color{sea}Lámina 5A\qquad Registro 00203\qquad Imágenes K}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00203.pdf}
 \par\smallskip\noindent\small Elige una derivación donde un desplazamiento temporal permita acercar dos picos. Comprueba qué efecto tendría ese desplazamiento en las demás derivaciones.\normalsize
 
 \clearpage
-\phantomsection\label{plate:5B}\noindent{\large\rmfamily\color{sea}Lámina 5B\quad\textperiodcentered\quad Registro 00203\quad\textperiodcentered\quad Imágenes G}\par
+\phantomsection\label{plate:5B}\noindent{\large\rmfamily\color{sea}Lámina 5B\qquad Registro 00203\qquad Imágenes G}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00203G.pdf}
 \par\smallskip\noindent\small Compara V1 con V6. La diferencia de RMSE (KG menos GG) es de $+14{,}72\,\mu\mathrm V$ en V1 y de $-30{,}44\,\mu\mathrm V$ en V6. Compara V1 y V6 tras el complejo central. ¿Dónde omiten ambas predicciones el mismo rasgo?\normalsize
@@ -1529,6 +1531,9 @@ En estas comparaciones medimos la distancia de cada predicción a un ECG observa
 \input{ondas12}
 \input{practicas12}
 \input{recuperacion}
+\part{Gradiente ventricular y segmento ST}\label{part:vg}
+\input{gradiente}
+\input{isquemia}
 \backmatter
 \chapter{Notación y fuentes de datos}
 \section*{Interpretación de los tres umbrales}
@@ -1568,7 +1573,7 @@ Los datos proceden de PTB-XL 1.0.3 \cite{ptbdata}, KCL caso 01 \cite{kcl}, el co
 
 \section*{Programas y datos de consulta}\href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0} incluye la aplicación, la guía y las tablas de resultados. La carpeta \path{results/} conserva las rutas del suplemento. Para repetir los análisis por muestra de los capítulos 5--12 se necesitan además las ondas de evaluación. Los gráficos publicados permiten inspeccionar los trazados, pero no recuperar todas sus muestras.
 
-En la parte IV, $d_R$ mide la separación de dos mapas en ms y $e_W$ la mayor RMS por derivación en $\mu$V. El \hyperref[rec:20]{capítulo 20} explica cómo comprobar ambas cifras con las exportaciones de \href{https://github.com/ajbermejov/MULE-M/tree/v1.2.0}{MULE-M 1.2.0}. Los problemas 21--42 del cuaderno acompañan esta parte.
+En la parte IV, $d_R$ mide la separación de dos mapas en ms y $e_W$ la mayor RMS por derivación en $\mu$V. El \hyperref[rec:20]{capítulo 20} explica cómo comprobar ambas cifras con las exportaciones de MULE-M 1.5.0. Los problemas 21--42 del cuaderno acompañan esta parte.
 
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{Bibliografía}\bibliographystyle{plain}
 \bibliography{refs}

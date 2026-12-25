@@ -6,7 +6,7 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Laboratorio ST | MULE-M 1.4.2</title>
+<title>Laboratorio ST | MULE-M 1.5.0</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fisiopatologia.css">
 <script defer src="segmento-st.js"></script>
@@ -15,7 +15,7 @@
 <body>
 <header><div class="wrap top">
 <a id="home" class="brand" href="index.html?lang=es"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M</a>
-<span class="ver">1.4.2</span><span class="division" data-en="Ventricular pathophysiology">Fisiopatología ventricular</span>
+<span class="ver">1.5.0</span><span class="division" data-en="Ventricular pathophysiology">Fisiopatología ventricular</span>
 <nav><a id="back" href="index.html?lang=es" data-en="Home">Portada</a><a href="#method" data-en="Method">Método</a><button type="button" id="lang" lang="en">English</button></nav>
 </div></header>
 <main class="wrap">
@@ -77,14 +77,14 @@
 <p>El ejemplo superpone una perturbación analítica a un latido esquemático. Las tres fases son escenarios independientes. No se resuelven corrientes iónicas ni la conducción en el torso. La intensidad, el reparto diastólico y la recuperación se prescriben. El sentido del vector no localiza una arteria.</p>
 <p>Los ejes x, y, z apuntan respectivamente a la izquierda del sujeto, hacia los pies y hacia delante. El ángulo θ se mide de I hacia aVF. La inclinación β se mide desde el plano frontal hacia delante. La contribución en una derivación con eje e es A⟨e, u⟩, con u = (cos β cos θ, cos β sen θ, sen β). El diagrama muestra la dirección y amplitud frontales. Los ejes de I, II y III forman 0°, 60° y 120°. Las aumentadas se obtienen por las identidades de Goldberger. Los ejes torácicos son ilustrativos, con ángulos de 120°, 100°, 75°, 50°, 25° y 0° en el plano xz desde x hacia z.</p>
 <p>En cada fase se añade A⟨e, u⟩ k [g(t) − f] al latido de referencia. Los factores k son 0, 1 y 1 menos la recuperación fraccional. La fracción f del desnivel en J se asigna a un desplazamiento diastólico de signo opuesto. Al restar la referencia se cancela el término constante que contiene f. Por eso el ST medido permanece igual al variar el reparto. El ST aislado no distingue esas contribuciones.</p>
-<p>El tiempo cero marca el centro del QRS. Se fija J en +60 ms por convenio. El perfil g empieza a subir desde cero a −40 ms, dos milisegundos antes del inicio de la Q esquemática. Alcanza 1 a +55 ms, se mantiene hasta J y luego desciende linealmente hasta 0,85 en J+60 ms. Para J, J+20, J+40 y J+60 ms, los factores que multiplican A⟨e, u⟩ k son 1, 0,95, 0,90 y 0,85, respectivamente.</p>
+<p>El tiempo cero marca el centro de la onda R. Se fija J en +60 ms por convenio. El perfil g empieza a subir desde cero a −40 ms, dos milisegundos antes del inicio de la Q esquemática. Alcanza 1 a +55 ms, se mantiene hasta J y luego desciende linealmente hasta 0,85 en J+60 ms. Para J, J+20, J+40 y J+60 ms, los factores que multiplican A⟨e, u⟩ k son 1, 0,95, 0,90 y 0,85, respectivamente.</p>
 <p>A 1 kHz, ST es la mediana de 11 muestras centradas en el instante elegido menos la mediana entre −80 y −60 ms, extremo derecho excluido. El sombreado indica las ventanas de medida. ΔST resta el ST previo de la misma derivación. El CSV contiene las tres fases y ambas diferencias, incluso si se ocultan las curvas.</p>
 </div>
 <div lang="en">
 <p>An analytic perturbation is superimposed on a schematic beat. The three phases are separate scenarios with prescribed amplitude, diastolic fraction and recovery. No ionic or torso equations are solved. The direction cannot identify a coronary artery.</p>
 <p>Axes x, y and z point to the subject’s left, towards the feet and forwards. Angle θ runs from I towards aVF, while β tilts the vector forwards from the frontal plane. Each lead axis e receives A⟨e, u⟩, where u = (cos β cos θ, cos β sin θ, sin β). The diagram shows the frontal projection. Limb axes I, II and III are at 0°, 60° and 120°. The augmented leads follow Goldberger’s identities. The illustrative chest axes are at 120°, 100°, 75°, 50°, 25° and 0° in the xz plane from x towards z.</p>
 <p>Each phase adds A⟨e, u⟩ k [g(t) − f] to the reference beat. The three values of k are 0, 1 and 1 minus fractional recovery. The model assigns a fraction f of the displacement at J to a diastolic shift of opposite sign. Subtracting the baseline cancels the constant term containing f. This explains why measured ST stays the same as the fraction changes. ST alone cannot distinguish these contributions.</p>
-<p>Time zero marks the centre of QRS. J is set at +60 ms by convention. The profile g starts rising from zero at −40 ms, two milliseconds before the schematic Q wave begins. It reaches 1 at +55 ms, stays there until J and then falls linearly to 0.85 at J+60 ms. The factors multiplying A⟨e, u⟩ k at J, J+20, J+40 and J+60 ms are 1, 0.95, 0.90 and 0.85, respectively.</p>
+<p>Time zero marks the centre of the R wave. J is set at +60 ms by convention. The profile g starts rising from zero at −40 ms, two milliseconds before the schematic Q wave begins. It reaches 1 at +55 ms, stays there until J and then falls linearly to 0.85 at J+60 ms. The factors multiplying A⟨e, u⟩ k at J, J+20, J+40 and J+60 ms are 1, 0.95, 0.90 and 0.85, respectively.</p>
 <p>At 1 kHz, ST is the median of 11 samples centred at the chosen time minus the median from −80 to −60 ms, right endpoint excluded. Shading marks the measurement windows. ΔST subtracts the initial value for the same lead. The CSV includes all phases and both differences even when traces are hidden.</p>
 </div>
 </details>
@@ -97,5 +97,5 @@
 <p lang="en">Contains information from <a href="https://physionet.org/content/staffiii/1.0.0/" target="_blank" rel="noopener noreferrer">STAFF III Database 1.0.0</a> (Leif Sörnmo, PhysioNet, 2017) made available under <a href="https://opendatacommons.org/licenses/by/1-0/" rel="noopener noreferrer" target="_blank">ODC-By 1.0</a>.</p>
 </details>
 </section>
-</main><footer class="wrap row"><span>MULE-M 1.4.2</span><span data-en="Teaching and research only. No clinical use.">Solo para docencia e investigación. Sin uso clínico.</span><span>Alejandro Jesús Bermejo Valdés</span></footer>
+</main><footer class="wrap row"><span>MULE-M 1.5.0</span><span data-en="Teaching and research only. No clinical use.">Solo para docencia e investigación. Sin uso clínico.</span><span>Alejandro Jesús Bermejo Valdés</span></footer>
 </body></html>

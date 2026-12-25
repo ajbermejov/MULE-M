@@ -4,24 +4,24 @@
 \usepackage[paperwidth=170mm,paperheight=234mm,left=19mm,right=19mm,top=21mm,bottom=20mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,tikz,libertinus,libertinust1math,microtype,fancyhdr,xurl,hyperref,bookmark}
 \definecolor{navy}{HTML}{151515}\definecolor{ink}{HTML}{151515}\definecolor{sea}{HTML}{151515}\definecolor{rust}{HTML}{30343A}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Cuaderno de problemas resueltos (MULE-M 1.2.0)},pdfsubject={Cuarenta y dos problemas resueltos de electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE},pdflang={es-ES}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Cuaderno de problemas resueltos (MULE-M 1.5.0)},pdfsubject={Cincuenta y cuatro problemas resueltos de electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III},pdflang={es-ES}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
 \raggedbottom\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape Electrocardiografía computacional\quad\textperiodcentered\quad \hyperref[index]{Índice}}
+\fancyhead[L]{\small\itshape Electrocardiografía computacional\qquad \hyperref[index]{Índice}}
 \fancyhead[R]{\small\rmfamily\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\uv}{\,\mu\mathrm V}
 \newcommand{\bigtitle}[1]{{\raggedright\bfseries\fontsize{16}{19}\selectfont\color{navy}#1\par}\vspace{2pt}}
 \newcommand{\groupname}[1]{\par\vspace{6pt}{\rmfamily\bfseries\color{navy}#1\par}}
 \newcommand{\entry}[2]{\hyperref[c:#1]{\makebox[7mm][l]{\textrm{#1}}#2\dotfill\pageref*{c:#1}}\par}
-\newcommand{\casepage}[4]{\clearpage\pdfbookmark[1]{#1. #3}{q#1}\phantomsection\label{c:#1}{\small\scshape Problema #1\quad{\upshape\textperiodcentered}\quad #2\hfill\textnormal{Cap.\enspace #4}\par}\bigtitle{#3}}
+\newcommand{\casepage}[4]{\clearpage\pdfbookmark[1]{#1. #3}{q#1}\phantomsection\label{c:#1}{\small\scshape Problema #1\qquad #2\hfill\textnormal{Cap.\enspace #4}\par}\bigtitle{#3}}
 \newcommand{\objection}[1]{{\color{sea}\normalsize\itshape #1\par}\smallskip}
 \newcommand{\proofhead}[1]{\par{\bfseries\color{sea}#1\par}\nopagebreak}
 \newcommand{\reply}[1]{\par\smallskip{\leftskip=1em\rightskip=1em\itshape #1\par}\smallskip}
 \newcommand{\source}[1]{\vfill{\color{sea}\hrule}\smallskip{\small\raggedright #1\par}}
 \definecolor{kk}{HTML}{007571}
 \definecolor{gk}{HTML}{B0541D}
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.2.0/manual/es/problemas}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.5.0/manual/es/problemas}\fi
 \begin{document}
 \thispagestyle{empty}
 \begingroup\centering\setlength{\parskip}{0pt}
@@ -38,11 +38,11 @@
 \input{figures/v6}
 \end{tikzpicture}}\par
 \vspace{4mm}
-{\small\itshape Derivación V6\enspace$\cdot$\enspace Registro\,00057\par}
+{\small\itshape Derivación V6\qquad Registro\,00057\par}
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Versión 1.2.0\par}
+{\small Versión 1.5.0\par}
 \vspace{3mm}
 \endgroup
 \clearpage
@@ -79,6 +79,7 @@
 \hyperref[records]{Fuentes y condiciones de reproducción}\hfill 27\par
 \hyperref[recidx]{Problemas 21--30. Recuperación ventricular}\hfill\pageref*{recidx}\par
 \hyperref[new12]{Problemas 31--42. Medición y cotas}\hfill\pageref*{new12}\par
+\hyperref[new15]{Problemas 43--54. Gradiente ventricular y ST}\hfill\pageref*{new15}\par
 \endgroup
 \clearpage\pdfbookmark[0]{El estudio}{start}\phantomsection\label{opening}\bigtitle{La comparación de partida}
 En los cinco registros de evaluación, KCL 01 obtuvo el menor RMSE agrupado con I, II y V1--V6. Con las doce derivaciones, el menor error correspondió al modelo basado en Gerach. El primer problema del cuaderno examina si una nueva ponderación de las derivaciones equivale a volver a ajustar los modelos.
@@ -230,7 +231,7 @@ Aquí exigir que $B_{12}$ sea menor que el margen exacto de doce canales, aproxi
 \casepage{09}{Validez de las demostraciones}{Mínimo global y tangencia}{6}
 \objection{Una circunferencia puede tocar una curva en varios puntos. ¿Cómo identificamos el más próximo?}
 En las predicciones individuales con imágenes G reduzco dos pesos. El espacial $w$ afecta a las cuatro derivaciones adicionales y el temporal $c$ a la franja central de $-80$ a $+100$ ms. En la intersección se multiplican. Para la media de raíces la frontera de empate se expresa como $c=g(w)$ en el cuadrado unidad.
-\proofhead{De la pendiente a la curvatura}
+\proofhead{Convexidad de la distancia al cuadrado en la frontera de empate}
 Sea $U(w,c)$ la suma de las raíces de las energías ponderadas de KG menos la de GG. El divisor común desaparece al imponer $U=0$. Si $U_c\ne0$, dos derivaciones implícitas dan
 \[
  g'=-U_w/U_c,\qquad
@@ -370,7 +371,7 @@ Los catorce CSV del suplemento permiten reconstruir el cruce del grupo. Para el 
 \casepage{19}{Reproducibilidad}{Cinco personas, diez predicciones}{12}
 \objection{¿Cómo se llega a $N=16\,860$ con solo cinco participantes?}
 Para una fuente de imágenes fija tengo cinco pares de predicciones. Cada modelo produce cinco matrices de $12\times281$ entradas. La diferencia se calcula entre predicciones emparejadas, de modo que ambos modelos comparten las mismas $N=5\cdot12\cdot281$ coordenadas. El número de personas sigue siendo cinco.
-\proofhead{De dónde sale la probabilidad}
+\proofhead{Probabilidad de inversión del orden con ruido gaussiano}
 Para pesos unitarios y con la notación del problema 12, la diferencia de errores cuadrados tras añadir ruido $E$ al ECG es $4(J-E^\top D/N)$, con $J=C^\top D/N$. Si $E$ es gaussiano de esperanza cero y covarianza $\Sigma$, su proyección es gaussiana. Para $J\ne0$ y $\tau>0$,
 \[
  \tau^2=D^\top\Sigma D/N^2,\qquad
@@ -415,7 +416,7 @@ Si ambos signos quedan acotados por $v$ y $T_i,T_j\ge u>0$, la diferencia absolu
 \source{Para $\eta=10^{-10}$ se verificó $(1-\eta)Z_0^\top Z_0\prec A^\top A\prec(1+\eta)Z_0^\top Z_0$ con $Z_0$ redondeada. Se amplió $r$ en $2\eta$. Los valores de las cotas proceden del verificador local y requieren sus matrices.}
 \clearpage\bigtitle{Tres preguntas de síntesis}
 \proofhead{¿Por qué no elegir el modelo con menor error?}
-Eso haría una vez fijado el uso de la predicción. Primero necesito saber qué significa error en ese uso. Si conservo I, II y las seis precordiales, K tiene menor RMSE agrupado. Cuando incorporo las cuatro derivaciones adicionales a peso unitario, G obtiene menor error. No he cambiado las predicciones. He cambiado el peso relativo de ciertas discrepancias.
+El criterio depende del uso previsto. Con I, II y las seis derivaciones precordiales, K tiene el menor RMSE agrupado. Con las doce a peso unitario, G obtiene el menor error. Al incorporar las cuatro derivaciones adicionales, cambia el peso relativo de los errores de unas mismas predicciones.
 \proofhead{¿Qué mide entonces el $8{,}94\%$?}
 Sea $h_\ell$ la suma por participantes de las diferencias entre errores cuadrados, $S=\sum h_\ell$ y $L=\sum|h_\ell|$. Cada peso puede cambiar en $\delta_\ell$ con $|\delta_\ell|\le\varepsilon<1$. Si $SL\ne0$, el peor valor orientado es
 \[
@@ -423,13 +424,13 @@ Sea $h_\ell$ la suma por participantes de las diferencias entre errores cuadrado
  =|S|-\varepsilon L .
 \]
 Elijo $\delta_\ell=-\varepsilon\operatorname{sign}(S h_\ell)$ para alcanzar la igualdad. Con $46\,262{,}63/517\,323{,}85\simeq0{,}08943$ obtengo el primer empate. Si $L=0$ todo peso empata. Si solo $S=0$, el punto inicial ya empata. Un cociente uno excluye un empate con pesos estrictamente positivos.
-\proofhead{¿Qué resultado le haría cambiar de opinión?}
-En una cohorte nueva fijaría por adelantado la dirección $\Delta(0)<0<\Delta(1)$. Un empate o la dirección opuesta incumplirían ese objetivo. Después repetiría la selección con cada conjunto de derivaciones y comprobaría los cambios de las predicciones ajustadas al refinar la malla. Si el primer ensayo falla, retiraría la hipótesis de repetición en esa cohorte, manteniendo el ejemplo observado.
+\proofhead{¿Qué resultado refutaría la hipótesis de inversión en otra cohorte?}
+En una cohorte nueva fijaría por adelantado la dirección $\Delta(0)<0<\Delta(1)$. La hipótesis falla si $\Delta(0)\geq0$ o $\Delta(1)\leq0$. Después repetiría la selección con cada conjunto de derivaciones y comprobaría los cambios de las predicciones ajustadas al refinar la malla. Si el primer ensayo falla, retiraría la hipótesis de repetición en esa cohorte, manteniendo el ejemplo observado.
 \source{El peso común $0{,}4941$, el radio independiente $8{,}94\%$ y la mezcla de imágenes $19{,}1\%$ responden a tres preguntas distintas.}
 \clearpage\phantomsection\label{records}\bigtitle{Fuentes y condiciones de reproducción}
 \proofhead{Manuscrito de referencia}
 Alejandro Jesús Bermejo Valdés. \emph{Lead weighting and rank reversal in a forward ECG comparison. A retrospective analysis of two heart--torso models in MULE-M}. \texttt{ESM\_1.zip}.
-Las ecuaciones (1)--(13) conservan la numeración del artículo. Para los problemas 1--20 consulta las tablas de MULE-M 1.0 y el capítulo indicado en cada encabezado. Los problemas 21--42 remiten a la parte IV del manual y a MULE-M 1.2.0.
+Las ecuaciones (1)--(13) conservan la numeración del artículo. Para los problemas 1--20 consulta las tablas de MULE-M 1.0 y el capítulo indicado en cada encabezado. Los problemas 21--42 remiten a la parte IV. Los problemas 43--54 desarrollan la parte V.
 \proofhead{Resultados que se pueden volver a calcular}
 El suplemento contiene catorce tablas CSV. Con \path{seleccion/errores.csv} se reconstruye la figura de la página 4. Las tablas \path{seleccion/robustness.csv} y \path{seleccion/pairs.csv} permiten contrastar omisiones y parejas. Para el análisis individual se cruzan \path{seleccion/individual.csv} y \path{uniforme/contrastes.csv}.
 El anexo bilingüe detalla los análisis que requieren las ondas de evaluación, además de las tablas. En la portada, V6 del registro 00057 aparece en negro (observación), verde azulado (KK) y naranja (GK). GK reproduce mejor la altura del pico y KK tiene menor RMSE en la ventana completa.
@@ -438,4 +439,6 @@ PTB-XL 1.0.3, Wagner et al., \href{https://doi.org/10.13026/kfzx-aw45}{PhysioNet
 \source{Alejandro Jesús Bermejo Valdés desarrolló MULE-M. La \href{https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md}{guía de la versión 1.0} describe los módulos y las tablas de resultados.}
 \input{casos11}
 \input{casos12}
+\input{indice15}
+\input{casos15}
 \end{document}

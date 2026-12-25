@@ -91,7 +91,7 @@ function language(){
   document.documentElement.lang=lng;
   for(const [el,es] of textNodes)el.textContent=tr(es,el.dataset.en);
   $('lang').textContent=tr('English','Español');$('lang').lang=tr('en','es');
-  document.title=tr('Laboratorio ST','ST teaching lab')+' | MULE-M 1.4.2';
+  document.title=tr('Laboratorio ST','ST teaching lab')+' | MULE-M 1.5.0';
   for(const key of Object.keys(names))$('params').querySelector('label[for="'+key+'"]').textContent=names[key][+en];
   for(const key of ['staff','research','home','back'])$(key).href=(key==='home'||key==='back'?'index.html':'staff/index.html')+'?lang='+lng;
   refresh();
@@ -196,11 +196,11 @@ function csv(){
   const rows=[['version','source','lead','A_uV','theta_deg','beta_deg','diastolic_pct','recovery_pct','J_offset_ms','before_uV','inflation_uV','after_uV','inflation_minus_before_uV','after_minus_before_uV']];
   data.forEach((v,i)=>{
     const a=v.map(z=>z.st);
-    rows.push(['1.4.2','synthetic',leads[i],p.amp,p.theta,p.beta,p.f,p.recovery,offset,...[...a,a[1]-a[0],a[2]-a[0]].map(x=>rounded(x,5))]);
+    rows.push(['1.5.0','synthetic',leads[i],p.amp,p.theta,p.beta,p.f,p.recovery,offset,...[...a,a[1]-a[0],a[2]-a[0]].map(x=>rounded(x,5))]);
   });
   const anchor=document.createElement('a');
   const url=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-  anchor.href=url;anchor.download='MULE-M_1.4.2_ST_synthetic.csv';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  anchor.href=url;anchor.download='MULE-M_1.5.0_ST_synthetic.csv';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 settings();
 $('align').checked=false;

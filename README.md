@@ -1,5 +1,6 @@
-# MULE-M 1.4.2
+# MULE-M 1.5.0
 
+<a id="mule-m-142"></a>
 <a id="mule-m-141"></a>
 <a id="mule-m-140"></a>
 <a id="mule-m-135"></a>
@@ -31,7 +32,7 @@ Investigador independiente / Independent Researcher
 3. [Cambios de la meseta con APD90 fija](https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=es&lambda=1&act=fwd&H=0&control=plateau). Observa el signo de Gx con la activación, el pico y la APD90 fijos.
 4. [Serie de 44 latidos del modelo de O’Hara–Rudy](https://ajbermejov.github.io/MULE-M/ord.html?lang=es). Compara el [latido 44 de la serie basal desde −X](https://ajbermejov.github.io/MULE-M/ord.html?lang=es&pole=minus&case=B&beat=44) con el primero. Las cuatro series precalculadas muestran adaptación sin confirmar periodicidad iónica.
 
-**Isquemia transitoria en 1.4.2**  «Método» abre las ecuaciones y las ventanas de medida. Al retroceder o avanzar en el historial, el idioma se ajusta al enlace y se conservan los parámetros del trazado. En el [laboratorio docente](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=es) puedes invertir el vector y comparar el ST en doce derivaciones sintéticas. Funciona sin conexión. El [visor local de STAFF III](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=es) se entrega vacío. Solo admite el archivo verificado del piloto privado. El ZIP público excluye los ECG de STAFF III y su importador. [Selección y medición](staff/METODO.md). [Ejemplo en doce derivaciones](mule/portada.png).
+**Isquemia transitoria en 1.5.0**  «Método» abre las ecuaciones y las ventanas de medida. Al retroceder o avanzar en el historial, el idioma se ajusta al enlace y se conservan los parámetros del trazado. En el [laboratorio docente](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=es) puedes invertir el vector y comparar el ST en doce derivaciones sintéticas. Funciona sin conexión. El [visor local de STAFF III](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=es) se entrega vacío. Solo admite el archivo verificado del piloto privado. El ZIP público excluye los ECG de STAFF III y su importador. [Selección y medición](staff/METODO.md). [Ejemplo en doce derivaciones, captura de la versión 1.4.2](mule/portada.png).
 
 **Comparación de latidos de O’Hara–Rudy**  Al recargar la página durante el arrastre del deslizador se recupera el último latido mostrado, incluso con una conexión lenta.
 
@@ -54,7 +55,7 @@ Cada par compara la intervención I con el sustrato basal B para el mismo polo y
 3. [Plateau changes at fixed APD90](https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=en&lambda=1&act=fwd&H=0&control=plateau). Check the sign of Gx with activation, peak and APD90 fixed.
 4. [44 beats of the O’Hara–Rudy model](https://ajbermejov.github.io/MULE-M/ord.html?lang=en). Compare [beat 44 of the baseline run paced from −X](https://ajbermejov.github.io/MULE-M/ord.html?lang=en&pole=minus&case=B&beat=44) with the first beat. Four precomputed runs show adaptation without confirming ionic periodicity.
 
-**Transient ischaemia in 1.4.2**  “Method” displays the equations and measurement windows. Back and Forward restore the language specified in the link and preserve the trace settings. In the [teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=en) you can reverse the vector and compare ST changes in twelve synthetic leads offline. The [local STAFF III viewer](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=en) is supplied empty. It accepts only the verified private pilot file. The public ZIP excludes STAFF III recordings and the importer. [Selection and measurement](staff/METODO.md). [Twelve-lead example](mule/portada.png).
+**Transient ischaemia in 1.5.0**  “Method” displays the equations and measurement windows. Back and Forward restore the language specified in the link and preserve the trace settings. In the [teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=en) you can reverse the vector and compare ST changes in twelve synthetic leads offline. The [local STAFF III viewer](https://ajbermejov.github.io/MULE-M/staff/index.html?lang=en) is supplied empty. It accepts only the verified private pilot file. The public ZIP excludes STAFF III recordings and the importer. [Selection and measurement](staff/METODO.md). [Twelve-lead example captured in version 1.4.2](mule/portada.png).
 
 **O’Hara–Rudy beat comparison**  Reloading the page while dragging the slider restores the last beat displayed, even on a slow connection.
 
@@ -70,8 +71,8 @@ Each pair compares intervention I with baseline B for the same pacing site and b
 
 [Suplemento de reproducibilidad / Reproducibility supplement (1.3.1, 740 MB)](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip.sha256)
 
-La versión 1.4.2 conserva los datos y métodos de la 1.3.1. El suplemento es opcional para usar el visor.<br>
-Version 1.4.2 retains the data and methods from 1.3.1. The viewer works without the supplement.
+La versión 1.5.0 conserva los datos y métodos de la 1.3.1. El suplemento es opcional para usar el visor.<br>
+Version 1.5.0 retains the data and methods from 1.3.1. The viewer works without the supplement.
 
 ## Aplicación y descargas / Application and downloads
 
@@ -83,14 +84,14 @@ Version 1.4.2 retains the data and methods from 1.3.1. The viewer works without 
 
 **[Tutorial en español](manual/README.md)**  **[Tutorial in English](manual/README.en.md)**
 
-**[Descargar MULE-M 1.4.2 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
-**[Download MULE-M 1.4.2 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
+**[Descargar MULE-M 1.5.0 con libros y cuadernos](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guía](GUIA.md#inicio) &nbsp;[Repetir análisis](GUIA.md#pesos)<br>
+**[Download MULE-M 1.5.0 with books and workbooks](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.5.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp;[Guide](GUIA.md#inicio) &nbsp;[Repeat analysis](GUIA.md#pesos)
 
 [Abrir MULE-M](https://ajbermejov.github.io/MULE-M/) &nbsp; [Tres perfiles y 12 derivaciones](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell) &nbsp; [Comparador A/B](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es)<br>
 [Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en) &nbsp; [Three profiles and 12 leads](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell) &nbsp; [A/B comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en)
 
-La suma SHA-256 corresponde al ZIP adjunto a v1.4.2. GitHub genera las copias del código fuente por separado.<br>
-The SHA-256 checksum covers the ZIP attached to v1.4.2. GitHub generates separate source archives.
+La suma SHA-256 corresponde al ZIP adjunto a v1.5.0. GitHub genera las copias del código fuente por separado.<br>
+The SHA-256 checksum covers the ZIP attached to v1.5.0. GitHub generates separate source archives.
 
 Descomprime y abre `index.html`.<br>
 Extract the ZIP and open `index.html`.
@@ -99,7 +100,9 @@ Para verificar la carpeta extraída, usa el manifiesto de la raíz [SHA256SUMS.t
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
-[Versión anterior / Previous release 1.4.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.4.1) &nbsp; [ZIP 1.4.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256)
+[Versión anterior / Previous release 1.4.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.4.2) &nbsp; [ZIP 1.4.2](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.2/MULE-M-GitHub-Pages.zip.sha256)
+
+[Versión / Release 1.4.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.4.1) &nbsp; [ZIP 1.4.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.1/MULE-M-GitHub-Pages.zip.sha256)
 
 [Versión / Release 1.4.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.4.0) &nbsp; [ZIP 1.4.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.4.0/MULE-M-GitHub-Pages.zip.sha256)
 
@@ -123,9 +126,9 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Versión citada / Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP original / Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–42 utiliza el paquete 1.4.2.
+Para reproducir la aplicación citada, usa el ZIP original. Contiene el tutorial anterior. Para el capítulo 20 y los problemas 31–54 utiliza el paquete 1.5.0.
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.4.2 package for Chapter 20 and Problems 31–42.
+Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.5.0 package for Chapter 20 and Problems 31–54.
 
 ![Módulo 09 a 319 ms. Potenciales de acción, despolarización ventricular y ECG de doce derivaciones. / Module 09 at 319 ms. Action potentials, ventricular depolarisation and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -160,6 +163,9 @@ Use the original ZIP to reproduce the cited software. It contains the earlier tu
 
 ## Libros y cuadernos / Books and worked problems
 
+Edición 1.5.0 con 24 capítulos por idioma. [Guía de prácticas](guia.html#reading)  
+Edition 1.5.0 with 24 chapters per language. [Exercise guide](guia.html#reading)
+
 **Electrocardiografía computacional**
 
 *Fundamentos biofísicos y métodos numéricos*
@@ -176,14 +182,14 @@ Chapter 3 explains why adding four leads can reverse the ranking of two models w
 
 | Material | Español | English |
 |---|---|---|
-| Libro / Book | [Manual (136 páginas)](manual/es/manual.pdf) | [Manual (136 pages)](manual/en/manual.pdf) |
-| Cuaderno / Workbook | [42 problemas resueltos (52 páginas)](manual/es/problemas.pdf) | [42 worked problems (52 pages)](manual/en/problemas.pdf) |
+| Libro / Book | [Manual (168 páginas)](manual/es/manual.pdf) | [Manual (168 pages)](manual/en/manual.pdf) |
+| Cuaderno / Workbook | [54 problemas resueltos (65 páginas)](manual/es/problemas.pdf) | [54 worked problems (65 pages)](manual/en/problemas.pdf) |
 | Anexo bilingüe / Bilingual appendix | [Análisis complementarios (pp. 1–2)](manual/anexo/anexo.pdf) | [Supplementary analyses (pp. 3–4)](manual/anexo/anexo.pdf#page=3) |
 | Guía y fuentes / Guide and sources | [Lectura, LaTeX y comprobaciones](manual/README.md) | [Reading guide, LaTeX and checks](manual/README.en.md) |
 
-El paquete 1.4.2 incluye los cinco PDF de la edición 1.2.0, las fuentes y los verificadores actualizados. Se han revisado los títulos de cinco apartados por idioma sin cambiar la paginación. Cada libro y cuaderno tiene su propio identificador para guardar la posición de lectura por idioma.
+La parte V desarrolla cuatro experimentos sobre el gradiente ventricular y dos capítulos sobre el segmento ST. Los [problemas 43–54](manual/es/problemas.pdf#page=53) utilizan las tablas archivadas, ejemplos sintéticos y recuentos públicos. El [anexo E–F](manual/anexo/anexo.pdf#page=5) explica cómo comprobar las tablas de ORd y reconstruir los denominadores de STAFF III con los recuentos públicos.
 
-The 1.4.2 package includes all five PDFs from the 1.2.0 edition, their sources and the updated checkers. Five section headings have been revised in each language without changing pagination. Each book and workbook has a distinct identifier so readers can save their place separately in each language.
+Part V covers four ventricular gradient experiments and two chapters on the ST segment. [Problems 43–54](manual/en/problemas.pdf#page=53) use archived tables, synthetic examples and public counts. [Appendix E–F](manual/anexo/anexo.pdf#page=6) explains how to check the ORd tables and reconstruct STAFF III denominators from public counts.
 
 ## Fundamento científico / Scientific basis
 
@@ -199,7 +205,7 @@ The 1.4.2 package includes all five PDFs from the 1.2.0 edition, their sources a
 
 Laboratorio de electrocardiografía computacional con veinte módulos. La portada permite estudiar cómo se calculan las doce derivaciones con nueve electrodos de medida. El electrodo de la pierna derecha queda fuera de las fórmulas. Cada módulo incluye una guía, las ecuaciones y los controles de simulación.
 
-La portada abre en español. **EN** selecciona el inglés. En el laboratorio principal, el enlace de idioma abre el mismo módulo en otra pestaña con los valores iniciales. La pestaña original conserva los ajustes y los archivos importados. En el laboratorio de isquemia transitoria y en el visor de STAFF III, el idioma cambia en la misma pestaña y se conserva la selección. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.4.2 enlazado arriba y abrir `index.html` en un navegador moderno.
+La portada abre en español. **EN** selecciona el inglés. En el laboratorio principal, el enlace de idioma abre el mismo módulo en otra pestaña con los valores iniciales. La pestaña original conserva los ajustes y los archivos importados. En el laboratorio de isquemia transitoria y en el visor de STAFF III, el idioma cambia en la misma pestaña y se conserva la selección. Para trabajar sin conexión basta con descomprimir el ZIP de la versión 1.5.0 enlazado arriba y abrir `index.html` en un navegador moderno.
 
 **Escala del ECG.** En la portada, cada cuadro representa 40 ms en horizontal y 0,5 mV en vertical. En el laboratorio, la equivalencia aparece junto al trazado y cambia con la ventana temporal y la ganancia. La cuadrícula en pantalla carece de un tamaño físico fijo.
 
@@ -227,7 +233,7 @@ Si quieres aportar código, espera mi autorización por escrito antes de empezar
 
 This computational electrocardiography laboratory contains twenty modules. The home page shows how nine measurement electrodes yield twelve ECG leads. The right leg electrode does not enter the lead equations. Each module includes a guide, equations and simulation controls.
 
-Select **EN** on the home page or append `?lang=en` to its URL. In the main laboratory, the language link opens the same module in a new tab with the initial settings. The original tab retains its settings and imported files. In the transient ischaemia lab and the STAFF III viewer, changing the language keeps the current tab and selection. For offline use, extract the 1.4.2 ZIP linked above and open `index.html` in a modern browser.
+Select **EN** on the home page or append `?lang=en` to its URL. In the main laboratory, the language link opens the same module in a new tab with the initial settings. The original tab retains its settings and imported files. In the transient ischaemia lab and the STAFF III viewer, changing the language keeps the current tab and selection. For offline use, extract the 1.5.0 ZIP linked above and open `index.html` in a modern browser.
 
 **ECG grid.** On the home page, each cell spans 40 ms horizontally and 0.5 mV vertically. In the laboratory, the label next to the trace updates with the time window and gain. Physical cell size varies with the screen and zoom level.
 

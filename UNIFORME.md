@@ -6,7 +6,7 @@
 
 [English](#english) · [Módulo 10](GUIA.md#10) · [Módulo 16](GUIA.md#16)
 
-**La convergencia espacial del latido acoplado sigue abierta.** El criterio de MULE-M exige dos cambios consecutivos del ECG de doce derivaciones inferiores al 2 % en el reloj original. El criterio se aplica a latidos completos en que cada malla determina su propia propagación. La tolerancia del sistema lineal mide otra propiedad.
+**Los ensayos realizados aún no demuestran la convergencia espacial del latido acoplado.** El criterio de MULE-M exige dos cambios consecutivos del ECG de doce derivaciones inferiores al 2 % en el reloj original. El criterio se aplica a latidos completos en que cada malla determina su propia propagación. La tolerancia del sistema lineal mide otra propiedad.
 
 ## Qué se calculó
 
@@ -62,7 +62,7 @@ Las 553 simulaciones L2 distintas se distribuyeron entre KCL 01 (294) y Gerach (
 
 ## English
 
-**Spatial convergence of a coupled beat remains open.** L2 is the second edge-bisection mesh. Its fully coupled 800 ms runs at 0.25 ms repeat modules 11–20 with direct factorisation. U2 and U3 are two successive eight-way subdivisions of every U1 element. The coupled U series covers only the first 16 steps of 1/64 ms after stimulus onset. The separate 800 ms field experiment uses the same U1 membrane trajectory for all three fields. Only complete beats with feedback on the respective grids are eligible for the two successive changes below 2% required by the spatial test.
+**The tests performed so far have not established spatial convergence for the coupled beat.** L2 is the second edge-bisection mesh. Its fully coupled 800 ms runs at 0.25 ms repeat modules 11–20 with direct factorisation. U2 and U3 are two successive eight-way subdivisions of every U1 element. The coupled U series covers only the first 16 steps of 1/64 ms after stimulus onset. The separate 800 ms field experiment uses the same U1 membrane trajectory for all three fields. Only complete beats with feedback on the respective grids are eligible for the two successive changes below 2% required by the spatial test.
 
 The original packed files are decoded to 32-bit indices. Midpoint interpolation preserves chamber separation, tensors, stimulus support and contact stencils. The mesh tables above list field nodes, intracellular degrees of freedom, tetrahedra and volume-weighted RMS cardiac diameter in mm. The assembly test compares `Pᵀ K_f P v` with `K_c v` for `v_j = sin(1.713 j)`. This check probes a single direction. Conjugate gradients use a symmetric geometric V-cycle with forward and backward Gauss–Seidel sweeps, transposed interpolation for restriction and a grounded U1 Cholesky solve. The method removes the mean residual before preconditioning and checks the full relative residual against 10⁻⁹. On passive elements whose longest edge exceeds sixteen times their minimum altitude, a symmetric local Dirichlet correction reduced KCL iteration totals for eight contacts from 794 to 220 on U2 and from 1,114 to 259 on U3. These totals exclude factorisation. The two runs differed by at most 1.80 × 10⁻⁹ in relative restricted row norm. The corrected cycle was used for Gerach and the coupled starts. The U1 startup check against independent assembly and a direct solve agreed within 1.4 × 10⁻¹¹ after removing the common contact potential.
 
