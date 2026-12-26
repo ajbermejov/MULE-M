@@ -7,10 +7,9 @@ header,footer,.top,.tools,.ruler,.caption,.actions{display:flex;align-items:cent
 header{background:#102c45;color:white;padding:11px clamp(15px,3vw,44px);gap:20px}
 header a{color:white;font-weight:650;font-size:19px;text-decoration:none}
 header small{font-size:13px;font-weight:400;padding-left:4px}
-#lang{margin-left:auto;background:transparent;color:inherit;border-color:#7893aa}
 button,select{font:inherit;color:var(--blue);background:white;border:1px solid #9db2c5;border-radius:4px;min-height:35px;padding:5px 10px;cursor:pointer;max-width:100%}
 select{color:#14283d}
-button:hover,#lang:hover{background:#ebf4ff;color:#003d7a}
+button:hover{background:#ebf4ff;color:#003d7a}
 button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #c25818;outline-offset:3px}
 main{width:min(100%,1400px);margin:auto;padding:21px clamp(15px,2.4vw,36px)}

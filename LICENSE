@@ -1,41 +1,6 @@
-MULE-M 1.7.0
+MULE-M 1.8.0
 Copyright © 2026 Alejandro Jesús Bermejo Valdés
-Todos los derechos reservados / All rights reserved
-
-ESPAÑOL
-
-Estas condiciones se aplican al código y la documentación originales de esta
-distribución de MULE-M, en la medida en que sus titulares poseen los derechos.
-
-Se permite acceder sin cargo a la aplicación publicada por sus titulares y
-ejecutarla en un navegador para estudio, docencia e investigación sin fines
-comerciales, incluidas las copias técnicas necesarias para ese uso. Se permite
-citar el trabajo y comunicar los resultados y figuras obtenidos con el
-laboratorio, con atribución a MULE-M y respetando los derechos sobre los datos
-y materiales empleados.
-
-Para estudio, docencia e investigación sin fines comerciales se permite
-también ejecutar localmente los verificadores de Python de manual/anexo y
-compilar localmente las fuentes LaTeX de los libros, cuadernos y anexo de
-esta distribución. Estos permisos incluyen las copias técnicas necesarias
-para esos usos y no autorizan la redistribución de los materiales.
-
-Cualquier otra reutilización del código propio, incluida su incorporación en
-otro proyecto, modificación, redistribución, alojamiento independiente,
-sublicencia o explotación comercial, requiere autorización previa por escrito
-de los titulares, salvo los derechos reconocidos por la legislación aplicable,
-los permisos que correspondan a la plataforma de alojamiento o una autorización
-ya concedida. Estas condiciones no revocan permisos de versiones anteriores.
-
-Las dependencias, tipografías, datos y demás materiales ajenos conservan sus
-propias condiciones. Véanse mule/LICENCIAS.txt y mule/AVISOS.md. Este aviso no
-restringe los derechos otorgados por sus respectivas licencias, ni el uso de
-hechos, métodos matemáticos o ideas que no estén protegidos por derecho de autor.
-
-La aplicación se ofrece sin garantía en la medida permitida por la ley. Es una
-herramienta de investigación y docencia. Carece de validación para uso clínico.
-
-ENGLISH
+All rights reserved
 
 These terms cover the original code and documentation in this distribution of
 MULE-M to the extent that its rights holders control the relevant rights.
@@ -50,7 +15,7 @@ For noncommercial study, teaching and research, users may also run the
 Python verification scripts in manual/anexo locally and compile the LaTeX
 sources of the books, workbooks and appendix in this distribution locally.
 These permissions include the technical copies necessary for these uses
-and do not authorise redistribution of the materials.
+and do not authorize redistribution of the materials.
 
 Other reuse of the original code, including incorporation into another project,
 modification, redistribution, independent hosting, sublicensing or commercial
@@ -60,7 +25,7 @@ These terms do not revoke permissions granted for earlier versions.
 
 Dependencies, fonts, data and other third-party materials retain their own
 terms. See mule/LICENCIAS.txt and mule/AVISOS.md. This notice does not restrict
-rights under those licences or the use of facts, mathematical methods or ideas
+rights under those licenses or the use of facts, mathematical methods or ideas
 outside the scope of copyright.
 
 The software is provided without warranty to the extent permitted by law.

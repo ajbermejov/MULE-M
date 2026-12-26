@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>STAFF III | MULE-M 1.7.0</title><link rel="icon" href="data:,"><link rel="stylesheet" href="estilo.css">
+<title>STAFF III | MULE-M 1.8.0</title><link rel="icon" href="data:,"><link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="../mule/shell.css"></head><body>
 <header><div class="wrap">
-  <div class="brand"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M <small>1.7.0</small></div>
+  <div class="brand"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M <small>1.8.0</small></div>
   <div class="crumb" id="area"></div>
-  <nav><a href="../index.html?lang=es" id="home">Inicio</a><a href="../fisiopatologia.html?lang=es" id="lab">Laboratorio docente</a></nav>
-  <button id="lang" type="button" lang="en">English</button>
+  <nav><a href="../index.html" id="home">Home</a><a href="../fisiopatologia.html" id="lab">Teaching lab</a></nav>
 </div></header>
 <main class="wrap">
 <div class="intro">
-  <div><h1 id="titulo" tabindex="-1">Isquemia transitoria</h1><p id="desc"></p></div>
+  <div><h1 id="titulo" tabindex="-1">Transient ischemia</h1><p id="desc"></p></div>
   <button id="cerrar" type="button" hidden></button>
 </div>
-<noscript>Activa JavaScript para consultar las señales. JavaScript is required.</noscript>
+<noscript>Enable JavaScript to inspect the ECG traces.</noscript>
 <section id="acceso" aria-labelledby="lectura" hidden>
   <div class="local">
     <h2 id="lectura"></h2>
@@ -28,7 +27,7 @@
     </label>
     <p id="mensaje" role="status" aria-atomic="true"></p>
     <p id="privacidad"></p>
-    <p><a id="contacto" href="../index.html?lang=es#privacy"></a></p>
+    <p><a id="contacto" href="../index.html#privacy"></a></p>
   </div>
   <div class="pasos">
     <h2 id="instrucciones"></h2>
@@ -37,7 +36,7 @@
       <li id="importador"></li>
       <li id="comprobar"></li>
     </ol>
-    <p><a id="alternativa" href="../fisiopatologia.html?lang=es"></a></p>
+    <p><a id="alternativa" href="../fisiopatologia.html"></a></p>
   </div>
 </section>
 <div id="visor" hidden>
@@ -47,7 +46,7 @@
 </div>
 <div class="barra">
 <div id="fases"></div>
-<div id="opts"><label for="ref" id="lbref"></label><select id="ref" autocomplete="off"><option value="0">−80 / −60 ms</option><option value="1">−95 / −75 ms</option></select>
+<div id="opts"><label for="ref" id="lbref"></label><select id="ref" autocomplete="off"><option value="0">−80 to −60 ms</option><option value="1">−95 to −75 ms</option></select>
 <label for="momento">ST</label><select id="momento" autocomplete="off"><option value="0">J</option><option value="1" selected>J + 20 ms</option><option value="2">J + 40 ms</option><option value="3">J + 60 ms</option></select></div>
 </div>
 <div id="estado" role="status" aria-atomic="true"></div>

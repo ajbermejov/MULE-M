@@ -9,11 +9,11 @@
 \newcommand{\gRT}{\mathrm{RT}_{90}}
 \newcommand{\gAPD}{\mathrm{APD}_{90}}
 
-\chapter{Gradiente ventricular y área del potencial de acción}\label{grad:21}
+\chapter{Ventricular gradient and action potential area}\label{grad:21}
 
-\section{Una señal con integral nula}
+\section{A signal with zero integral}
 
-Dos regiones producen pulsos de 100 mV sobre el reposo. Ambas permanecen activas 200 ms, pero la segunda se activa 40 ms después. Si una derivación registra una centésima de la diferencia entre ambos voltajes, el primer pulso aporta $+40\,\gunit$ antes de que empiece el segundo. ¿Qué queda al terminar el latido?
+Two regions produce pulses of 100 mV above rest. Both remain active for 200 ms, but the second starts 40 ms later. A lead records one hundredth of the difference between the two voltages. The first pulse contributes $+40\,\gunit$ before the second starts. How much remains at the end of the beat?
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=.37mm,y=8mm,font=\small,line join=round]
@@ -35,45 +35,45 @@ Dos regiones producen pulsos de 100 mV sobre el reposo. Ambas permanecen activas
 \node[above] at (140,0) {$e(t)$};
 \node[below right] at (275,-1.05) {ms};
 \end{tikzpicture}
-\caption{Ejemplo de dos regiones. Arriba, el primer potencial en línea continua y el segundo en discontinua. Abajo, la derivación. El lóbulo final aporta $-40\,\gunit$.}
+\caption{The top panel shows the first potential (solid line) and the second (dashed line). The final lobe of the lead signal in the bottom panel contributes $-40\,\gunit$.}
 \end{figure}
 
-La integral con signo se anula. Si cortamos el registro a los 200 ms obtenemos $+40\,\gunit$. Si integramos el valor absoluto durante todo el latido obtenemos $80\,\gunit$. La ventana y el signo son parte de la medida.
+The signed integral vanishes. Ending the recording at 200 ms gives $+40\,\gunit$. Integrating the absolute value over the whole beat gives $80\,\gunit$. The result depends on the integration window and on whether we retain the sign.
 
-Para una derivación lineal de pesos fijos $W_i$, sea $V_i$ el voltaje sobre el reposo en el lugar $i$. Si el intervalo $[0,T]$ contiene las ondas completas,
+For a linear lead with fixed weights $W_i$, let $V_i$ be the voltage above rest at site $i$. When $[0,T]$ contains the complete waveforms,
 \begin{equation}\label{grad:area}
  G_x=\int_0^T\underbrace{\sum_i W_i V_i(t)}_{e(t)}\,dt
      =\sum_i W_i A_i,\qquad A_i=\int_0^T V_i(t)\,dt .
 \end{equation}
 
-Trasladar cada onda en el tiempo conserva su área mientras quepa en la ventana. Si $\sum_i W_i=0$, cualquier área uniforme da $G_x=0$. También se cancelan las áreas $(1,2,3)$ con pesos $(1,-2,1)$. Por tanto, observar un cero deja indeterminada la distribución de áreas.
+Shifting each waveform in time preserves its area as long as it fits within the window. If $\sum_i W_i=0$, any uniform area gives $G_x=0$. Areas $(1,2,3)$ with weights $(1,-2,1)$ also cancel. A zero reading therefore leaves the distribution of areas undetermined.
 
-\gradNote{El gradiente ventricular se estudia aquí mediante integrales de derivaciones bipolares. El planteamiento histórico puede consultarse en \href{https://www.sciencedirect.com/science/article/pii/S0002870334903033}{Wilson y colaboradores (1934)}.}
+\gradNote{Here we study the ventricular gradient through bipolar lead integrals. For the historical formulation see \href{https://www.sciencedirect.com/science/article/pii/S0002870334903033}{Wilson and colleagues (1934)}.}
 
 \clearpage
-\section{Potenciales prescritos en una esfera}
+\section{Prescribed potentials in a sphere}
 
-En \href{https://ajbermejov.github.io/MULE-M/svg.html?lang=es&mode=prescribed&geo=ball&case=flat}{Potenciales prescritos}, una esfera de radio $R=20$ mm ocupa un conductor infinito, homogéneo e isótropo. Los electrodos están en $\pm d\mathbf e_x$, con $d=60$ mm. Restamos el potencial de $-X$ al de $+X$. Con cociente de conductividades $\kappa=0{,}5$ y punto fuente $\mathbf r$, el núcleo bipolar es
+In \href{https://ajbermejov.github.io/MULE-M/svg.html?lang=en&mode=prescribed&geo=ball&case=flat}{Prescribed waveforms}, a sphere of radius $R=20$ mm lies in an infinite homogeneous isotropic conductor. The electrodes are at $\pm d\mathbf e_x$, with $d=60$ mm. We subtract the $-X$ potential from the $+X$ potential. For a conductivity ratio $\kappa=0.5$ and source point $\mathbf r$, the bipolar kernel is
 \[
  \Psi(\mathbf r)=\frac{1}{|\mathbf r-d\mathbf e_x|}
                   -\frac{1}{|\mathbf r+d\mathbf e_x|}.
 \]
-Como los electrodos están fuera, $\nabla^2\Psi=0$ en el volumen $\Omega$. Al integrar $\nabla\cdot(A\nabla\Psi)$ y usar la normal exterior $\mathbf n$ resulta
+Both electrodes lie outside the sphere, so $\nabla^2\Psi=0$ in its volume $\Omega$. Integrating $\nabla\cdot(A\nabla\Psi)$ with outward normal $\mathbf n$ gives
 \begin{equation}\label{grad:kernel}
  G_x=-\frac{\kappa}{4\pi}\int_\Omega\nabla A\cdot\nabla\Psi\,d\Omega
      =-\frac{\kappa}{4\pi}\int_{\partial\Omega}A\,\partial_{\mathbf n}\Psi\,dS .
 \end{equation}
 
-Al sustituir $A$ por $V(t)$ se obtiene la misma relación para el trazado instantáneo. Dos campos prescritos que coinciden en la superficie en cada instante dan la misma señal externa. Esta es la razón para comparar los perfiles A y B antes de introducir el acoplamiento.
+Replacing $A$ by $V(t)$ gives the same relation for the instantaneous trace. Two prescribed fields that agree on the surface at every instant yield the same external signal. This explains why we compare profiles A and B before introducing coupling.
 
-\subsection{Dos maneras de modificar la meseta}
+\subsection{Two ways to alter the plateau}
 
-Tomemos $u=x/R$ y el origen local en la máxima pendiente de ascenso. El ascenso de 10 ms está centrado en cero. La caída de 60 ms empieza en $D-c$, donde $D=\gAPD$ y $c=60\arccos(-0{,}8)/\pi\simeq47{,}71$ ms. A los $c$ ms de la caída en medio coseno queda el 10\,\% del pico. Cada transición aporta la mitad del área del rectángulo que la contiene.
+Let $u=x/R$ and set local time to zero at the steepest point of the upstroke. The 10 ms upstroke is centered on zero. The 60 ms fall begins at $D-c$, where $D=\gAPD$ and $c=60\arccos(-0.8)/\pi\simeq47.71$ ms. After $c$ ms of the half-cosine fall, 10\% of the peak remains. Each transition contributes half the area of its enclosing rectangle.
 
-Con pico de 100 mV, un descenso de profundidad $h$ en mV y anchura equivalente de 90 ms deja $A=100(D+30-c)-90h$ en $\gunit$.
+With a 100 mV peak, a dip of depth $h$ in mV and equivalent width 90 ms leaves $A=100(D+30-c)-90h$ in $\gunit$.
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
-Caso & $D$ (ms) & $h$ (mV) & $A(u)-A(0)$ ($\gunit$)\\
+Case & $D$ (ms) & $h$ (mV) & $A(u)-A(0)$ ($\gunit$)\\
 \midrule
 01 & $280$ & $0$ & $0$\\
 04 & $280$ & $20(1+u)$ & $-1\,800u$\\
@@ -81,90 +81,90 @@ Caso & $D$ (ms) & $h$ (mV) & $A(u)-A(0)$ ($\gunit$)\\
 \bottomrule\end{tabular}
 \end{center}
 
-En 04 la duración es uniforme, pero el área disminuye hacia $+X$. En 05 el aumento de duración aporta $100(18u)$ y compensa exactamente la pérdida de área. El polo de mayor duración y el de menor duración difieren en 36 ms y la integral se anula.
+In case 04, duration is uniform, yet area decreases toward $+X$. In case 05, the change in duration contributes $100(18u)$, exactly offsetting the change in area. Durations at the two poles differ by 36 ms and the integral vanishes.
 
-En estas configuraciones axiales, las reflexiones en $y$ y en $z$ dejan el área intacta e invierten el signo de la derivación transversal correspondiente. De ahí que $G_y=G_z=0$. El razonamiento deja de ser válido para un perfil oblicuo.
+In these axial configurations, reflections in $y$ and $z$ preserve area and reverse the corresponding transverse lead. Hence $G_y=G_z=0$. The argument no longer holds for an oblique profile.
 
-\gradNote{El paso 01 integra de 0 a 500 ms cada 0,5 ms y compara los trapecios con la proyección directa de las áreas. Véanse \path{svg.html}, funciones \texttt{vm} y \texttt{experiment}, y \href{https://doi.org/10.1109/TBME.1983.325172}{Geselowitz (1983)}.}
+\gradNote{Step 01 integrates from 0 to 500 ms every 0.5 ms and compares the trapezoidal result with direct area projection. See functions \texttt{vm} and \texttt{experiment} in \path{svg.html}, and \href{https://doi.org/10.1109/TBME.1983.325172}{Geselowitz (1983)}.}
 
 \clearpage
-\section{Dos esferas con la misma cinética en el borde}
+\section{Two spheres with identical boundary kinetics}
 
-En la esfera prescrita, el perfil B resta al de A un término proporcional a $1-r^2/R^2$, donde $r=|\mathbf r|$. Como se anula en $r=R$, ambas superficies conservan las mismas ondas. ¿Seguiremos obteniendo el mismo trazado si solo fijamos allí los parámetros celulares?
+In the prescribed sphere, profile B subtracts a term proportional to $1-r^2/R^2$ from profile A, where $r=|\mathbf r|$. It vanishes at $r=R$, so both surfaces retain the same waveforms. Will the traces still agree if we hold only the cellular parameters fixed there?
 
-En \href{https://ajbermejov.github.io/MULE-M/svg.html?lang=es&mode=coupled&geo=ball&case=hidden&compare=simple}{Esferas acopladas} se resuelve el monodominio de Mitchell--Schaeffer \cite{ms}. El voltaje sobre el reposo es $100v$ mV. Con tiempos en ms y distancias en mm,
+In \href{https://ajbermejov.github.io/MULE-M/svg.html?lang=en&mode=coupled&geo=ball&case=hidden&compare=simple}{Coupled spheres} the Mitchell--Schaeffer monodomain model \cite{ms} gives the voltage above rest as $100v$ mV. With time in ms and distance in mm,
 \[
- \partial_t v=0{,}2\nabla^2v+gv^2(1-v)/0{,}3-v/6+S,\qquad
- \dot g=\begin{cases}(1-g)/120&v<0{,}13,\\-g/\tau_{\rm close}&v\geq0{,}13.\end{cases}
+ \partial_t v=0.2\nabla^2v+gv^2(1-v)/0.3-v/6+S,\qquad
+ \dot g=\begin{cases}(1-g)/120&v<0.13,\\-g/\tau_{\rm close}&v\geq0.13.\end{cases}
 \]
-Partimos de $(v,g)=(0,1)$ con flujo normal nulo. De 5 a 6 ms de cada ciclo de 800 ms se aplica $S=0{,}6\,\mathrm{ms}^{-1}$ en $x<-17$ mm o en $x>17$ mm. Fuera de ese pulso $S=0$. El parámetro que se modifica, en ms, es
+We start from $(v,g)=(0,1)$ with zero normal flux. From 5 to 6 ms of each 800 ms cycle, $S=0.6\,\mathrm{ms}^{-1}$ in either $x<-17$ mm or $x>17$ mm. Elsewhere and outside the pulse $S=0$. The parameter we vary, in ms, is
 \[
  \tau_{\rm close}=150+5u-16\lambda(1-r^2/R^2)(1+u)\,\mathbf 1_{\rm int}.
 \]
 
-A corresponde a $\lambda=0$ y B a $\lambda=1$. En la malla de 1 mm, $\mathbf 1_{\rm int}$ vale uno si el vóxel tiene los seis vecinos. Si falta un vecino, $\tau_{\rm close}$ tiene el mismo valor en A y B y el flujo por esa cara es nulo. La corriente puede circular por las caras con vecino. La tabla recoge el tercer latido con paso de 0,1 ms.
+A corresponds to $\lambda=0$ and B to $\lambda=1$. On the 1 mm grid, $\mathbf 1_{\rm int}$ equals one if a voxel has all six neighbors. If a neighbor is missing, $\tau_{\rm close}$ has the same value in A and B, and the flux through that face is zero. Current can still flow through faces shared with neighboring voxels. The table shows results for the third beat with a time step of 0.1 ms.
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
-Perfil y estímulo & $\bar D_-$ & $\bar D_+$ & $\min D_-$ & $\min D_+$ & $G_x$\\
+Profile and pacing & $\bar D_-$ & $\bar D_+$ & $\min D_-$ & $\min D_+$ & $G_x$\\
 \midrule
-A,\ $-X$ & $281{,}897$ & $285{,}827$ & $278{,}786$ & $281{,}016$ & $-14{,}786$\\
-B,\ $-X$ & $274{,}344$ & $272{,}322$ & $259{,}859$ & $257{,}687$ & $-5{,}337$\\
-A,\ $+X$ & $280{,}028$ & $287{,}912$ & $271{,}439$ & $281{,}566$ & $-29{,}890$\\
-B,\ $+X$ & $272{,}426$ & $274{,}247$ & $259{,}907$ & $257{,}831$ & $-21{,}611$\\
+A,\ $-X$ & $281.897$ & $285.827$ & $278.786$ & $281.016$ & $-14.786$\\
+B,\ $-X$ & $274.344$ & $272.322$ & $259.859$ & $257.687$ & $-5.337$\\
+A,\ $+X$ & $280.028$ & $287.912$ & $271.439$ & $281.566$ & $-29.890$\\
+B,\ $+X$ & $272.426$ & $274.247$ & $259.907$ & $257.831$ & $-21.611$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Los subíndices indican hemisferios. Las duraciones están en ms y $G_x$ en $\gunit$. En B desde $-X$, tanto la menor media por volumen como el mínimo están en $+X$. Sin embargo, la integral apunta a $-X$. Incluso en el borde de $+X$ la media pasa de 283,738 ms en A a 276,132 ms en B. La difusión ha modificado la onda en la superficie.
+Subscripts denote hemispheres. Durations are in ms and $G_x$ in $\gunit$. When we pace B from $-X$, the $+X$ hemisphere has both the lower volume-weighted mean duration and the shorter minimum duration. Yet the integral points toward $-X$. Even on the $+X$ boundary the mean falls from 283.738 ms in A to 276.132 ms in B. Diffusion has altered the surface waveform.
 
-En B, al estimular desde $+X$, el mínimo está en $+X$ y la media es menor en $-X$. En cada hemisferio, el mínimo corresponde a la menor duración de un vóxel. La media se obtiene dividiendo la suma de las duraciones por el número de vóxeles.
+When B is paced from $+X$, the minimum lies in $+X$ and the mean is shorter in $-X$. In each hemisphere the minimum is the shortest duration recorded in any voxel. The mean is the sum of the durations divided by the number of voxels.
 
-En el cálculo por volúmenes finitos cada cara interna aporta una diferencia de voltajes vecinos multiplicada por el área de la cara y la derivada normal del núcleo en su centro, con el factor $-\kappa/(4\pi)$. El coeficiente entra con signos opuestos en los dos vóxeles. Así se obtiene $\sum_i W_i=0$.
+In the finite volume calculation each internal face contributes the difference of adjacent voltages times face area and the normal derivative of the kernel at the face center, with factor $-\kappa/(4\pi)$. The coefficient enters with opposite signs in the two voxels. This gives $\sum_i W_i=0$.
 
-\gradNote{En \path{svg-reference.csv} selecciona \texttt{shell\_mm} $=0$, \texttt{dx\_mm} $=1$, \texttt{dt\_ms} $=0{,}1$ y $\lambda=0$ o $1$. La columna \texttt{direction} vale $+1$ para el estímulo desde $-X$ y $-1$ desde $+X$. Las columnas \texttt{border} usan siempre el criterio de vecino ausente.}
+\gradNote{In \path{svg-reference.csv} select \texttt{shell\_mm} $=0$, \texttt{dx\_mm} $=1$, \texttt{dt\_ms} $=0.1$ and $\lambda=0$ or $1$. The \texttt{direction} column gives $+1$ for pacing from $-X$ and $-1$ for $+X$. The \texttt{border} columns always use the missing-neighbor rule.}
 
 \clearpage
-\section{Reconstruir el latido a partir de sus duraciones}
+\section{Reconstructing a beat from its durations}
 
-En \href{https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=es&lambda=1&act=fwd&H=0&control=plateau}{Reconstrucción}, fijemos B y el tercer latido desde $-X$. Para cada vóxel conservamos el instante $\gAT_i$ del cruce ascendente de 50 mV sobre el reposo (en las ondas prescritas usamos la pendiente máxima) y la duración $D_i$ hasta el descenso al 10\,\% del pico local. Los cruces se interpolan entre muestras contiguas. ¿Qué información perderíamos si solo guardásemos esas dos marcas?
+In \href{https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=en&lambda=1&act=fwd&H=0&control=plateau}{Replay}, set $\lambda=1$ (B) and pace from $-X$. Replay shows the third beat. For each voxel, record the time $\gAT_i$ when the rising voltage crosses 50 mV above rest and the duration $D_i$ from that crossing until the voltage falls to 10\% of the local peak. The prescribed waveforms use the steepest point of the upstroke to define activation. Crossings are interpolated between adjacent samples. What information would we lose by saving just these two markers?
 
-La primera plantilla emplea el mismo ascenso y la misma caída en todos los vóxeles. Con $s=t-\gAT_i$ en ms, definimos $F(z)=(1-\cos\pi z)/2$ para $0\leq z\leq1$ y prolongamos la función por 0 a la izquierda y por 1 a la derecha. La plantilla en mV y su área en $\gunit$ son
+The first template uses the same upstroke and fall in every voxel. With $s=t-\gAT_i$ in ms, define $F(z)=(1-\cos\pi z)/2$ for $0\leq z\leq1$ and extend it by 0 to the left and 1 to the right. The template in mV and its area in $\gunit$ are
 \[
  V_i^{\rm c}(s)=100\left[F\left(\frac{s+5}{10}\right)-
  F\left(\frac{s-D_i+c}{60}\right)\right],\qquad C_i=100(D_i+30-c).
 \]
-Como $\sum_i W_i=0$, el término constante desaparece y $G_x^{\rm c}=100\sum_i W_iD_i$. Esta es una proyección de las duraciones con los pesos de la derivación. Una diferencia de medias hemisféricas emplearía otros pesos.
+Since $\sum_i W_i=0$, the constant term vanishes and $G_x^{\rm c}=100\sum_i W_iD_i$. The lead weights thus determine how much each duration contributes. The difference between hemispheric means uses different weights.
 
-Para construir otros dos controles restamos a la plantilla un pulso de anchura equivalente de 150 ms y profundidad $h_i$. El área pasa a ser $C_i-150h_i$. Si $\bar A$ es la media volumétrica de las áreas originales, elegimos
+For two further controls we subtract a pulse of equivalent width 150 ms and depth $h_i$ from the template. The area becomes $C_i-150h_i$. With $\bar A$ the volume mean of the original areas, choose
 \[
  h_i^{\rm uniform}=\frac{C_i-\bar A}{150},\qquad
  h_i^{\rm local}=\frac{C_i-A_i}{150}.
 \]
 \begin{center}\small
 \begin{tabular}{lrr}\toprule
-$G_x$ ($\gunit$) & Desde $-X$ & Desde $+X$\\
+$G_x$ ($\gunit$) & From $-X$ & From $+X$\\
 \midrule
-Latido acoplado & $-5{,}3373$ & $-21{,}6115$\\
-Plantilla común & $+6{,}3918$ & $-27{,}7013$\\
-Área uniforme & $+4{,}10\times10^{-7}$ & $-4{,}11\times10^{-7}$\\
-Áreas locales restituidas & $-5{,}3373$ & $-21{,}6115$\\
+Coupled beat & $-5.3373$ & $-21.6115$\\
+Common template & $+6.3918$ & $-27.7013$\\
+Uniform area & $+4.10\times10^{-7}$ & $-4.11\times10^{-7}$\\
+Local areas restored & $-5.3373$ & $-21.6115$\\
 \bottomrule\end{tabular}
 \end{center}
 
-En la primera columna, la plantilla común cambia el signo. Al imponer área uniforme, la señal aún alcanza $2{,}310$ mV en valor absoluto aunque su integral sea prácticamente cero. Restituir cada área recupera la integral original por la ecuación~\eqref{grad:area}. Queda libertad para cambiar el trazado.
+With pacing from $-X$, the common template reverses the sign of the integral. With uniform area, the signal reaches $2.310$ mV in absolute value even though its signed integral is almost zero. Restoring each area recovers the original integral by equation~\eqref{grad:area}. The trace can still change.
 
-Las tres plantillas imponen analíticamente el cruce ascendente y la $\gAPD$. Al medir los cruces en las ondas muestreadas, la interpolación introduce errores inferiores a 0,001 ms en las pruebas del protocolo. El pulso de estas plantillas dura 60 ms más en anchura equivalente que el de los casos prescritos 04 y 05.
+All three templates impose the upstroke crossing and $\gAPD$ analytically. When crossings are measured on sampled waveforms, interpolation introduces errors below 0.001 ms in the protocol tests. The equivalent pulse width in these templates exceeds that in prescribed cases 04 and 05 by 60 ms.
 
-\gradNote{Filtra \path{svg-replay.csv} por $\lambda=1$. Compara \texttt{equal\_peak\_mV} con \texttt{equal\_mV\_ms}. El residuo de integración se comprueba con \texttt{errG}. Las tres plantillas tienen picos de 100 mV.}
+\gradNote{Filter \path{svg-replay.csv} for $\lambda=1$. Compare \texttt{equal\_peak\_mV} with \texttt{equal\_mV\_ms}. Check the integration residual with \texttt{errG}. All three templates have 100 mV peaks.}
 
 \clearpage
-\section{Un cambio de meseta con el pico y la duración fijos}
+\section{Changing the plateau at fixed peak and duration}
 
-Volvamos al voltaje acoplado de cada vóxel. El contrafactual pregunta qué registraría la misma derivación si bajásemos la meseta de forma gradual hacia $+X$. Con el reloj local $s$ y la función $F$ anteriores, restamos un pulso de altura máxima teórica $H$ en el polo positivo,
+Return to the coupled voltage in each voxel. What would the same lead record if we lowered the plateau progressively toward $+X$? Using the local clock $s$ and the function $F$ above, subtract a pulse with theoretical maximum depth $H$ at the positive pole,
 \[
  B(s)=F\left(\frac{s-10}{20}\right)-F\left(\frac{s-160}{20}\right),
  \qquad V_i^H(t)=V_i(t)-H\frac{1+u_i}{2}B(s).
 \]
-Los dos medios cosenos aportan 10 ms cada uno. Entre 30 y 160 ms el pulso vale uno. Su integral es $10+130+10=150$ ms y la variación de área es $-75H(1+u_i)$. Solo esta variación tiene necesariamente gradiente constante. Al proyectar obtenemos
+Each half-cosine contributes 10 ms. The pulse is one from 30 to 160 ms. Its integral is $10+130+10=150$ ms and the area change is $-75H(1+u_i)$. Only this change necessarily has a constant gradient. Projection gives
 \begin{equation}\label{grad:linear}
  G_x(H)=G_x(0)+KH,\qquad K=-75\,\mathrm{ms}\sum_i W_i(1+u_i).
 \end{equation}
@@ -187,125 +187,125 @@ Los dos medios cosenos aportan 10 ms cada uno. Entre 30 y 160 ms el pulso vale u
 \draw[black!70,dotted] (1.999965,-23)--(1.999965,0);
 \fill[kk] (1.999965,0) circle[radius=1.9pt];
 \end{tikzpicture}
-\caption{Esfera B en la malla de 1 mm. Las etiquetas indican el estímulo. Cambia la ordenada inicial y se conserva la pendiente $K=2{,}668701$ ms.}
+\caption{Sphere B on the 1 mm grid. Labels indicate the pacing site. The intercept changes and the slope stays at $K=2.668701$ ms.}
 \end{figure}
 
-Para $K>0$, el cero está en $H_*=-G_x(0)/K$. Solo hay inversión dentro del intervalo ensayado si $-(3\,\mathrm{mV})K<G_x(0)<0$. Desde $-X$ pasamos de $-5{,}3373$ a $+2{,}6688\,\gunit$. Desde $+X$ el mismo incremento de $8{,}0061\,\gunit$ deja la integral en $-13{,}6054\,\gunit$. El cero algebraico de 8,10 mV cae fuera del ensayo.
+For $K>0$, the zero is at $H_*=-G_x(0)/K$. A reversal inside the tested interval requires $-(3\,\mathrm{mV})K<G_x(0)<0$. From $-X$ the integral goes from $-5.3373$ to $+2.6688\,\gunit$. From $+X$ the same increase of $8.0061\,\gunit$ leaves it at $-13.6054\,\gunit$. The predicted zero crossing at 8.10 mV falls outside the tested range.
 
-Podemos calcular $K$ con cualquiera de las dos rectas de \path{svg-controls.csv}. En la fila \texttt{fwd} con $d=60$ mm, la resta de \texttt{G0\_mVms} a \texttt{G1\_mVms} dividida por 3 mV da
+We can calculate $K$ from either line using \path{svg-controls.csv}. In row \texttt{fwd} at $d=60$ mm, subtracting \texttt{G0\_mVms} from \texttt{G1\_mVms} and dividing by 3 mV gives
 \[
- K=\frac{2{,}668793-(-5{,}337309)}{3}\,\mathrm{ms}\simeq2{,}668701\,\mathrm{ms}.
+ K=\frac{2.668793-(-5.337309)}{3}\,\mathrm{ms}\simeq2.668701\,\mathrm{ms}.
 \]
-\gradNote{Al cambiar el estímulo se resuelven de nuevo las ecuaciones acopladas. Al variar $H$ se conserva el latido elegido y se modifica su campo de voltajes después del cálculo. Solo el original resuelve las ecuaciones.}
+\gradNote{Changing the pacing site requires a new solution of the coupled equations. Varying $H$ keeps the selected beat and modifies its voltage field after the calculation. Only the original beat solves the equations.}
 
 \clearpage
-\section{Qué conserva la reconstrucción y cómo comprobarlo}
+\section{What the replay preserves and how to check it}
 
-El centro más próximo al polo positivo tiene $x=19{,}5$ mm. Para $H=3$ mV el descenso máximo alcanza $0{,}9875H=2{,}9625$ mV y la pérdida de área es $444{,}375\,\gunit$. En B desde $-X$ el pico más tardío llega 9,1414 ms después de la activación local. El pulso empieza a los 10 ms y la meseta original en su intervalo se mantiene por encima de 73 mV.
+The voxel center closest to the positive pole has $x=19.5$ mm. At $H=3$ mV the largest drop reaches $0.9875H=2.9625$ mV and the area loss is $444.375\,\gunit$. In B paced from $-X$ the latest peak occurs 9.1414 ms after local activation. The pulse begins at 10 ms and the original plateau stays above 73 mV throughout its interval.
 
-La corrección empieza después del pico, mantiene el voltaje por encima de 50 mV y termina a los 180 ms, antes de la recuperación al 90\,\%. En cambio, el cruce al 90\,\% del \emph{pico} puede caer dentro del pulso. Este cruce determina la APD$_{10}$.
+The correction starts after the peak, keeps voltage above 50 mV and ends at 180 ms, before 90\% recovery. The fall to 90\% of the \emph{peak}, however, can occur during the pulse. This crossing determines APD$_{10}$.
 
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
-Estímulo & APD$_{10}(0)$ & APD$_{10}(3)$ & Cambio & $\gAPD$ en ambos\\
+Pacing & APD$_{10}(0)$ & APD$_{10}(3)$ & Change & $\gAPD$ at both depths\\
 \midrule
-$-X$ & $141{,}662640$ & $112{,}797907$ & $-28{,}864733$ & $276{,}195735$\\
-$+X$ & $142{,}896121$ & $113{,}843520$ & $-29{,}052601$ & $285{,}752938$\\
+$-X$ & $141.662640$ & $112.797907$ & $-28.864733$ & $276.195735$\\
+$+X$ & $142.896121$ & $113.843520$ & $-29.052601$ & $285.752938$\\
 \bottomrule\end{tabular}
 \end{center}
 
-La tabla muestra la mayor reducción en ms para cada estímulo. Abre la \href{https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=es&view=apd10}{comparación archivada} y ordena \texttt{delta10} de menor a mayor en \path{fwd_APD10.csv} o \path{rev_APD10.csv}. La primera fila representa ocho vóxeles equivalentes, con $x=19{,}5$, $y=-2{,}5$ y $z=-3{,}5$ mm. Los 4\,416 grupos suman 33\,552 vóxeles al sumar \texttt{mass}.
+For each pacing site, the table shows the largest decrease in APD$_{10}$, in ms. Open the \href{https://ajbermejov.github.io/MULE-M/svg-replay.html?lang=en&view=apd10}{archived comparison} and sort \texttt{delta10} in ascending order in \path{fwd_APD10.csv} or \path{rev_APD10.csv}. The first row represents eight equivalent voxels with $x=19.5$, $y=-2.5$ and $z=-3.5$ mm. Summing \texttt{mass} over 4\,416 groups gives 33\,552 voxels.
 
-La sonda de $x=19{,}5$ e $y=z=0{,}5$ mm se representa mediante $y=z=-0{,}5$ mm por simetría. Desde $-X$, su APD$_{10}$ pasa de 141,411814 a 112,636648 ms. La disminución de 28,775166 ms es 0,089567 ms menor que la del extremo.
+By symmetry the probe at $x=19.5$ and $y=z=0.5$ mm is represented by $y=z=-0.5$ mm. From $-X$, its APD$_{10}$ falls from 141.411814 to 112.636648 ms. This decrease of 28.775166 ms is 0.089567 ms smaller than the maximum decrease.
 
-\subsection{Dos pulsos con la misma área}
+\subsection{Two pulses with the same area}
 
-El segundo pulso usa las transiciones de 12 a 22 ms y de 162 a 172 ms. Su anchura equivalente también es de 150 ms. En \path{svg-controls.csv}, con $d=60$ mm, la diferencia máxima entre trazados se lee en \texttt{max\_diff\_V\_mV}. Al multiplicar por mil obtenemos $12{,}01\,\mu$V desde $-X$ y $9{,}80\,\mu$V desde $+X$.
+The second pulse uses transitions from 12 to 22 ms and from 162 to 172 ms. Its equivalent width is also 150 ms. For $d=60$ mm, read the maximum trace difference from \texttt{max\_diff\_V\_mV} in \path{svg-controls.csv}. Multiplying by a thousand gives $12.01\,\mu$V from $-X$ and $9.80\,\mu$V from $+X$.
 
-Para ambos estímulos, las integrales bipolares de los dos latidos modificados con $H=3$ mV difieren en menos de $10^{-9}\,\gunit$. El archivo registra diferencias nulas en la activación, el pico y la $\gAPD$ al volver a medirlos, también entre los 4\,064 vóxeles del borde.
+For either pacing site, the bipolar integrals of the two beats modified at $H=3$ mV differ by less than $10^{-9}\,\gunit$. The file shows no change in activation time, peak voltage, or $\gAPD$ in any voxel, including the 4\,064 boundary voxels.
 
-\gradNote{Los archivos de APD$_{10}$ permiten comprobar diferencias y localizar extremos. Para medir de nuevo el cruce en el vóxel extremo harían falta sus muestras de voltaje. La sonda axial corresponde a otro grupo.}
+\gradNote{Use the APD$_{10}$ files to check the differences and locate the extrema. To remeasure the crossing in the voxel with the largest decrease, you would need its voltage samples. The axial probe belongs to another group.}
 
 \clearpage
-\section{Un cero sensible a la malla}
+\section{How the grid affects the zero crossing}
 
-En B desde $-X$, ¿qué ocurre a $H=2$ mV? Con los extremos de \path{svg-reference.csv} calculamos la interpolación exacta del modelo lineal,
+What happens in B paced from $-X$ at $H=2$ mV? The endpoints in \path{svg-reference.csv} give exact interpolation for the linear model,
 \[
  G_x(2)=\frac{G_x(0)+2G_x(3)}{3},\qquad
  H_*= \frac{-3G_x(0)}{G_x(3)-G_x(0)}\,\mathrm{mV}.
 \]
-En la primera fila, $G_x(2)=+0{,}0000925\,\gunit$. Si redondeamos primero los extremos a tres decimales, el resultado pasa a $+0{,}000333\ldots\,\gunit$. Conviene usar los valores del archivo hasta la última operación.
+In the first row, $G_x(2)=+0.0000925\,\gunit$. Rounding the endpoints to three decimals first would give $+0.000333\ldots\,\gunit$. Keep the file precision until the last operation.
 \begin{center}\small
 \begin{tabular}{lrrrrrr}\toprule
-Borde & $\Delta x$ & $\Delta t$ & $G_x(0)$ & $G_x(2)$ & $G_x(3)$ & $H_*$\\
+Boundary & $\Delta x$ & $\Delta t$ & $G_x(0)$ & $G_x(2)$ & $G_x(3)$ & $H_*$\\
 \midrule
-Vecinos & $1$ & $0{,}100$ & $-5{,}337$ & $+0{,}0001$ & $+2{,}669$ & $2{,}000$\\
-Vecinos & $1$ & $0{,}025$ & $-5{,}544$ & $-0{,}2063$ & $+2{,}462$ & $2{,}077$\\
-Vecinos & $0{,}5$ & $0{,}025$ & $-4{,}853$ & $+0{,}5903$ & $+3{,}312$ & $1{,}783$\\
+Neighbors & $1$ & $0.100$ & $-5.337$ & $+0.0001$ & $+2.669$ & $2.000$\\
+Neighbors & $1$ & $0.025$ & $-5.544$ & $-0.2063$ & $+2.462$ & $2.077$\\
+Neighbors & $0.5$ & $0.025$ & $-4.853$ & $+0.5903$ & $+3.312$ & $1.783$\\
 \midrule
-$1$ mm & $1$ & $0{,}100$ & $-5{,}621$ & $-0{,}2839$ & $+2{,}385$ & $2{,}106$\\
-$1$ mm & $1$ & $0{,}025$ & $-5{,}828$ & $-0{,}4910$ & $+2{,}178$ & $2{,}184$\\
-$1$ mm & $0{,}5$ & $0{,}025$ & $-5{,}929$ & $-0{,}4854$ & $+2{,}236$ & $2{,}178$\\
+$1$ mm & $1$ & $0.100$ & $-5.621$ & $-0.2839$ & $+2.385$ & $2.106$\\
+$1$ mm & $1$ & $0.025$ & $-5.828$ & $-0.4910$ & $+2.178$ & $2.184$\\
+$1$ mm & $0.5$ & $0.025$ & $-5.929$ & $-0.4854$ & $+2.236$ & $2.178$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Los pasos se expresan en mm y ms, las integrales en $\gunit$ y $H_*$ en mV. Dentro de cada bloque, las dos primeras filas aíslan el paso temporal. Al comparar la segunda con la tercera se reduce el paso espacial. En el bloque superior también varía el espesor físico de la región protegida. En el inferior se mantiene una capa radial de 1 mm.
+Steps are in mm and ms, integrals in $\gunit$ and $H_*$ in mV. Within each block, only the time step changes between the first two rows. The third row halves the spatial step relative to the second. In the upper block the physical thickness of the protected region changes as well. The lower block retains a radial shell 1 mm thick.
 
-\subsection{Cuándo mostrar una dirección}
+\subsection{When to show a direction}
 
-Sea $g_1$ la lectura principal y $g_j$ la de cada configuración para el mismo $H$, estímulo, $\lambda$ y derivación. Se muestra una flecha si
+Let $g_1$ be the primary reading and $g_j$ each matched reading at the same $H$, pacing site, $\lambda$ and lead. The display shows an arrow if
 \[
- |g_1|>\max\left\{0{,}0005\,\gunit,\ \max_{1\leq j\leq6}|g_j-g_1|\right\}.
+ |g_1|>\max\left\{0.0005\,\gunit,\ \max_{1\leq j\leq6}|g_j-g_1|\right\}.
 \]
-A 2 mV la lectura principal ni siquiera supera el mínimo de presentación. A 3 mV las seis lecturas son positivas y la mayor separación respecto a la primera es de unos $0{,}643\,\gunit$. La flecha positiva sí supera la prueba. Para las diferencias de duración el mínimo es de 0,001 ms.
+At 2 mV the primary value falls below even the reporting floor. At 3 mV all six readings are positive and the largest departure from the first is about $0.643\,\gunit$. The positive direction passes the test. For duration differences the floor is 0.001 ms.
 
-Cerca del cruce también importa $\lambda$. Para $\lambda=0{,}95$ y $H=2{,}2$ mV desde $-X$, reducir el paso de 0,1 a 0,025 ms cambia $G_x$ de $+0{,}043$ a $-0{,}162\,\gunit$ en la malla de 1 mm con el criterio de vecinos.
+Near the crossing $\lambda$ matters too. At $\lambda=0.95$ and $H=2.2$ mV from $-X$, reducing the step from 0.1 to 0.025 ms changes $G_x$ from $+0.043$ to $-0.162\,\gunit$ on the 1 mm grid with the neighbor rule.
 
-\gradNote{Las 444 filas combinan 37 valores de $\lambda$ de 0 a 1,8, dos estímulos y seis configuraciones. El intervalo de 1,783 a 2,184 mV describe sensibilidad numérica en B desde $-X$. No tiene interpretación probabilística.}
+\gradNote{The 444 rows combine 37 values of $\lambda$ from 0 to 1.8, two pacing sites and six settings. The interval from 1.783 to 2.184 mV describes numerical sensitivity in B paced from $-X$. It has no probabilistic interpretation.}
 
 \clearpage
-\section{La pendiente en la esfera continua}
+\section{The slope in the continuous sphere}
 
-La ecuación~\eqref{grad:linear} permite verificar una parte del cálculo sin resolver el tejido. En la esfera continua, $\nabla(A^H-A)=-(75\,\mathrm{ms})H\mathbf e_x/R$. Al sustituir en la ecuación~\eqref{grad:kernel} y dividir por $H$, queda
+Equation~\eqref{grad:linear} allows a check of part of the calculation without solving the tissue equations. In the continuous sphere, $\nabla(A^H-A)=-(75\,\mathrm{ms})H\mathbf e_x/R$. Substituting into equation~\eqref{grad:kernel} and dividing by $H$ gives
 \[
  K_\infty=\frac{\kappa\,75\,\mathrm{ms}}{4\pi R}
               \int_\Omega \partial_x\Psi(\mathbf r)\,d\Omega .
 \]
 
-La derivada de una función armónica también es armónica. Por la propiedad del valor medio, su promedio sobre la esfera maciza coincide con su valor central. En el eje, $\Psi(x)=1/(d-x)-1/(d+x)$, de modo que $\partial_x\Psi(0)=2/d^2$. Multiplicando por el volumen,
+The derivative of a harmonic function is itself harmonic. By the mean value property, its average over the solid sphere equals its central value. On the axis, $\Psi(x)=1/(d-x)-1/(d+x)$, so $\partial_x\Psi(0)=2/d^2$. Multiplication by the volume gives
 \begin{equation}\label{grad:continuum}
  K_\infty=\frac{\kappa\,75\,\mathrm{ms}}{4\pi R}
  \frac{4\pi R^3}{3}\frac{2}{d^2}
  =\frac{\kappa\,150\,\mathrm{ms}}{3}\frac{R^2}{d^2}
  =\frac{25}{9}\,\mathrm{ms}.
 \end{equation}
-El último valor corresponde a $R=20$ mm, $d=60$ mm y $\kappa=0{,}5$. La tabla muestra la suma por caras de \path{svg-geometry.csv}.
+The final value uses $R=20$ mm, $d=60$ mm and $\kappa=0.5$. The face quadrature in \path{svg-geometry.csv} gives the following results.
 \begin{center}\small
 \begin{tabular}{rrrr}\toprule
-$\Delta x$ (mm) & Caras normales a $X$ & $K$ (ms) & Error relativo (\%)\\
+$\Delta x$ (mm) & Faces normal to $X$ & $K$ (ms) & Relative error (\%)\\
 \midrule
-$1$ & $32\,288$ & $2{,}66870$ & $-3{,}927$\\
-$0{,}5$ & $263\,072$ & $2{,}72180$ & $-2{,}015$\\
-$0{,}25$ & $2\,124\,324$ & $2{,}74937$ & $-1{,}023$\\
-$0{,}125$ & $17\,078\,220$ & $2{,}76393$ & $-0{,}498$\\
+$1$ & $32\,288$ & $2.66870$ & $-3.927$\\
+$0.5$ & $263\,072$ & $2.72180$ & $-2.015$\\
+$0.25$ & $2\,124\,324$ & $2.74937$ & $-1.023$\\
+$0.125$ & $17\,078\,220$ & $2.76393$ & $-0.498$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Si duplicamos $d$ de 45 a 90 mm, la pendiente continua se divide por cuatro. El cociente discreto en la malla de 1 mm es $4{,}73428/1{,}18797\simeq3{,}985$. La ley en $d^{-2}$ se ha deducido para el cambio de área impuesto. El área original puede presentar gradientes en las tres direcciones y variar de una región a otra.
+Doubling $d$ from 45 to 90 mm divides the continuous slope by four. The discrete ratio on the 1 mm grid is $4.73428/1.18797\simeq3.985$. The $d^{-2}$ law was derived for the imposed change in area. The original area can have gradients in all three directions that vary from region to region.
 
-\subsection{Comprobación con la exportación celular}
+\subsection{Checking the cell export}
 
-En cada grupo de simetría multiplica \texttt{Wx\_sum} por la diferencia entre \texttt{area\_native\_mVms} y $150$ veces \texttt{ramp\_drop\_mV}. Suma los productos. Los pesos ya incluyen las copias. Para calcular la media volumétrica de la duración sí se necesita ponderar cada grupo por \texttt{multiplicity}.
+For each symmetry group multiply \texttt{Wx\_sum} by the difference between \texttt{area\_native\_mVms} and $150$ times \texttt{ramp\_drop\_mV}. Sum the products. The weights already include all copies. To calculate the mean duration over the volume, weight each group by \texttt{multiplicity}.
 
-Este cálculo comprueba el signo, la normalización y el uso de las simetrías. Una discrepancia con el trazado integrado obliga a revisar también la línea de base y la ventana temporal. La coincidencia solo garantiza que las dos rutas de cálculo concuerdan para ese campo de voltajes.
+This calculation checks the sign, normalization and use of symmetries. If the integrated trace differs, also check the baseline and time window. Agreement only establishes consistency of the two calculations for this voltage field.
 
-\gradNote{Las dos mallas más finas solo comprueban el operador espacial. El protocolo \path{svg-protocol.md} distingue esta prueba de las 74 reconstrucciones y de las verificaciones anteriores de \path{svg-verification.csv}.}
+\gradNote{The two finest grids test the spatial operator alone. The protocol in \path{svg-protocol.md} distinguishes this check from the 74 replays and the earlier checks in \path{svg-verification.csv}.}
 
-\chapter{Dirección de la integral durante la adaptación en ORd}\label{grad:22}
+\chapter{Direction of the integral during adaptation in ORd}\label{grad:22}
 
-\section{Cuatro series de 44 latidos}
+\section{Four series of 44 beats}
 
-Si cambiamos las propiedades de los canales iónicos, ¿se invierte la integral como al bajar la meseta de la esfera B? El \href{https://ajbermejov.github.io/MULE-M/ord.html?lang=es}{visor ORd} permite comparar dos sustratos, B e I, estimulados por separado desde cada polo. Aquí B designa un sustrato iónico inspirado en la esfera anterior. Cada curva sigue un tejido que conserva su historia de un ciclo al siguiente.
+If we change ion channel properties, will the integral reverse as it did when we lowered the plateau in sphere B? The \href{https://ajbermejov.github.io/MULE-M/ord.html?lang=en}{ORd viewer} compares two substrates, B and I, each paced separately from either pole. Here B denotes an ionic substrate based on the previous sphere. In each series, the final state of one cycle becomes the starting state of the next.
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=1.2mm,y=3.35mm,font=\small,line join=round]
@@ -332,51 +332,51 @@ Si cambiamos las propiedades de los canales iónicos, ¿se invierte la integral 
 \draw[gk,dashed,line width=1.05pt] plot coordinates {(1,7.70024) (2,5.62596) (3,5.50326) (4,5.55667) (5,5.57912) (6,5.64759) (7,5.70117) (8,5.76130) (9,5.81685) (10,5.87071) (11,5.92118) (12,5.96863) (13,6.01289) (14,6.05408) (15,6.09233) (16,6.12782) (17,6.16069) (18,6.19112) (19,6.21927) (20,6.24527) (21,6.26933) (22,6.29157) (23,6.31209) (24,6.33108) (25,6.34863) (26,6.36484) (27,6.37985) (28,6.39372) (29,6.40656) (30,6.41846) (31,6.42947) (32,6.43970) (33,6.44919) (34,6.45798) (35,6.46620) (36,6.47383) (37,6.48094) (38,6.48760) (39,6.49383) (40,6.49966) (41,6.50511) (42,6.51025) (43,6.51510) (44,6.51965)} node[black,right] {I};
 \end{scope}
 \end{tikzpicture}
-\caption{Integral $G_x$ en $\gunit$ frente al número de latido en \texttt{ord-beats.csv}. Cada panel identifica el polo estimulado. Las escalas verticales abarcan ocho unidades y tienen orígenes distintos.}
+\caption{Integral $G_x$ in $\gunit$ against beat number in \texttt{ord-beats.csv}. Each panel identifies the pacing pole. Both vertical scales span eight units with different origins.}
 \end{figure}
 
-El modelo endocárdico de O'Hara y colaboradores \cite{ord} utiliza la corriente rápida de sodio original y 41 variables de estado. En la esfera de 20 mm de radio, la difusión isótropa del voltaje es de $0{,}12\,\mathrm{mm^2/ms}$ y el flujo normal es nulo. Se aplican $-40\,\mu\mathrm A/\mu\mathrm F$ de 5 a 6 ms en el casquete $x<-17$ mm o $x>17$ mm. El ciclo sigue siendo de 800 ms.
+The endocardial model of O'Hara and colleagues \cite{ord} uses the original fast sodium current and 41 state variables. In the sphere of radius 20 mm, isotropic voltage diffusion is $0.12\,\mathrm{mm^2/ms}$ and normal flux is zero. A pulse of $-40\,\mu\mathrm A/\mu\mathrm F$ runs from 5 to 6 ms in the cap $x<-17$ mm or $x>17$ mm. The cycle length remains 800 ms.
 
-Cada serie abarca $44\times0{,}8=35{,}2$ s. La continuación desde el estado terminal del latido 12 incluye las 41 variables y no duplica los primeros ciclos. Las 176 observaciones proceden de cuatro trayectorias deterministas. En ambas gráficas I queda por encima de B y tiene el mismo signo que B. Al invertir el polo se invierte el signo en ambos sustratos.
+Each series covers $44\times0.8=35.2$ s. Beat 13 starts from the final values of all 41 state variables on beat 12. The 176 observations come from four deterministic trajectories. In both plots I lies above B and has the same sign as B. Switching poles reverses the sign in both substrates.
 
-Por ejemplo, desde $+X$ en el ciclo 44, B da $-28{,}408\,\gunit$ e I da $-23{,}480\,\gunit$. La integral aumenta y su valor absoluto disminuye. Conviene distinguir estas dos afirmaciones antes de comparar los pares.
+For example, from $+X$ on cycle 44, B gives $-28.408\,\gunit$ and I gives $-23.480\,\gunit$. The signed integral therefore increases even as its magnitude decreases.
 
-\gradNote{Los códigos \texttt{B-1}, \texttt{B1}, \texttt{I-1} e \texttt{I1} combinan sustrato y polo. El sufijo $-1$ indica estímulo en $-X$. El visor recorre mediciones archivadas. La velocidad de reproducción deja intacto el ciclo de estimulación.}
+\gradNote{Codes \texttt{B-1}, \texttt{B1}, \texttt{I-1} and \texttt{I1} combine substrate and pole. Suffix $-1$ denotes pacing at $-X$. The viewer plays back archived measurements. Playback speed leaves the pacing cycle unchanged.}
 
 \clearpage
-\section{Duración objetivo y sustrato iónico}
+\section{Duration target and ionic substrate}
 
-En el capítulo~\ref{rec:14} se vio que cambiar la conductancia de potasio $G_{\rm Kr}$ modifica la duración de una célula aislada. Para construir B se parte de un objetivo de duración. Con $u=x/20$, coordenada radial cilíndrica $\rho$ y $r^2=x^2+\rho^2$ en $\mathrm{mm}^2$, se calcula el parámetro auxiliar en ms
+Chapter~\ref{rec:14} showed how changing the potassium conductance $G_{\rm Kr}$ alters duration in an isolated cell. Construction of B starts from a duration target. With $u=x/20$, cylindrical radius $\rho$ and $r^2=x^2+\rho^2$ in $\mathrm{mm}^2$, the auxiliary parameter in ms is
 \[
  \tau=150+5u-16\,\mathbf 1_{\{r<19\}}(1-r^2/400)(1+u).
 \]
-En el centro $\tau=134$ ms. Lo que se transfiere es la diferencia entre las $\gAPD$ de dos células aisladas de Mitchell--Schaeffer con $\tau=134$ y 150 ms. El valor de 134 ms no es la duración resultante en ORd. La tabla compara 451 objetivos con la curva de la célula ORd al variar el multiplicador de $G_{\rm Kr}$ entre 0,8 y 1,2. Cinco objetivos excedieron la tolerancia de 1 ms.
+At the center, $\tau=134$ ms. To set the duration target, we subtract the $\gAPD$ of an isolated Mitchell--Schaeffer cell at $\tau=150$ ms from that at $\tau=134$ ms. We measure the resulting ORd duration separately. The transfer table compares 451 targets with the isolated ORd cell curve for $G_{\rm Kr}$ multipliers from 0.8 to 1.2. Five targets exceeded the 1 ms tolerance.
 
-Para construir I se define $f=(1+u)/2$. Los multiplicadores locales respecto a B cambian desde el polo negativo hasta el positivo.
+To construct I, set $f=(1+u)/2$. The local multipliers relative to B vary from the negative to the positive pole.
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
-Parámetro & Multiplicador & $x=-20$ & $x=0$ & $x=20$\\
+Parameter & Multiplier & $x=-20$ & $x=0$ & $x=20$\\
 \midrule
-$P_{\rm Ca}$ & $1-0{,}20f$ & $1$ & $0{,}900$ & $0{,}80$\\
-$G_{\rm Kr}$ & $1-0{,}05f$ & $1$ & $0{,}975$ & $0{,}95$\\
-$G_{\rm Ks}$ & $1+0{,}15f$ & $1$ & $1{,}075$ & $1{,}15$\\
+$P_{\rm Ca}$ & $1-0.20f$ & $1$ & $0.900$ & $0.80$\\
+$G_{\rm Kr}$ & $1-0.05f$ & $1$ & $0.975$ & $0.95$\\
+$G_{\rm Ks}$ & $1+0.15f$ & $1$ & $1.075$ & $1.15$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Se buscaban cambios de $-3\pm0{,}3$ mV en la meseta y de $-450\pm45\,\gunit$ en el área en el punto de referencia. Ninguna de las 729 combinaciones satisfizo ambos objetivos. Se eligió la de menor error máximo normalizado. La comparación posterior es exploratoria.
+The target changes at the reference point were $-3\pm0.3$ mV in plateau voltage and $-450\pm45\,\gunit$ in area. None of the 729 combinations met both targets. We selected the combination with the smallest maximum normalized error. The subsequent comparison is exploratory.
 
-\subsection{Historia celular y propagación}
+\subsection{Cellular history and propagation}
 
-Los estados iniciales proceden de células preestimuladas. Una tabla de siete niveles de conductancia y nueve fracciones de intervención permite interpolar las 41 variables. B e I tienen historias distintas. Restar sus resultados incluye las diferencias de inicialización.
+Initial states come from pre-paced cells. A table of seven conductance levels and nine intervention fractions allows interpolation of the 41 variables. Differences between B and I therefore reflect their different initial states as well as the intervention.
 
-La malla meridional de paso $h=1/8$ mm contiene 40\,226 anillos. El voltaje avanza en pasos de 0,020 ms. Para las compuertas se usa una actualización exponencial y para las demás variables un método de punto medio, con paso fino cerca de la activación y bloques de 0,20 ms lejos de ella.
+The meridional grid of spacing $h=1/8$ mm contains 40\,226 rings. Voltage advances in steps of 0.020 ms. Gates use exponential updates and other variables a midpoint method, with fine steps near activation and 0.20 ms blocks away from it.
 
-\gradNote{El protocolo \path{ord-methods-es.md} identifica la \href{https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/Ohara_Rudy_2011.cellml}{versión CellML de ORd} y los perfiles espaciales. La intervención incluye una permeabilidad de calcio y dos conductancias de potasio.}
+\gradNote{The protocol in \path{ord-methods.md} identifies the \href{https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/Ohara_Rudy_2011.cellml}{CellML version of ORd} and the spatial profiles. The intervention includes one calcium permeability and two potassium conductances.}
 
 \clearpage
-\section{El reloj del ciclo y el reloj de la célula}
+\section{Cycle time and local cellular time}
 
-En cada anillo tomamos $V_0=V(5\,\mathrm{ms}^-)$, justo antes del estímulo, y amplitud $P=V_{\max}-V_0$. La activación $\gAT$ se mide al cruzar $V_0+50$ mV en ascenso. En el capítulo~\ref{rec:14} se usó el umbral absoluto de $-30$ mV. La recuperación $\gRT$ es el instante de descenso a $V_0+0{,}1P$ tras el pico. Ambas se miden desde el inicio del ciclo. La duración $D=\gRT-\gAT$ comienza en la activación local.
+In each ring take $V_0=V(5\,\mathrm{ms}^-)$ just before pacing and amplitude $P=V_{\max}-V_0$. Activation $\gAT$ is the upward crossing of $V_0+50$ mV. Chapter~\ref{rec:14} used an absolute threshold of $-30$ mV. Recovery time $\gRT$ is the time after the peak when voltage falls to $V_0+0.1P$. Both times are measured from cycle onset. Duration $D=\gRT-\gAT$ starts at local activation.
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=.32mm,y=9mm,font=\small]
@@ -390,192 +390,192 @@ En cada anillo tomamos $V_0=V(5\,\mathrm{ms}^-)$, justo antes del estímulo, y a
  \fill[\k] (\a,\y) circle[radius=2.1pt];
  \draw[\k,fill=white,line width=.9pt] (\b,\y) circle[radius=2.1pt];
 }
-\node[above] at (170.39,2) {$252{,}159$ ms};
-\node[above] at (199.46,1) {$245{,}269$ ms};
+\node[above] at (170.39,2) {$252.159$ ms};
+\node[above] at (199.46,1) {$245.269$ ms};
 \end{tikzpicture}
-\caption{B desde $-X$, latido 44. El punto lleno marca la activación media y el hueco la recuperación media. Cada segmento mide la duración media del hemisferio indicado.}
+\caption{B paced from $-X$, beat 44. Filled circles mark mean activation and open circles mean recovery. Each segment spans the mean duration in the indicated hemisphere.}
 \end{figure}
 
-Para cualquier estadístico $S$, ORd usa $\Delta S=S(-X)-S(+X)$. El paso 03 usa el orden inverso para la media de duración. En \texttt{B-1}, latido 44, las activaciones medias son 44,315 y 76,827 ms. Los tiempos de recuperación son 296,474 y 322,097 ms. Al operar con las medias sin redondear,
+For any statistic $S$, ORd uses $\Delta S=S(-X)-S(+X)$. Step 03 uses the reverse order for mean duration. In \texttt{B-1}, beat 44, mean activation times are 44.315 and 76.827 ms. Mean recovery times are 296.474 and 322.097 ms. Using the unrounded means,
 \[
  \Delta\overline{\gRT}=\Delta\overline{\gAT}+\Delta\bar D
- \simeq -32{,}512+6{,}890=-25{,}622\,\mathrm{ms}.
+ \simeq -32.512+6.890=-25.622\,\mathrm{ms}.
 \]
-En $+X$ la duración es menor, pero el retraso de activación es mayor que ese acortamiento. El hemisferio que antes se recupera en promedio es $-X$.
+Mean duration is shorter in $+X$, but the delay in activation is greater than the reduction in duration. On average, $-X$ therefore recovers first.
 
-Con el segundo marcador, $\gAT_{\rm d}$ es el punto medio del intervalo de mayor $\Delta V/\Delta t$ entre 5 y 800 ms, incluido el pulso. Se conserva $\gRT$. Si $L=\gAT_{\rm d}-\gAT$, la nueva duración es $D-L$. En la misma fila el contraste de duración baja a 6,634 ms y la recuperación media permanece intacta.
+For the second marker, $\gAT_{\rm d}$ is the midpoint of the interval with the largest $\Delta V/\Delta t$ between 5 and 800 ms, including the pulse. We keep $\gRT$. If $L=\gAT_{\rm d}-\gAT$, the new duration is $D-L$. In the same row the duration contrast falls to 6.634 ms while mean recovery remains unchanged.
 
 
-\subsection{Cuando dos ascensos compiten}
+\subsection{When two upstrokes compete}
 
-Una subida precoz durante el estímulo puede ir seguida de otra más empinada. Si sus pendientes son parecidas, una diferencia pequeña al discretizar el tiempo puede desplazar mucho el máximo. En el primer latido de \texttt{B-1}, 42 anillos tienen $\gAT_{\rm d}$ dentro del pulso. El 3,18\,\% del volumen presenta $|L|>5$ ms.
+An early rise during pacing can be followed by a steeper one. When the slopes are similar, a small change in the time step can shift the time of maximum slope substantially. On beat one of \texttt{B-1}, 42 rings have $\gAT_{\rm d}$ within the pulse. In 3.18\% of the volume $|L|>5$ ms.
 
-El campo \texttt{slopeDuringPulse} cuenta anillos y \texttt{lag5Pct} mide un porcentaje de volumen. Son criterios distintos. La causa de un ascenso concreto requeriría examinar las corrientes locales.
+The field \texttt{slopeDuringPulse} counts rings and \texttt{lag5Pct} measures a percentage of volume. They use different criteria. Establishing what caused a particular rise would require local current traces.
 
-\gradNote{En \path{ord-beats.csv}, resta \texttt{ATPlus} a \texttt{ATMinus} y repite con \texttt{mean} y \texttt{rt}. La relación entre medias usa los mismos pesos por volumen. No puede aplicarse directamente a los mínimos.}
+\gradNote{In \path{ord-beats.csv}, subtract \texttt{ATPlus} from \texttt{ATMinus} and repeat with \texttt{mean} and \texttt{rt}. The relation between means uses the same volume weights. It cannot be applied directly to minima.}
 
 \clearpage
-\section{Qué coincide con la dirección en 176 observaciones}
+\section{Which duration measures agree with the integral direction?}
 
-La derivación $e(t)=\phi(+60\,\mathrm{mm},t)-\phi(-60\,\mathrm{mm},t)$ conserva la orientación del capítulo~\ref{grad:21}. En ORd el reposo varía con la posición. Aquí $V_i$ denota el voltaje transmembrana sin corregir y $A_i$ el área corregida. Corregimos la línea de base en cada ciclo de $T=800$ ms,
+The lead $e(t)=\phi(+60\,\mathrm{mm},t)-\phi(-60\,\mathrm{mm},t)$ retains the orientation of Chapter~\ref{grad:21}. Resting voltage in ORd varies in space. Here $V_i$ denotes uncorrected transmembrane voltage and $A_i$ the corrected area. We correct the baseline in each cycle of $T=800$ ms,
 \begin{equation}\label{grad:baseline}
  G_x=\underbrace{\int_0^T e(t)\,dt}_{G_{\rm raw}}-T e(5\,\mathrm{ms}^-)
     =\sum_i W_i\left(\int_0^T V_i(t)\,dt-T V_{0i}\right).
 \end{equation}
 
-En \texttt{B-1}, latido 44, \texttt{raw} vale $11{,}154544$ y \texttt{gx} vale $10{,}963494\,\gunit$. La señal previa al estímulo era $(11{,}154544-10{,}963494)/800\simeq0{,}000239$ mV. Una pequeña diferencia de base se acumula durante todo el ciclo.
+For \texttt{B-1}, beat 44, \texttt{raw} is $11.154544$ and \texttt{gx} is $10.963494\,\gunit$. The pre-stimulus signal was $(11.154544-10.963494)/800\simeq0.000239$ mV. A small baseline difference accumulates over the entire cycle.
 
-Si $\Delta S>0$ el menor valor está en $+X$, y si $G_x>0$ la integral apunta a $+X$. Por tanto, contamos una coincidencia cuando
+If $\Delta S>0$ the lower value lies in $+X$, and if $G_x>0$ the integral points to $+X$. We therefore count agreement when
 \begin{equation}\label{grad:sign}
  G_x\,\Delta S>0,\qquad \Delta S=S(-X)-S(+X).
 \end{equation}
-Los ceros y los empates quedan fuera. En el ejemplo, la media da $+6{,}890$ ms y el mínimo $-4{,}949$ ms de contraste. Solo la primera coincide. La tabla recoge los recuentos en las 176 filas de \path{ord-beats.csv} antes de redondear.
+Zeros and ties do not count. In this example the mean contrast is $+6.890$ ms and the minimum contrast is $-4.949$ ms. Only the mean agrees. Repeating the test before rounding the 176 rows of \path{ord-beats.csv} gives the counts below.
 \begin{center}\small
 \begin{tabular}{lrr}\toprule
-Estadístico de duración & Umbral & Pendiente máxima\\
+Duration statistic & Threshold & Maximum slope\\
 \midrule
-Mínimo y percentil 1, cada uno & 0 & 0\\
-Percentil 5 & 88 & 0\\
-Percentil 10 & 175 & 103\\
-Percentil 25 y mediana, cada uno & 176 & 176\\
-Media de todo el hemisferio & 176 & 176\\
-Media restringida a $r<18$ mm & 176 & 176\\
+Minimum and 1st percentile, each & 0 & 0\\
+5th percentile & 88 & 0\\
+10th percentile & 175 & 103\\
+25th percentile and median, each & 176 & 176\\
+Mean over the whole hemisphere & 176 & 176\\
+Mean restricted to $r<18$ mm & 176 & 176\\
 \bottomrule\end{tabular}
 \end{center}
 
-Para el percentil 5 se ordenan las duraciones de cada hemisferio y se toma la primera que alcanza el 5\,\% del volumen acumulado. Cada anillo pesa $2\pi\rho h^2$. El análisis de percentiles es retrospectivo. La media comparte el resultado con varios estadísticos y con la predicción del polo opuesto al estímulo.
+To find the 5th percentile, sort the durations in each hemisphere and take the first duration for which the cumulative volume reaches at least 5\% of the hemispheric volume. Each ring carries weight $2\pi\rho h^2$. The percentile analysis is retrospective. Several other statistics also agree in all 176 cases, as does simply choosing the pole opposite the pacing site.
 
-En el mapa, cada bloque de 0,25 mm agrega hasta cuatro anillos por volumen. La sonda informa del bloque y el símbolo del mínimo se obtiene en la malla original. Buscar el bloque de menor duración redondeada puede llevar a otro punto.
+On the map each 0.25 mm block averages up to four rings by volume. The probe reports this average, whereas the symbol marks the minimum on the original grid. The block with the lowest rounded average may lie elsewhere.
 
-\gradNote{Con \texttt{rtMinus} y \texttt{rtPlus}, la recuperación media más temprana coincide en 0 de 176 filas. Cambiar de marcador modifica el inicio de la duración y deja intacto el instante de recuperación.}
+\gradNote{Using \texttt{rtMinus} and \texttt{rtPlus}, earlier mean recovery agrees in 0 of 176 rows. Changing the marker alters the starting point of duration and leaves the recovery time unchanged.}
 
 \clearpage
-\section{Qué cambia al emparejar los sustratos}
+\section{What changes when substrates are paired}
 
-Fijemos el polo y el número de ciclo. Al emparejar I con B quedan $2\times44=88$ pares. Usamos $\delta$ para el cambio de sustrato $(\mathrm I-\mathrm B)$ y $\Delta$ para la resta entre hemisferios. Para el latido 44 desde $-X$ por umbral, toma B-1 e I-1 de \path{ord-beats.csv} y los cambios de \path{ord-pairs.csv} (\texttt{pace} $=-1$, \texttt{beat} $=44$).
+Match B and I by pacing pole and cycle number to obtain $2\times44=88$ pairs. Use $\delta$ for a substrate change $(\mathrm I-\mathrm B)$ and $\Delta$ for a hemispheric difference. For beat 44 paced from $-X$ with the threshold marker, take B-1 and I-1 from \path{ord-beats.csv} and changes from \path{ord-pairs.csv} (\texttt{pace} $=-1$, \texttt{beat} $=44$).
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
-Magnitud & B & I & I menos B\\
+Quantity & B & I & I minus B\\
 \midrule
-$G_x$ ($\gunit$) & $10{,}963494$ & $15{,}538346$ & $+4{,}574851$\\
-$\Delta\bar D$ (ms) & $6{,}889882$ & $6{,}555816$ & $-0{,}334066$\\
-$\Delta\bar A$ ($\gunit$) & $465{,}894479$ & $569{,}495138$ & $+103{,}600659$\\
+$G_x$ ($\gunit$) & $10.963494$ & $15.538346$ & $+4.574851$\\
+$\Delta\bar D$ (ms) & $6.889882$ & $6.555816$ & $-0.334066$\\
+$\Delta\bar A$ ($\gunit$) & $465.894479$ & $569.495138$ & $+103.600659$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Dentro de cada sustrato $G_x$ y $\Delta\bar D$ tienen el mismo signo. Entre sustratos aumentó la integral y disminuyó el contraste de duración. En los 88 pares \texttt{dG} es positivo. Tanto \texttt{ddAPD} como \texttt{ddSlope} son negativos en 87. La excepción es el primer latido desde $-X$. Las restas se realizan antes de redondear.
+Within each substrate $G_x$ and $\Delta\bar D$ have the same sign. From B to I, the integral increases as the duration contrast decreases. All 88 pairs have positive \texttt{dG}. Both \texttt{ddAPD} and \texttt{ddSlope} are negative in 87. The exception is beat one paced from $-X$. Subtraction precedes rounding.
 
-\subsection{Reparto del cambio de área}
+\subsection{Allocating the change in area}
 
-En un anillo escribimos $A=DPF$, con $P$ la amplitud sobre el reposo y $F=A/(DP)$ el área normalizada. Sustituimos los tres factores de B por los de I uno a uno. En dos de los seis órdenes posibles cambia primero $D$, en dos cambia al final y en los otros dos en posición intermedia. Al promediar y proyectar con los pesos originales resulta
+In each ring write $A=DPF$, where $P$ is amplitude above rest and $F=A/(DP)$ is normalized area. Replace the three B factors with their I counterparts one by one. In two of the six possible orders $D$ changes first, in two it changes last and in the other two it changes in the middle. Averaging and projecting with the original weights gives
 \begin{equation}\label{grad:decomp}
  C_D=\sum_i W_i\,\delta D_i\,
  \frac{2P_i^{\rm B}F_i^{\rm B}+P_i^{\rm I}F_i^{\rm B}
  +P_i^{\rm B}F_i^{\rm I}+2P_i^{\rm I}F_i^{\rm I}}{6}.
 \end{equation}
 
-Al permutar $D,P,F$ se obtienen $C_P$ y $C_F$. En cada orden las diferencias sucesivas del producto suman $A^{\rm I}-A^{\rm B}$. El promedio conserva esa suma y, por linealidad, $\delta G_x=C_D+C_P+C_F$. Con los campos \texttt{thresholdD}, \texttt{thresholdP} y \texttt{thresholdF} del ejemplo, en $\gunit$,
+Cyclic permutation of $D,P,F$ gives $C_P$ and $C_F$. In each order the successive product changes sum to $A^{\rm I}-A^{\rm B}$. Averaging preserves that sum and, by linearity, $\delta G_x=C_D+C_P+C_F$. For the example, fields \texttt{thresholdD}, \texttt{thresholdP} and \texttt{thresholdF} give, in $\gunit$,
 \[
- -1{,}571551+3{,}780906+2{,}365496=4{,}574851.
+ -1.571551+3.780906+2.365496=4.574851.
 \]
 
-La amplitud aporta el término de mayor magnitud en los 88 pares con ambos marcadores. Como $F$ depende también de $D$ y $P$, el reparto depende de la factorización. La identidad no separa efectos causales independientes.
+Amplitude contributes the largest absolute term in all 88 pairs with both markers. Since $F$ also depends on $D$ and $P$, the allocation depends on the factorization. The identity cannot isolate independent causal effects.
 
-En cada par algún anillo supera 0,5 ms de cambio de activación y alguno supera 0,5 mV de amplitud. En 71 pares el cambio máximo de duración supera 1 ms. Así se puede comprobar en \texttt{maxAT}, \texttt{maxAmp} y \texttt{maxAPD} qué marcas dejaron de estar fijas.
+In every pair, activation time changes by more than 0.5 ms in at least one ring, and amplitude changes by more than 0.5 mV in at least one ring. In 71 pairs the largest duration change exceeds 1 ms. Check \texttt{maxAT}, \texttt{maxAmp} and \texttt{maxAPD} to see which markers moved.
 
-\gradNote{Comprueba el cierre restando \texttt{dG} a la suma de las tres contribuciones sin redondear. En las 88 filas el mayor valor absoluto de \texttt{thresholdError} y \texttt{slopeError} queda por debajo de $2\times10^{-11}\,\gunit$.}
+\gradNote{Check closure by subtracting \texttt{dG} from the sum of the three unrounded contributions. Across all 88 rows the largest absolute value of \texttt{thresholdError} and \texttt{slopeError} is below $2\times10^{-11}\,\gunit$.}
 
 \clearpage
-\section{Refinar el espacio y el tiempo por separado}
+\section{Refining space and time separately}
 
-La excepción del primer latido desde $-X$ puede examinarse en \path{ord-checks.csv}. Las 60 filas son dos lecturas de 30 ensayos. La etiqueta \texttt{p} reutiliza el primer latido de las series. Las mallas \texttt{u} y \texttt{v} comparten paso de voltaje de 0,00625 ms y bloque iónico de 0,10 ms. La comparación entre \texttt{p} y \texttt{u} cambia también el tratamiento temporal.
+The exception on beat one paced from $-X$ can be examined in \path{ord-checks.csv}. The 60 rows report two measurements per run for 30 runs. Label \texttt{p} reuses beat one of the series. Grids \texttt{u} and \texttt{v} share a voltage step of 0.00625 ms and an ionic block of 0.10 ms. The comparison between \texttt{p} and \texttt{u} also changes time integration.
 
-Selecciona \texttt{APD90} en \texttt{metric} y compara \texttt{dmean} y \texttt{dmin} en \texttt{B-1} e \texttt{I-1}. Las dos últimas columnas dan los contrastes de los mínimos por umbral en los sustratos respectivos. Todas las duraciones se expresan en ms.
+Select \texttt{APD90} in \texttt{metric} and compare \texttt{dmean} and \texttt{dmin} in \texttt{B-1} and \texttt{I-1}. The last two columns compare the hemispheric minima in each substrate using the threshold marker. All durations are in ms.
 \begin{center}\small
 \begin{tabular}{lrrrrrr}\toprule
  & $h$ (mm) & $\Delta\bar D_{\rm B}$ & $\Delta\bar D_{\rm I}$ & $\delta\Delta\bar D$ & $\Delta\min_{\rm B}$ & $\Delta\min_{\rm I}$\\
 \midrule
-\texttt{p} & $1/8$ & $6{,}2090$ & $6{,}3187$ & $+0{,}1097$ & $-6{,}437$ & $-6{,}898$\\
-\texttt{u} & $1/12$ & $5{,}7389$ & $5{,}7509$ & $+0{,}0120$ & $-0{,}686$ & $-1{,}079$\\
-\texttt{v} & $1/16$ & $5{,}6325$ & $5{,}6231$ & $-0{,}0094$ & $+0{,}679$ & $+0{,}304$\\
-\texttt{w} & $1/16$ & $5{,}6308$ & $5{,}6212$ & $-0{,}0096$ & $+0{,}708$ & $+0{,}334$\\
+\texttt{p} & $1/8$ & $6.2090$ & $6.3187$ & $+0.1097$ & $-6.437$ & $-6.898$\\
+\texttt{u} & $1/12$ & $5.7389$ & $5.7509$ & $+0.0120$ & $-0.686$ & $-1.079$\\
+\texttt{v} & $1/16$ & $5.6325$ & $5.6231$ & $-0.0094$ & $+0.679$ & $+0.304$\\
+\texttt{w} & $1/16$ & $5.6308$ & $5.6212$ & $-0.0096$ & $+0.708$ & $+0.334$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Las dos medias conservan el orden entre hemisferios. En cambio, al pasar de \texttt{u} a \texttt{v} cambia de signo la diferencia de contrastes entre I y B. Por pendiente, \texttt{RT90\_ATd}, pasa de $+0{,}012$ a $-0{,}010$ ms. El recuento 87 de 88 describe la malla de las series. Solo se ha refinado el primer latido.
+The means retain their hemispheric order in both substrates. Yet the difference between the I and B contrasts changes sign from \texttt{u} to \texttt{v}. With the slope marker, \texttt{RT90\_ATd}, it goes from $+0.012$ to $-0.010$ ms. The count of 87 out of 88 applies to the original grid. We refined the grid for the first beat only.
 
-El mínimo por umbral también cambia de lado. En B su coordenada $x$ pasa de $-14{,}958$ a $+4{,}344$ mm. Para el estímulo desde $+X$, en cambio, el mínimo y la menor media quedan en hemisferios opuestos en ambas mallas y con los dos marcadores.
+The threshold minimum also switches sides. In B its $x$ coordinate moves from $-14.958$ to $+4.344$ mm. With pacing from $+X$, the minimum and shorter mean lie in opposite hemispheres on both grids with either marker.
 
-\subsection{Comprobación de la simetría angular}
+\subsection{Checking angular symmetry}
 
-El control \texttt{ax} usa el mismo integrador y pasos que \texttt{sym4}. Con estímulo simétrico coinciden los campos en los cuatro sectores. Al multiplicar el estímulo por $1+0{,}1(\rho/20)\cos\theta$ el rango angular local de la $\gAPD$ por umbral alcanza 14,340 ms en \texttt{asym6} (\path{ord-methods-es.md}). El cambio máximo de $G_x$ entre cuatro y seis sectores es de $0{,}00522\,\gunit$. Los electrodos axiales ponderan por igual los sectores del mismo anillo.
+Control \texttt{ax} uses the same integrator and steps as \texttt{sym4}. Under symmetric pacing the fields agree in all four sectors. Scaling the stimulus by $1+0.1(\rho/20)\cos\theta$ gives a local angular range of up to 14.340 ms for threshold-based $\gAPD$ in \texttt{asym6} (\path{ord-methods.md}). The largest $G_x$ change between four and six sectors is $0.00522\,\gunit$. The axial electrodes weight all sectors on a given ring equally.
 
-El protocolo describe un ejemplo temporal en I desde $-X$ en $x=-16{,}53125$ mm y $\rho=10{,}46875$ mm. Entre \texttt{v} y \texttt{w}, $\gAT_{\rm d}$ pasa de 37,903 a 15,248 ms mientras $\gAT$ cambia menos de 0,01 ms. La sensibilidad depende del marcador elegido.
+The protocol gives a timing example in I paced from $-X$ at $x=-16.53125$ mm and $\rho=10.46875$ mm. From \texttt{v} to \texttt{w}, $\gAT_{\rm d}$ shifts from 37.903 to 15.248 ms while $\gAT$ changes by less than 0.01 ms. Sensitivity depends on the selected marker.
 
-\gradNote{El control \texttt{w} conserva la malla de \texttt{v} y reduce a la mitad ambos pasos temporales. Solo incluye B e I desde $-X$. La estabilidad de un promedio puede coexistir con incertidumbre sobre la localización del mínimo.}
+\gradNote{Control \texttt{w} keeps the grid of \texttt{v} and halves both time steps. It includes only B and I paced from $-X$. A stable average can coexist with uncertainty over the location of the minimum.}
 
 \clearpage
-\section{Dos predicciones ante un gradiente de conductancia}
+\section{A potassium conductance gradient separates two predictions}
 
-Las cuatro series permiten dos lecturas del mismo resultado. La integral apunta al hemisferio de menor duración media y también al opuesto al estímulo. Para distinguirlas necesitamos que el hemisferio estimulado tenga la media menor. El \href{https://ajbermejov.github.io/MULE-M/ord.html?lang=es#gkr}{ensayo de $G_{\rm Kr}$} utiliza un sustrato independiente, con multiplicador
+The four series permit two readings of the same result. The integral points both to the hemisphere with shorter mean duration and to the one opposite pacing. To distinguish these predictions we need a shorter mean in the paced hemisphere. The \href{https://ajbermejov.github.io/MULE-M/ord.html?lang=en#gkr}{$G_{\rm Kr}$ experiment} uses a separate substrate with multiplier
 \[
- m_{\rm Kr}(x)=1-0{,}10\frac{\tanh(x/(4\,\mathrm{mm}))}{\tanh 5}.
+ m_{\rm Kr}(x)=1-0.10\frac{\tanh(x/(4\,\mathrm{mm}))}{\tanh 5}.
 \]
-En los polos $-X$ y $+X$ vale 1,10 y 0,90, respectivamente. Los factores de $P_{\rm Ca}$ y $G_{\rm Ks}$ valen uno. Se interpolan las 41 variables de células preestimuladas para incrementos del multiplicador de 0,01. Los dos ensayos principales parten del mismo estado espacial y solo cambia el casquete estimulado. Se mide el primer latido.
+At the $-X$ and $+X$ poles it is 1.10 and 0.90 respectively. The $P_{\rm Ca}$ and $G_{\rm Ks}$ factors are one. All 41 variables are interpolated from cells pre-paced at multiplier intervals of 0.01. The two primary runs start from the same spatial state with only the pacing cap changed. We measure the first beat.
 
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
-Ensayo & Polo & $\Delta\overline{\gAT}$ & $\Delta\bar D$ & $\Delta\bar D_{\rm d}$ & $G_x$\\
+Run & Pole & $\Delta\overline{\gAT}$ & $\Delta\bar D$ & $\Delta\bar D_{\rm d}$ & $G_x$\\
 \midrule
-\texttt{left} & $-X$ & $-32{,}620$ & $-14{,}388$ & $-14{,}599$ & $-42{,}996$\\
-\texttt{right} & $+X$ & $+33{,}094$ & $-25{,}965$ & $-25{,}795$ & $-79{,}946$\\
-\texttt{fine} & $-X$ & $-32{,}508$ & $-14{,}905$ & $-15{,}026$ & $-42{,}034$\\
+\texttt{left} & $-X$ & $-32.620$ & $-14.388$ & $-14.599$ & $-42.996$\\
+\texttt{right} & $+X$ & $+33.094$ & $-25.965$ & $-25.795$ & $-79.946$\\
+\texttt{fine} & $-X$ & $-32.508$ & $-14.905$ & $-15.026$ & $-42.034$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Los tiempos de \path{ord-gkr.csv} están en ms y $G_x$ en $\gunit$. El subíndice d indica pendiente máxima. En \texttt{left} el polo opuesto sería $+X$. La menor media está en $-X$ y la integral es negativa. En \texttt{right} se invierte el orden de activación y las dos predicciones coinciden en $-X$. El mínimo también está en $-X$ en los tres registros. Este ensayo deja abierta la distinción entre mínimo y media.
+Times in \path{ord-gkr.csv} are in ms and $G_x$ in $\gunit$. Subscript d denotes maximum slope. In \texttt{left} the opposite pole would be $+X$. The shorter mean lies in $-X$ and the integral is negative. In \texttt{right} the activation order reverses and both predictions identify $-X$. The minimum also lies in $-X$ in all three records. These data cannot distinguish a prediction based on the minimum from one based on the mean.
 
-\subsection{Prueba direccional en dos mallas}
+\subsection{A directional test on two grids}
 
-Solo se refinó la malla para la estimulación desde $-X$, donde las dos predicciones diferían. Se pasó de 40\,226 a 90\,480 anillos y de $h=1/8$ a $1/12$ mm, con paso de voltaje de 0,010 ms y bloque iónico de 0,100 ms. Para cada magnitud $z$ se exigió conservar el signo y satisfacer $|z_{\rm fino}|>2|z_{\rm fino}-z_{\rm inicial}|$.
+We refined the grid only for pacing from $-X$, where the two predictions differed. The grid changed from 40\,226 to 90\,480 rings and from $h=1/8$ to $1/12$ mm, at a voltage step of 0.010 ms and an ionic block of 0.100 ms. Each quantity $z$ had to retain its sign and satisfy $|z_{\rm fine}|>2|z_{\rm fine}-z_{\rm initial}|$.
 
-Para $G_x$ se compara 42,034 con 1,923 en $\gunit$. Para las duraciones se compara 14,905 con 1,032 ms por umbral y 15,026 con 0,853 ms por pendiente. Las tres pasan la prueba.
+For $G_x$ compare 42.034 with 1.923 in $\gunit$. For durations compare 14.905 with 1.032 ms by threshold and 15.026 with 0.853 ms by slope. All three pass.
 
-El contraste de área en \texttt{left} es $-1\,396{,}07\,\gunit$ y en \texttt{right} es $-2\,186{,}39\,\gunit$. Cambiar $G_{\rm Kr}$ puede afectar a la forma y el área del potencial además de la duración. La coincidencia de signos por sí sola no identifica el mecanismo.
+The area contrast is $-1\,396.07\,\gunit$ in \texttt{left} and $-2\,186.39\,\gunit$ in \texttt{right}. Changing $G_{\rm Kr}$ can affect action potential shape and area as well as duration. Sign agreement alone cannot identify the mechanism.
 
-\gradNote{Las proyecciones por caras, contorno exterior y superficie esférica conservan el signo. Dos mallas permiten evaluar la sensibilidad de la dirección, pero queda por establecer la convergencia al continuo.}
+\gradNote{The face, outer boundary and spherical surface projections retain the sign. Two grids test directional sensitivity, while convergence to the continuum remains an open question.}
 
 \clearpage
-\section{Qué faltaría para afirmar que el tejido es periódico}
+\section{What would establish tissue periodicity?}
 
-Aunque $G_x$ parezca estable, las concentraciones pueden seguir cambiando lentamente. En \path{ord-beats.csv}, \texttt{drift} es la mayor variación fraccionaria absoluta de ocho concentraciones de sodio, potasio y calcio en sus compartimentos, entre todos los anillos. Para expresarla en porcentaje hay que multiplicar por cien.
+A flattening $G_x$ curve can conceal slow concentration changes. In \path{ord-beats.csv}, \texttt{drift} is the largest absolute fractional change across all rings and eight sodium, potassium and calcium concentrations in their compartments. Multiply by a hundred to express it as a percentage.
 
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
-Latido 44 & Deriva (\%) & \texttt{dAPD} (ms) & \texttt{dRest} (mV)\\
+Beat 44 & Drift (\%) & \texttt{dAPD} (ms) & \texttt{dRest} (mV)\\
 \midrule
-\texttt{B-1} & $0{,}410$ & $0{,}124$ & $0{,}00088$\\
-\texttt{B1}  & $0{,}420$ & $0{,}128$ & $0{,}00080$\\
-\texttt{I-1} & $0{,}391$ & $0{,}130$ & $0{,}00089$\\
-\texttt{I1}  & $0{,}322$ & $0{,}150$ & $0{,}00083$\\
+\texttt{B-1} & $0.410$ & $0.124$ & $0.00088$\\
+\texttt{B1}  & $0.420$ & $0.128$ & $0.00080$\\
+\texttt{I-1} & $0.391$ & $0.130$ & $0.00089$\\
+\texttt{I1}  & $0.322$ & $0.150$ & $0.00083$\\
 \midrule
-Límite estricto & $0{,}010$ & $0{,}100$ & $0{,}10000$\\
+Strict upper limit & $0.010$ & $0.100$ & $0.10000$\\
 \bottomrule\end{tabular}
 \end{center}
 
-Las dos últimas columnas son máximos de los cambios absolutos de duración por umbral y voltaje de reposo respecto al ciclo anterior. Se exigen diez comparaciones completas consecutivas por debajo de los tres límites, con estados finitos, concentraciones positivas, activación y recuperación únicas y voltaje final igual o inferior al nivel de recuperación.
+The last two columns show the largest absolute changes in threshold-based duration and resting voltage relative to the preceding cycle. Ten consecutive complete comparisons must fall below all three limits, with finite states, positive concentrations, single activation and recovery, and a final voltage at or below the recovery threshold.
 
-Para las concentraciones se comparan los finales de ciclo y los instantes previos al estímulo. Falta esta segunda pareja en los latidos 1 y 13. Quedan $4(44-2)=168$ comparaciones completas con \texttt{preCompared} igual a uno. Ninguna cumple los tres umbrales a la vez.
+Concentrations are compared at cycle end and just before pacing. The second comparison is missing on beats 1 and 13. This leaves $4(44-2)=168$ complete comparisons with \texttt{preCompared} equal to one. None meets all three thresholds simultaneously.
 
-\subsection{Una consecuencia del balance de carga}
+\subsection{A consequence of charge balance}
 
-En esta formulación el estímulo se contabiliza en el potasio. Sea $Q$ la carga iónica equivalente por capacitancia, incluidos los tampones, y $L$ el operador de difusión con flujo normal nulo. Integrar $\dot V-\dot Q=LV$ durante un ciclo da
+In this formulation the potassium balance accounts for the stimulus. Let $Q$ denote the equivalent ionic charge per unit capacitance, including the contribution of buffers, and $L$ the diffusion operator with zero normal flux. Integrating $\dot V-\dot Q=LV$ over a cycle gives
 \[
  L U=[V(T)-V(0)]-[Q(T)-Q(0)],\qquad U=\int_0^T V\,dt .
 \]
-Si $V$ y $Q$ se repiten en cada anillo y la integración es exacta, $LU=0$. En la malla conexa esto exige $U$ constante. Como $\sum_i W_i=0$, la integral bruta se anularía. Por la ecuación~\eqref{grad:baseline}, la corregida conservaría el término $-T\sum_i W_i V_{0i}$. Las mediciones durante la adaptación del tejido no permiten determinar el signo de la integral corregida en régimen periódico.
+If $V$ and $Q$ repeat at each ring and integration is exact, $LU=0$. On a connected grid this requires constant $U$. Since $\sum_i W_i=0$, the raw integral would vanish. By equation~\eqref{grad:baseline}, the corrected integral would retain the term $-T\sum_i W_i V_{0i}$. Measurements taken while the tissue is adapting cannot establish the sign of the corrected integral at periodic steady state.
 
-\gradNote{Los CSV permiten contrastar las magnitudes archivadas que describe \path{ord-methods-es.md}. El visor carece de los voltajes nativos completos y de los estados de reinicio. La derivación axial de la esfera tampoco permite reconstruir un gradiente espacial clínico.}
+\gradNote{The CSV files allow checks of the archived quantities described in \path{ord-methods.md}. The viewer lacks the complete native voltage traces and restart states. The axial lead of the sphere cannot reconstruct a clinical spatial ventricular gradient.}
 \clearpage
 \endgroup
 

@@ -1,634 +1,634 @@
-\part{Recuperación ventricular e identificabilidad}\label{part:recovery}
+\part{Ventricular recovery and identifiability}\label{part:recovery}
 \begingroup\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\renewcommand{\arraystretch}{1.13}
 \newcommand{\reviewnote}[1]{\par\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
-\chapter{Electrofisiología ventricular y modelo ORd}\label{rec:14}
+\chapter{Ventricular electrophysiology and the ORd model}\label{rec:14}
 
-\section{Respuesta de tres perfiles al mismo estímulo}
+\section{Responses of three profiles to the same stimulus}
 
-En V1, el pico de la onda T del perfil M aparece 134 ms después que el del perfil Endo y apenas difiere de él en $0{,}20\,\mu$V. Para interpretar esa discrepancia entre tiempo y amplitud conviene distinguir el potencial de membrana de la señal que se registra en el torso.
+In V1, the T wave peaks 134 ms later for M than for Endo, yet the peak voltages differ by only $0.20\,\mu$V. To interpret these differences in timing and amplitude, we first distinguish the membrane potential from the signal recorded on the torso.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/ord.pdf}\caption{Primer latido de tres perfiles O'Hara--Rudy (ORd). Los puntos señalan la recuperación del 90\,\% de la amplitud de cada curva. El reloj comienza antes del estímulo.}\label{fig:ord}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/ord.pdf}\caption{First beat of three O'Hara--Rudy (ORd) profiles. Dots mark recovery of 90\% of each waveform's amplitude. The clock starts before stimulation.}\label{fig:ord}\end{figure}
 
-Las curvas proceden del modelo ventricular humano de O'Hara y colaboradores \cite{ord}. En la implementación de referencia, un pulso de $-80\,\mu\mathrm A/\mu\mathrm F$ comienza a los 50 ms y dura 0{,}5 ms. Se mantienen la temperatura de 310 K y las concentraciones externas de sodio, potasio y calcio de 140, 5{,}4 y 1{,}8 mM.
+The traces come from the human ventricular model of O'Hara and colleagues \cite{ord}. In the reference implementation a $-80\,\mu\mathrm A/\mu\mathrm F$ pulse starts at 50 ms and lasts 0.5 ms. Temperature stays at 310 K. External sodium, potassium and calcium concentrations are 140, 5.4 and 1.8 mM.
 
-Endo, M y Epi designan los perfiles subendocárdico, mediomiocárdico y subepicárdico. Podemos asignar cualquiera de ellos al mismo lugar. Conviene distinguir las propiedades de la célula de la posición que ocupa en la geometría.
+Endo, M and Epi denote subendocardial, midmyocardial and subepicardial profiles. We can assign any of them to the same site. The properties of a cell and its location in the geometry are separate choices.
 
-\reviewnote{Este estudio utiliza fuentes sintéticas conservadas en MULE-M 1.2.0. Las ecuaciones (1)--(13) siguen remitiendo al estudio original de K y G.}
+\reviewnote{This study uses synthetic sources retained in MULE-M 1.2.0. Equations (1)--(13) still refer to the original study of K and G.}
 
-\clearpage\section{Corrientes iónicas durante la meseta}
+\clearpage\section{Ionic currents during the plateau}
 
-Con la corriente saliente positiva, la conservación de carga en una célula aislada da la ecuación de membrana. Si las corrientes están divididas por la capacidad, como en la implementación ORd, la escribimos en forma normalizada.
+We take outward current as positive and derive the membrane equation from charge conservation in an isolated cell. With currents divided by capacitance, as in the ORd implementation, its normalized form is
 
 \begin{equation}\frac{dV_m}{dt}=-\left(i_{\rm stim}+\sum_k i_k\right).\end{equation}
 
-El estímulo negativo contribuye inicialmente con pendiente positiva. Durante el ascenso rápido entra sodio. Tras la inactivación de esa corriente, la entrada de calcio por canales de tipo L puede compensar buena parte de la salida de potasio. Una pendiente próxima a cero significa que el balance es pequeño. Las corrientes individuales pueden ser grandes.
+The negative stimulus initially contributes a positive slope. Sodium enters during the rapid upstroke. As that current inactivates, calcium entry through L-type channels can offset much of the outward potassium current. A slope near zero indicates a small net current, even when individual currents are large.
 
-\begin{center}\small\begin{tabular}{lrrr}\toprule Parámetro&Endo&Epi&M\\\midrule
-$G_{\rm NaL}$&1&0{,}6&1\\
+\begin{center}\small\begin{tabular}{lrrr}\toprule Parameter&Endo&Epi&M\\\midrule
+$G_{\rm NaL}$&1&0.6&1\\
 $G_{\rm to}$&1&4&4\\
-$P_{\rm Ca}$&1&1{,}2&2{,}5\\
-$G_{\rm Kr}$&1&1{,}3&0{,}8\\
-$G_{\rm Ks}$&1&1{,}4&1\\
-$G_{\rm K1}$&1&1{,}2&1{,}3\\
+$P_{\rm Ca}$&1&1.2&2.5\\
+$G_{\rm Kr}$&1&1.3&0.8\\
+$G_{\rm Ks}$&1&1.4&1\\
+$G_{\rm K1}$&1&1.2&1.3\\
 \bottomrule\end{tabular}\end{center}
 
-La tabla expresa factores respecto a Endo. Por ejemplo, $G_{\rm Kr}=0{,}046$ mS/$\mu$F en Endo da $0{,}0368$ en M. El factor 2{,}5 de la permeabilidad al calcio tampoco multiplica por 2{,}5 la corriente durante todo el latido. Cambian el voltaje, las compuertas y los gradientes de concentración.
+The table gives multipliers relative to Endo. For example, Endo $G_{\rm Kr}=0.046$ mS/$\mu$F gives $0.0368$ in M. Likewise, a calcium permeability factor of 2.5 does not multiply the current by 2.5 throughout the beat. Voltage, gating and concentration gradients all change.
 
-El calcio citosólico depende también del retículo sarcoplásmico y del intercambio sodio--calcio. M y Endo difieren en varias vías. Incluso al variar solo $P_{\rm Ca}$ cambian también las contribuciones de sodio y potasio a través del canal de calcio de tipo L.
+Cytosolic calcium also depends on the sarcoplasmic reticulum and sodium--calcium exchange. M and Endo differ in several pathways. Even varying $P_{\rm Ca}$ alone affects the sodium and potassium components of the L-type calcium current.
 
-\reviewnote{En el capítulo 1, dos variables bastaban para representar una excitación efectiva. La implementación ORd empleada aquí sigue 41 variables de estado.}
+\reviewnote{In Chapter 1 two variables represented effective excitation. The ORd implementation used here tracks 41 state variables.}
 
-\clearpage\section{Medición de la duración del potencial de acción}
+\clearpage\section{Measurement of action potential duration}
 
-APD$_p$ designa la duración del potencial de acción al $p$ por ciento de repolarización. Tomamos como reposo el voltaje al inicio del estímulo (50 ms), antes de integrar el pulso. Con el máximo posterior definimos el nivel de retorno
+APD$_p$ denotes action potential duration at $p$ percent repolarization. We take the voltage at stimulus onset (50 ms), before integrating the pulse, as the resting value. The subsequent peak sets the recovery level
 
 \begin{equation}V_p=V_{\rm rest}+(1-p/100)(V_{\max}-V_{\rm rest}).\end{equation}
 
-En Endo, el potencial de membrana en reposo es $-87{,}967$ mV y la amplitud del potencial de acción es $129{,}225$ mV. Al recuperar el 90\,\% queda el 10\,\% de esa amplitud. El nivel buscado es $-75{,}0445$ mV. Medimos desde el ascenso por $-30$ mV hasta el último descenso válido por $V_{90}$.
+For Endo, the resting membrane potential is $-87.967$ mV and the action potential amplitude is $129.225$ mV. At 90\% recovery, 10\% of that amplitude remains. The target is $-75.0445$ mV. We measure from the upward crossing of $-30$ mV to the last valid downward crossing of $V_{90}$.
 
 \[
-353{,}05063-51{,}07902=301{,}97161\,\mathrm{ms}.
+353.05063-51.07902=301.97161\,\mathrm{ms}.
 \]
 
-\begin{center}\small\begin{tabular}{lrrr}\toprule Perfil&APD$_{30}$&APD$_{50}$&APD$_{90}$\\\midrule
-Endo&192{,}73&239{,}96&301{,}97\\
-M&300{,}60&361{,}27&432{,}91\\
-Epi&185{,}56&216{,}53&260{,}89\\
+\begin{center}\small\begin{tabular}{lrrr}\toprule Profile&APD$_{30}$&APD$_{50}$&APD$_{90}$\\\midrule
+Endo&192.73&239.96&301.97\\
+M&300.60&361.27&432.91\\
+Epi&185.56&216.53&260.89\\
 \bottomrule\end{tabular}\end{center}
 
-Todas las duraciones se expresan en milisegundos. Para interpolar entre muestras consecutivas que encierran un nivel, la fracción del intervalo es $(V_p-V_k)/(V_{k+1}-V_k)$. Se integra con paso de 0{,}02 ms y se guarda una muestra cada 0{,}1 ms. Los decimales adicionales describen la interpolación.
+All durations are in milliseconds. To interpolate between successive samples bracketing a level, use the fraction $(V_p-V_k)/(V_{k+1}-V_k)$ of the interval. We integrate in 0.02 ms steps and store a sample every 0.1 ms. The extra digits reflect interpolation between samples.
 
-El detector exige reposo inferior a $-30$ mV, un único cruce ascendente de $-30$ mV y un pico no negativo. Toma el último cruce descendente del nivel tras el pico si el voltaje final no supera ese nivel. Si falla algún requisito, la duración queda sin determinar.
+The detector requires a resting voltage below $-30$ mV, exactly one upward crossing of $-30$ mV and a non-negative peak. It takes the last downward crossing of the recovery level after the peak if the final voltage is at or below that level. Otherwise the duration is undefined.
 
-\reviewnote{Para M menos Epi, $432{,}905442-260{,}888275\simeq172{,}017$ ms. El problema 21 reconstruye la APD$_{90}$ de Endo.}
+\reviewnote{For M minus Epi, $432.905442-260.888275\simeq172.017$ ms. Problem 21 reconstructs the Endo APD$_{90}$.}
 
-\clearpage\section{Efecto de la estimulación previa en el primer latido}
+\clearpage\section{Effect of pacing history on the first beat}
 
-Dos células pueden empezar con voltajes parecidos y distintas concentraciones intracelulares. Si cambia el calcio almacenado antes del estímulo, también puede cambiar la corriente durante la meseta. Es necesario especificar el estado inicial junto con la frecuencia.
+Two cells can start at similar voltages with different intracellular concentrations. If stored calcium differs before stimulation, the current during the plateau may differ too. The initial state must be specified along with pacing rate.
 
-Con paso de 0{,}01 ms, el primer latido Endo dura 301{,}962 ms hasta el 90\,\% de recuperación con el estado inicial de CellML. Al sustituir las 41 entradas iniciales por las del estado a 1 Hz del suplemento de ORd, dura 269{,}262 ms. La diferencia es de 32{,}700 ms con las mismas ecuaciones.
+With a 0.01 ms time step and the CellML initial state, the interval from activation to 90\% recovery on the first Endo beat is 301.962 ms. Replacing all 41 initial values with those for 1 Hz pacing in the ORd supplement gives 269.262 ms. The same equations yield a difference of 32.700 ms.
 
-\begin{center}\small\begin{tabular}{lrrr}\toprule Control Endo&$0{,}8\times$&$1{,}0\times$&$1{,}2\times$\\\midrule
-$G_{\rm Kr}$&347{,}34&301{,}97&266{,}24\\
-$G_{\rm Ks}$&303{,}93&301{,}97&300{,}07\\
-$P_{\rm Ca}$&290{,}12&301{,}97&311{,}91\\
+\begin{center}\small\begin{tabular}{lrrr}\toprule Endo control&$0.8\times$&$1.0\times$&$1.2\times$\\\midrule
+$G_{\rm Kr}$&347.34&301.97&266.24\\
+$G_{\rm Ks}$&303.93&301.97&300.07\\
+$P_{\rm Ca}$&290.12&301.97&311.91\\
 \bottomrule\end{tabular}\end{center}
 
-En esta tabla de APD$_{90}$ en ms volvemos al paso de 0{,}02 ms y al estado de CellML. Cada fila modifica un solo factor. Al reducir $G_{\rm Kr}$ un 20\,\%, la duración aumenta 45{,}37 ms. Al aumentarla un 20\,\%, disminuye 35{,}73 ms. La asimetría advierte del riesgo de extrapolar una derivada local.
+For this table of APD$_{90}$ in ms we return to the 0.02 ms step and the CellML state. Each row varies one factor. Reducing $G_{\rm Kr}$ by 20\% lengthens duration by 45.37 ms. Increasing it by 20\% shortens duration by 35.73 ms. The asymmetry cautions against extrapolating a local derivative.
 
-En la aplicación, la pestaña de corrientes y calcio permite explorar respuestas sucesivas. El cable acoplado utiliza Mitchell--Schaeffer para estudiar propagación. El comparador de doce derivaciones conserva el primer latido ORd precalculado de cada perfil. Modificar el cable deja esas curvas intactas.
+Use the currents and calcium panel to compare responses to successive stimuli. The coupled cable uses Mitchell--Schaeffer to study propagation. The twelve-lead comparator retains three precomputed ORd first beats, one per profile. Changing the cable leaves those traces intact.
 
-\reviewnote{Los factores de la tabla son perturbaciones de sensibilidad. Para inferir la variación entre personas harían falta datos independientes.}
+\reviewnote{The factors in the table are sensitivity perturbations. Estimating variation between people would require independent data.}
 
 \nuevoCatorce
 
-\chapter{Heterogeneidad celular y morfología de la onda T}\label{rec:15}
+\chapter{Cellular heterogeneity and T-wave morphology}\label{rec:15}
 
-\section{Sincronización de la activación celular y ventricular}
+\section{Alignment of cellular and ventricular activation}
 
-Una célula aislada tiene potencial de membrana. Para obtener V1 necesitamos una distribución de potenciales y una geometría de observación. En el comparador, el mismo perfil puede llegar a distintos nodos en momentos diferentes.
+An isolated cell has a membrane potential. To obtain V1 we need a distribution of potentials and a recording geometry. In the comparator the same profile can reach different nodes at different times.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/lead6.pdf}\caption{V1 con cada perfil asignado a ambos ventrículos. El punto indica el extremo de mayor valor absoluto. La amplitud distingue mal M de Endo en esta derivación.}\label{fig:lead6}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/lead6.pdf}\caption{V1 with each profile assigned to both ventricles. Dots mark the largest absolute excursions. The peak amplitudes for M and Endo are nearly identical in this lead.}\label{fig:lead6}\end{figure}
 
-Para la curva celular $v_p$ del perfil $p$, llamemos $a_p$ al instante del cruce ascendente celular y $a_i$ al tiempo de activación del nodo. Mientras la curva está definida, el cambio de voltaje local se obtiene trasladando su reloj.
+For cellular trace $v_p$ of profile $p$, let $a_p$ denote its upward crossing time and $a_i$ the activation time of node $i$. While the waveform is defined, shift its time axis to obtain the local change in voltage.
 
 \begin{equation}\Delta V_i(t)=v_p\bigl(\max\{50,t-a_i+a_p\}\bigr)-V_{{\rm rest},p}.\end{equation}
 
-Los tiempos están en ms. Al evaluar en $t=a_i$ recuperamos la activación del perfil. El límite inferior evita extrapolar antes del estímulo. La primera activación del ventrículo sirve para sincronizar la curva celular que aparece junto al ECG.
+Times are in ms. Evaluating at $t=a_i$ recovers the activation of the profile. The lower limit avoids extrapolation before stimulation. The first ventricular activation synchronizes the cellular trace displayed beside the ECG.
 
-\reviewnote{La transferencia al torso actúa sobre todos los nodos a la vez. El máximo de V1 puede aparecer antes o después del cruce de recuperación celular.}
+\reviewnote{Torso transfer acts on all nodes at once. The V1 maximum can precede or follow a cellular recovery crossing.}
 
-\clearpage\section{Compensación entre activación y duración}
+\clearpage\section{Compensation between activation time and duration}
 
-Consideremos dos regiones que se activan a los 40 y 65 ms. Si la primera mantiene su potencial de acción 300 ms y la segunda 275 ms, ambas se recuperan a los 340 ms. En este ejemplo, los 25 ms de retraso en la activación compensan los 25 ms de diferencia en la duración.
+Consider two regions activated at 40 and 65 ms. If the first action potential lasts 300 ms and the second 275 ms, both recover at 340 ms. In this example, a 25 ms activation delay offsets a 25 ms difference in duration.
 
 \begin{equation}R_2-R_1=(a_2-a_1)+(D_2-D_1).\end{equation}
 
-\begin{center}\small\begin{tabular}{lrrr}\toprule Duraciones (ms)&$R_1$&$R_2$&$R_2-R_1$\\\midrule
+\begin{center}\small\begin{tabular}{lrrr}\toprule Durations (ms)&$R_1$&$R_2$&$R_2-R_1$\\\midrule
 300, 300&340&365&25\\
 300, 275&340&340&0\\
 300, 250&340&315&$-25$\\
 \bottomrule\end{tabular}\end{center}
 
-En la última fila, la región que se activa después se recupera primero. La secuencia de recuperación depende tanto de la propagación como de la duración local. La compensación entre ambos tiempos se ha estudiado en preparaciones de pared ventricular humana \cite{boukens}.
+In the last row, the region activated later recovers first. The recovery sequence depends on both propagation and local duration. Compensation between these two times has been studied in human ventricular wall preparations \cite{boukens}.
 
-Para ver qué puede registrar una derivación, reduzcamos el problema a dos regiones con pesos opuestos $h$ y $-h$. Si $u_1,u_2$ representan el voltaje de cada región, la proyección vale
+To see what a lead might record, reduce the problem to two regions with opposite weights $h$ and $-h$. If $u_1,u_2$ denote regional voltages, the projection is
 
 \[
 y(t)=h[u_1(t)-u_2(t)].
 \]
 
-Dos perfiles idénticos y simultáneos se cancelan en este ejemplo. Igualar los tiempos $R_1$ y $R_2$ solo iguala una marca de las curvas. Si las pendientes de descenso difieren, sigue habiendo instantes con señal. Tampoco podemos deducir de un voltaje cero que cada región esté en reposo.
+Identical simultaneous profiles cancel in this example. Equalizing $R_1$ and $R_2$ only aligns one landmark. Different falling slopes can still produce a signal at other times. Nor does zero recorded voltage imply that both regions are at rest.
 
-\reviewnote{En el problema 23 se invierte el cálculo. Dada la diferencia de recuperación, se buscan dos explicaciones compatibles con ella.}
+\reviewnote{Problem 23 reverses the calculation. Given a recovery difference, find two explanations consistent with it.}
 
-\clearpage\section{Tiempo y polaridad del extremo dominante}
+\clearpage\section{Timing and polarity of the dominant extremum}
 
-En la vista celular, la ventana de medida abarca de 180 a 560 ms, incluidos ambos extremos. Con paso de 2 ms hay 191 muestras. La ventana se mantiene aunque el lector amplíe un tramo de la curva. El procedimiento no delimita el inicio ni el final clínicos de la onda T.
+In the cell view the measurement window runs from 180 to 560 ms, including both endpoints. A 2 ms step gives 191 samples. Zooming into a trace leaves the measurement window unchanged. This procedure does not locate clinical T-wave onset or offset.
 
 \begin{equation}t^*_\ell=\min\arg\max_{t\in W_T}|Y_\ell(t)|,\qquad V^*_\ell=Y_\ell(t^*_\ell).\end{equation}
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/lead11.pdf}\caption{V6 con activación fija. La deflexión dominante es negativa. El máximo algebraico seleccionaría otro punto de la señal.}\label{fig:lead11}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/lead11.pdf}\caption{V6 with fixed activation. The dominant deflection is negative. The algebraic maximum would select a different point.}\label{fig:lead11}\end{figure}
 
-En el modo absoluto, el detector elige la primera muestra de mayor magnitud y conserva el signo del voltaje. En V6 el extremo de Endo es $-225{,}21\,\mu$V a los 354 ms. El de M es $-231{,}24\,\mu$V a los 488 ms.
+In absolute mode, the detector selects the first sample of greatest magnitude and retains the voltage sign. In V6 the Endo extremum is $-225.21\,\mu$V at 354 ms. The M extremum is $-231.24\,\mu$V at 488 ms.
 
-Para M menos Endo obtenemos $-6{,}03\,\mu$V y $+134$ ms. El signo de la diferencia de voltaje indica cuál de los dos extremos es más negativo. Para saber cuál ocurre antes necesitamos sus tiempos.
+M minus Endo gives $-6.03\,\mu$V and $+134$ ms. The sign of the voltage difference tells us which extremum is more negative. Their times tell us which comes first.
 
-\reviewnote{En la tabla de diferencias y en la vista ampliada, $\blacktriangle$ indica polaridades opuestas. Con fondo Epi y sustitución del tercio externo, aVF pasa de $-56{,}90\,\mu$V (Endo, 264 ms) a $+114{,}22\,\mu$V (M, 346 ms). Los 82 ms separan extremos que pueden pertenecer a lóbulos distintos.}
+\reviewnote{In the difference table and enlarged view, $\blacktriangle$ marks opposite polarities. With Epi in the background and replacement in the outer third, aVF changes from $-56.90\,\mu$V (Endo, 264 ms) to $+114.22\,\mu$V (M, 346 ms). The two extrema are 82 ms apart and may lie on different lobes.}
 
-\clearpage\section{Comparación entre las doce derivaciones}
+\clearpage\section{Comparison across the twelve leads}
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/peaks.pdf}\caption{Diferencias M menos Endo con asignación ventricular homogénea. A la derecha, el eje comienza en 128 ms para mostrar la dispersión de los retrasos.}\label{fig:peaks}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/peaks.pdf}\caption{M minus Endo for homogeneous ventricular assignments. The right axis starts at 128 ms to reveal variation in the delays.}\label{fig:peaks}\end{figure}
 
-En V1, Endo alcanza $51{,}90\,\mu$V a los 344 ms y M alcanza $52{,}10\,\mu$V a los 478 ms. La diferencia de altura es pequeña. En el intervalo que separa ambos picos hay instantes en que una señal ya desciende mientras la otra todavía crece.
+In V1, Endo reaches $51.90\,\mu$V at 344 ms and M reaches $52.10\,\mu$V at 478 ms. The height difference is small. Between those peaks one signal can already be falling while the other is still rising.
 
-El cambio de tiempo toma valores de 130 a 136 ms. La diferencia entre las dos APD$_{90}$ celulares es de unos 130{,}93 ms. Cada canal combina numerosos nodos y el detector trabaja sobre una rejilla de 2 ms. Por eso no debemos exigir que los doce retrasos reproduzcan la diferencia celular.
+Time shifts range from 130 to 136 ms. The cellular APD$_{90}$ difference is about 130.93 ms. Each channel combines many nodes and the detector works on a 2 ms grid. There is no reason for all twelve shifts to equal the cellular difference.
 
-En V5, las cifras visibles en la tabla de la aplicación dan $-129{,}33-(-125{,}73)=-3{,}60\,\mu$V. Al restar antes de redondear, el programa obtiene $-3{,}59\,\mu$V.
+In V5 the values displayed in the application give $-129.33-(-125.73)=-3.60\,\mu$V. The program subtracts before rounding and reports $-3.59\,\mu$V.
 
-\reviewnote{Cambia de escala común a escala por derivación. La altura en pantalla puede variar mientras que las cifras de la tabla permanecen iguales.}
+\reviewnote{Switch from common to per-lead scaling. Displayed heights can change while the numerical table remains fixed.}
 
-\clearpage\section{Fenotipo celular y posición en la pared ventricular}
+\clearpage\section{Cell phenotype and location in the ventricular wall}
 
-Los tres perfiles comparten la geometría y la activación de ambos ventrículos. Podemos sustituir un perfil en toda la masa ventricular o solo en una región $S$. En este último caso, el efecto depende de su volumen y de los coeficientes de transferencia $G_{\ell i}$ de cada derivación.
+All three profiles share the geometry and activation of both ventricles. We can replace a profile throughout the ventricles or only in a region $S$. In the latter case the effect depends on its volume and on the transfer coefficients $G_{\ell i}$ for each lead.
 
-\begin{equation}\Delta Y_\ell(t)=\sum_{i\in S}G_{\ell i}\big[V_i^{\rm nuevo}(t)-V_i^{\rm base}(t)\big].\end{equation}
+ \begin{equation}\Delta Y_\ell(t)=\sum_{i\in S}G_{\ell i}\big[V_i^{\rm new}(t)-V_i^{\rm base}(t)\big].\end{equation}
 
-Los términos exteriores a $S$ se cancelan porque la activación permanece fija y el cambio de perfil no se propaga a los vecinos. En un tejido acoplado, la misma sustitución podría modificar los nodos contiguos. El razonamiento tendría que incluirlos.
+Terms outside $S$ cancel because activation is fixed and the profile change does not propagate to neighbors. In coupled tissue the same replacement could affect adjacent nodes. The calculation would have to include them.
 
-\begin{center}\small\begin{tabular}{lr}\toprule Tercio de la coordenada de pared&Masa nodal (\%)\\\midrule
-Interior&74{,}08\\
-Medio&18{,}95\\
-Exterior&6{,}98\\
+\begin{center}\small\begin{tabular}{lr}\toprule Third of the wall coordinate&Nodal mass (\%)\\\midrule
+Inner&74.08\\
+Middle&18.95\\
+Outer&6.98\\
 \bottomrule\end{tabular}\end{center}
 
-Los tres intervalos tienen igual anchura en la coordenada. Sus volúmenes difieren mucho. La suma de los porcentajes impresos supera 100 en una centésima por redondeo. La coordenada armónica aproxima la pared, con incertidumbre en el septo y en las superficies de corte.
+The three intervals are equally wide in coordinate space. Their volumes differ considerably. Rounding raises the displayed total by one hundredth of a percentage point above 100\%. The harmonic coordinate approximates wall position, with uncertainty in the septum and at cut surfaces.
 
-Como control, asigna M al tercio exterior y Endo al resto. El nombre M sigue identificando el fenotipo. Nada en el cálculo exige que esa célula ocupe el tercio medio. Una conclusión histológica necesitaría observación independiente.
+As a control, assign M to the outer third and Endo elsewhere. The label M identifies a phenotype that can be assigned anywhere in the wall. A histological conclusion would require independent observations.
 
-\reviewnote{Antes de comparar amplitudes entre regiones, revisa qué fracción del volumen se ha sustituido y qué signo tienen los coeficientes de transferencia de la derivación.}
+\reviewnote{Before comparing amplitudes across regions, check the volume fraction replaced and the signs of the lead transfer coefficients.}
 
 \nuevoQuince
 
-\chapter{Distribución espacial de la recuperación}\label{rec:16}
+\chapter{Spatial distribution of recovery}\label{rec:16}
 
-\section{Coordenadas anatómicas del modelo ventricular}
+\section{Anatomical coordinates of the ventricular model}
 
-En el comparador A/B fijamos la anatomía KCL 01 \cite{kcl}, la activación y la forma del pulso. Solo varían cuatro gradientes de duración. A y B comparten nodos. Al cambiar la malla se reconstruyen los campos. La fuente prescrita es distinta de las curvas ORd del capítulo anterior.
+In the A/B comparator we fix the KCL 01 anatomy \cite{kcl}, activation and pulse shape. Only four duration gradients vary. A and B share nodes. Changing the mesh requires rebuilding the fields. The prescribed source differs from the ORd traces of the preceding chapter.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/fields.pdf}\caption{Proyección frontal de los nodos ventriculares sobre el plano $x,z$. Se dibujan primero los posteriores. El color representa cada coordenada antes de centrarla.}\label{fig:fields}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/fields.pdf}\caption{Frontal projection of ventricular nodes onto the $x,z$ plane. Posterior nodes are drawn first. Color represents each coordinate before centering.}\label{fig:fields}\end{figure}
 
-El campo apicobasal proyecta cada posición sobre el eje que va del ápex al centroide nodal. La coordenada posteroanterior sigue $y$. En ambos casos se resta el mínimo y se divide por el recorrido. Los otros dos campos dependen de puntos de referencia endocárdicos y de las conexiones de la malla.
+The apicobasal field projects each position onto the axis from the apex to the nodal centroid. The posteroanterior coordinate follows $y$. To normalize each coordinate, subtract its minimum and divide by its range. The other fields depend on endocardial landmarks and mesh connectivity.
 
-En el campo derecho--izquierdo, cada nodo de referencia interior vale cero si está más cerca del endocardio derecho o equidista de ambos. Vale uno si está más cerca del izquierdo. Los demás son libres. Un coeficiente positivo alarga la duración hacia los valores altos del campo, manteniendo fijos los otros tres.
+For the right--left field, assign each inner seed a value of one if the left endocardium is closer and zero otherwise, including ties. All other nodes are free. A positive coefficient lengthens duration toward higher field values when the other three coefficients are fixed.
 
-\reviewnote{Los campos de la figura pertenecen a la malla nominal de 7{,}5 mm. No son mediciones de los participantes de PTB-XL.}
+\reviewnote{The fields shown belong to the nominal 7.5 mm mesh. They are not measurements from PTB-XL participants.}
 
-\clearpage\section{Interpolación armónica en el grafo de la malla}
+\clearpage\section{Harmonic interpolation on the mesh graph}
 
-En la coordenada de pared, los nodos situados a 4 mm o menos de las nubes endocárdicas reciben cero. Para asignar uno se exige proximidad a un plano de apoyo de la envolvente convexa, distancia a ambos endocardios mayor de 6 mm y coordenada apicobasal inferior a 0{,}83. La tolerancia del plano es de 2{,}5 mm.
+Set the wall coordinate to zero at nodes within 4 mm of the endocardial point clouds. A node is assigned a value of one only if it lies within 2.5 mm of a supporting plane of the convex hull, is more than 6 mm from both endocardia, and has an apicobasal coordinate below 0.83.
 
-Los valores libres satisfacen una ecuación armónica discreta sobre el grafo de aristas. Con $\mathcal N(i)$ el conjunto de vecinos,
+Free values satisfy a discrete harmonic equation on the edge graph. With $\mathcal N(i)$ denoting the neighbors,
 
 \begin{equation}c_i=\frac{\sum_{j\in\mathcal N(i)}w_{ij}c_j}{\sum_{j\in\mathcal N(i)}w_{ij}},\qquad w_{ij}=\Vert x_i-x_j\Vert _2^{-2}.\end{equation}
 
-Si un nodo tuviera solo dos vecinos, de valores cero y uno a distancias de 2 y 4 mm, obtendríamos $c_i=(1/16)/(1/4+1/16)=0{,}2$. El vecino más cercano recibe cuatro veces el peso del otro. Al resolver el sistema simultáneamente, el valor de cada nodo libre depende de la red completa.
+Suppose a node has just two neighbors, with values zero and one at distances of 2 and 4 mm, respectively. Then $c_i=(1/16)/(1/4+1/16)=0.2$. The closer neighbor has four times the weight. Solving the equations simultaneously links each free value to the entire network.
 
-En la malla principal hubo 1301 nodos interiores de referencia y 325 exteriores. El percentil 95 del salto absoluto entre extremos de arista fue 0{,}614. Un salto de ese tamaño atraviesa más de la mitad del intervalo de la coordenada. La discretización limita el detalle regional que podemos interpretar.
+The primary mesh had 1301 inner and 325 outer reference nodes. The 95th percentile of the absolute jump across an edge was 0.614. A jump that large spans more than half the coordinate range. Discretization limits the regional detail we can interpret.
 
-En el septo, el endocardio más próximo puede pertenecer a cualquiera de las dos cavidades. La coordenada de pared no mide allí una distancia directa hasta el epicardio.
+In the septum, the nearest endocardial surface may belong to either ventricle. The wall coordinate there does not measure the distance to the epicardium directly.
 
-\reviewnote{El promedio armónico anterior construye un campo geométrico. Las conductividades del tejido intervienen después, al calcular el potencial extracelular.}
+\reviewnote{This harmonic averaging constructs a geometric field. Tissue conductivities enter later in the extracellular potential calculation.}
 
-\clearpage\section{Gradientes de duración con media constante}
+\clearpage\section{Duration gradients at a fixed mean}
 
-A cada vértice de un tetraedro se le asigna la cuarta parte de su volumen. Se suman las contribuciones de todos los elementos incidentes y se divide por el volumen ventricular. Así se obtienen pesos $m_i$ que suman uno. Una zona con muchos vértices pequeños conserva el peso que le corresponde por volumen.
+Each tetrahedral vertex receives a quarter of the element volume. Summing contributions from incident elements and dividing by total ventricular volume gives weights $m_i$ that sum to one. A region with many small elements retains its share of total volume.
 
-Para una coordenada $c_{ij}$ y su versión centrada $F_{ij}$ definimos
+For coordinate $c_{ij}$ and its centered version $F_{ij}$ define
 
 \begin{equation} F_{ij}=c_{ij}-\sum_n m_nc_{nj},\qquad D_i=280+\sum_{j=1}^4F_{ij}\theta_j .\end{equation}
 
-Las amplitudes $\theta_j$ van de $-25$ a $+25$ ms. Restar una constante a cada columna conserva su recorrido. Un cambio de 10 ms en un parámetro produce una diferencia de 10 ms entre los dos extremos de su campo si todo lo demás permanece fijo.
+Amplitudes $\theta_j$ range from $-25$ to $+25$ ms. Subtracting a constant preserves each column's range. With the other parameters fixed, changing one parameter by 10 ms changes the duration difference between the two extremes of its field by 10 ms.
 
 \[
 \sum_i m_iD_i=280+\sum_j\theta_j\underbrace{\sum_i m_iF_{ij}}_{0}=280\,\mathrm{ms}.
 \]
 
-En un ejemplo de dos regiones de masas 0{,}75 y 0{,}25, una coordenada que vale cero y uno pasa a $-0{,}25$ y $0{,}75$. Para $\theta=20$ ms, las duraciones son 275 y 295 ms. La media simple daría 285 ms, mientras que la media por volumen conserva 280 ms.
+For two regions of masses 0.75 and 0.25, a coordinate taking values zero and one becomes $-0.25$ and $0.75$. At $\theta=20$ ms, durations are 275 and 295 ms. The simple average gives 285 ms, whereas the volume average preserves 280 ms.
 
-Como la activación es común, las dos configuraciones tienen el mismo tiempo medio de recuperación. Los adelantos de unas regiones compensan los retrasos de otras en la media. En la distancia RMS, ambos contribuyen con su cuadrado.
+With activation held fixed, the two configurations have the same mean recovery time. Earlier recovery in one region offsets later recovery elsewhere in the mean. Both shifts contribute their squares to the RMS distance.
 
-\reviewnote{Cambiar la malla puede cambiar pesos y campos a la vez. El capítulo 19 examina qué ocurre al trasladar los mismos coeficientes.}
+\reviewnote{A new mesh may change both weights and fields. Chapter 19 examines what happens when the same coefficients are transferred.}
 
-\clearpage\section{Activación y forma del pulso prescrito}
+\clearpage\section{Activation and prescribed pulse shape}
 
-Se proyectan cuatro focos sobre el endocardio, tres en el ventrículo izquierdo y uno en el derecho. En mm y ms, el primer frente que llega a cada nodo fija su activación.
+Four sites are projected onto the endocardium, three in the left ventricle and one in the right. With distances in mm and times in ms, the first front to reach each node sets its activation.
 
-\begin{equation}a_i=30+\min_k\Vert x_i-s_k\Vert _2/1{,}5,\qquad R_i=a_i+D_i .\end{equation}
+\begin{equation}a_i=30+\min_k\Vert x_i-s_k\Vert _2/1.5,\qquad R_i=a_i+D_i .\end{equation}
 
-A 15 mm del foco más próximo, $a_i=40$ ms. Con $D_i=280$ ms resulta $R_i=320$ ms. La distancia euclídea permite atajos a través de cavidades. Esta regla fija un reloj común para examinar la recuperación sin volver a resolver la propagación.
+At 15 mm from the nearest site, $a_i=40$ ms. For $D_i=280$ ms this gives $R_i=320$ ms. Euclidean distances allow paths to cross the cavities. The resulting activation times are the same for all recovery maps, so propagation need not be recalculated.
 
-Sea $g(u)=(1-\cos(\pi u))/2$ dentro de $[0,1]$, con extensión constante cero a la izquierda y uno a la derecha. Si $\alpha=\arccos(-0{,}8)/\pi$, el voltaje en mV es
+Let $g(u)=(1-\cos(\pi u))/2$ on $[0,1]$, extended by zero to the left and one to the right. With $\alpha=\arccos(-0.8)/\pi$, voltage in mV is
 
 \begin{equation}V_i(t)=-85+100\left[g\left(\frac{t-a_i+3}{6}\right)-g\left(\frac{t-R_i}{60}+\alpha\right)\right].\end{equation}
 
-En $a_i$, la subida está a mitad de camino entre $-85$ y $+15$ mV. En $R_i$, $g(\alpha)=0{,}9$ y quedan 10 mV sobre el reposo. El descenso dura 60 ms y comienza antes de $R_i$. Interpretar $R_i$ como inicio del descenso desplazaría la fase de descenso sin modificar el ascenso.
+At $a_i$, the voltage is halfway between $-85$ and $+15$ mV. At $R_i$, $g(\alpha)=0.9$ and the voltage is 10 mV above rest. The fall lasts 60 ms and begins before $R_i$. Treating $R_i$ as its onset would shift the falling phase.
 
-El protocolo exige duraciones entre 180 y 380 ms y recuperación completa. La APD$_{90}$ del perfil M es de 432{,}91 ms y supera ese intervalo. I11-A prescribe un pulso único por nodo y mantiene fijas tanto la activación como la forma de la transición. No se estiman parámetros iónicos.
+The protocol requires durations between 180 and 380 ms and complete recovery. The APD$_{90}$ of the M profile is 432.91 ms, above this range. I11-A prescribes a single pulse per node and holds activation and transition shape fixed. It estimates no ionic parameters.
 
-\reviewnote{El ascenso común se cancela al restar A y B. La diferencia tardía permite estudiar los gradientes sin introducir cambios de activación.}
+\reviewnote{The common upstroke cancels when A and B are subtracted. The late difference isolates gradients from activation changes.}
 
-\clearpage\section{Operador de transferencia a los diez contactos}
+\clearpage\section{Transfer operator for the ten contacts}
 
-Un cálculo directo resolvería el campo para cada instante. Para comparar cientos de configuraciones resulta más económico preguntar qué combinación de voltajes ventriculares mide cada contacto. Esa es la idea de la reciprocidad \cite{potse}.
+A direct solution requires a field calculation at every time point. For hundreds of configurations, reciprocity lets us compute once which combination of ventricular voltages each contact measures \cite{potse}.
 
-Retomemos la notación de los capítulos 1 y 2. Aquí $K$ representa la matriz de campo con una referencia fijada, $P$ restringe el potencial a los nodos ventriculares, $K_i$ es la matriz de rigidez intracelular y $H$ interpola los contactos y resta la media de la piel. Se fija a cero el potencial de un nodo. Las ecuaciones se escriben en los grados de libertad restantes. El tejido auricular en reposo sigue conduciendo pasivamente.
+In the notation of Chapters 1 and 2, $K$ is the field matrix with a fixed reference, $P$ restricts the potential to ventricular nodes, and $K_i$ is the intracellular stiffness matrix. The operator $H$ interpolates the potentials at the contacts and subtracts the mean skin potential. We ground one node and write the equations on the remaining degrees of freedom. Resting atrial tissue still conducts passively.
 
 \begin{equation}Ku=-P^\top K_iV,\qquad KZ=H^\top.\end{equation}
 
-Por simetría de $K$, se cumple $H=Z^\top K$. Multiplicando la primera igualdad por $Z^\top$ obtenemos
+By symmetry of $K$, we have $H=Z^\top K$. Multiplying the first equation by $Z^\top$ gives
 
 \begin{equation}Hu=-Z^\top P^\top K_iV.\end{equation}
 
-La malla tiene 6434 nodos de campo y 2195 ventriculares. La matriz de transferencia tiene diez filas y 2195 columnas. El contacto de la pierna derecha no interviene en las derivaciones. Combinamos filas y convertimos mV en $\mu$V para obtener el operador $G$ de I, II y V1--V6.
+The mesh contains 6434 field nodes and 2195 ventricular nodes. The transfer matrix has ten rows and 2195 columns. The right-leg contact contributes to none of the lead calculations. Combining rows and converting mV to $\mu$V gives the operator $G$ for I, II and V1--V6.
 
-Cambiar el electrodo cambia $H$. Cambiar la conductividad del torso cambia $K$. En ambos casos se debe actualizar la transferencia. La proyección de un voltaje prescrito equilibra la corriente total en la forma débil. A diferencia del problema acoplado, no impone por separado un flujo intracelular normal nulo a la onda elegida.
+Moving an electrode changes $H$, while altering torso conductivity changes $K$. Either change requires a new transfer matrix. Prescribed voltage projection balances total current in the weak form. Unlike the coupled problem, it does not separately impose zero normal intracellular flux on the chosen waveform.
 
-\reviewnote{La letra $G$ designa aquí una matriz de observación. En los capítulos 1--13 designaba también el modelo basado en Gerach.}
+\reviewnote{Here $G$ denotes an observation matrix. In Chapters 1--13 the same letter also denoted the Gerach-based model.}
 
 \nuevoDieciseis
 
-\chapter{Compatibilidad electrocardiográfica}\label{rec:17}
+\chapter{ECG compatibility}\label{rec:17}
 
-\section{Distancias espacial y eléctrica}
+\section{Spatial and electrical distances}
 
-En el artículo inicial teníamos un registro observado y dos predicciones. Aquí comparamos directamente dos predicciones en la misma malla. Para cada nodo y derivación restamos B de A. La diferencia de recuperación se mide en ms y la diferencia de voltaje en $\mu$V.
+The original article compared two predictions against one observation. Here we compare two predictions directly on the same mesh. At each node and in each lead we subtract B from A. Recovery differences are measured in ms and voltage differences in $\mu$V.
 
 \begin{equation}d_R=\sqrt{\sum_i m_i(R_{Ai}-R_{Bi})^2}.\end{equation}
 
 \begin{equation}d_{\ell,W}=\sqrt{\frac{1}{N_W}\sum_{t\in W}(Y_{A\ell}(t)-Y_{B\ell}(t))^2},\qquad e_W=\max_\ell d_{\ell,W}.\end{equation}
 
-La ventana $W$ va de 180 a 500 ms. Incluye $N_W=161$ muestras separadas por 2 ms. Se mantienen los voltajes y el reloj originales. Se comparan tanto ST como la recuperación tardía sin delimitar una T individual.
+Window $W$ runs from 180 to 500 ms. It includes $N_W=161$ samples at 2 ms intervals. Original voltages and timing are preserved. The comparison covers ST and late recovery without delineating an individual T wave.
 
-El protocolo I11-A fijó una pregunta antes de seleccionar las parejas. ¿Existe en el conjunto ensayado una pareja con $d_R\ge10$ ms y $e_W\le25\,\mu$V? Un solo canal por encima del límite excluye la pareja. Un mapa con diferencias locales de 10 ms puede quedar por debajo de 10 ms en RMS.
+Before selecting pairs, protocol I11-A specified a joint criterion. We looked for a pair with $d_R\ge10$ ms and $e_W\le25\,\mu$V. A single lead above the voltage limit excludes a pair. Local differences of 10 ms can still yield an RMS below 10 ms.
 
-El protocolo se documentó internamente. Los dos umbrales describen una precisión hipotética. Para aplicar estos umbrales en la práctica clínica habría que evaluar, entre otros factores, la repetibilidad de la adquisición y del procesamiento.
+The protocol was documented internally. The thresholds describe hypothetical precision. Clinical use would require, among other things, evidence on the repeatability of acquisition and processing.
 
-\reviewnote{Una pareja es eléctricamente compatible si las doce derivaciones cumplen el margen. La búsqueda y las curvas de I11-A usan la distancia nodal $d_R$. El comparador presenta además una medida integral de control (capítulo 19).}
+\reviewnote{A pair is electrically compatible if all twelve leads meet the limit. The I11-A search and curves use nodal distance $d_R$. The comparator also reports an integrated measure as a check (Chapter 19).}
 
-\clearpage\section{Diseño de la búsqueda de parejas}
+\clearpage\section{Design of the pair search}
 
-Se eligen primero dos gradientes, de pared y apicobasal. Once valores por gradiente de $-25$ a $+25$ ms producen $11^2=121$ configuraciones. Intercambiar A y B cambia el signo de las diferencias pero deja intactas ambas distancias. Bastan $121\cdot120/2=7260$ parejas.
+Start with the transmural and apex-to-base gradients. Eleven values per gradient from $-25$ to $+25$ ms give $11^2=121$ configurations. Interchanging A and B reverses the differences but preserves both distances. Only $121\cdot120/2=7260$ pairs are needed.
 
-En cuatro dimensiones se combinan $3^4=81$ configuraciones de una rejilla con 256 puntos de Sobol aleatorizados, semilla 1101. A las comparaciones de esas 337 configuraciones se añadieron 19 ensayos sobre rectas seleccionadas.
+The four-dimensional design combines $3^4=81$ grid configurations with 256 scrambled Sobol points, seed 1101. Comparisons among those 337 configurations were supplemented by 19 trials on selected lines.
 
 \[
 337\cdot336/2+19=56\,635.
 \]
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/front.pdf}\caption{Para cada margen se muestra la mayor distancia compatible encontrada. Cuando no hay pareja admisible falta el punto. Las líneas solo facilitan la lectura.}\label{fig:front}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/front.pdf}\caption{Each point marks the largest compatible distance found at a given margin. A missing point means that no pair qualified. Lines connect the sampled points for visual reference only.}\label{fig:front}\end{figure}
 
-A 25 $\mu$V hubo 35 parejas compatibles en cuatro ejes. Veintitrés procedían del diseño inicial y doce del refinamiento. A 5 y 10 $\mu$V se exploraron también separaciones menores de las previstas inicialmente. La muestra está dirigida hacia la frontera y muchas parejas comparten configuración.
+At 25 $\mu$V, 35 four-axis pairs were compatible. Twenty-three came from the initial design and twelve from refinement. At 5 and 10 $\mu$V the search also explored smaller separations than originally planned. Sampling targets the boundary and many pairs share a configuration.
 
-\reviewnote{Dividir 35 entre 56\,635 describe el archivo de búsqueda. Esa fracción no estima una frecuencia entre pacientes.}
+\reviewnote{The ratio of 35 to 56\,635 gives the fraction of archived pairs that qualified. It cannot estimate how often this occurs in patients.}
 
-\clearpage\section{Frontera de compatibilidad eléctrica}
+\clearpage\section{Electrical compatibility boundary}
 
-Para un conjunto finito $\mathcal C$ de parejas, consideremos dos preguntas. Fijada la tolerancia eléctrica, ¿qué diferencia espacial podemos encontrar? Fijada la diferencia espacial mínima, ¿qué discrepancia eléctrica debemos aceptar?
+For a finite set $\mathcal C$ of pairs, define two limits. The first is the largest map separation at a given voltage tolerance. The second is the smallest voltage discrepancy for a specified minimum map separation.
 
 \begin{equation}D(\epsilon)=\max_{p\in\mathcal C:\ e_W(p)\le\epsilon}d_R(p),\qquad E(\delta)=\min_{p\in\mathcal C:\ d_R(p)\ge\delta}e_W(p).\end{equation}
 
-Si los conjuntos son no vacíos, $D(\epsilon)\ge\delta$ equivale a $E(\delta)\le\epsilon$. En un sentido, la pareja que alcanza el máximo cumple ambas desigualdades. En el inverso, sirve la pareja que alcanza el mínimo. Si falta una pareja admisible declaramos el extremo ausente.
+For non-empty feasible sets, $D(\epsilon)\ge\delta$ is equivalent to $E(\delta)\le\epsilon$. In one direction the maximizing pair satisfies both inequalities. In the reverse direction the minimizing pair does. We report the extremum as missing when no pair qualifies.
 
-\begin{center}\small\begin{tabular}{lrrr}\toprule Cuatro ejes&$d_R$ (ms)&$e_W$ ($\mu$V)&Canal límite\\\midrule
-P, $\epsilon=25\,\mu$V&5{,}18658&24{,}47775&V5\\
-Q, $\delta=10$ ms&10{,}20211&49{,}62385&V5\\
+\begin{center}\small\begin{tabular}{lrrr}\toprule Four axes&$d_R$ (ms)&$e_W$ ($\mu$V)&Limiting lead\\\midrule
+P, $\epsilon=25\,\mu$V&5.18658&24.47775&V5\\
+Q, $\delta=10$ ms&10.20211&49.62385&V5\\
 \bottomrule\end{tabular}\end{center}
 
-Con el límite de $25\,\mu$V, P cumple la condición eléctrica y falla la espacial. En Q ocurre lo contrario. Ambas parejas proceden del diseño inicial. Al ampliar el margen a $50\,\mu$V, Q satisface el criterio nodal en la malla principal. Desde la versión 1.1.1, el comparador muestra dos decisiones para cada margen $\epsilon$. Sea $d_{\rm lin}$ la RMS obtenida al integrar el cuadrado de la diferencia interpolada.
+At $25\,\mu$V, P meets the electrical requirement and falls short of the spatial threshold. Q does the reverse. Both pairs came from the initial design. At $50\,\mu$V, Q meets the nodal criterion on the primary mesh. Since version 1.1.1, the comparator has reported two decisions at each margin $\epsilon$. Let $d_{\rm lin}$ be the RMS obtained by integrating the squared interpolated difference.
 \[
  \begin{aligned}
- \text{Nodal (principal)}&:\quad e_W\le\epsilon,\quad d_R\ge10\,\mathrm{ms},\\
+ \text{Nodal (primary)}&:\quad e_W\le\epsilon,\quad d_R\ge10\,\mathrm{ms},\\
  \text{Integral}&:\quad e_W\le\epsilon,\quad d_{\rm lin}\ge10\,\mathrm{ms}.
  \end{aligned}
 \]
-Si añadimos parejas, el máximo ya alcanzado no puede disminuir ni el mínimo aumentar. Los extremos de la tabla se refieren al conjunto examinado. En el dominio continuo podrían existir parejas con mayor separación para el mismo margen.
+Adding pairs cannot lower an existing maximum or raise an existing minimum. The extrema in the table apply to the pairs examined. Other pairs in the continuous domain might achieve greater separation for the same margin.
 
-\reviewnote{Ninguna de las parejas examinadas cumplió ambos criterios a 25 $\mu$V. El margen de 50 $\mu$V responde a una pregunta exploratoria distinta.}
+\reviewnote{None of the pairs examined met both criteria at 25 $\mu$V. The 50 $\mu$V margin addresses a different exploratory question.}
 
-\clearpage\section{Distribución de las diferencias entre mapas}
+\clearpage\section{Distribution of differences between maps}
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/maps.pdf}\caption{Diferencia nodal de recuperación en P y Q, en la misma escala. El azul indica que A se recupera antes. Los nodos anteriores pueden ocultar los posteriores.}\label{fig:maps}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/maps.pdf}\caption{Nodal recovery difference in P and Q on a common scale. Blue indicates earlier recovery in A. Anterior nodes can obscure posterior nodes.}\label{fig:maps}\end{figure}
 
-En P y en Q la media ponderada de $R_A-R_B$ es prácticamente cero. Sin embargo, cerca de $(15,30,-30)$ mm, A se recupera 19{,}86 ms antes que B en P y 35{,}89 ms antes en Q. La cancelación de signos en la media es consecuencia del centrado de los cuatro campos.
+In both P and Q, the weighted mean of $R_A-R_B$ is close to zero. Near $(15,30,-30)$ mm, however, A recovers 19.86 ms earlier than B in P and 35.89 ms earlier in Q. The signs cancel in the mean because the four fields are centered.
 
-\begin{center}\small\begin{tabular}{lrr}\toprule Distribución de $\lvert\Delta R\rvert$&P&Q\\\midrule
-Mediana ponderada (ms)&4{,}21&8{,}26\\
-Percentil 95 (ms)&9{,}24&18{,}00\\
-Masa con al menos 10 ms (\%)&3{,}10&39{,}64\\
+\begin{center}\small\begin{tabular}{lrr}\toprule Distribution of $\lvert\Delta R\rvert$&P&Q\\\midrule
+Weighted median (ms)&4.21&8.26\\
+95th percentile (ms)&9.24&18.00\\
+Mass at or above 10 ms (\%)&3.10&39.64\\
 \bottomrule\end{tabular}\end{center}
 
-Una diferencia local de 35{,}89 ms, una mediana de 8{,}26 ms y una RMS de 10{,}20 ms pueden describir el mismo par. Cada cifra responde a una pregunta espacial diferente.
+For Q, the difference at the specified location is 35.89 ms, the weighted median is 8.26 ms, and the RMS across the mesh is 10.20 ms.
 
-\reviewnote{Para comparar dos anatomías distintas haría falta una correspondencia espacial. Aquí A y B comparten los mismos nodos.}
+\reviewnote{Comparing different anatomies would require spatial correspondence. Here A and B share the same nodes.}
 
-\clearpage\section{Restricciones de las derivaciones calculadas}
+\clearpage\section{Constraints imposed by derived leads}
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/leads.pdf}\caption{RMS de las doce derivaciones en P y Q. La línea horizontal marca 25 $\mu$V. En Q solo I, aVR y V6 quedan dentro del margen.}\label{fig:leads}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/leads.pdf}\caption{Lead RMS for P and Q. The horizontal line marks 25 $\mu$V. In Q only I, aVR and V6 fall within the margin.}\label{fig:leads}\end{figure}
 
-Imaginemos discrepancias constantes de $+20\,\mu$V en I y $-20\,\mu$V en II. Ambas cumplen el margen. La discrepancia en III es $-40\,\mu$V porque III es II menos I. Su RMS supera el límite aunque la tercera señal se calcule exactamente con las dos primeras.
+Imagine constant discrepancies of $+20\,\mu$V in I and $-20\,\mu$V in II. Both meet the margin. The discrepancy in III is $-40\,\mu$V because III equals II minus I. Its RMS exceeds the limit although the third signal is computed exactly from the first two.
 
-Con las ocho coordenadas I, II y V1--V6 hay 55 parejas compatibles. Al imponer las doce restricciones quedan 35. Al retirar únicamente V5 de las doce se admiten 15 parejas adicionales. Retirar solo III admite cinco más.
+Applying the limits to just eight leads (I, II, and V1--V6) admits 55 pairs. Imposing all twelve constraints leaves 35. Removing only V5 from the twelve admits 15 additional pairs. Removing III alone admits five more.
 
-En el capítulo 3 cambia una suma ponderada. Aquí cambia la intersección de las regiones admisibles. Bajo las relaciones ideales entre derivaciones, pasar de las ocho de partida a las doce conserva el rango ocho. Si retiramos V5 de las doce, el rango baja a siete. Retirar solo III conserva el rango ocho.
+Chapter 3 varies a weighted sum. Here, each lead adds a constraint, and a pair must meet all the constraints simultaneously. Under ideal lead relations, moving from the eight base leads to twelve preserves rank eight. Removing V5 from the twelve reduces the rank to seven. Removing III alone preserves rank eight.
 
-\reviewnote{Los recuentos de omisiones no se suman. Una pareja puede vulnerar dos restricciones a la vez y seguir excluida al quitar solo una.}
+\reviewnote{Omission counts do not add. A pair may violate two constraints and remain excluded when just one is removed.}
 
 \input{cotas17}
 
 
-\chapter{Sensibilidad e identificabilidad}\label{rec:18}
+\chapter{Sensitivity and identifiability}\label{rec:18}
 
-\section{Jacobiana de las ocho derivaciones independientes}
+\section{Jacobian of the eight independent leads}
 
-El capítulo 5 mostró una dependencia exacta entre dos columnas del diseño de ajuste. Aquí sí podemos perturbar por separado las cuatro amplitudes y medir cómo cambia la salida del modelo. El resultado depende de la escala elegida para expresar cada cambio.
+Chapter 5 showed an exact dependence between two columns of the fitting design. Here we can perturb each of the four amplitudes separately and measure changes in model output. The result depends on how those changes are scaled.
 
-Reunimos I, II y V1--V6 en un vector $y$ de $8\cdot161=1288$ entradas. Para el eje $j$ tomamos una diferencia centrada, con $h$ en ms. La columna escalada es
+Stack I, II and V1--V6 into a vector $y$ with $8\cdot161=1288$ entries. For axis $j$ take a central difference with $h$ in ms. The scaled column is
 
 \begin{equation}J_j(h)=\frac{25}{\sqrt{1288}}\frac{y(\theta+h e_j)-y(\theta-h e_j)}{2h}.\end{equation}
 
-El factor 25 corresponde a una unidad de la coordenada $\theta_j/25$. Dividir por la raíz del número de muestras convierte la norma euclídea en RMS conjunta. Si $J=U\Sigma V^\top$, una perturbación de longitud $a$ en la dirección $v_j$ produce a primer orden una RMS de $a\sigma_j$.
+The factor 25 corresponds to one unit of the coordinate $\theta_j/25$. Dividing by the square root of the sample count converts the Euclidean norm into a joint RMS. If $J=U\Sigma V^\top$, a perturbation of length $a$ along $v_j$ gives a first-order RMS of $a\sigma_j$.
 
-\begin{center}\small\begin{tabular}{lrrrrr}\toprule Punto&$\sigma_1$&$\sigma_2$&$\sigma_3$&$\sigma_4$&$\kappa_2$\\\midrule
-$0$&152{,}67&122{,}82&31{,}02&20{,}91&7{,}30\\
-$(12,-8,6,-4)$&131{,}33&114{,}81&38{,}40&22{,}83&5{,}75\\
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule Point&$\sigma_1$&$\sigma_2$&$\sigma_3$&$\sigma_4$&$\kappa_2$\\\midrule
+$0$&152.67&122.82&31.02&20.91&7.30\\
+$(12,-8,6,-4)$&131.33&114.81&38.40&22.83&5.75\\
 \bottomrule\end{tabular}\end{center}
 
-Los valores singulares están en $\mu$V. Al pasar de $h=1$ a $0{,}5$ ms, el cambio relativo de la matriz en norma de Frobenius fue inferior al 0{,}027\,\% en ambos puntos. Las cuatro direcciones responden localmente. El cociente entre la máxima y la mínima sensibilidad cambia con la configuración.
+Singular values are in $\mu$V. Reducing $h$ from 1 to 0.5 ms changed the matrix by less than 0.027\% in relative Frobenius norm at either point. At both points, perturbations along all four directions produced a local response. The ratio of the largest to the smallest sensitivity depends on the configuration.
 
-\reviewnote{El menor valor singular se refiere a ocho canales agrupados. El límite de 25 $\mu$V se aplica por separado a doce canales.}
+\reviewnote{The smallest singular value refers to eight pooled channels. The 25 $\mu$V limit applies separately to twelve channels.}
 
-\clearpage\section{Compensaciones entre gradientes}
+\clearpage\section{Compensation between gradients}
 
-En el origen, la dirección de menor sensibilidad es aproximadamente proporcional a
+At the origin, the least sensitive direction is approximately proportional to
 
 \[
-v_4=(0{,}172,-0{,}411,-0{,}600,-0{,}664)^\top .
+v_4=(0.172,-0.411,-0.600,-0.664)^\top .
 \]
 
-Si recorremos una décima de unidad en las coordenadas normalizadas, cambiaremos los cuatro gradientes en torno a $+0{,}43$, $-1{,}03$, $-1{,}50$ y $-1{,}66$ ms. La aproximación lineal da $0{,}1\times20{,}91=2{,}091\,\mu$V RMS. Una perturbación de igual longitud en la primera dirección produciría unos $15{,}27\,\mu$V.
+Moving one tenth of a unit in normalized coordinates changes the four gradients by about $+0.43$, $-1.03$, $-1.50$ and $-1.66$ ms. Linearization gives $0.1\times20.91=2.091\,\mu$V RMS. A step of the same length along the first direction would yield about $15.27\,\mu$V.
 
-¿Qué ocurre con variaciones grandes? Al combinar niveles de 0 y 25 ms para los cuatro ejes se obtienen 16 trazados por derivación. Codificamos los dos niveles de cada eje mediante $s_j=-1,+1$. La diferencia entre las medias de los dos grupos de ocho es
+To examine larger changes, combine levels of 0 and 25 ms on four axes to obtain 16 traces per lead. Code the two levels of each axis as $s_j=-1,+1$. Each contrast subtracts the mean of the eight settings coded $-1$ from the mean of the eight coded $+1$, using $s_j$ or $s_js_k$ as the code.
 
 \begin{equation}C_j(t)=\frac{1}{8}\sum_s s_jY_s(t),\qquad C_{jk}(t)=\frac{1}{8}\sum_s s_js_kY_s(t).\end{equation}
 
-\begin{center}\small\begin{tabular}{lrr}\toprule Efecto principal&Máxima RMS ($\mu$V)&Canal\\\midrule
-Pared&120{,}06&I\\
-Ápex a base&143{,}84&II\\
-Derecho a izquierdo&167{,}32&V3\\
-Posterior a anterior&130{,}05&V3\\
+\begin{center}\small\begin{tabular}{lrr}\toprule Main effect&Largest RMS ($\mu$V)&Lead\\\midrule
+Wall&120.06&I\\
+Apex to base&143.84&II\\
+Right to left&167.32&V3\\
+Posterior to anterior&130.05&V3\\
 \bottomrule\end{tabular}\end{center}
 
-La mayor interacción de dos ejes fue de 31{,}63 $\mu$V en V3 para los dos últimos campos. Aunque la transferencia al torso sea lineal, introducir un retardo dentro de un coseno es una transformación no lineal del parámetro.
+The strongest two-axis interaction, 31.63 $\mu$V in V3, involved the right-to-left and posterior-to-anterior gradients. Torso transfer is linear, but the cosine waveform depends nonlinearly on the delay.
 
-\reviewnote{Por la codificación utilizada, $C_{jk}$ es la mitad de la diferencia entre dos efectos simples promediados sobre los demás ejes.}
+\reviewnote{Under this coding, $C_{jk}$ is half the difference between two simple effects averaged over the remaining axes.}
 
-\clearpage\section{Relación entre distancia espacial y área del residuo}
+\clearpage\section{Relation between spatial distance and residual area}
 
-Para pasar del análisis local a una cota válida en toda la caja necesitamos una medida que conserve información sobre el desplazamiento del descenso. Usemos el área con signo. Si trasladamos una caída de 100 mV un milisegundo hacia la derecha, el área aumenta 100 mV\,ms siempre que la ventana incluya ambos descensos completos.
+To bound the effect of recovery shifts over the entire parameter box, use the signed area. Delaying a 100 mV fall by one millisecond adds 100 mV\,ms of area if the window contains both complete falls.
 
-Primero cambiamos las coordenadas de los parámetros. Sea $M=F^\top\operatorname{diag}(m)F$ y elijamos un factor triangular $S$ tal que $S^\top S=M$. Las cuatro columnas de $F$ son independientes para los campos almacenados. Definimos
+First change parameter coordinates. Let $M=F^\top\operatorname{diag}(m)F$ and choose a triangular factor $S$ with $S^\top S=M$. The four columns of $F$ are independent for the stored fields. Define
 
 \begin{equation}v=S(\theta_A-\theta_B),\qquad B=FS^{-1},\qquad \Delta R=Bv.\end{equation}
 
-Ahora $\Vert v\Vert _2^2=\Delta R^\top\operatorname{diag}(m)\Delta R=d_R^2$. Esta igualdad permite expresar el problema espacial con cuatro números. $B$ en esta fórmula es una matriz, incluso cuando el subíndice B indica la segunda configuración.
+Now $\Vert v\Vert _2^2=\Delta R^\top\operatorname{diag}(m)\Delta R=d_R^2$. This equality expresses the spatial problem in four numbers. Here $B$ is a matrix, while subscript B still denotes the second configuration.
 
-Al muestrear cada 2 ms, el área normalizada de un descenso con recuperación $r$ toma la forma
+With 2 ms sampling the normalized area of a fall with recovery time $r$ takes the form
 
 \begin{equation}s(r)=2\sum_{t\in W}\left[1-g\left((t-r)/60+\alpha\right)\right].\end{equation}
 
-El ascenso común se cancela al restar las configuraciones. Si la pendiente de $s$ fuese exactamente uno, la diferencia de áreas de cada nodo sería su diferencia de recuperación. La rejilla temporal introduce una pequeña desviación que podemos acotar sin elegir una pareja concreta.
+The common upstroke cancels when configurations are subtracted. If the slope of $s$ were exactly one, each node's area difference would equal its recovery difference. Sampling introduces a small deviation we can bound without choosing a particular pair.
 
-\reviewnote{El argumento utiliza las áreas de ocho derivaciones con signo. Integrar el valor absoluto antes de proyectar destruiría la linealidad necesaria.}
+\reviewnote{The argument uses signed areas of eight leads. Integrating absolute values before projection would destroy the required linearity.}
 
-\clearpage\section{Cota del error de muestreo}
+\clearpage\section{Bound on sampling error}
 
-Durante los 60 ms del descenso hay 30 pasos de 2 ms. Al derivar la suma, las muestras fuera de la transición aportan cero. Con $z=\pi/60$ y primera fase $\phi\in[0,2z)$, cada derivada aporta $z\sin(\phi+2kz)$. Una muestra exactamente en un extremo también aporta cero.
+The 60 ms falling phase spans 30 intervals of 2 ms. Samples outside the transition contribute zero to the derivative of the sum. With $z=\pi/60$ and first phase $\phi\in[0,2z)$, each term contributes $z\sin(\phi+2kz)$. A sample exactly at an endpoint contributes zero too.
 
-La identidad $2\sin z\sin u=\cos(u-z)-\cos(u+z)$ cancela los términos interiores de la suma. Como $60z=\pi$, queda
+The identity $2\sin z\sin u=\cos(u-z)-\cos(u+z)$ cancels the interior terms in the sum. Since $60z=\pi$, this leaves
 
 \begin{equation}s'(r)=z\frac{\cos(\phi-z)}{\sin z},\qquad z\cot z\le s'(r)\le z/\sin z.\end{equation}
 
-Por el teorema del valor medio, la diferencia de áreas en cada nodo es su desplazamiento multiplicado por $1+E_{ii}$. Para tiempos iguales tomamos $E_{ii}=0$. Como $z\cot(z/2)\le2$, la mayor desviación respecto a uno es la inferior. Por tanto, $\Vert E\Vert _2\le\eta=1-z\cot z<0{,}000916$.
+By the mean value theorem, each nodal area difference equals the shift multiplied by $1+E_{ii}$. For equal times take $E_{ii}=0$. Since $z\cot(z/2)\le2$, the lower endpoint lies further from one. Thus $\Vert E\Vert _2\le\eta=1-z\cot z<0.000916$.
 
-Sea $b=2\sum_{t\in W}\Delta Y(t)$ el vector de áreas de las ocho derivaciones, en $\mu$V\,ms. El operador $G$ convierte mV en $\mu$V e incorpora la transferencia. La amplitud del pulso es 100 mV.
+Let $b=2\sum_{t\in W}\Delta Y(t)$ denote the vector of signed areas for the eight leads in $\mu$V\,ms. The operator $G$ maps nodal voltages to lead voltages and converts mV to $\mu$V. The pulse amplitude is 100 mV.
 
 \begin{equation}b=100G(I+E)Bv.\end{equation}
 
-En toda la caja los descensos están contenidos entre 234{,}20 y 413{,}40 ms. Solo pueden diferir 89 muestras, de 236 a 412 ms. Cauchy--Schwarz y la definición de RMS sobre 161 muestras dan
+Throughout the parameter box, the falling phases lie between 234.20 and 413.40 ms. Only 89 samples, from 236 to 412 ms, can differ. Cauchy--Schwarz and the RMS definition over 161 samples give
 
 \[
 \Vert b\Vert _\infty\le 2\sqrt{89}\max_\ell\Vert \Delta Y_\ell\Vert _2\le 2\sqrt{89\cdot161}\,e_W .
 \]
 
-Para verlo en una derivación, llama $I$ al conjunto de los 89 instantes. El primer factor de la desigualdad de Cauchy--Schwarz es la norma del vector de unos. El segundo contiene las mismas diferencias que la RMS porque las demás muestras se anulan.\[
+To see this for one lead, let $I$ contain the 89 sample times. The first factor in the Cauchy--Schwarz inequality is the norm of the vector of ones. The second factor uses the same differences as the RMS because the differences vanish at all other sample times.\[
  |b_\ell|\le 2\left(\sum_{t\in I}1^2\right)^{1/2}
  \left(\sum_{t\in I}\Delta Y_\ell(t)^2\right)^{1/2}
  =2\sqrt{89}\sqrt{161}\,d_{\ell,W}.
 \]
 
-\reviewnote{Solo 89 muestras pueden contribuir al área. Las 161 cuentan en el denominador de la RMS.}
+\reviewnote{Only 89 samples can contribute to the area. All 161 enter the RMS denominator.}
 
-\clearpage\section{Alcance de la cota global}
+\clearpage\section{Scope of the global bound}
 
-La matriz $100GB$ tiene cuatro columnas independientes. Su menor valor singular es 653{,}57 con el operador archivado. Sea $T=(100GB)^\dagger$ su seudoinversa. Multiplicar la ecuación del área por $T$ da $Tb=v+100TGEBv$. Por la desigualdad triangular,
+Matrix $100GB$ has four independent columns. Its smallest singular value is 653.57 for the archived operator. Let $T=(100GB)^\dagger$ be its pseudoinverse. Multiplying the area equation by $T$ gives $Tb=v+100TGEBv$. The triangle inequality yields
 
 \begin{equation}(1-\beta)d_R\le\kappa\Vert b\Vert _\infty,\qquad \beta=100\eta\Vert TG\Vert _2\Vert B\Vert _2.\end{equation}
 
-Aquí $\kappa$ es el máximo de $\Vert Tu\Vert _2$ en el cubo unidad de norma infinita. Cada punto es combinación convexa de sus vértices. Basta evaluar los $2^8=256$ vectores de signos. En doble precisión se obtuvo $\kappa=0{,}00320431$ y $\beta=0{,}0126455$.
+Here $\kappa$ is the maximum of $\Vert Tu\Vert _2$ on the unit infinity-norm cube. Each point is a convex combination of vertices. Evaluating the $2^8=256$ sign vectors suffices. Double precision gave $\kappa=0.00320431$ and $\beta=0.0126455$.
 
-El problema 28 desarrolla el control conservador con decimales archivados. Al combinar ambas desigualdades resulta, para ms y $\mu$V,
+Problem 28 shows how to check the bound conservatively using the archived decimal values. Combining the inequalities gives, in ms and $\mu$V,
 
-\begin{equation}\boxed{d_R\le 0{,}778\,e_W}.\end{equation}
+\begin{equation}\boxed{d_R\le 0.778\,e_W}.\end{equation}
 
-\begin{center}\small\begin{tabular}{rrl}\toprule Margen ($\mu$V)&Cota (ms)&¿Excluye 10 ms?\\\midrule
-0&0&Sí\\
-10&7{,}78&Sí\\
-25&19{,}45&No\\
-50&38{,}90&No\\
+\begin{center}\small\begin{tabular}{rrl}\toprule Margin ($\mu$V)&Bound (ms)&Does it exclude 10 ms?\\\midrule
+0&0&Yes\\
+10&7.78&Yes\\
+25&19.45&No\\
+50&38.90&No\\
 \bottomrule\end{tabular}\end{center}
 
-Con coincidencia exacta de las señales, $d_R=0$ y el rango de $F$ obliga a que los parámetros coincidan. A 25 $\mu$V la cota de 19{,}45 ms supera los 10 ms. La mayor separación observada de 5{,}19 ms y el límite superior de 19{,}45 ms son compatibles.
+Exact signal agreement implies $d_R=0$. Since $F$ has full column rank, the parameters must then agree. At 25 $\mu$V, the upper bound of 19.45 ms permits both the observed maximum of 5.19 ms and the target of 10 ms.
 
-\reviewnote{Esta cota posterior a la búsqueda exige transferencia, forma del pulso, activación y muestreo fijos. No cubre ruido, errores del solucionador ni anatomías nuevas.}
+\reviewnote{This post-search bound requires fixed transfer, pulse shape, activation and sampling. It does not cover noise, solver error or new anatomies.}
 
 \input{cotas18}
 
-\chapter{Verificación y límites de interpretación}\label{rec:19}
+\chapter{Verification and limits of interpretation}\label{rec:19}
 
-\section{Comparación de los cálculos directo y recíproco}
+\section{Direct and reciprocal solutions}
 
-Antes de interpretar P y Q conviene comprobar casos donde conocemos la respuesta. Si copiamos A en B, ambas distancias deben valer cero. Si sumamos el mismo potencial a todos los nodos ventriculares, la matriz de rigidez intracelular anula esa constante porque sus funciones de base suman uno.
+Before interpreting P and Q, check cases with known answers. Copying A into B must give zero for both distances. The intracellular stiffness matrix maps a uniform voltage offset to zero because the finite element basis functions sum to one.
 
 \[
 \sum_j(K_i)_{kj}=\int_{\Omega_V}\nabla N_k^\top\sigma_i\nabla\left(\sum_j N_j\right)\,dx=0.
 \]
 
-El control uniforme de 100 mV produjo diferencias respecto a la media cutánea inferiores a $10^{-9}$ mV. Para probar además que el programa distingue fuentes diferentes, se compararon vectores opuestos $\pm(25,25,-25,25)$ ms.
+A uniform 100 mV control produced differences below $10^{-9}$ mV relative to the skin mean. To test whether the program also distinguishes different sources, the study compared opposite vectors $\pm(25,25,-25,25)$ ms.
 
 \begin{center}\small\begin{tabular}{lrr}\toprule Control&$d_R$ (ms)&$e_W$ ($\mu$V)\\\midrule
-Duplicado&0&0\\
-Opuestos&32{,}85&412{,}45\\
-P&5{,}19&24{,}48\\
-Q&10{,}20&49{,}62\\
+Duplicate&0&0\\
+Opposites&32.85&412.45\\
+P&5.19&24.48\\
+Q&10.20&49.62\\
 \bottomrule\end{tabular}\end{center}
 
-En los cuatro casos se repitió el cálculo del potencial directamente en cada instante. Las proyecciones recíprocas y la resolución directa discreparon menos de $1{,}7\times10^{-9}\,\mu$V por muestra. Ambas vías compartían la malla y el ensamblaje. Una equivocación común en las etiquetas anatómicas podría sobrevivir al cotejo.
+For all four cases, the study also solved the field equations directly at each time point. Reciprocal projection and direct solution differed by less than $1.7\times10^{-9}\,\mu$V per sample. Both methods used the same mesh and matrix assembly, so a shared anatomical labeling error could go undetected.
 
-\reviewnote{El residuo relativo de las resoluciones recíprocas fue $6{,}3\times10^{-12}$ en norma de Frobenius. El capítulo 2 explica por qué ese número no establece convergencia espacial.}
+\reviewnote{The reciprocal solves gave a relative residual of $6.3\times10^{-12}$ in Frobenius norm. Chapter 2 explains why this does not establish spatial convergence.}
 
-\clearpage\section{Cuadratura nodal e integración del campo lineal}
+\clearpage\section{Nodal quadrature and integration of the linear field}
 
-En un tetraedro de volumen $v$, los valores nodales de $\Delta R$ son $b_1,\ldots,b_4$. La interpolación lineal da $f=\sum_j b_jN_j$. Al integrar, $\int N_j^2=v/10$ y $\int N_jN_k=v/20$ para $j\ne k$. Al expandir el cuadrado se obtiene
+In a tetrahedron of volume $v$, the nodal values of $\Delta R$ are $b_1,\ldots,b_4$. Linear interpolation gives $f=\sum_j b_jN_j$. Integration gives $\int N_j^2=v/10$ and $\int N_jN_k=v/20$ for $j\ne k$. Expanding the square yields
 
 \begin{equation}I_{\rm lin}=\frac v{20}\left[\left(\sum_j b_j\right)^2+\sum_j b_j^2\right],\qquad I_{\rm nod}=\frac v4\sum_j b_j^2.\end{equation}
 
-La diferencia se puede escribir como suma de cuadrados sobre las seis aristas.
+The difference can be written as a sum of squares over the six edges.
 
 \begin{equation}I_{\rm nod}-I_{\rm lin}=\frac v{20}\sum_{j<k}(b_j-b_k)^2\ge0.\end{equation}
 
-Los métodos coinciden para un campo constante. Cuanto mayor sea la variación entre vértices, mayor puede ser el exceso de la regla nodal. Sumamos las contribuciones de todos los elementos, dividimos por el volumen total y extraemos la raíz.
+The rules agree for a constant field. As the sum of squared edge differences increases, nodal quadrature overestimates the integral by a larger amount for a given element volume. Sum the contributions from all elements, divide by total volume and take the square root.
 
-\begin{center}\small\begin{tabular}{lrr}\toprule Pareja&Nodal (ms)&Integral exacta, RMS (ms)\\\midrule
-P&5{,}187&4{,}483\\
-Q&10{,}202&8{,}938\\
+\begin{center}\small\begin{tabular}{lrr}\toprule Pair&Nodal (ms)&Exact integral, RMS (ms)\\\midrule
+P&5.187&4.483\\
+Q&10.202&8.938\\
 \bottomrule\end{tabular}\end{center}
 
-En Q, las doce RMS eléctricas cumplen el margen de $50\,\mu$V. Solo $d_R$ alcanza los 10 ms. Al pasar a $d_{\rm lin}$ se mantienen fijos el ECG y el campo nodal. Q por sí sola no determina el máximo integral. La cota del capítulo 18 lo sitúa por debajo de 10 ms para las parejas compatibles del conjunto finito, tanto a 25 como a $50\,\mu$V.
+All twelve electrical RMS values for Q meet the $50\,\mu$V limit. Only $d_R$ reaches 10 ms. Switching to $d_{\rm lin}$ leaves the ECG and nodal field unchanged. Q alone cannot establish the integral maximum. The bound in Chapter 18 places it below 10 ms among compatible pairs in the finite set at both 25 and $50\,\mu$V.
 
-\reviewnote{Exactitud aquí significa integrar exactamente el interpolante lineal en la malla elegida. El campo continuo del ventrículo sigue siendo desconocido.}
+\reviewnote{Exactness here means integrating the linear interpolant on the chosen mesh. The continuous ventricular field remains unknown.}
 
-\clearpage\section{Sensibilidad a los electrodos, al conductor y a la malla}
+\clearpage\section{Sensitivity to electrodes, conductor and mesh}
 
-En la malla principal, Q queda a $50-49{,}62385=0{,}37615\,\mu$V del límite exploratorio. En cada fila se mantienen los coeficientes de P y Q y se vuelve a medir la distancia nodal $d_R$ (ms), la mayor RMS tardía $e_W$ ($\mu$V) y la derivación que la determina.
+On the primary mesh, Q falls $50-49.62385=0.37615\,\mu$V below the exploratory limit. Each row keeps the coefficients of P and Q fixed and reports the resulting nodal distance $d_R$ (ms), maximum late RMS $e_W$ ($\mu$V) and limiting lead.
 
 \begin{center}\small\setlength{\tabcolsep}{3.8pt}
 \begin{tabular}{@{}lrrcrrc@{}}\toprule
 &\multicolumn{3}{c}{P}&\multicolumn{3}{c}{Q}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
-Condición&$d_R$&$e_W$&Deriv.&$d_R$&$e_W$&Deriv.\\\midrule
-KCL 7{,}5 mm&5{,}19&24{,}48&V5&10{,}20&49{,}62&V5\\
-Muestreo cada 1 ms&5{,}19&24{,}52&V5&10{,}20&49{,}70&V5\\
-Precordiales +10 mm&5{,}19&27{,}58&V5&10{,}20&61{,}65&V5\\
-Velocidad de 1{,}2 mm/ms&5{,}19&26{,}49&III&10{,}20&57{,}56&V3\\
-Torso a 0{,}25 S/m&5{,}19&20{,}40&V5&10{,}20&50{,}47&V3\\
-KCL 10 mm&5{,}22&32{,}77&V5&10{,}26&59{,}95&V5\\
-KCL 6 mm&5{,}21&26{,}59&III&10{,}18&48{,}65&V3\\
-Gerach / BodyParts3D&5{,}87&90{,}65&III&12{,}19&239{,}90&III\\
+Condition&$d_R$&$e_W$&Lead&$d_R$&$e_W$&Lead\\\midrule
+KCL 7.5 mm&5.19&24.48&V5&10.20&49.62&V5\\
+1 ms sampling&5.19&24.52&V5&10.20&49.70&V5\\
+Chest targets +10 mm&5.19&27.58&V5&10.20&61.65&V5\\
+Speed of 1.2 mm/ms&5.19&26.49&III&10.20&57.56&V3\\
+Torso at 0.25 S/m&5.19&20.40&V5&10.20&50.47&V3\\
+KCL 10 mm&5.22&32.77&V5&10.26&59.95&V5\\
+KCL 6 mm&5.21&26.59&III&10.18&48.65&V3\\
+Gerach / BodyParts3D&5.87&90.65&III&12.19&239.90&III\\
 \bottomrule\end{tabular}\end{center}
 
-Al desplazar los puntos de destino de las precordiales 10 mm en sentido superior y elegir los contactos disponibles más próximos, $d_R$ se conserva y $e_W$ supera $50\,\mu$V en Q. Con la malla de 6 mm, V3 pasa a ser la derivación limitante de Q.
+Moving the chest targets 10 mm superiorly and choosing the nearest eligible contacts preserves $d_R$ but raises $e_W$ above $50\,\mu$V for Q. On the 6 mm mesh, V3 becomes the limiting lead for Q.
 
-En Gerach y BodyParts3D, $d_R$ es 5{,}87 ms para P y 12{,}19 ms para Q. Cada diferencia se calcula dentro de la misma anatomía. Al trasladar los coeficientes cambian también los campos anatómicos y los lugares que definen la fuente. Estas filas no permiten estimar un orden de convergencia espacial.
+For Gerach and BodyParts3D, $d_R$ is 5.87 ms for P and 12.19 ms for Q. Each difference is calculated within one anatomy. Transferring coefficients also changes the anatomical fields and the locations defining the source. These rows cannot establish an order of spatial convergence.
 
-\reviewnote{Para separar el efecto de los contactos, conserva el campo y cambia únicamente la matriz de observación. En el problema 30 se cuantifica el margen disponible.}
+\reviewnote{To isolate contact effects, hold the field fixed and change only the observation matrix. Problem 30 quantifies the available margin.}
 
-\clearpage\section{Efecto de la forma del pulso a igual duración}
+\clearpage\section{Effect of pulse shape at equal duration}
 
-Dos pulsos de igual duración pueden tener mesetas distintas. El origen de la duración es el cruce ascendente de $-30$ mV en ORd y el punto medio del ascenso ($-35$ mV) en la plantilla. La proyección utiliza toda la curva.
+Two pulses can have the same duration but different plateau shapes. In ORd, duration is measured from the upward $-30$ mV crossing. In the template, it is measured from the midpoint of the upstroke ($-35$ mV). The projection uses the entire waveform.
 
-En un control homogéneo se sustituyó el pulso de 280 ms por una curva ORd desplazada según el mapa de activación. Se repitió la comparación tras ajustar la duración del pulso analítico a la APD$_{90}$ celular. La tabla recoge la máxima RMS tardía entre derivaciones en $\mu$V.
+In a homogeneous control, the same ORd waveform replaced the 280 ms pulse at every node, with its timing set by the activation map. The comparison was repeated after matching the analytic pulse duration to cellular APD$_{90}$. The table gives the largest late lead RMS in $\mu$V.
 
-\begin{center}\small\begin{tabular}{lrr}\toprule Perfil&Pulso de 280 ms&Duración igualada\\\midrule
-Endo&127{,}80&116{,}20\\
-Epi&135{,}40&99{,}27\\
+\begin{center}\small\begin{tabular}{lrr}\toprule Profile&280 ms pulse&Matched duration\\\midrule
+Endo&127.80&116.20\\
+Epi&135.40&99.27\\
 \bottomrule\end{tabular}\end{center}
 
-Una vez igualada la duración, V6 mostró la mayor discrepancia en ambos controles. Esas cifras superan el margen usado para seleccionar P. La comparación cambia la familia de fuentes, por lo que queda fuera de las hipótesis de la cota del capítulo 18.
+After duration matching, V6 showed the largest discrepancy in both controls. These values exceed the margin used to select P. Changing the source family places this comparison outside the assumptions of the Chapter 18 bound.
 
-Para comprobar la integración celular se comparó el método de punto medio exponencial con LSODA sobre las mismas ecuaciones. En los tres perfiles, la discrepancia en APD$_{90}$ fue inferior a 0{,}040 ms y el error RMS del voltaje celular inferior a 0{,}017 mV en 600 ms. Un máximo puntual alcanzó 0{,}548 mV en M. Una cota sobre RMS permite esa diferencia local.
+The integration check compared the exponential midpoint method with LSODA on the same cell equations. Across the three profiles APD$_{90}$ differed by less than 0.040 ms and cellular voltage RMS error stayed below 0.017 mV over 600 ms. A pointwise difference reached 0.548 mV in M. An RMS bound allows such a local difference.
 
-\reviewnote{Los mV de este último control se miden en la membrana. Los $\mu$V de la tabla proceden de una proyección sobre el torso.}
+\reviewnote{The integration check measures membrane voltage in mV. The table reports projected torso voltages in $\mu$V.}
 
-\clearpage\section{Correlación y discrepancia de voltaje}
+\clearpage\section{Correlation and voltage discrepancy}
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/waveQ.pdf}\caption{Caso Q en V5. La línea de diferencia utiliza el mismo eje vertical que las dos señales. La RMS se calcula sobre toda la ventana.}\label{fig:waveQ}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/waveQ.pdf}\caption{Pair Q in lead V5. The difference trace and both signals share a vertical scale. The RMS calculation uses the full window.}\label{fig:waveQ}\end{figure}
 
-En V5, las correlaciones de P y Q fueron 0{,}992 y 0{,}976. Los máximos absolutos de los residuos fueron 76{,}88 y 166{,}46 $\mu$V. La correlación describe la semejanza tras centrar y normalizar. El límite por derivación conserva la escala y el reloj.
+In V5, the correlations were 0.992 for P and 0.976 for Q. The corresponding peak absolute residuals were 76.88 and 166.46 $\mu$V. Correlation compares centered, normalized traces. The lead RMS uses the original voltage scale and timing.
 
-En cada señal se añadió ruido gaussiano independiente de media cero y desviación típica $\sigma$ a I, II y V1--V6. Para dos señales idénticas, la diferencia de ruido en cada uno de esos canales tiene varianza $2\sigma^2$. En III, al restar I de II, la varianza se duplica de nuevo.
+Each trace received independent zero-mean Gaussian noise of standard deviation $\sigma$ in I, II and V1--V6. For two identical signals, the noise difference in each of these leads has variance $2\sigma^2$. Forming III by subtracting I from II doubles that variance again.
 
-Con $\sigma=20\,\mu$V, la raíz de la esperanza del cuadrado de la diferencia de ruido es $28{,}28\,\mu$V en los ocho canales de partida, 40 en III, 20 en aVR y 31{,}62 en aVL y aVF. En las 32 parejas disjuntas, las doce RMS superaron $25\,\mu$V a ese nivel de ruido.
+At $\sigma=20\,\mu$V the square root of the expected squared noise difference is $28.28\,\mu$V in the eight base leads, 40 in III, 20 in aVR and 31.62 in aVL and aVF. All twelve RMS values exceeded $25\,\mu$V in each of the 32 disjoint pairs at this noise level.
 
-\reviewnote{Sin ruido, V3 ya superaba el margen en las 32 parejas. Aumentó el número de incumplimientos por derivación, mientras que el número de parejas rechazadas siguió siendo 32.}
+\reviewnote{Even without noise, V3 exceeded the limit in all 32 pairs. More individual leads exceeded the limit as noise increased, while the number of rejected pairs remained 32.}
 
 \nuevoDiecinueve
 
-\chapter{Prácticas con MULE-M 1.7.0}\label{rec:20}
+\chapter{Practical work with MULE-M 1.8.0}\label{rec:20}
 
-\section{Potencial de acción y pico de la onda T en V1}
+\section{Action potential and T-wave peak in V1}
 
-Abre \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es&mode=cell}{Células y ECG}. Sin conexión, abre \path{index.html} del paquete 1.7.0 y elige «Células y ECG» en «Recuperación ventricular». Usa la carpeta \path{manual/anexo/} del mismo paquete para las comprobaciones. El ZIP histórico 1.2.0 carece de los verificadores de estas prácticas.
+Open \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell}{Cells and ECG}. Offline, open \path{index.html} in the 1.8.0 package. In the navigation menu, select \emph{Research}, then \emph{Cell profiles and ECG}. Use the verification scripts in \path{manual/anexo/} from that package. The 1.2.0 ZIP does not include them.
 
-\textbf{1. Fija el experimento.} Elige ambos ventrículos, escala común y los tres perfiles. Antes de leer la tabla, ordena las curvas según su APD$_{90}$. De menor a mayor deberías obtener Epi, Endo y M. Anota si el extremo de la onda T sigue el mismo orden temporal en V1.
+\textbf{1. Set up the experiment.} Select both ventricles, a common scale and all three profiles. Before reading the table, rank the curves by APD$_{90}$. In ascending order you should obtain Epi, Endo and M. Check whether the T-wave extremum follows the same time order in V1.
 
 \begin{center}\small\begin{tabular}{lrrr}\toprule V1&Epi&Endo&M\\\midrule
-Tiempo (ms)&302&344&478\\
-Voltaje ($\mu$V)&64{,}66&51{,}90&52{,}10\\
+Time (ms)&302&344&478\\
+Voltage ($\mu$V)&64.66&51.90&52.10\\
 \bottomrule\end{tabular}\end{center}
 
-\textbf{2. Elige M menos Endo.} Abre «Mediciones», desde el menú si la pantalla es estrecha. Selecciona la casilla de V1 para M menos Endo. En la ampliación, comprueba los 134 ms que separan las dos marcas. El cálculo usa toda la ventana aunque veas solo una parte.
+\textbf{2. Choose M minus Endo.} Open “Measurements” from the options menu on narrow screens or directly on wider screens. Check the individual amplitudes and close the window. If necessary, select “Show table” to display the differences. In the T-wave peak differences table, select V1 in the M minus Endo column. In the enlarged view, check the 134 ms between the two markers. The calculation uses the full window even if only part is visible.
 
-\textbf{3. Cambia de región.} Cierra la ampliación y selecciona «Tercio exterior». Cuando aparezca «Fondo», elige Epi. En aVF, para M menos Endo, observa $\blacktriangle$ en la tabla y en la ampliación. Las muestras originales dan $+171{,}13\,\mu$V y $+82$ ms. Este intervalo no mide la diferencia de APD$_{90}$.
+\textbf{3. Change the region.} Close the enlarged view and select “Outer third”. When “Background” appears, choose Epi. In aVF, look for $\blacktriangle$ in the table and enlarged view for M minus Endo. The original samples give $+171.13\,\mu$V and $+82$ ms. This interval does not measure the APD$_{90}$ difference.
 
-\textbf{4. Guarda la selección.} Cierra la ampliación. En «Método y archivos» pulsa «Exportar señales». Comprueba \texttt{zone}, \texttt{background} y \texttt{visible\_profiles}. El JSON guarda las tres señales aunque solo se vean dos.
+\textbf{4. Save the selection.} Close the enlarged view. Open “Method and files” (use the options menu on narrow screens), then select “Export signals” to save the traces. Check \texttt{zone}, \texttt{background} and \texttt{visible\_profiles}. The JSON file retains all three signals even when only two are visible.
 
-\reviewnote{Para reconstruir la primera tabla usa la asignación homogénea. El caso regional del tercer paso responde a otra pregunta.}
+\reviewnote{Use the same profile throughout both ventricles to reproduce each column of the first table. Step 3 restricts the substitution to the outer third.}
 
-\clearpage\section{Control por duplicación y comparación de P y Q}
+\clearpage\section{Duplicate control and comparison of P and Q}
 
-En \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=es}{Identificabilidad}, carga el duplicado. Las curvas deben coincidir, ambas distancias deben ser cero y ningún canal debe destacar como limitante. Este control detecta una selección incorrecta antes de interpretar el mapa.
+In \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en}{Identifiability}, open the “Pair” menu and select “Homogeneous reference” to load two identical maps. The traces should overlap, both distances should be zero, and no single lead should limit the comparison. If any of these checks fails, verify the selection before interpreting the map.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/waveP.pdf}\caption{P en la derivación que fija el máximo. El residuo puntual supera 25 $\mu$V en parte del intervalo aunque su RMS cumpla la restricción.}\label{fig:waveP}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/waveP.pdf}\caption{Pair P in V5, the lead with the largest RMS difference. The absolute residual exceeds 25 $\mu$V at some time points even though its RMS meets the limit.}\label{fig:waveP}\end{figure}
 
-Entre las parejas examinadas, carga la de mayor distancia nodal compatible con $25\,\mu$V (P). Conserva el margen y elige la de menor discrepancia eléctrica entre las que alcanzan 10 ms de separación nodal (Q). Gira los mapas juntos y contrasta V5 con V6.
+Set “Margin per lead” to $25\,\mu$V. Select P, the pair with the largest nodal distance compatible with this margin. Keep the margin at $25\,\mu$V and select Q, the pair with the smallest electrical discrepancy among those at least 10 ms apart in nodal RMS. Rotate the maps together and compare V5 with V6.
 
-Eleva el margen a $50\,\mu$V sin modificar los gradientes. En Q pasan de tres a doce las derivaciones compatibles. El panel sigue en ámbar. Antes solo se alcanzaba el umbral nodal. Ahora se cumple el criterio nodal completo, pero la RMS integral sigue por debajo de 10 ms.
+Raise the margin to $50\,\mu$V without changing the gradients. For Q the number of compatible leads rises from three to twelve. The panel stays amber. Initially only the nodal threshold was reached. Now the full nodal criterion is met, but integral RMS remains below 10 ms.
 
-\reviewnote{El verde exige compatibilidad eléctrica y las dos RMS espaciales de al menos 10 ms. El ámbar indica que se cumple alguna de esas tres condiciones, pero no todas. Lee los dos dictámenes junto al recuento de derivaciones.}
+\reviewnote{Green means that the pair meets the electrical limit and both spatial RMS values reach at least 10 ms. Amber means that one or two of the three conditions hold. Check both decisions and the lead count.}
 
-\clearpage\section{Verificación independiente de los datos exportados}
+\clearpage\section{Independent verification of exported data}
 
-Exporta Q a $50\,\mu$V. El comparador admite archivos JSON de las versiones publicadas entre 1.1.0 y 1.7.0, ambas incluidas. Las claves de los objetos pueden cambiar de orden. Conserva el orden de las muestras y derivaciones. Desde \path{manual/}, usa Python 3.9 o posterior y sustituye \path{Q.json} por tu archivo.
+Export Q at $50\,\mu$V. The comparator accepts JSON files from releases 1.1.0 through 1.8.0. Object keys may appear in any order. Keep samples and leads in their original order. From \path{manual/}, use Python 3.9 or later and replace \path{Q.json} with your filename.
 
 \begin{center}\small\texttt{python3 anexo/comprobar11.py Q.json}\end{center}
 
-Para comprobarlo a mano, lee \texttt{mesh.mass} y los vectores \texttt{A.R} y \texttt{B.R}. Multiplica la diferencia al cuadrado de cada nodo por su masa, suma y extrae la raíz. Para Q debe resultar $10{,}20211$ ms. Comprueba también que la media con signo es casi cero.
+For a manual check, read \texttt{mesh.mass} and the time arrays \texttt{A.R} and \texttt{B.R}. Multiply each squared nodal difference by its nodal mass. Add the products and take the square root. For Q, the result should be $10.20211$ ms. Also check that the signed mean is close to zero.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/mass.pdf}\caption{Fracción acumulada de masa nodal. La recta vertical marca 10 ms. La ordenación se realiza por magnitud absoluta de la diferencia.}\label{fig:mass}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/mass.pdf}\caption{Cumulative percentage of nodal mass ordered by absolute recovery difference. The vertical line marks 10 ms.}\label{fig:mass}\end{figure}
 
-En \texttt{A.leads} y \texttt{B.leads} toma los índices 90 a 250, ambos incluidos, contando desde cero. Calcula la RMS de la diferencia en cada canal y conserva el mayor valor. Si obtienes $36{,}29\,\mu$V para Q, revisa si has utilizado las 301 muestras del latido completo.
+In \texttt{A.leads} and \texttt{B.leads} take zero-based indices 90 through 250 inclusive. Compute the RMS difference for each lead and retain the largest. If Q gives $36.29\,\mu$V, check whether you used all 301 samples of the complete beat.
 
-\reviewnote{Para Q a $50\,\mu$V, tanto \texttt{marginMet} como \texttt{criteriaMet} son verdaderos. La distancia $d_{\rm lin}=8{,}93757$ ms explica por qué \texttt{integralCriteriaMet} es falso. El programa comprueba las matrices exportadas. Certificar el operador requiere otros datos.}
+\reviewnote{For Q at $50\,\mu$V, \texttt{marginMet} and \texttt{criteriaMet} are true. The field \texttt{integralCriteriaMet} is false because $d_{\rm lin}=8.93757$ ms. The script checks exported arrays. Certifying the operator requires additional data.}
 
-\clearpage\section{Alcance del resultado y criterios de refutación}
+\clearpage\section{Scope of the result and criteria for falsification}
 
-Una pareja con $d_{\rm lin}\ge10$ ms y $e_W\le50\,\mu$V dentro del diseño finito obligaría a revisar los máximos archivados y las hipótesis del filtro. En cambio, hallar esa pareja fuera de las 56\,635 comparaciones ampliaría la búsqueda sin contradecir la cota finita. A $10\,\mu$V, obtener $d_R\ge10$ ms en la caja original contradiría la cota global del capítulo 18 si se mantienen sus hipótesis.
+A pair with $d_{\rm lin}\ge10$ ms and $e_W\le50\,\mu$V inside the finite design would call for a check of the archived maxima and the screening assumptions. Finding such a pair outside the 56\,635 comparisons would extend the search without contradicting the finite bound. At $10\,\mu$V, obtaining $d_R\ge10$ ms in the original parameter box would contradict the global bound in Chapter 18 if its assumptions hold.
 
-\begin{center}\small\begin{tabular}{lll}\toprule Pregunta&Dato que se fija&Qué puede cambiar\\\midrule
-Orden de K y G&Predicciones&Peso de derivaciones\\
-Pico de T&Activación&Perfil y región\\
-Mapas A y B&Operador&Gradientes de duración\\
-Estabilidad del par&Coeficientes&Contactos o malla\\
+\begin{center}\small\begin{tabular}{lll}\toprule Question&Held fixed&What may change\\\midrule
+K versus G&Predictions&Lead weights\\
+T peak&Activation&Profile and region\\
+Maps A and B&Operator&Duration gradients\\
+Pair stability&Coefficients&Contacts or mesh\\
 \bottomrule\end{tabular}\end{center}
 
-Para estudiar pacientes habría que medir, en las mismas personas, la anatomía, las posiciones de los electrodos y una referencia independiente de recuperación. Las repeticiones permitirían estimar variabilidad. La comparación tendría que reservar participantes y fijar márgenes antes de examinar los resultados.
+A patient study would require anatomy, electrode positions, and an independent measure of recovery for each participant. Repeated recordings would allow an estimate of variability. The comparison would require a separate group of held-out participants and margins specified before examining the results.
 
-\textbf{Procedencia.} Esta parte desarrolla el manuscrito independiente de Alejandro Jesús Bermejo Valdés, \emph{A finite search for ventricular recovery maps with similar twelve-lead electrocardiograms}. MULE-M 1.2.0 conserva los datos de las versiones 1.1.0 y 1.1.1 e incorpora las cotas integrales. El caso KCL 01 de Qian y Bishop se remalló para construir campos y operadores (CC BY 4.0). Los perfiles ORd proceden de la versión CellML e65b98c.
+\textbf{Provenance.} This part develops Alejandro Jesús Bermejo Valdés's separate manuscript, \emph{A finite search for ventricular recovery maps with similar twelve-lead electrocardiograms}. MULE-M 1.2.0 retains data from versions 1.1.0 and 1.1.1 and adds the integral bounds. Qian and Bishop's KCL case 01 was remeshed to construct fields and operators (CC BY 4.0). ORd profiles derive from CellML revision e65b98c.
 
-Consulta el \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#es}{método de la aplicación} y las \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md}{atribuciones de los materiales}.
+See the \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#en}{application method} and \href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/DERECHOS.md#english}{material credits}.
 
-\reviewnote{Las 56\,635 comparaciones corresponden al diseño de cuatro ejes de I11-A. Las cinco personas del estudio original no aportaron mapas ventriculares a este experimento.}
+\reviewnote{The 56\,635 comparisons belong to the four-axis design of I11-A. The five participants in the original study supplied no ventricular maps to this experiment.}
 
 \nuevoVeinte
 

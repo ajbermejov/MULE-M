@@ -3,7 +3,7 @@
 
 In the first beat of the ORd model, APD$_{90}$ is about $130.93$ ms longer for M than for Endo. Where might this interval appear on the ECG? If the two profiles activate at the same time at a node, the difference between their local times of 90\% recovery equals the difference in duration. The electrode also records contributions from other nodes.
 
-To compare the two time scales, assign Endo to both ventricles and repeat the measurement with M. Keep activation fixed. In each lead $\ell$, record the time of the largest voltage in absolute value between 180 and 560 ms. Write $t^*_{\ell,p}$ for that time in profile $p$. We can now measure how far the peak separation departs from the cellular difference.
+To compare the two time scales, assign Endo to both ventricles and repeat the measurement with M. Keep activation fixed. For each lead $\ell$, record the time at which the absolute voltage is greatest between 180 and 560 ms. Write $t^*_{\ell,p}$ for that time in profile $p$. We can now measure how far the peak separation departs from the cellular difference.
 \[
  r_\ell=(t^*_{\ell,\mathrm M}-t^*_{\ell,\mathrm{Endo}})
  -(\mathrm{APD}_{90,\mathrm M}-\mathrm{APD}_{90,\mathrm{Endo}}).
@@ -20,14 +20,14 @@ V6 &354&488&134&$+3.07$\\\bottomrule
 
 All times are in ms. V1 and V2 share the same peak time for M. The Endo peak occurs one sample earlier in V1. This single 2 ms step changes the separation even though the underlying cellular traces are identical across leads.
 
-If each M trace were a time-shifted copy of its Endo counterpart, an isolated extremum would move by the same amount, provided that it remained inside the window and the shift was an integer number of sampling intervals. The profiles also differ in repolarisation slope. Weighting those slopes differently across space can shift the extremum by a different amount in each lead.
+If each M trace were a time-shifted copy of its Endo counterpart, an isolated extremum would move by the same amount, provided that it remained inside the window and the shift was an integer number of sampling intervals. The profiles also differ in repolarization slope. Weighting those slopes differently across space can shift the extremum by a different amount in each lead.
 
 \reviewnote{The decimal places in $r_\ell$ come from the interpolated cellular duration. ECG peak times remain on a 2 ms grid.}
 }
 \newcommand{\nuevoQuince}{%
 \clearpage\section{T-wave measurements with two cursors}
 
-In module 01 of MULE-M 1.7.0, select both ventricles and keep Endo and M visible. Open V1 and choose \emph{Measure $\Delta$}. Set A to 344 ms and B to 478 ms. Each cursor intersects both traces at a common time.
+Under Research, open Cell profiles and ECG. Select both ventricles and keep Endo and M visible. Open V1 and choose \emph{Measure $\Delta$}. Set A to 344 ms and B to 478 ms. Each cursor intersects both traces at a common time.
 
 \begin{figure}[h!]\centering\input{figures/onda12-cursores.tex}
 \caption{V1 at fixed activation. Cursor A passes through the Endo peak and B through the M peak. The cursor positions were chosen after locating the peaks.}\end{figure}
@@ -38,13 +38,13 @@ Endo & $51.90$ & $0.06$ & $-51.84$\\
 M & $13.38$ & $52.10$ & $+38.72$\\\bottomrule
 \end{tabular}\end{center}
 
-Voltages are in $\mu$V relative to zero. Reading along a row shows how much one profile changes between the cursors. Reading down a column compares two profiles at one time. At A, M minus Endo gives $-38.52\,\mu$V. At B it gives $+52.04\,\mu$V.
+Voltages are in $\mu$V relative to zero. Reading along a row shows how much one profile changes between the cursors. Reading down either voltage column compares the profiles at one time. At A, M minus Endo gives $-38.52\,\mu$V. At B it gives $+52.04\,\mu$V.
 
 Comparing peaks uses the diagonal of the table. The difference $V_{\rm M}(B)-V_{\rm Endo}(A)$ is only $+0.20\,\mu$V. Two traces can agree closely in peak height yet differ by almost the entire peak height when compared at the same instant.
 
 As a check, place both cursors at 344 ms. The change between cursors vanishes for both profiles. The peak separation remains 134 ms because the detector examines all 191 samples in the window.
 
-\reviewnote{Swap A and B. The cursor differences change sign. The M minus Endo peak comparison retains the same profile order.}
+\reviewnote{Restore the original cursor positions, then swap A and B. The cursor differences change sign, but the peak comparison still subtracts Endo from M.}
 
 \clearpage\section{Peak polarity and ambiguity}
 
@@ -76,7 +76,7 @@ Four samples suffice to illustrate the rule for a specified polarity. Set $s=+1$
  m_s=\max_k sV_k,\qquad
  J_s=\{k:m_s-sV_k\le 10^{-9}\,\mu\mathrm V\}.
 \]
-If $m_s\le0$, the requested sign is absent. If $m_s>0$ and $J_s$ contains more than one index, the extremum is ambiguous. A unique index must lie inside the window. The following numerical examples use $s=+1$ and voltages in $\mu$V.
+If $m_s\le0$, the requested sign is absent. If $m_s>0$ and $J_s$ contains more than one index, the extremum is ambiguous. A unique extremum is accepted only if it lies strictly between the two endpoints. The following numerical examples use $s=+1$ and voltages in $\mu$V.
 
 \begin{center}\small\begin{tabular}{rrrrl}\toprule
 $V_1$&$V_2$&$V_3$&$V_4$&Result\\\midrule
@@ -90,7 +90,7 @@ In largest $|V|$ mode the first sample attaining the absolute maximum retains it
 
 When a peak is unavailable, any peak contrast requiring it is also unavailable. Cursor readings and integrals remain defined because they use the samples directly.
 
-\reviewnote{The $10^{-9}\,\mu$V tolerance compares stored numbers. The resolution of a physical instrument requires independent characterisation.}
+\reviewnote{The $10^{-9}\,\mu$V tolerance compares stored numbers. The resolution of a physical instrument requires independent characterization.}
 
 \clearpage\section{T-wave width and area}
 
@@ -109,7 +109,7 @@ Left&326&17.7713&24.5246&326.9757\\
 Right&362&22.1270&19.8952&362.9509\\\bottomrule
 \end{tabular}\end{center}
 
-Subtraction gives $35.98$ ms after rounding. Selecting the negative minimum changes the level to $-28.45116\,\mu$V and the width to $85.34$ ms. Both values describe the same trace. For profile M the positive lobe spans $136.23$ ms.
+The crossing times differ by $35.98$ ms after rounding. For the negative lobe of the same trace, the half-amplitude level is $-28.45116\,\mu$V and the width is $85.34$ ms. For profile M the positive lobe spans $136.23$ ms.
 
 If either crossing is missing, the width is undefined. Substituting the window boundary for the missing crossing would give a truncated width.
 
@@ -138,5 +138,5 @@ Epi & $-7\,425.69$ & $7\,425.69$ & 0 & $7\,425.69$\\\bottomrule
 
 The final two columns recover the positive area and the magnitude of the negative area separately. The negative contribution dominates in Endo even when the reader selects a positive peak. In Epi, $U=-S$ because the voltage stays negative throughout the window.
 
-\reviewnote{To reproduce the table in module 01, select aVF, outer third and Epi background. The CSV includes all three profiles when all three are visible.}
+\reviewnote{In Cell profiles and ECG, select aVF, outer third and Epi background. The CSV includes all three profiles when all three are visible.}
 }

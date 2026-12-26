@@ -1,8 +1,8 @@
-\casepage{43}{Gradiente ventricular}{Cancelación de áreas desiguales}{21}
-\objection{Si la integral bipolar vale cero, ¿tienen que ser iguales todas las áreas locales?}
-Considera tres pulsos rectangulares de 200 ms, con alturas de 100, 110 y 120 mV sobre el reposo. Empiezan a los 0, 40 y 80 ms, respectivamente. La derivación combina los voltajes como $e=V_1-2V_2+V_3$. Calcula su integral en los primeros 280 ms y repite el cálculo si el registro termina a los 240 ms.
-\proofhead{La señal entre dos cambios de nivel}
-En los primeros 40 ms solo contribuye el primer pulso. Al entrar el segundo, la señal pasa a $100-2(110)=-120$ mV. Entre 80 y 200 ms coinciden los tres y la suma se anula.
+\casepage{43}{Ventricular gradient}{Cancellation with unequal areas}{21}
+\objection{If the bipolar integral is zero, must all local areas be equal?}
+Consider three rectangular pulses lasting 200 ms, with heights of 100, 110 and 120 mV above rest. They start at 0, 40 and 80 ms, respectively. The lead combines the voltages as $e=V_1-2V_2+V_3$. Calculate its integral over the first 280 ms and repeat the calculation for a recording that ends at 240 ms.
+\proofhead{The signal between successive changes in level}
+Only the first pulse contributes during the first 40 ms. When the second pulse starts, the signal becomes $100-2(110)=-120$ mV. From 80 to 200 ms all three pulses overlap and the sum vanishes.
 \begin{center}\begin{tikzpicture}[x=.034cm,y=.009cm,font=\footnotesize]
 \draw[gray] (-10,0)--(294,0) node[right] {ms};
 \draw[gray] (0,-135)--(0,137) node[above] {mV};
@@ -13,173 +13,173 @@ En los primeros 40 ms solo contribuye el primer pulso. Al entrar el segundo, la 
 \node at (20,62) {$100$}; \node at (60,-70) {$-120$};
 \node at (220,-58) {$-100$}; \node at (260,70) {$120$};
 \end{tikzpicture}\end{center}
-\proofhead{Integración antes de combinar los voltajes}
-Con los tres pulsos completos, las áreas son $20\,000$, $22\,000$ y $24\,000$ en $\mathrm{mV\,ms}$. Al aplicar los pesos de la derivación se obtiene
+\proofhead{Integrating before combining the voltages}
+For the three complete pulses, the areas are $20\,000$, $22\,000$ and $24\,000$ in $\mathrm{mV\,ms}$. Applying the lead weights gives
 \[
  G_x=20\,000-2(22\,000)+24\,000=0.
 \]
-El último intervalo aporta $40(120)=4800\ \mathrm{mV\,ms}$. Al omitirlo queda una integral de $-4800\ \mathrm{mV\,ms}$.
-\reply{Como los pesos suman cero, un área común bastaría para la cancelación. Este ejemplo muestra que también pueden cancelarse áreas desiguales. Acortar la ventana cambia las áreas que llegan a la suma.}
-\source{Ejemplo construido con tres pesos. Véase la comprobación analítica de \path{svg-protocol.md} para la derivación de la esfera.}
+The final interval contributes $40(120)=4800\ \mathrm{mV\,ms}$. Omitting it leaves an integral of $-4800\ \mathrm{mV\,ms}$.
+\reply{Since the weights sum to zero, a common area would suffice for cancellation. This example shows that unequal areas can also cancel. Shortening the window changes the areas entering the sum.}
+\source{Constructed example with three weights. See the analytic check in \path{svg-protocol.md} for the lead used with the sphere.}
 
-\casepage{44}{Gradiente ventricular}{El efecto del acoplamiento en el borde}{21}
-\objection{Si el parámetro de cierre solo cambia en el interior, ¿cuánto varía la duración media en el borde?}
-En las esferas acopladas A y B, toma el tercer latido con estímulo desde $-X$. La tabla muestra medias de APD90 en ms. Las dos primeras columnas incluyen todo el volumen de cada hemisferio. Las dos últimas solo incluyen vóxeles a los que falta algún vecino.
+\casepage{44}{Ventricular gradient}{The effect of coupling at the boundary}{21}
+\objection{If the closing parameter changes only in the interior, how much does mean duration change at the boundary?}
+Compare the third beat in spheres A and B, each with coupling and pacing from $-X$. The table gives mean APD90 in ms. The first two numerical columns cover each hemisphere in full. The last two include only voxels with at least one missing neighbor.
 \begin{center}\begin{tabular}{lrrrr}\toprule
-&\multicolumn{2}{c}{Hemisferio}&\multicolumn{2}{c}{Borde}\\
+&\multicolumn{2}{c}{Hemisphere}&\multicolumn{2}{c}{Boundary}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Esfera&$-X$&$+X$&$-X$&$+X$\\\midrule
-A ($\lambda=0$)&281{,}8973&285{,}8265&280{,}7994&283{,}7378\\
-B ($\lambda=1$)&274{,}3441&272{,}3224&277{,}5045&276{,}1317\\\bottomrule
+Sphere&$-X$&$+X$&$-X$&$+X$\\\midrule
+A ($\lambda=0$)&281.8973&285.8265&280.7994&283.7378\\
+B ($\lambda=1$)&274.3441&272.3224&277.5045&276.1317\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Cambio de sustrato a lado fijo}
-Resta A a B dentro de cada columna de borde. En $-X$ se obtienen $277{,}5045-280{,}7994=-3{,}2949$ ms. En $+X$ se obtienen $276{,}1317-283{,}7378=-7{,}6061$ ms. La difusión acopla los voltajes de vóxeles vecinos. Mantener fijo $\tau_{\rm close}$ en el borde deja que su voltaje responda a los cambios del interior.
-\proofhead{Cambio de lado a sustrato fijo}
-En este experimento el contraste de medias resta $-X$ a $+X$. Con las columnas de volumen y las cifras originales,
+\proofhead{Changing the substrate on a given side}
+Subtract A from B in each boundary column. On the $-X$ side this gives $277.5045-280.7994=-3.2949$ ms. On the $+X$ side the result is $276.1317-283.7378=-7.6061$ ms. Diffusion couples the voltages of neighboring voxels. Even with $\tau_{\rm close}$ fixed at the boundary, the voltage there can respond to changes in the interior.
+\proofhead{Comparing sides within each substrate}
+For this experiment, subtract the mean APD90 in the $-X$ hemisphere from the mean in the $+X$ hemisphere. Using the unrounded values for the whole hemispheres,
 \[
- \Delta_{\rm A}\simeq+3{,}9292\ \mathrm{ms},\qquad
- \Delta_{\rm B}\simeq-2{,}0218\ \mathrm{ms}.
+ \Delta_{\rm A}\simeq+3.9292\ \mathrm{ms},\qquad
+ \Delta_{\rm B}\simeq-2.0218\ \mathrm{ms}.
 \]
-En A la media menor está en $-X$ y en B está en $+X$. En cambio, la integral bipolar conserva el signo negativo y pasa de $-14{,}786$ a $-5{,}337\ \mathrm{mV\,ms}$.
-\reply{El cambio de lado de la media no obliga a la integral a invertir su sentido. Para predecirla hacen falta las áreas locales y los pesos de la derivación.}
-\source{\path{svg-reference.csv}. Filtra por \texttt{direction} $=1$, \texttt{shell\_mm} $=0$, paso espacial de 1 mm y temporal de $0{,}1$ ms. Cada esfera tiene 4064 vóxeles de borde.}
+The lower mean lies in $-X$ for A and in $+X$ for B. The bipolar integral stays negative, changing from $-14.786$ to $-5.337\ \mathrm{mV\,ms}$.
+\reply{A change in the side with the lower mean need not reverse the integral. Predicting the integral requires local areas and lead weights.}
+\source{\path{svg-reference.csv}. Select \texttt{direction} $=1$, \texttt{shell\_mm} $=0$, a spatial step of 1 mm and a time step of $0.1$ ms. Each sphere has 4064 boundary voxels.}
 
-\casepage{45}{Gradiente ventricular}{Inversión de la integral al reducir la meseta}{21}
-\objection{¿Por qué una misma reducción de meseta invierte la integral con un estímulo y conserva el signo con el otro?}
-En la esfera B se reconstruye por separado el tercer latido de cada estímulo. Los electrodos permanecen en $\pm60$ mm. Determina si hay un cruce por cero para $0<H<3$ mV a partir de las integrales en $\mathrm{mV\,ms}$.
+\casepage{45}{Ventricular gradient}{Reversing the integral by lowering the plateau}{21}
+\objection{Why does the same reduction in plateau height reverse the integral at one pacing site and preserve its sign at the other?}
+In sphere B, replay the third beat from each pacing site separately. The electrodes remain at $\pm60$ mm. Use the integrals in $\mathrm{mV\,ms}$ to determine whether there is a zero crossing for $0<H<3$ mV.
 \begin{center}\begin{tabular}{lrr}\toprule
-Estímulo desde&$G_x(0)$&$G_x(3)$\\\midrule
-$-X$&$-5{,}337309$&$+2{,}668793$\\
-$+X$&$-21{,}611492$&$-13{,}605389$\\\bottomrule
+Pacing from&$G_x(0)$&$G_x(3)$\\\midrule
+$-X$&$-5.337309$&$+2.668793$\\
+$+X$&$-21.611492$&$-13.605389$\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Pendiente de la reconstrucción}
-El pulso unitario tiene área de 150 ms y en cada vóxel se multiplica por $H(1+x_i/R)/2$ antes de restarlo. Al proyectar el cambio de área con los pesos fijos $W_i$ resulta
+\proofhead{Slope of the replay integral}
+The unit pulse has an area of 150 ms. In each voxel the pulse is multiplied by $H(1+x_i/R)/2$ before subtraction. Projecting the change in area with fixed weights $W_i$ gives
 \[
  G_x(H)=G_x(0)+KH,\qquad K=-75\,\mathrm{ms}\sum_i W_i(1+x_i/R).
 \]
-La diferencia entre columnas dividida por 3 mV da $K\simeq2{,}66870$ ms en las dos filas. Solo la primera cumple $-3\,\mathrm{mV}\,K<G_x(0)<0$. Su cruce está en $H_*=-G_x(0)/K\simeq2{,}000\,\mathrm{mV}$.
-\proofhead{Una lectura cerca de cero}
-Con los datos sin redondear, a 2 mV la primera fila da apenas $+0{,}000093\ \mathrm{mV\,ms}$. Para mostrar el sentido, la magnitud debe superar tanto $0{,}0005\ \mathrm{mV\,ms}$ como la mayor desviación respecto a la malla de referencia. Los cruces de las seis configuraciones abarcan de $1{,}783$ a $2{,}184$ mV.
-\reply{A 2 mV el signo depende de la configuración. A 3 mV la inversión desde $-X$ se mantiene en las seis. El cambio de meseta se aplica al voltaje ya calculado y conserva la APD90 del latido elegido.}
-\source{\path{svg-controls.csv}, filas \texttt{fwd} y \texttt{rev} a 60 mm, columnas \texttt{G0\_mVms} y \texttt{G1\_mVms} ($H=3$ mV). Para la sensibilidad usa \path{svg-reference.csv} con $\lambda=1$ y \texttt{direction=1}.}
+The difference between columns divided by 3 mV gives $K\simeq2.66870$ ms in both rows. Only the first satisfies $-3\,\mathrm{mV}\,K<G_x(0)<0$. Its zero crossing is at $H_*=-G_x(0)/K\simeq2.000\,\mathrm{mV}$.
+\proofhead{A reading close to zero}
+At $H=2$ mV, the unrounded data for pacing from $-X$ give an integral of $+0.000093\ \mathrm{mV\,ms}$. The display indicates direction only if the magnitude exceeds both $0.0005\ \mathrm{mV\,ms}$ and the largest deviation from the reference mesh. The six configurations give crossing values ranging from $1.783$ to $2.184$ mV.
+\reply{At 2 mV the sign depends on the configuration. At 3 mV the reversal with pacing from $-X$ holds in all six. The plateau change is applied to the computed voltage and preserves APD90 in the selected beat.}
+\source{\path{svg-controls.csv}, rows \texttt{fwd} and \texttt{rev} at 60 mm, columns \texttt{G0\_mVms} and \texttt{G1\_mVms} ($H=3$ mV). For sensitivity use \path{svg-reference.csv} with $\lambda=1$ and \texttt{direction=1}.}
 
-\casepage{46}{O’Hara--Rudy}{Prueba de periodicidad en series de 44 latidos}{22}
-\objection{¿Basta con que el voltaje de reposo apenas cambie al final de la serie?}
-Las cuatro series combinan los sustratos B e I con estímulos desde $-X$ o $+X$. Cada ciclo dura 800 ms. Cuenta las comparaciones completas y aplica el criterio de periodicidad al latido 44 de B desde $-X$.
-\proofhead{Ciclos que entran en la prueba}
-Cada serie cubre $44(0{,}8)=35{,}2$ s. Los doce primeros ciclos ya están incluidos. Los ciclos 1 y 13 carecen del par de medidas necesario para comparar el estado previo al estímulo con el final del ciclo. El 13 sí permite comparar duración y reposo con el 12. Al exigir \texttt{preCompared} $=1$ quedan
+\casepage{46}{O’Hara--Rudy}{Testing for periodicity in 44-beat series}{22}
+\objection{Is a barely perceptible change in resting voltage at the end of the series enough to establish periodicity?}
+The four series combine substrates B and I with pacing from $-X$ or $+X$. Each cycle lasts 800 ms. Count the complete comparisons and apply the periodicity criterion to beat 44 of B paced from $-X$.
+\proofhead{Cycles included in the test}
+Each series covers $44(0.8)=35.2$ s. This already includes the first twelve cycles. For ionic drift, cycles 1 and 13 have endpoint comparisons only. They lack the paired prestimulus concentrations needed to compare consecutive cycles. Duration and resting voltage can still be compared between cycles 12 and 13. Requiring \texttt{preCompared} $=1$ leaves
 \[
  4\big[(12-2+1)+(44-14+1)\big]=4(11+31)=168
 \]
-comparaciones completas. El ciclo 13 interrumpe cualquier secuencia de comparaciones válidas.
-\proofhead{Tres desigualdades simultáneas}
-En la fila \texttt{B-1}, latido 44, compara cada valor con su límite estricto. La deriva fraccionaria mide el mayor cambio relativo absoluto entre ocho concentraciones. Multiplicarla por cien da $0{,}410$\,\% aproximadamente.
+complete comparisons. Cycle 13 breaks any sequence of valid comparisons.
+\proofhead{Three simultaneous inequalities}
+In row \texttt{B-1}, beat 44, compare each value with its strict upper limit. Fractional drift measures the largest absolute relative change across eight concentrations. Multiplying by one hundred gives approximately $0.410$\,\%.
 \begin{center}\begin{tabular}{lrrr}\toprule
-Magnitud&Valor aproximado&Límite&¿Cumple?\\\midrule
-Deriva fraccionaria&$0{,}004099$&$0{,}0001$&No\\
-Cambio de APD90 (ms)&$0{,}124397$&$0{,}1$&No\\
-Cambio de reposo (mV)&$0{,}000882$&$0{,}1$&Sí\\\bottomrule
+Quantity&Approximate value&Limit&Passes?\\\midrule
+Fractional drift&$0.004099$&$0.0001$&No\\
+APD90 change (ms)&$0.124397$&$0.1$&No\\
+Resting voltage change (mV)&$0.000882$&$0.1$&Yes\\\bottomrule
 \end{tabular}\end{center}
-\reply{Se necesitan diez comparaciones consecutivas que cumplan los tres límites y los controles de estado, captura y recuperación. En las 168 filas completas ninguna cumple siquiera los tres límites. Las series describen tejido en adaptación. Estas series no permiten determinar si se alcanzará la periodicidad ni cuándo.}
-\source{\path{ord-beats.csv}. Filtra \texttt{preCompared} y exige a la vez los límites de \texttt{drift}, \texttt{dAPD} y \texttt{dRest}. El criterio de duración usa el umbral de reposo más 50 mV.}
+\reply{Ten consecutive comparisons must meet all three limits and pass the checks on state, capture and recovery. None of the 168 complete comparisons meets all three limits. These series capture tissue adaptation but leave open whether the tissue eventually reaches a periodic state.}
+\source{\path{ord-beats.csv}. Filter on \texttt{preCompared} and apply the limits to \texttt{drift}, \texttt{dAPD} and \texttt{dRest} together. The duration criterion uses the threshold of resting voltage plus 50 mV.}
 
-\casepage{47}{O’Hara--Rudy}{Descomposición del cambio en 88 pares}{22}
-\objection{¿Cómo puede aumentar la integral cuando disminuye el contraste de duración?}
-Empareja B e I por polo y ciclo. Los dos polos y los 44 ciclos dan 88 pares. Para el latido 44 desde $-X$, calcula I menos B por el umbral de reposo más 50 mV. Aquí el contraste $\Delta$ resta el hemisferio $+X$ al hemisferio $-X$.
+\casepage{47}{O’Hara--Rudy}{Decomposing the change in 88 pairs}{22}
+\objection{How can the integral increase as the duration contrast decreases?}
+Match B and I by pacing site and cycle. Two sites and 44 cycles give 88 pairs. For beat 44 paced from $-X$, calculate I minus B using the threshold of resting voltage plus 50 mV. Here $\Delta$ is the mean APD90 in the $-X$ hemisphere minus the mean in the $+X$ hemisphere, reversing the convention in Problem 44.
 \begin{center}\begin{tabular}{lrrr}\toprule
-&APD90 media $-X$ (ms)&APD90 media $+X$ (ms)&$G_x$ ($\mathrm{mV\,ms}$)\\\midrule
-B&252{,}15936&245{,}26948&10{,}96349\\
-I&252{,}56544&246{,}00963&15{,}53835\\\bottomrule
+&Mean APD90 $-X$ (ms)&Mean APD90 $+X$ (ms)&$G_x$ ($\mathrm{mV\,ms}$)\\\midrule
+B&252.15936&245.26948&10.96349\\
+I&252.56544&246.00963&15.53835\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Dos restas distintas}
-Las dos medias aumentan, pero la de $+X$ aumenta más. Con las cifras de la tabla el contraste pasa de $6{,}88988$ a $6{,}55581$ ms. Así, $\Delta_{\rm I}-\Delta_{\rm B}\simeq-0{,}33407$ ms y $G_{x,\rm I}-G_{x,\rm B}\simeq+4{,}575\ \mathrm{mV\,ms}$.
-\proofhead{Contribuciones al cambio de área}
-En cada anillo se escribe el área como $A=DPF$, con duración $D$, amplitud $P$ y forma normalizada $F=A/(DP)$. Al sustituir los factores de B por los de I, los tres incrementos de cada orden suman $A_{\rm I}-A_{\rm B}$. Promediar los seis órdenes y proyectar con los mismos pesos conserva la suma. En $\mathrm{mV\,ms}$ se obtiene
+\proofhead{Two different subtractions}
+Both means increase, with a larger increase in $+X$. Using the figures in the table, the contrast falls from $6.88988$ to $6.55581$ ms. Thus $\Delta_{\rm I}-\Delta_{\rm B}\simeq-0.33407$ ms and $G_{x,\rm I}-G_{x,\rm B}\simeq+4.575\ \mathrm{mV\,ms}$.
+\proofhead{Contributions to the change in area}
+Write each ring's area as $A=DPF$, with duration $D$, amplitude $P$ and normalized shape $F=A/(DP)$. Replace the factors of B by those of I one at a time. In each order the three increments sum to $A_{\rm I}-A_{\rm B}$. Averaging over the six orders and projecting with the same weights preserves the sum. In $\mathrm{mV\,ms}$ this gives
 \[
- \underbrace{-1{,}571551}_{D}
- +\underbrace{3{,}780906}_{P}
- +\underbrace{2{,}365496}_{F}
- \simeq4{,}574851.
+ \underbrace{-1.571551}_{D}
+ +\underbrace{3.780906}_{P}
+ +\underbrace{2.365496}_{F}
+ \simeq4.574851.
 \]
-En este par, las contribuciones de amplitud y forma compensan con creces la contribución negativa de duración. Como $F$ depende de $D$ y $P$, el reparto no permite atribuir efectos causales independientes.
-\reply{En los 88 pares aumenta $G_x$ y en 87 disminuye el contraste medio de duración. El primer latido desde $-X$ es la excepción en esta malla. El signo de su cambio de contraste varía al refinarla.}
-\source{\path{ord-beats.csv} y \path{ord-pairs.csv}. Para repetir el recuento compara con cero \texttt{dG} y \texttt{ddAPD}. Para la suma usa las tres columnas \texttt{thresholdD}, \texttt{thresholdP} y \texttt{thresholdF}. En \path{ord-checks.csv}, compara \texttt{dmean} de I-1 menos B-1 por umbral en las mallas u y v.}
+In this pair, the contributions of amplitude and shape more than offset the negative duration contribution. Since $F$ depends on $D$ and $P$, the decomposition cannot establish independent causal effects.
+\reply{The integral $G_x$ increases in all 88 pairs and the mean duration contrast falls in 87. The first beat from $-X$ is the exception on this mesh. The change in contrast for that beat switches sign with mesh refinement.}
+\source{\path{ord-beats.csv} and \path{ord-pairs.csv}. To repeat the count compare \texttt{dG} and \texttt{ddAPD} with zero. For the sum use \texttt{thresholdD}, \texttt{thresholdP} and \texttt{thresholdF}. In \path{ord-checks.csv}, compare threshold \texttt{dmean} for I-1 minus B-1 on meshes u and v.}
 
-\casepage{48}{O’Hara--Rudy}{Gradiente de GKr y refinamiento de la malla}{22}
-\objection{¿Qué polo permite distinguir entre la predicción de la menor duración media y la del lado opuesto al estímulo?}
-En el ensayo independiente del primer latido, el multiplicador de GKr vale $1{,}10$ en $-20$ mm y $0{,}90$ en $+20$ mm. Cambia el polo estimulado y conserva ese perfil. Compara los signos de $G_x$ y de los contrastes medios de APD90 por umbral y por pendiente. Ambos contrastes restan $+X$ a $-X$.
+\casepage{48}{O’Hara--Rudy}{GKr gradient and mesh refinement}{22}
+\objection{At which pacing site do the shorter mean duration and the pole opposite the stimulus predict different directions for the integral?}
+In the separate first-beat experiment the GKr multiplier is $1.10$ at $-20$ mm and $0.90$ at $+20$ mm. Switch the pacing site while preserving this profile. Compare the signs of $G_x$ and the mean APD90 contrasts using threshold and slope markers. Both contrasts subtract $+X$ from $-X$.
 \begin{center}\begin{tabular}{llrrr}\toprule
-Polo&$h$ (mm)&$G_x$ ($\mathrm{mV\,ms}$)&Umbral (ms)&Pendiente (ms)\\\midrule
-$-X$&$1/8$&$-42{,}996$&$-14{,}388$&$-14{,}599$\\
-$+X$&$1/8$&$-79{,}946$&$-25{,}965$&$-25{,}795$\\
-$-X$&$1/12$&$-42{,}034$&$-14{,}905$&$-15{,}026$\\\bottomrule
+Site&$h$ (mm)&$G_x$ ($\mathrm{mV\,ms}$)&Threshold (ms)&Slope (ms)\\\midrule
+$-X$&$1/8$&$-42.996$&$-14.388$&$-14.599$\\
+$+X$&$1/8$&$-79.946$&$-25.965$&$-25.795$\\
+$-X$&$1/12$&$-42.034$&$-14.905$&$-15.026$\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Predicciones que se separan}
-Los contrastes negativos sitúan la media menor en $-X$. Al estimular $+X$, las dos predicciones coinciden. Al estimular $-X$, el polo opuesto sería $+X$ y la integral negativa apunta hacia el hemisferio estimulado.
-\proofhead{Prueba con dos mallas para el estímulo desde $-X$}
-Para cada magnitud $q$ se exige conservar el signo y que $|q_{\rm fina}|>2|q_{\rm fina}-q_{\rm gruesa}|$. Con los valores originales, las tres comparaciones, en las unidades de cada columna, son
+\proofhead{Where the predictions differ}
+Negative contrasts place the lower mean in $-X$. With pacing from $+X$ the two predictions agree. With pacing from $-X$ the opposite pole would be $+X$ and the negative integral points toward the paced hemisphere.
+\proofhead{Two-mesh test for pacing from $-X$}
+Each quantity $q$ must retain its sign and satisfy $|q_{\rm fine}|>2|q_{\rm fine}-q_{\rm coarse}|$. Using the original values, the three comparisons in the units of the respective columns are
 \[
- 42{,}034>1{,}923,\qquad14{,}905>1{,}032,\qquad15{,}026>0{,}853.
+ 42.034>1.923,\qquad14.905>1.032,\qquad15.026>0.853.
 \]
-\reply{Las tres magnitudes superan la prueba. El signo se conserva en las dos mallas del ensayo. Dos mallas no bastan para demostrar convergencia asintótica. El mínimo local también cae en $-X$, por lo que aquí no se distingue del lado de la media menor.}
-\source{\path{ord-gkr.csv}. Compara \texttt{left} y \texttt{right} para cambiar de polo. Compara \texttt{left} y \texttt{fine} para refinar la malla con los mismos pasos de tiempo.}
+\reply{All three quantities pass. The sign is the same on both meshes. Two meshes cannot establish asymptotic convergence. The local minimum also lies in $-X$, so this experiment cannot distinguish its side from that of the lower mean.}
+\source{\path{ord-gkr.csv}. Compare \texttt{left} with \texttt{right} to switch the pacing site. Compare \texttt{left} with \texttt{fine} for mesh refinement with the same time steps.}
 
-\casepage{49}{Segmento ST}{La ventana de medida en el punto J}{23}
-\objection{Si el perfil empieza a descender justo después de J, ¿cuánto reduce la mediana de la ventana el valor de su meseta?}
-Selecciona la derivación I en el laboratorio docente. Fija $A=200\uv$, $\theta=\beta=0^\circ$ y la fracción diastólica en cero. Calcula el cambio durante el inflado respecto al previo en J y a los 20, 40 y 60 ms siguientes.
-\proofhead{Qué muestras intervienen}
-El origen es el centro de la onda R y J está en $t=60$ ms. A 1 kHz la referencia $[-80,-60)$ ms contiene 20 muestras. La ventana centrada en J incluye las once muestras de 55 a 65 ms. En este latido sintético, la señal previa vale cero en todas las ventanas de medida y de referencia.
+\casepage{49}{ST segment}{The measurement window at the J point}{23}
+\objection{If the profile starts to fall just after J, how much does taking the window median reduce the plateau value?}
+In the teaching lab, select lead I. Set $A=200\uv$, $\theta=\beta=0^\circ$, and “Diastolic fraction” to zero. Calculate the change from baseline during inflation at J and at 20, 40 and 60 ms after J.
+\proofhead{Which samples enter the calculation?}
+Time zero is the center of the R wave and J is at $t=60$ ms. At 1 kHz the baseline interval $[-80,-60)$ ms contains 20 samples. The window centered at J includes the eleven samples from 55 to 65 ms. In this synthetic beat the pre-inflation signal is zero in all measurement and baseline windows.
 \begin{center}\begin{tikzpicture}[x=.132cm,y=1cm,font=\footnotesize]
 \foreach \a/\b in {0/10,20/30,40/50,60/70}{
 \fill[kk!10] (\a,0) rectangle (\b,1.93);}
 \draw[gray] (-2,2.1) node[left] {$g$}--(-2,0)--(74,0) node[right] {ms};
-\foreach \y/\lab in {0/0{,}80,.45/0{,}85,.9/0{,}90,1.35/0{,}95,1.8/1{,}00}{
+\foreach \y/\lab in {0/0.80,.45/0.85,.9/0.90,1.35/0.95,1.8/1.00}{
 \draw[gray!45] (-2,\y) node[left,text=black] {$\lab$}--(70,\y);}
 \draw[kk,thick] (0,1.8)--(5,1.8)--(70,.3375);
 \foreach \x/\y/\lab/\t in {5/1.8/J/60,25/1.35/{J+20}/80,45/.9/{J+40}/100,65/.45/{J+60}/120}{
 \draw[dashed] (\x,0) node[below] {\t}--(\x,\y);
 \fill[kk] (\x,\y) circle(1.6pt) node[above=1pt,text=black] {\lab};}
 \end{tikzpicture}\end{center}
-\proofhead{La sexta observación ordenada}
-De 55 a 60 ms hay seis valores iguales a uno y después hay cinco menores. La mediana del perfil $g$ en J es uno. En las otras tres ventanas $g$ es lineal y decreciente. La sexta muestra ordenada coincide con la central. Para un retraso $d$ en ms,
+\proofhead{The sixth ordered observation}
+From 55 to 60 ms six values equal one. The next five are smaller. The median of the profile $g$ at J is one. In the other three windows $g$ decreases linearly. The sixth ordered sample coincides with the central sample. For a delay $d$ in ms,
 \[
  \Delta\mathrm{ST}(J+d)=200(1-d/400)\uv,\quad d\in\{0,20,40,60\}.
 \]
-\reply{Los cambios son $200$, $190$, $180$ y $170\uv$. En J la mediana conserva la meseta. La diferencia de $30\uv$ entre la primera y la última lectura se debe al instante elegido en un mismo latido.}
-\source{\path{fisiopatologia.html}, opción «Inflado $-$ previo». Comprueba las cuatro lecturas con los botones de tiempo. El esquema amplía el inicio del descenso de $g$.}
+\reply{The changes are $200$, $190$, $180$ and $170\uv$. At J the median preserves the plateau. The $30\uv$ difference between the first and last readings comes from the choice of measurement time within a single beat.}
+\source{\path{fisiopatologia.html}, “Inflation $-$ before”. Check the four readings using the time buttons. The diagram shows an enlarged view of the initial decline in $g$.}
 
-\casepage{50}{Segmento ST}{La fracción diastólica y la referencia}{23}
-\objection{¿Permite un cambio de $190\uv$ a J+20 ms determinar qué fracción procede del desplazamiento diastólico?}
-En I usa $A=200\uv$, $\theta=\beta=0^\circ$ y una recuperación del 75\,\%. Desactiva «Alinear referencias». Compara las fracciones diastólicas $f=0{,}40$ y $f=0{,}80$ a J+20 ms durante el inflado y en la fase posterior.
-\proofhead{Dos niveles antes de restar}
-El factor $k$ vale 1 durante el inflado y $1-0{,}75=0{,}25$ después. En ambas ventanas el latido previo aporta cero. El perfil tiene mediana cero en la referencia y $0{,}95$ en la ventana de medida. Por tanto, en $\mu$V,
+\casepage{50}{ST segment}{Diastolic fraction and baseline}{23}
+\objection{Can a change of $190\uv$ at J+20 ms tell us what fraction comes from the diastolic shift?}
+In lead I use $A=200\uv$, $\theta=\beta=0^\circ$ and 75\,\% recovery. Leave “Align baselines” unchecked. Set “Diastolic fraction” to 40\% and then 80\% ($f=0.40$ and $f=0.80$). Compare the readings at J+20 ms during and after inflation.
+\proofhead{Two levels before subtraction}
+The factor $k$ equals 1 during inflation and $1-0.75=0.25$ afterward. The pre-inflation beat contributes zero in both windows. The median profile value is zero in the baseline interval and $0.95$ in the measurement window. Hence, in $\mu$V,
 \[
- R=-200kf,\qquad L=200k(0{,}95-f),\qquad \mathrm{ST}=L-R.
+ R=-200kf,\qquad L=200k(0.95-f),\qquad \mathrm{ST}=L-R.
 \]
-Para $f=0{,}40$ durante el inflado se obtiene $R=-80$ y $L=110$. Completa las demás filas con el mismo cálculo.
+At $f=0.40$ during inflation the levels are $R=-80$ and $L=110$. Repeat the calculation for the other rows.
 \begin{center}\begin{tabular}{lrrrr}\toprule
-Fase&$f$&$R$ ($\mu$V)&$L$ ($\mu$V)&$L-R$ ($\mu$V)\\\midrule
-Inflado&$0{,}40$&$-80$&$110$&$190$\\
-Inflado&$0{,}80$&$-160$&$30$&$190$\\
-Posterior&$0{,}40$&$-20$&$27{,}5$&$47{,}5$\\
-Posterior&$0{,}80$&$-40$&$7{,}5$&$47{,}5$\\\bottomrule
+Phase&$f$&$R$ ($\mu$V)&$L$ ($\mu$V)&$L-R$ ($\mu$V)\\\midrule
+Inflation&$0.40$&$-80$&$110$&$190$\\
+Inflation&$0.80$&$-160$&$30$&$190$\\
+After&$0.40$&$-20$&$27.5$&$47.5$\\
+After&$0.80$&$-40$&$7.5$&$47.5$\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Al alinear las referencias}
-Sumar una constante a todas las muestras desplaza su mediana en esa misma cantidad. Al restar $R$ de cada curva desaparece el término $-200kf$ en todos los instantes.
-\reply{Con cualquier fracción permitida se observa $190k\uv$. La referencia y el nivel por separado distinguen los dos repartos de este modelo. Su diferencia pierde esa información.}
-\source{\path{segmento-st.js}, función \texttt{compute}. Activa «Alinear referencias» y cambia $f$. En el laboratorio los porcentajes se expresan de 0 a 100.}
+\proofhead{Aligning the baselines}
+Adding a constant to all samples shifts their median by the same amount. Subtracting $R$ from each curve removes the term $-200kf$ at every time point.
+\reply{Every permitted fraction gives $190k\uv$. Taken separately, the baseline and measurement level distinguish the two diastolic fractions in this model. Their difference loses that information.}
+\source{\path{segmento-st.js}, function \texttt{compute}. Select “Align baselines” and vary $f$. The lab expresses percentages on a scale from 0 to 100.}
 
-\casepage{51}{Segmento ST}{Inversión del vector en tres dimensiones}{23}
-\objection{¿Por qué girar el ángulo frontal $180^\circ$ puede producir un cambio del ST en V1 que desaparece al invertir el vector completo?}
-Ajusta $A=200\uv$, $\theta=0^\circ$ y $\beta=30^\circ$. Mide en J el cambio durante el inflado respecto al previo. Predice los resultados en I y V1 al cambiar solo $\theta$ a $180^\circ$ y al pulsar «Invertir vector» desde la configuración inicial del ejercicio.
-\proofhead{Dos componentes visibles en V1}
-En J, $\Delta\mathrm{ST}=A\,e^\top u$. El eje de I es $(1,0,0)$ y el de V1 forma $120^\circ$ con $x$ en el plano $xz$. La dirección inicial y el eje torácico son
+\casepage{51}{ST segment}{Reversing the vector in three dimensions}{23}
+\objection{Why can turning the frontal angle through $180^\circ$ produce a change in V1 that vanishes when the entire vector is reversed?}
+Set $A=200\uv$, $\theta=0^\circ$ and $\beta=30^\circ$. Measure the change from baseline during inflation at J. Predict the readings in I and V1 after changing only $\theta$ to $180^\circ$. Then return $\theta$ to $0^\circ$, keeping $A$ and $\beta$ fixed, and predict the readings after selecting “Reverse vector.”
+\proofhead{Two components visible in V1}
+At J, $\Delta\mathrm{ST}=A\,e^\top u$. Lead I has axis $(1,0,0)$ and the axis of V1 lies at $120^\circ$ to $x$ in the $xz$ plane. The initial direction and the chest lead axis are
 \[
  u=(\sqrt3/2,0,1/2),\qquad e_{\rm V1}=(-1/2,0,\sqrt3/2).
 \]
-Los términos de la proyección en V1 se anulan entre sí. El giro frontal solo cambia el signo de $x$ en este ejemplo. La suma pasa a ser $\sqrt3/4+\sqrt3/4=\sqrt3/2$. La inversión completa cambia también el signo de $z$.
+The two terms in the projection onto V1 cancel. In this example the frontal rotation changes only the sign of $x$. The sum becomes $\sqrt3/4+\sqrt3/4=\sqrt3/2$. Full reversal also changes the sign of $z$.
 \begin{center}\begin{tikzpicture}[font=\footnotesize]
-\foreach \s/\a/\lab in {0/30/Inicial,4/150/Giro frontal,8/210/Inversión completa}{
+\foreach \s/\a/\lab in {0/30/Initial,4/150/Frontal rotation,8/210/Full reversal}{
 \begin{scope}[xshift=\s cm]
 \draw[gray,->] (-1.25,0)--(1.25,0) node[right] {$x$};
 \draw[gray,->] (0,-.7)--(0,1.08) node[above] {$z$};
@@ -189,67 +189,67 @@ Los términos de la proyección en V1 se anulan entre sí. El giro frontal solo 
 \end{scope}}
 \end{tikzpicture}\end{center}
 \begin{center}\begin{tabular}{lrrrr}\toprule
-Ajuste&$\theta$&$\beta$&I ($\mu$V)&V1 ($\mu$V)\\\midrule
-Inicial&$0^\circ$&$30^\circ$&$+173{,}2$&$0$\\
-Giro frontal&$180^\circ$&$30^\circ$&$-173{,}2$&$+173{,}2$\\
-Inversión completa&$180^\circ$&$-30^\circ$&$-173{,}2$&$0$\\\bottomrule
+Setting&$\theta$&$\beta$&I ($\mu$V)&V1 ($\mu$V)\\\midrule
+Initial&$0^\circ$&$30^\circ$&$+173.2$&$0$\\
+Frontal rotation&$180^\circ$&$30^\circ$&$-173.2$&$+173.2$\\
+Full reversal&$180^\circ$&$-30^\circ$&$-173.2$&$0$\\\bottomrule
 \end{tabular}\end{center}
-\reply{Las seis derivaciones de miembros tienen componente $z$ nula y dan la misma lectura con ambos giros. V1 distingue las dos operaciones. Al invertir $u$ todas las proyecciones cambian de signo y las nulas siguen siendo nulas.}
-\source{\path{fisiopatologia.html}, ejes ilustrativos del laboratorio. Antes de usar «Invertir vector», vuelve a $\theta=0^\circ$. La dirección del ejemplo carece de valor localizador.}
+\reply{All six limb leads have zero $z$ components and give the same readings for both operations. V1 distinguishes them. Reversing $u$ changes the sign of every nonzero projection and leaves zero projections at zero.}
+\source{\path{fisiopatologia.html}, illustrative lead axes. Return to $\theta=0^\circ$ before selecting “Reverse vector”. The direction in this example cannot locate a lesion.}
 
-\casepage{52}{STAFF III}{Inflados repetidos por participante}{24}
-\objection{Si cada archivo contiene un único inflado, ¿por qué aún quedan más inflados que personas?}
-¿Cuántas personas aportaron dos inflados justo antes del último filtro? ¿Cuántas quedaron fuera al aplicarlo? Utiliza los recuentos de la tabla.
+\casepage{52}{STAFF III}{Repeated inflations per participant}{24}
+\objection{If each file contains a single inflation, why are there still more inflations than participants?}
+How many participants contributed two inflations just before the final filter? How many participants did that filter exclude? Use the counts in the table.
 \begin{center}\begin{tabular}{lrr}\toprule
-Etapa&Inflados&Personas\\\midrule
-Hoja original&152&104\\
-Un solo inflado por archivo, tras exclusiones&126&92\\
-Tiempo suficiente en las tres fases&51&48\\
-Sin marca de inyección en el intervalo fijado&22&21\\
-Duraciones de cabecera y hoja a 2 s o menos&16&16\\\bottomrule
+Stage&Inflations&Participants\\\midrule
+Original sheet&152&104\\
+One inflation per file after exclusions&126&92\\
+Sufficient time in all three phases&51&48\\
+No injection mark in the specified interval&22&21\\
+Header and sheet durations within 2 s&16&16\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Recuento de repeticiones}
-Sea $n_i$ el número de inflados de la persona $i$ en el conjunto de 22 candidatos. Cada una de las 21 personas aporta al menos uno. Los sumandos siguientes son enteros no negativos,
+\proofhead{Counting repeats}
+Let $n_i$ be the number of inflations contributed by participant $i$ among the 22 candidates. Each of the 21 participants contributed at least one. Each term $n_i-1$ is a nonnegative integer. The number of extra inflations is
 \[
  \sum_{i=1}^{21}(n_i-1)=22-21=1.
 \]
-Solo cabe un sumando igual a uno y los demás son cero. Una persona aporta dos inflados y veinte aportan uno. Una misma persona puede figurar en archivos distintos.
-\proofhead{Lo que se pierde en el último filtro}
-El filtro excluyó seis inflados y dejó fuera a cinco personas. Pudo excluir los dos inflados de una misma persona y cuatro de otras, o solo uno de los dos y cinco de otras personas.
-\reply{Los recuentos no permiten saber si la persona que aportó dos inflados permaneció en la muestra. La muestra final aporta un inflado por persona y conserva $16/104\simeq15{,}4$\,\% de las personas de origen. El cociente $16/152\simeq10{,}5$\,\% mide la retención de inflados.}
-\source{\path{staff/METODO.md}, selección de la muestra. Datos agregados de STAFF III 1.0.0, Leif Sörnmo, PhysioNet, 2017, \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. La ausencia de una marca no descarta que hubiera una inyección.}
+Exactly one term must equal one and the others must be zero. One participant contributed two inflations and twenty contributed one each. A participant may appear in several files.
+\proofhead{Losses at the final filter}
+The filter excluded six inflations and five participants. It could have removed both inflations from the participant with two and one each from four others. Alternatively, it could have removed one of the two and one each from five others.
+\reply{The counts do not tell us whether the participant who contributed two inflations remained in the sample. The final sample contains one inflation per participant and retains $16/104\simeq15.4$\,\% of the original participants. The fraction $16/152\simeq10.5$\,\% measures retention of inflations.}
+\source{\path{staff/METODO.md}, participant selection. Aggregate data from STAFF III 1.0.0, Leif Sörnmo, PhysioNet, 2017, \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. A missing injection mark does not rule out an injection.}
 
-\casepage{53}{STAFF III}{Orden de las medianas en el grupo}{24}
-\objection{¿Se obtiene el mismo resumen si se reúnen todas las derivaciones antes de calcular la mediana?}
-En este ejemplo ficticio cada entrada es el ST del inflado tardío menos el previo en $\mu$V, con el mismo instante y referencia. Calcula la mediana de las magnitudes por persona y luego la del grupo. Compara el resultado con la mediana de las 24 magnitudes juntas.
+\casepage{53}{STAFF III}{Order of medians in the group}{24}
+\objection{Does pooling the leads before taking the median give the same summary?}
+Each entry in this hypothetical example gives the change in ST level from baseline to late inflation in $\mu$V. All entries use the same measurement time and baseline settings. Calculate the median magnitude per participant and then the group median. Compare the result with the median of all 24 magnitudes pooled together.
 \begin{center}\begin{tabular}{lrrrrrrrr}\toprule
-Persona&I&II&V1&V2&V3&V4&V5&V6\\\midrule
+Participant&I&II&V1&V2&V3&V4&V5&V6\\\midrule
 A&0&0&0&0&0&40&$-40$&40\\
 B&$-5$&5&5&$-5$&15&15&$-15$&15\\
 C&20&20&$-20$&20&20&$-20$&20&20\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Una magnitud por persona}
-Primero toma el valor absoluto de cada cambio. Al ordenar las ocho magnitudes de cada fila, la mediana es el promedio de la cuarta y la quinta. En A ambas valen cero. En B son 5 y 15. En C ambas valen 20. El redondeo a cuatro decimales deja los valores intactos y resulta
+\proofhead{One magnitude per participant}
+First take the absolute value of each change. After sorting the eight magnitudes in each row, average the fourth and fifth values to obtain the median. In A both are zero. In B they are 5 and 15. In C both are 20. Rounding to four decimal places leaves the values unchanged, giving
 \[
- \operatorname{mediana}(0,10,20)=10\uv.
+ \operatorname{median}(0,10,20)=10\uv.
 \]
-\proofhead{Las 24 magnitudes juntas}
-Hay cinco ceros, cuatro cincos, cuatro quinces, ocho veintes y tres cuarentas. Los quinces ocupan los puestos 10 a 13. Por tanto, las dos posiciones centrales, 12 y 13, dan $15\uv$.
-\reply{Todas las personas aportan el mismo número de derivaciones y aun así los resultados difieren. El primer cálculo resume la magnitud típica de cada persona. El segundo mezcla los cambios de las distintas derivaciones antes de resumirlos. Ambos pierden el signo del cambio.}
-\source{\path{staff/METODO.md}, diferencia y redondeo. La tabla es un ejemplo de cálculo. Los ceros representan medidas disponibles. Una comparación ausente quedaría sin valor.}
+\proofhead{Pooling all 24 magnitudes}
+The magnitudes 0, 5, 15, 20, and $40\uv$ occur 5, 4, 4, 8, and 3 times, respectively. Values of $15\uv$ occupy positions 10 through 13. Both central positions, 12 and 13, therefore give $15\uv$.
+\reply{Each participant contributes the same number of leads, yet the results differ. The first calculation summarizes each participant's typical magnitude. The second pools changes across leads before summarizing them. Both discard the sign of the change.}
+\source{\path{staff/METODO.md}, change and rounding. The table illustrates the calculation. Zeros represent available measurements. A missing comparison would have no value.}
 
-\casepage{54}{STAFF III}{Contrastes sin divulgar trazados}{24}
-\objection{¿Cuántos contrastes entre el previo y el inflado tardío se pueden formar y cuántos quedan libres de avisos en ambas fases?}
-Usa solo el resumen público. Se definieron tres ventanas por persona, cada una de diez segundos. La columna de cautela principal incluye los casos que además tienen un aviso del procedimiento B.
+\casepage{54}{STAFF III}{Comparisons without disclosing tracings}{24}
+\objection{How many comparisons can be made between baseline and late inflation, and how many have no flags in either phase?}
+Use only the public summary. Each participant contributed three ten-second windows. The primary caution column includes windows that also had a flag from procedure B.
 \begin{center}\begin{tabular}{lrrrr}\toprule
-Fase&Sin avisos&Solo B&Cautela principal&Sin ST\\\midrule
-Previa&5&5&6&0\\
-Inflado tardío&1&2&9&4\\
-Posterior&0&7&9&0\\\bottomrule
+Phase&No flags&B only&Primary caution&No ST\\\midrule
+Before&5&5&6&0\\
+Late inflation&1&2&9&4\\
+After&0&7&9&0\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Emparejamiento por persona}
-Se dispone de $16+12+16=44$ estimaciones de ventana. Cada contraste necesita sus dos fases en la misma persona. Como todas tienen previo, se pueden calcular 12 cambios durante el inflado y 16 posteriores. Cuatro ausencias en el inflado impiden calcular otros tantos cambios y pueden sesgar el resumen.
-\proofhead{Qué aporta el recuento conjunto}
-Hay cinco previos sin avisos y un único inflado sin avisos. Solo con esos totales, la intersección podría tener cero o una persona. La ficha añade que las 12 comparaciones tienen algún aviso en al menos una fase. Por tanto, la persona con inflado sin avisos tiene un aviso en el previo y la intersección es vacía.
-\reply{En un informe basta con dar los recuentos, el criterio de emparejamiento y la limitación por ausencias. El resumen público permite comprobar esos cálculos. Para volver a medir el ST harían falta los registros de origen y las decisiones de lectura del importador privado.}
-\source{\path{staff/METODO.md} y \path{staff/LEEME.txt}. La huella comprueba la identidad del archivo. Los ECG aún pueden vincularse con el origen. Mantén fuera de informes públicos los archivos y las capturas con señales.}
+\proofhead{Matching by participant}
+There are $16+12+16=44$ windows with ST estimates. Each comparison requires both phases from the same participant. Since all participants have a baseline, 12 changes during inflation and 16 after deflation can be calculated. Four missing estimates during inflation preclude four comparisons and may bias the summary.
+\proofhead{What the joint count adds}
+Five baseline windows and one inflation window have no flags. Those totals alone allow an overlap of zero or one participant. The methods document adds that all 12 comparisons have a flag in at least one phase. The one participant with an unflagged inflation window had a baseline flag. No participant had two unflagged windows in this comparison.
+\reply{A report can give the counts, the matching rule and the limitation due to missing values. The public summary allows these calculations to be checked. Measuring ST again would require the original recordings and the reading decisions retained by the private importer.}
+\source{\path{staff/METODO.md} and \path{staff/LEEME.txt}. The checksum verifies file identity. The ECGs may still be linked to the source records. Keep files and screenshots containing tracings out of public reports.}

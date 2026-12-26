@@ -1,51 +1,55 @@
-# MULE-M · Comparación inicial de anatomías en los módulos 11–20
+# MULE-M · Initial comparison of anatomical models in modules 11–20
 
-> Este informe conserva la primera comparación. Las cifras de 14–20 se refieren a las imágenes históricas. El [ensayo cruzado](CRUCE.md) incorpora las de KCL 01. Para reproducir esta serie en la interfaz, el origen de imagen debe ser Gerach + BodyParts3D (`?images=gerach#imagenes`).
->
-> This archived comparison used the earlier imaging pair. The [crossed study](CRUCE.md) includes KCL 01 scans as well. Choose Gerach + BodyParts3D as the image source to reproduce the earlier results.
+<a id="english"></a>
 
-[English](#english) · [Resultados agregados](results/comparacion/anatomias.csv) · [Resultados por ECG](results/comparacion/registros.csv) · [Licencias y citas](DERECHOS.md) · [Geometría KCL](KCL.md)
+> The original comparison in modules 14–20 used the earlier imaging pair. The [crossed study](CRUCE.md) also includes KCL 01 scans. To reproduce the earlier results, select Gerach + BodyParts3D as the image source (`?images=gerach#imagenes`).
 
-KCL 01 es la anatomía predeterminada. «Abrir Gerach + BodyParts3D» mantiene la sesión actual y abre la configuración histórica en otra pestaña. En 11–13, «Comparar resultados de referencia» muestra los ensayos reproducibles del paquete, aunque se hayan modificado los controles o abierto archivos locales. El CSV de esa tabla y el CSV de la simulación activa son independientes.
+[Summary results](results/comparacion/anatomias.csv) · [Results by ECG](results/comparacion/registros.csv) · [Rights and citations](DERECHOS.md) · [KCL geometry](KCL.md)
 
-**Resultado principal.** KCL 01 produjo un RMSE inicial inferior en los cinco ECG de reserva. Tras optimizar cada modelo por separado, Gerach + BodyParts3D produjo un RMSE inferior en los cinco. En KCL 01, la diferencia entre el RMSE optimizado y el de una señal plana centrada fue de −0,0000293 mV. La correlación media fue 0,1622. Esa proximidad al control limita la interpretación de la reducción del RMSE.
+KCL 01 is the default in modules 11–20. “Open Gerach + BodyParts3D” opens the earlier configuration in a separate tab and keeps the current session. In modules 11–13, “Compare reference results” shows the archived runs, irrespective of changes to the controls or local files. The panel and the live simulation export separate CSV files. The summary and record-level files both report differences as KCL minus Gerach. The table below lists Gerach first.
 
-| Módulo y medida | n | Gerach + BodyParts3D | KCL 01 |
+KCL 01 gave a lower initial RMSE for each of the five held-out ECGs. After separate optimization, Gerach + BodyParts3D gave a lower RMSE for all five. For KCL 01, the optimized RMSE was 0.216584 mV against 0.216613 mV for a centered flat signal, a difference of −0.0000293 mV. The mean correlation was 0.1622. The optimized KCL prediction therefore reduced RMSE only slightly relative to the flat control.
+
+| Module and measure | n | Gerach + BodyParts3D | KCL 01 |
 |---|---:|---:|---:|
-| 11 · RMSE inicial en reserva, mV | 5 | 0,325447 | 0,261947 |
-| 11 · RMSE con ganancia ajustada, mV | 5 | 0,221383 | 0,217804 |
-| 12 · RMSE de ajuste, mV | 5 | 0,214147 | 0,213268 |
-| 12 · RMSE optimizado en reserva, mV | 5 | 0,209640 | 0,216584 |
-| 12 · Correlación media en reserva | 5 | 0,29761 | 0,16222 |
-| 12 · RMSE de la señal plana, mV | 5 | 0,216613 | 0,216613 |
-| 13 · RMSE medio individual, mV | 5 | 0,197341 | 0,207884 |
-| 14 · RMSE de diámetros torácicos, mm | 1 | 0,204 | 11,663 |
-| 14 · RMSE de diámetros cardíacos, mm | 1 | 4,863 | 13,307 |
-| 15 · RMSE medio tras adaptar, mV | 5 | 0,203084 | 0,212937 |
-| 16 · RMSE medio tras optimizar, mV | 5 | 0,198211 | 0,209611 |
-| 17 · Cambio medio, mV | 5 | −0,004873 | −0,003325 |
-| 18 · Cambio en la red simulada, mV | 5 | −0,004873 | −0,003325 |
-| 19 · Cambio en plazo al día 60, mV | 4 | −0,004313 | −0,003013 |
-| 20 · Cambio ponderado por país al día 60, mV | 5 | −0,004370 | −0,003100 |
+| 11 · Initial held-out RMSE, mV | 5 | 0.325447 | 0.261947 |
+| 11 · RMSE after gain fitting, mV | 5 | 0.221383 | 0.217804 |
+| 12 · Fitting RMSE, mV | 5 | 0.214147 | 0.213268 |
+| 12 · Optimized held-out RMSE, mV | 5 | 0.209640 | 0.216584 |
+| 12 · Mean held-out correlation | 5 | 0.29761 | 0.16222 |
+| 12 · Flat-signal RMSE, mV | 5 | 0.216613 | 0.216613 |
+| 13 · Mean individual RMSE, mV | 5 | 0.197341 | 0.207884 |
+| 14 · Thoracic diameter RMSE, mm | 1 | 0.204 | 11.663 |
+| 14 · Cardiac diameter RMSE, mm | 1 | 4.863 | 13.307 |
+| 15 · Mean RMSE after adaptation, mV | 5 | 0.203084 | 0.212937 |
+| 16 · Mean RMSE after optimization, mV | 5 | 0.198211 | 0.209611 |
+| 17 · Mean change, mV | 5 | −0.004873 | −0.003325 |
+| 18 · Change across the simulated network, mV | 5 | −0.004873 | −0.003325 |
+| 19 · Change for visits within the time window by day 60, mV | 4 | −0.004313 | −0.003013 |
+| 20 · Country-weighted change by day 60, mV | 5 | −0.004370 | −0.003100 |
 
-### Diseño y límites
+## Design and limitations
 
-- **Anatomía.** Se comparan dos conjuntos corazón, conductor, electrodos y discretización. Cambian también el muestreo de fibras y los sitios de estímulo. Es imposible aislar el efecto de la piel del torso con este diseño. Ambas ramas emplean el modelo reducido del laboratorio. El ensayo estándar usa Mitchell–Schaeffer, protocolo sinusal, resolución nominal de 10 mm y paso de campo de 1 ms.
-- **11 y 12.** Los diez ECG de [PTB-XL 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/) se mantienen fijos. La partición 9 aporta cinco registros al ajuste y la 10 aporta 00057, 00079, 00129, 00201 y 00203 a la reserva. Se evalúan 12 derivaciones con 281 muestras por mediana, entre −180 y +380 ms. El RMSE conjunto es la raíz del promedio de los residuos al cuadrado. La correlación es la media de los 60 coeficientes de Pearson. La ganancia estimada en la partición 9 alcanzó el límite inferior de 0,1 en ambas ramas. La búsqueda de 12 es independiente de esa corrección. La reserva ya se había examinado en 11 y carece de independencia externa.
-- **Parámetros cruzados.** Cada búsqueda evaluó 20 propuestas. El mínimo del coste en la partición 9 fue el intento 16 histórico y el 14 KCL, con numeración desde cero. Los vectores (z en mm, β en miles de m⁻¹, τᵢₙ y τclose en ms, σ del torso y σᵢ transversal en S/m, retardo en ms) fueron (25, 5, 0,20, 175, 0,42, 0,019, 95) y (15, 4, 0,16, 175, 0,34, 0,019, 95). Con el vector histórico, el RMSE de reserva fue 0,209640 y 0,229403 mV, respectivamente. Con el vector KCL fue 0,212862 y 0,216584 mV. El contraste cruzado se calculó después de congelar los vectores.
-- **13.** Cada biblioteca contiene 21 simulaciones en torno al mínimo de su rama. Se evitó duplicar τᵢₙ = 0,16 ms en KCL usando 0,20 ms como perturbación. El ajuste individual emplea los primeros siete segundos y la evaluación los tres restantes. Se informa la media aritmética de los cinco RMSE individuales. Esa media difiere del RMSE conjunto de todas las muestras.
-- **14.** Un mismo ejemplo sintético, construido con la anatomía histórica, sirve de objetivo para las dos mallas. Esta elección favorece a la referencia histórica. Se mantuvieron los contornos y los archivos NIfTI. La corrección local admite 60 iteraciones en la referencia histórica y 500 en KCL. Se acepta una deformación cuando cada razón de determinantes queda entre 0,12 y 6 veces el producto de las escalas de referencia. Para el ejemplo predeterminado se aplicó el 100 % y el 62,5 % de la corrección local, respectivamente, después del escalado global. El mínimo del jacobiano de KCL fue 0,14173 en 21 759 tetraedros. La positividad local por sí sola no certifica fidelidad anatómica.
-- **15 y 16.** Se acoplan las imágenes simuladas con los mismos cinco ECG públicos, sin correspondencia anatómica entre sujetos. La optimización explora 15 candidatos por caso. Los controles sintéticos se registran aparte y se excluyen de la tabla. El conjunto de prueba de 15 sirve como estado inicial de 16. Se promedian los errores por registro.
-- **17 a 20.** Se usa el cambio de RMSE final menos inicial dentro de cada caso. Un valor negativo significa que el error disminuyó. Los módulos reutilizan los mismos casos y ensayan distintas reglas de inclusión y ponderación. Hay tres sedes simuladas en 18. Al día 60 entran cuatro visitas en plazo en 19 y cinco registros repartidos entre tres países en 20. Los calendarios, visitas, centros y países son ficticios. El ejercicio permite comprobar el cálculo y el intercambio de datos. Estos resultados no demuestran validez clínica ni prospectiva.
+**Anatomy.** The two configurations differ in the heart, conductor, electrodes, discretization, fiber sampling and stimulus sites. The design cannot isolate the effect of the torso skin. Both use the reduced laboratory model. The standard run uses Mitchell–Schaeffer, sinus stimulation, a nominal resolution of 10 mm and a field step of 1 ms.
 
-### Reproducción en el paquete de código
+**Modules 11 and 12.** The ten [PTB-XL 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/) ECGs are fixed. Five records from fold 9 serve for fitting and five from fold 10 (00057, 00079, 00129, 00201 and 00203) for evaluation. Each median beat contains 281 samples in each of 12 leads, spanning −180 to +380 ms. Pooled RMSE is the square root of the mean squared residual. Correlation is the mean of the 60 Pearson coefficients. The gain estimated on fold 9 reached its lower bound of 0.1 in both models. Module 12 searches independently of this correction. Fold 10 had already been examined in module 11, so it provides no independent external test.
 
-Los archivos originales permanecen en `results/` y los nuevos en `results/kcl01/`. El módulo 11 incorpora una exportación histórica nueva en `results/validacion/`. El inventario `results/legacy.sha256` fija 65 archivos extraídos de la versión previa, incluidos `src/patientData.ts` y `src/clinicalDemo.json`. El SHA-256 de su archivo de código era `11e0f0035a5420bea9d88ba5c0f64ebabba6ce96153ee2c660ae50061797f0ef`. La rama KCL usa `src/studyKclData.ts` y `src/kclClinical.json`. Las series y los registros que admiten reimportación distinguen los protocolos de KCL con el sufijo `_KCL01`. El campo `KCL_minus_legacy` resta el valor de la rama histórica al de KCL. En 17–20 es una diferencia de cambios.
+**Exchanging parameter vectors.** Each search evaluated 20 proposals. The minimum cost on fold 9 occurred at trial 16 for the earlier model and trial 14 for KCL, counting from zero. The entries are z in mm, β in thousands of m⁻¹, τᵢₙ and τclose in ms, torso σ and transverse σᵢ in S/m, and delay in ms. The two vectors were (25, 5, 0.20, 175, 0.42, 0.019, 95) and (15, 4, 0.16, 175, 0.34, 0.019, 95). With the earlier vector, the held-out RMSEs were 0.209640 and 0.229403 mV, respectively. With the KCL vector they were 0.212862 and 0.216584 mV. Both vectors were fixed before this comparison.
 
-Ejecución de referencia con Node.js 24.14.0, Python 3.13.3 y NumPy 2.2.5. La regeneración de las mallas originales también utiliza SciPy 1.15.2. En una copia limpia del código, los comandos siguientes comprueban los archivos, repiten el cálculo y verifican los resultados. El proceso de repetición sobrescribe únicamente las nuevas salidas y la exportación de 11. Los programas individuales sin `--kcl` siguen apuntando a la serie histórica.
+**Module 13.** Each library contains 21 simulations around the corresponding minimum. The KCL perturbation used 0.20 ms to avoid duplicating τᵢₙ = 0.16 ms. We fit each record using the first seven seconds and evaluate the fit on the remaining three. The arithmetic mean of the five individual RMSEs differs from the RMSE pooled across all samples.
 
-> **Solo con el proyecto fuente.** Estos comandos requieren los scripts de comparación y sus datos de entrada. La distribución web permite [recalcular puntuaciones](GUIA.md#pesos) a partir de las tablas.
->
+**Module 14.** Both meshes use the same synthetic imaging target, constructed with the earlier anatomy, which favors that model. The contours and NIfTI files were held fixed. Local correction allows 60 iterations in the earlier model and 500 in KCL. Each determinant ratio must lie between 0.12 and 6 times the product of the reference scales. After global scaling, the default example accepted 100% and 62.5% of the requested local correction, respectively. The minimum KCL Jacobian across 21,759 tetrahedra was 0.14173. Local positivity alone cannot establish anatomical fidelity.
+
+**Modules 15 and 16.** The same five public ECGs are paired with simulated images from unrelated subjects to demonstrate the procedure. Optimization tests 15 candidates per case. Synthetic controls are logged separately and excluded from the table. The test set in module 15 supplies the initial state for module 16. Errors are averaged across records.
+
+**Modules 17–20.** Each change is the final RMSE minus the initial RMSE for that case. A negative change indicates a reduction in error. The same cases are reused with different inclusion and weighting rules. Module 18 simulates three sites. By day 60, module 19 includes four visits within the time window and module 20 includes five records across three countries. Schedules, visits, centers and countries are fictitious. The exercise tests calculations and data exchange. It provides no evidence of clinical or prospective validity.
+
+## Reproduction with the source package
+
+The original files remain in `results/` and the new ones in `results/kcl01/`. Module 11 adds an export for the earlier model in `results/validacion/`. The manifest `results/legacy.sha256` identifies 65 files extracted from the previous release, including `src/patientData.ts` and `src/clinicalDemo.json`. Its source archive had SHA-256 `11e0f0035a5420bea9d88ba5c0f64ebabba6ce96153ee2c660ae50061797f0ef`. KCL uses `src/studyKclData.ts` and `src/kclClinical.json`. Series and registries that support reimport use the suffix `_KCL01` for KCL protocols. The field `KCL_minus_legacy` subtracts the earlier value from the KCL value. For modules 17–20 this measures the difference between changes.
+
+The reference run used Node.js 24.14.0, Python 3.13.3 and NumPy 2.2.5. Regenerating the original meshes also requires SciPy 1.15.2. Run these commands in a clean source copy to check the files, repeat the calculations and verify the results. Repetition overwrites only the new outputs and the module 11 export. Individual programs run without `--kcl` still target the earlier series.
+
 > **Source project only.** These commands require the comparison scripts and their inputs. Use the web distribution to [rescore the stored tables](GUIA.md#pesos).
 
 ```sh
@@ -62,14 +66,4 @@ do
 done
 ```
 
-El cálculo de los indicadores en Python emplea los mismos datos y, cuando se necesita el campo simulado, el mismo solucionador. Verifica las métricas y varias propiedades de las mallas. Una réplica independiente del solucionador y una cohorte externa con imágenes y ECG emparejados siguen pendientes. Las huellas de referencia se conservan en `mule/source.sha256`. Un cambio de plataforma o de versión puede alterar los últimos decimales. Cualquier divergencia requiere comprobar la salida antes de sustituir las huellas.
-
-## English
-
-KCL 01 is the default in modules 11–20. “Open Gerach + BodyParts3D” opens a separate session. The comparison panel contains archived reference runs. Live adjustments and local files do not affect its values. Both [summary](results/comparacion/anatomias.csv) and [record-level](results/comparacion/registros.csv) files report KCL minus the earlier model. The table lists Gerach first and KCL second.
-
-These are two complete heart–torso configurations. Cardiac anatomy, fibres, electrodes, stimulation and discretisation also differ. In modules 11–12, five PTB-XL ECGs in fold 9 were used for fitting and five in fold 10 for evaluation. Each median beat contains 281 samples per lead. RMSE pools all samples, and Pearson correlation averages 60 coefficients. Each fit used 20 trials. KCL had lower initial RMSE on all five records. After optimisation the earlier model had lower RMSE on all five. KCL achieved 0.216584 mV against 0.216613 mV for a flat signal, with mean correlation 0.1622. Fold 10 had already been inspected in module 11.
-
-Each module 13 library contains 21 simulations. The first seven seconds are used for individual fitting and the remaining three seconds for testing. Individual RMSEs are averaged. The common synthetic imaging target in module 14 was generated with the earlier anatomy, favouring that model. The historical and KCL meshes allowed 100% and 62.5% of the requested deformation, respectively, with 60 and 500 local correction iterations available. The minimum KCL Jacobian was 0.14173. Modules 15–16 pair synthetic images with unrelated public ECGs for the workflow demonstration. Modules 17–20 reuse the five cases. They report changes in RMSE after fitting, with simulated sites, visits and countries. Negative changes indicate lower error. These exercises provide no evidence of clinical or prospective validity.
-
-Run the commands above in a clean source copy. The Python checks share the forward solver. The source manifest preserves reference hashes across reruns. KCL series and registry formats carry a `_KCL01` suffix. See [rights and citations](DERECHOS.md) before reusing data or figures.
+The Python calculations use the same data and, where a simulated field is required, the same forward solver. They check the metrics and several mesh properties. An independent implementation of the solver and an external cohort with paired images and ECGs are still needed. The reference hashes remain in `mule/source.sha256`. Platform and version changes can affect the final decimal places. Investigate any divergence before replacing a hash. Consult [rights and citations](DERECHOS.md) before reusing data or figures.

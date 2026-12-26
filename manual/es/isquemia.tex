@@ -3,13 +3,13 @@
 \setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
 \renewcommand{\arraystretch}{1.13}
 \newcommand{\stnota}[1]{\par\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
-\chapter{El desnivel del ST y su referencia}\label{ch:st}
+\chapter{ST displacement and its baseline}\label{ch:st}
 
-\section{Dos lecturas de un mismo desnivel}
+\section{Two readings with the same ST displacement}
 
-En la derivación II, 20\,ms después del punto J, la señal vale $+110\,\mu$V. Al mover un solo control del laboratorio, pasa a $-10\,\mu$V. ¿Por qué sigue indicando la pantalla un desnivel de $+190\,\mu$V?
+In lead II, 20\,ms after the J point, the signal is $+110\,\mu$V. Adjusting one control in the teaching lab lowers it to $-10\,\mu$V. Why does the display still show an ST displacement of $+190\,\mu$V?
 
-El punto J marca la unión del QRS con el segmento ST. Para medir el desnivel necesitamos además una referencia, aquí un intervalo anterior al QRS. Durante la isquemia pueden cambiar el potencial de reposo y la meseta del potencial de acción. Las diferencias entre regiones pueden generar corrientes de lesión y desplazar ambos niveles del ECG \cite{aras2016}.
+The J point marks the junction of the QRS complex and the ST segment. We measure displacement relative to a baseline, here the signal level in an interval before the QRS complex. Ischemia can alter both the resting potential and the plateau of the action potential. Regional differences can generate injury currents and shift both levels on the ECG \cite{aras2016}.
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=.050cm,y=.013cm,font=\small,line cap=round,line join=round]
@@ -35,38 +35,38 @@ El punto J marca la unión del QRS con el segmento ST. Para medir el desnivel ne
  --(60,0)--(130,-35);
 \foreach \x/\y in {-70.5/-80,80/110}{\fill[kk] (\x,\y) circle[radius=2.2pt];}
 \foreach \x/\y in {-70.5/-200,80/-10}{\fill[gk] (\x,\y) circle[radius=2.2pt];}
-\node[kk,above] at (-12,82) {$f=0{,}40$};
+\node[kk,above] at (-12,82) {$f=0.40$};
 \node[gk,below] at (30,-112) {$f=1$};
 \end{tikzpicture}
-\caption{Perturbación añadida al latido de II durante el inflado. Las franjas indican las bandas de medida. Entre los dos puntos de cada curva hay la misma diferencia vertical. Se ha restado el latido previo completo para mostrar el término añadido.}\label{fig:stniveles}
+\caption{Perturbation added to the beat in lead II during inflation. Shading marks the measurement bands. The two dots on each curve have the same vertical separation. Subtracting the pre-inflation beat removes its QRS complex and reveals the added term.}\label{fig:stniveles}
 \end{figure}
 
-En la curva continua, $110-(-80)=190$. En la discontinua, $-10-(-200)=190$. El control reparte entre diástole y sístole el cambio que se mide en J. Al pasar de una curva a otra se restan $120\,\mu$V en todo instante. El cambio de signo del nivel en J+20 desaparece al referir cada curva a su propia línea de base.
+For the solid curve, $110-(-80)=190$. For the dashed curve, $-10-(-200)=190$. The control sets how much of the displacement at J comes from the diastolic shift and how much from the systolic shift. Moving from one curve to the other subtracts $120\,\mu$V at every instant. Relative to their own baselines, both curves are positive at J+20.
 
-\stnota{Para comprobar los valores de ambas franjas en \path{fisiopatologia.html}, elige II, inflado, $A=200\,\mu$V, $\theta=60^\circ$, $\beta=0^\circ$ y J+20. Sin alinear las referencias, cambia el componente diastólico del 40 al 100\,\%. El visor conserva el QRS. En ambas franjas el latido previo vale cero.}
+\stnota{In \path{fisiopatologia.html}, select “Reset” and keep II, J+20 and “Inflation $-$ before”. Set $A=200\,\mu$V, $\theta=60^\circ$ and $\beta=0^\circ$. With baselines unaligned, change the diastolic fraction from 40 to 100\%. The viewer retains the QRS. The pre-inflation beat is zero in both bands.}
 
-\clearpage\section{Proyección del vector sobre las doce derivaciones}
+\clearpage\section{Projecting the vector onto twelve leads}
 
-En los capítulos anteriores estudiamos el gradiente ventricular integrando una señal en el tiempo. Aquí comparamos dos intervalos breves. El laboratorio superpone a un latido esquemático un vector de amplitud y dirección prescritas. Se omiten las ecuaciones iónicas y el campo del torso.
+We studied the ventricular gradient by integrating a signal over time. Here we compare two short intervals. The lab adds a perturbation with a specified direction and amplitude to a schematic beat. It omits the ionic equations and the electric field in the torso.
 
-Los ejes $x,y,z$ apuntan hacia la izquierda del sujeto, hacia los pies y hacia delante. El ángulo $\theta$ se mide desde I hacia aVF y $\beta$ indica la inclinación anterior desde el plano frontal. La proyección sobre ese plano tiene longitud $A\cos\beta$. Al descomponerla en sus dos ejes y añadir la componente anterior obtenemos el vector de cambio, en $\mu$V,
+The positive $x$, $y$, and $z$ axes point to the subject's left, toward the feet, and anteriorly, respectively. Angle $\theta$ runs from I toward aVF, and $\beta$ is the anterior tilt from the frontal plane. The frontal projection has length $A\cos\beta$. Resolving this projection along its two axes and adding the anterior component gives the change vector in $\mu$V,
 \begin{equation}\label{eq:stvector}
  \mathbf p=(X,Y,Z)=A(\cos\beta\cos\theta,\cos\beta\sin\theta,\sin\beta).
 \end{equation}
-El desnivel del ST en J para la derivación $\ell$ durante el inflado es $P_\ell=\mathbf e_\ell^\top\mathbf p$. Los tres primeros ejes de miembros forman ángulos de $0^\circ$, $60^\circ$ y $120^\circ$ con $x$. Por tanto,
+The ST displacement at J in lead $\ell$ during inflation is $P_\ell=\mathbf e_\ell^\top\mathbf p$. The first three limb axes make angles of $0^\circ$, $60^\circ$ and $120^\circ$ with $x$. Hence
 \[
  P_{\rm I}=X,\qquad P_{\rm II}=\tfrac12 X+\tfrac{\sqrt3}{2}Y,\qquad
  P_{\rm III}=P_{\rm II}-P_{\rm I}.
 \]
-En aVR se resta al brazo derecho la media de los otros dos contactos. Al tomar como origen el brazo derecho, las identidades de Goldberger del capítulo~\ref{ch:phys} dan
+Lead aVR measures the right arm potential relative to the mean of the left arm and left leg potentials. Taking the right arm as the origin, Goldberger's identities in Chapter~\ref{ch:phys} give
 \[
  P_{\rm aVR}=-\tfrac12(P_{\rm I}+P_{\rm II}),\quad
  P_{\rm aVL}=P_{\rm I}-\tfrac12P_{\rm II},\quad
  P_{\rm aVF}=P_{\rm II}-\tfrac12P_{\rm I}.
 \]
-Así, $\mathbf e_{\rm aVF}=(0,\sqrt3/2,0)$. Normalizar estos ejes alteraría las amplitudes.
+Thus $\mathbf e_{\rm aVF}=(0,\sqrt3/2,0)$. Normalizing these axes would change the amplitudes.
 
-Para V1--V6, con $\alpha=120^\circ,100^\circ,75^\circ,50^\circ,25^\circ,0^\circ$ desde $x$ hacia $z$, resulta
+For V1--V6, taking $\alpha=120^\circ,100^\circ,75^\circ,50^\circ,25^\circ,0^\circ$ from $x$ toward $z$ gives
 \[
  P_{\rm V}=X\cos\alpha+Z\sin\alpha.
 \]
@@ -85,192 +85,192 @@ Para V1--V6, con $\alpha=120^\circ,100^\circ,75^\circ,50^\circ,25^\circ,0^\circ$
 \end{scope}
 \end{tikzpicture}
 \end{center}
-Los círculos tienen radio unidad. En la figura~\ref{fig:stniveles}, $X=100$, $Y=100\sqrt3$ y $Z=0$ en $\mu$V. Resultan $P_{\rm II}=200$, $P_{\rm aVR}=-150$ y $P_{\rm V1}=-50$. Una sola dirección explica los tres signos.
+The circles have unit radius. In Figure~\ref{fig:stniveles}, $X=100$, $Y=100\sqrt3$ and $Z=0$ in $\mu$V. This gives $P_{\rm II}=200$, $P_{\rm aVR}=-150$ and $P_{\rm V1}=-50$. All three signs follow from a single direction.
 
-\stnota{El círculo del laboratorio muestra la proyección frontal. Si $\beta=90^\circ$ y $A=200\,\mu$V, desaparece la flecha. V1 aún recibe $100\sqrt3\,\mu$V en J. Los ejes precordiales son ilustrativos y la dirección elegida no permite localizar una arteria.}
+\stnota{The dial in the lab shows the frontal projection. With $\beta=90^\circ$ and $A=200\,\mu$V, the arrow disappears. V1 still receives $100\sqrt3\,\mu$V at J. The chest axes are illustrative and the chosen direction cannot identify a coronary artery.}
 
-\clearpage\section{Construcción del latido y de la perturbación}
+\clearpage\section{Constructing the beat and the perturbation}
 
-El reloj del laboratorio recorre de $-220$ a $380$\,ms en pasos de 1\,ms. El origen coincide con el centro de la onda R y J se fija por convenio en $60$\,ms. El latido previo $b_\ell$ suma cinco pulsos de amplitud $a_{\ell i}$, centro $c_i$ y semianchura $w_i$. Con $[x]_+=\max(x,0)$,
+The model samples the beat from $-220$ to $380$\,ms at 1\,ms intervals. Time zero is the center of the R wave. J is set at $60$\,ms by convention. The pre-inflation beat $b_\ell$ combines five pulses of amplitude $a_{\ell i}$, center $c_i$ and half-width $w_i$. With $[x]_+=\max(x,0)$,
 \[
  b_\ell(t)=\sum_{i=1}^{5} a_{\ell i}
  \left[1-\left(\frac{t-c_i}{w_i}\right)^2\right]_+^3 .
 \]
 \begin{center}\small\begin{tabular}{lrrrrr}\toprule
-Onda & P & Q & R & S & T\\\midrule
+Wave & P & Q & R & S & T\\\midrule
 $c_i$ (ms)&$-150$&$-22$&0&27&235\\
 $w_i$ (ms)&53&16&23&27&102\\\midrule
 $x$ ($\mu$V)&105&$-92$&785&$-119$&216\\
 $y$ ($\mu$V)&92&$-65$&828&$-146$&224\\
 $z$ ($\mu$V)&42&15&72&$-525$&70\\
 \bottomrule\end{tabular}\end{center}
-Para obtener $a_{\ell i}$, \path{segmento-st.js} proyecta el vector de cada columna sobre el eje de la derivación. En V1--V6 sustituye los coeficientes de R y S por los de esta tabla, en $\mu$V.
+To find $a_{\ell i}$, \path{segmento-st.js} projects each column vector onto the lead axis. In V1--V6 it replaces the R and S coefficients with the following values in $\mu$V.
 \begin{center}\small\begin{tabular}{lrrrrrr}\toprule
-Onda & V1 & V2 & V3 & V4 & V5 & V6\\\midrule
+Wave & V1 & V2 & V3 & V4 & V5 & V6\\\midrule
 R&150&305&650&1\,030&945&785\\
 S&$-820$&$-990$&$-630$&$-240$&$-150$&$-119$\\\bottomrule
 \end{tabular}\end{center}
-Para saber si estos pulsos contribuyen en las bandas de medida basta ubicar sus extremos. P termina en $-97$\,ms, Q empieza en $-38$\,ms, S termina en $54$\,ms y T empieza en $133$\,ms.
+The pulse endpoints show whether the waves reach the measurement bands. P ends at $-97$\,ms, Q starts at $-38$\,ms, S ends at $54$\,ms and T starts at $133$\,ms.
 
-Sean $f$ y $r$ las fracciones diastólica y de recuperación. A cada fase se le asigna un factor $k$, que vale 0 en el previo, 1 en el inflado y $1-r$ en el posterior. Con $t$ expresado en ms, escribimos $s=(t+40)/95$ y $h=(t-130)/205$. El perfil adimensional es
+Let $f$ and $r$ be the diastolic and recovery fractions. The phase factor $k$ equals 0 before inflation, 1 during inflation, and $1-r$ after deflation. With $t$ in ms, put $s=(t+40)/95$ and $h=(t-130)/205$. The dimensionless profile is
 \[
  g(t)=
  \begin{cases}
- 0 & t\le -40\ \text{o}\ t\ge335,\\
+ 0 & t\le -40\ \text{or}\ t\ge335,\\
  s^2(3-2s) & -40<t<55,\\
  1 & 55\le t\le60,\\
  1-(t-60)/400 & 60<t\le130,\\
- (1-h)^2(0{,}825+1{,}1375h) & 130<t<335 .
+ (1-h)^2(0.825+1.1375h) & 130<t<335 .
  \end{cases}
 \]
-El ascenso empieza 2\,ms antes que Q. Al final del tramo lineal, $g(130)=0{,}825$. El último tramo conserva allí la pendiente $-1/400$ por ms y llega a cero con pendiente nula. Se obtiene
+The rise starts 2\,ms before Q. At the end of the linear section $g(130)=0.825$. The last section preserves the slope of $-1/400$ per ms there and reaches zero with zero slope. This gives
 \begin{equation}\label{eq:sttrace}
  y_{\ell k}(t)=b_\ell(t)+kP_\ell\,[g(t)-f].
 \end{equation}
 
-\stnota{En el inflado, la perturbación pasa de $-fP_\ell$ en la referencia a $(1-f)P_\ell$ en J. El reparto se define en J. A los 20\,ms la segunda contribución ya vale $(0{,}95-f)P_\ell$.}
+\stnota{During inflation the perturbation goes from $-fP_\ell$ at baseline to $(1-f)P_\ell$ at J. The split is defined at J. After 20\,ms the second contribution is $(0.95-f)P_\ell$.}
 
-\clearpage\section{Qué desaparece al restar la referencia}
+\clearpage\section{What baseline subtraction removes}
 
-Escribamos $M_E(y)$ para la mediana de las muestras de $y$ cuyos tiempos pertenecen al conjunto $E$. En la referencia $R=[-80,-60)$\,ms hay veinte muestras. Se promedian los valores décimo y undécimo una vez ordenados. En la banda $W_d$ hay once muestras, desde $J+d-5$ hasta $J+d+5$\,ms, ambas incluidas. Su mediana ocupa el sexto lugar.
+Write $M_E(y)$ for the median of samples of $y$ taken at times in the set $E$. The baseline interval $R=[-80,-60)$\,ms holds twenty samples. Their median is the mean of the tenth and eleventh values after sorting. Band $W_d$ contains eleven samples from $J+d-5$ to $J+d+5$\,ms inclusive. The sixth value in order is their median.
 
-Para una misma derivación, el laboratorio efectúa dos restas distintas,
+For a given lead the lab performs two different subtractions,
 \begin{align}
  S_{\ell k}(d)&=M_{W_d}(y_{\ell k})-M_R(y_{\ell k}),\label{eq:stmed}\\
  \Delta S_{\ell k}(d)&=S_{\ell k}(d)-S_{\ell 0}(d).\label{eq:stchange}
 \end{align}
-La primera mide el ST de una fase. La segunda compara esa medida con la del previo. En el latido sintético, $b_\ell$ se anula en $R$ y en las cuatro bandas $W_d$, contenidas entre 55 y 125\,ms. Por ello $S_{\ell 0}=0$.
+The first gives the ST displacement in a single phase. The second gives the change in displacement relative to the pre-inflation phase. In the synthetic beat, $b_\ell$ vanishes over $R$ and all four $W_d$ bands, which lie between 55 and 125\,ms. Hence $S_{\ell 0}=0$.
 
-En $R$ también se anula $g$. En $W_0$ hay seis valores iguales a uno, de 55 a 60\,ms. En las otras tres bandas $g$ decrece linealmente, de modo que el valor central es la mediana. Un factor negativo invierte el orden y conserva el puesto central. Así se obtienen, incluso para $P_\ell<0$,
+The profile $g$ also vanishes over $R$. In $W_0$ six values equal one, from 55 to 60\,ms. In the other three bands $g$ falls linearly, so the central value is the median. A negative multiplier reverses the order but preserves the middle position. Thus even for $P_\ell<0$,
 \[
  M_R(y_{\ell k})=-kP_\ell f,\qquad
  M_{W_d}(y_{\ell k})=kP_\ell(q_d-f),\qquad q_d=1-d/400 .
 \]
-Al restar resulta
+Subtracting gives
 \begin{equation}\label{eq:stfactor}
  \Delta S_{\ell k}(d)=S_{\ell k}(d)=kP_\ell q_d .
 \end{equation}
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Centro & J & J+20 & J+40 & J+60\\\midrule
+Center & J & J+20 & J+40 & J+60\\\midrule
 $d$ (ms)&0&20&40&60\\
-$q_d$&1&$0{,}95$&$0{,}90$&$0{,}85$\\
-II en el inflado ($\mu$V)&200&190&180&170\\
-II posterior ($\mu$V)&50&$47{,}5$&45&$42{,}5$\\
+$q_d$&1&$0.95$&$0.90$&$0.85$\\
+II during inflation ($\mu$V)&200&190&180&170\\
+II after deflation ($\mu$V)&50&$47.5$&45&$42.5$\\
 \bottomrule\end{tabular}\end{center}
-Las dos últimas filas usan los parámetros de la figura~\ref{fig:stniveles} y $r=0{,}75$. La cancelación de $f$ es más general que la fórmula para $q_d$. Sumar una constante a toda la señal suma esa misma constante a cada mediana. Una deriva que varíe con el tiempo puede sobrevivir a la resta.
+The last two rows use Figure~\ref{fig:stniveles} with $r=0.75$. The cancellation of $f$ is more general than the formula for $q_d$. Adding a constant to the entire signal adds the same constant to each median. A time-varying drift can survive subtraction.
 
-Por ejemplo, si en ambas bandas solo hubiera una recta $y(t)=a+mt$, la primera mediana en J+20 correspondería a $t=80$\,ms. La de la referencia correspondería a $(-71-70)/2=-70{,}5$\,ms. Con $m=0{,}2\,\mu\mathrm V/\mathrm{ms}$ se medirían $150{,}5\times0{,}2=30{,}1\,\mu$V de ST cualquiera que fuese $a$. La deriva por sí sola produciría un cambio entre fases si variara su pendiente.
+For example, if both bands contained only a straight line $y(t)=a+mt$, the J+20 median would correspond to $t=80$\,ms. The baseline median would correspond to $(-71-70)/2=-70.5$\,ms. With $m=0.2\,\mu\mathrm V/\mathrm{ms}$, measured ST would be $150.5\times0.2=30.1\,\mu$V for any $a$. Drift alone would produce a change between phases if its slope varied.
 
-\stnota{Con «Alinear referencias» se resta $M_R$ a cada curva completa. Para cualquier valor de $f$ queda $b_\ell(t)+kP_\ell g(t)$. Ni las doce derivaciones ni los cuatro instantes juntos permiten recuperar $f$ de esas curvas alineadas.}
+\stnota{Selecting ‘Align baselines’ subtracts $M_R$ from each entire curve. For every $f$ this leaves $b_\ell(t)+kP_\ell g(t)$. Even all twelve leads at all four time points together cannot recover $f$ from the aligned curves.}
 
-\clearpage\section{Comprobaciones con los valores iniciales}
+\clearpage\section{Checks with the initial settings}
 
-Abre \path{fisiopatologia.html} y pulsa «Restablecer». Se seleccionan II y J+20. Los controles de amplitud y de dirección determinan la proyección. Los dos últimos controles actúan sobre fases o niveles distintos.
+Open \path{fisiopatologia.html} and select ‘Reset’. The lab selects II and J+20. The amplitude and direction controls determine the projection. Diastolic fraction sets the baseline shift. Recovery determines how much of the perturbation remains after deflation.
 \begin{center}\small\begin{tabular}{lrrr}\toprule
-Control & Intervalo & Paso & Inicial\\\midrule
-Amplitud $A$ ($\mu$V)&$[0,400]$&5&260\\
-Ángulo frontal $\theta$ (grados)&$[-180,180]$&5&65\\
-Inclinación anterior $\beta$ (grados)&$[-90,90]$&5&20\\
-Componente diastólico $100f$ (\%)&$[0,100]$&5&40\\
-Recuperación $100r$ (\%)&$[0,100]$&5&75\\
+Control & Range & Step & Initial\\\midrule
+Amplitude $A$ ($\mu$V)&$[0,400]$&5&260\\
+Frontal angle $\theta$ (degrees)&$[-180,180]$&5&65\\
+Anterior tilt $\beta$ (degrees)&$[-90,90]$&5&20\\
+Diastolic fraction $100f$ (\%)&$[0,100]$&5&40\\
+Recovery $100r$ (\%)&$[0,100]$&5&75\\
 \bottomrule\end{tabular}\end{center}
-La longitud de la flecha frontal equivale a $260\cos20^\circ\simeq244{,}32\,\mu$V. El eje de II forma un ángulo de $5^\circ$ con la flecha. De la ecuación~\eqref{eq:stvector},
+The arrow in the frontal plane represents $260\cos20^\circ\simeq244.32\,\mu$V. The axis of II makes an angle of $5^\circ$ with the arrow. From equation~\eqref{eq:stvector},
 \[
  \begin{aligned}
- P_{\rm II}&=260\cos20^\circ\cos5^\circ\simeq243{,}39037\,\mu\mathrm V,\\
- P_{\rm I}&=260\cos20^\circ\cos65^\circ\simeq103{,}25413\,\mu\mathrm V,\\
- P_{\rm aVR}&=-(P_{\rm I}+P_{\rm II})/2\simeq-173{,}32225\,\mu\mathrm V .
+ P_{\rm II}&=260\cos20^\circ\cos5^\circ\simeq243.39037\,\mu\mathrm V,\\
+ P_{\rm I}&=260\cos20^\circ\cos65^\circ\simeq103.25413\,\mu\mathrm V,\\
+ P_{\rm aVR}&=-(P_{\rm I}+P_{\rm II})/2\simeq-173.32225\,\mu\mathrm V .
  \end{aligned}
 \]
-En II, la referencia del inflado vale $-0{,}40P_{\rm II}$ y el nivel en J+20 vale $0{,}55P_{\rm II}$. La diferencia se calcula antes de redondear. Esta tabla muestra en $\mu$V los valores que se leen sin alinear las referencias. Las dos últimas columnas comparan cada fase con el previo en J+20.
+In II, the baseline during inflation is $-0.40P_{\rm II}$ and the level at J+20 is $0.55P_{\rm II}$. The lab subtracts before rounding. The table gives readings in $\mu$V with baselines unaligned. The last two columns compare each phase with the pre-inflation reading at J+20.
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-&\multicolumn{2}{c}{Inflado}&\multicolumn{2}{c}{$\Delta$ST}\\
+&\multicolumn{2}{c}{Inflation}&\multicolumn{2}{c}{$\Delta$ST}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Derivación&Referencia&Nivel&Inflado&Posterior\\\midrule
-I&$-41{,}3$&$+56{,}8$&$+98{,}1$&$+24{,}5$\\
-II&$-97{,}4$&$+133{,}9$&$+231{,}2$&$+57{,}8$\\
-aVR&$+69{,}3$&$-95{,}3$&$-164{,}7$&$-41{,}2$\\
-V1&$-10{,}2$&$+14{,}0$&$+24{,}1$&$+6{,}0$\\
+Lead&Baseline&Level&Inflation&After\\\midrule
+I&$-41.3$&$+56.8$&$+98.1$&$+24.5$\\
+II&$-97.4$&$+133.9$&$+231.2$&$+57.8$\\
+aVR&$+69.3$&$-95.3$&$-164.7$&$-41.2$\\
+V1&$-10.2$&$+14.0$&$+24.1$&$+6.0$\\
 \bottomrule\end{tabular}\end{center}
-Si se restan las dos cifras visibles de II se obtienen $231{,}3\,\mu$V. Para comprobar la décima, pulsa «Descargar CSV». En la fila de II, el cambio durante el inflado es $231{,}22085\,\mu$V y el posterior es $57{,}80521\,\mu$V. El archivo incluye las tres medidas de ST y las dos diferencias en todas las derivaciones, aunque se hayan ocultado curvas.
+Subtracting the displayed baseline from the J+20 level in lead II gives $231.3\,\mu$V. To check the last digit, select ‘Download CSV’. The row for II gives a change of $231.22085\,\mu$V during inflation and $57.80521\,\mu$V afterward. The file includes three ST readings and both differences for every lead, even when traces are hidden.
 
-Pulsa «Invertir vector». Los ángulos pasan a $-115^\circ$ y $-20^\circ$. Cambian de signo las tres componentes de $\mathbf p$ y, con ellas, todos los cambios de ST. La onda R previa conserva su polaridad. Una segunda pulsación recupera la dirección inicial.
+Select ‘Reverse vector’. The angles become $-115^\circ$ and $-20^\circ$. All three components of $\mathbf p$ reverse sign and so does every ST change. The pre-inflation R wave retains its polarity. Selecting the same button again restores the original direction.
 
-\stnota{En «Detalle ST», elige J+60. El cambio en II durante el inflado pasa a $206{,}9\,\mu$V. El selector de las doce derivaciones alterna entre las dos diferencias. Ocultar una curva mediante la leyenda solo modifica su visibilidad.}
+\stnota{In ‘ST detail’, select J+60. The change in II during inflation becomes $206.9\,\mu$V. The selector for the twelve leads switches between differences. Hiding a trace in the legend affects only its visibility.}
 
-\clearpage\section{Qué se puede reconstruir a partir del ST}
+\clearpage\section{What can be reconstructed from ST}
 
-Durante el inflado conocemos $k=1$ y los cuatro factores $q_d$ son positivos. Dividir cada cambio por el factor correspondiente permite reconstruir $P_\ell$. Para obtener las tres coordenadas de la ecuación~\eqref{eq:stvector} bastan I, II y V1. En V1 se tiene $\alpha=120^\circ$, de modo que $P_{\rm V1}=-X/2+\sqrt3\,Z/2$. Al despejar,
+During inflation we know that $k=1$ and all four $q_d$ factors are positive. Dividing each change by the corresponding factor recovers $P_\ell$. Leads I, II and V1 suffice to obtain the three coordinates in equation~\eqref{eq:stvector}. For V1, $\alpha=120^\circ$, so $P_{\rm V1}=-X/2+\sqrt3\,Z/2$. Solving gives
 \[
  X=P_{\rm I},\qquad
  Y=\frac{2P_{\rm II}-P_{\rm I}}{\sqrt3},\qquad
  Z=\frac{2P_{\rm V1}+P_{\rm I}}{\sqrt3}.
 \]
-En el ejemplo de la figura~\ref{fig:stniveles}, las tres lecturas de J+20 son $95$, $190$ y $-47{,}5\,\mu$V. Dividir por $0{,}95$ da $100$, $200$ y $-50\,\mu$V. De ahí salen $Z=0$ y $A=\sqrt{X^2+Y^2+Z^2}=200\,\mu$V. Si solo se dispone de las derivaciones de miembros, cualquier $Z$ admisible da las mismas lecturas para esos $X,Y$.
+In the example in Figure~\ref{fig:stniveles}, the three J+20 readings are $95$, $190$ and $-47.5\,\mu$V. Dividing by $0.95$ gives $100$, $200$ and $-50\,\mu$V. Hence $Z=0$ and $A=\sqrt{X^2+Y^2+Z^2}=200\,\mu$V. For fixed $X$ and $Y$, the limb leads give the same readings for every admissible value of $Z$.
 
-\subsection*{Una predicción que se puede poner a prueba}
+\subsection*{A testable prediction}
 
-En una fase fija, las doce filas y cuatro columnas de cambios forman una matriz
+For a fixed phase, the twelve rows and four columns of changes form the matrix
 \[
  D_{\ell d}=\Delta S_{\ell k}(d),\qquad
  D=k\begin{pmatrix}P_{\rm I}\\ \vdots\\ P_{\rm V6}\end{pmatrix}
- \begin{pmatrix}1&0{,}95&0{,}90&0{,}85\end{pmatrix}.
+ \begin{pmatrix}1&0.95&0.90&0.85\end{pmatrix}.
 \]
-Cada columna es un múltiplo de la primera. El rango es uno si hay algún cambio y cero si todos se anulan. Por ejemplo, la columna J+60 debe valer el 85\,\% de la de J en cada derivación, incluso en las que tienen signo negativo. Otra restricción geométrica es $P_{\rm V6}=P_{\rm I}$.
+Each column is a multiple of the first. The rank is one if any change is present and zero if all vanish. For example, the J+60 column must be 85\% of the J column in every lead, including those with negative values. A further geometric constraint is $P_{\rm V6}=P_{\rm I}$.
 
-Se puede intentar refutar la primera predicción sin estimar ángulos. Definamos el residuo $E_\ell=\Delta S_{\ell 1}(60)-0{,}85\,\Delta S_{\ell 1}(0)$. Si se leen las cifras de la pantalla con un decimal, cada error de redondeo tiene módulo a lo sumo $0{,}05\,\mu$V. Bajo el modelo,
+We can test the first prediction without estimating angles. Define the residual $E_\ell=\Delta S_{\ell 1}(60)-0.85\,\Delta S_{\ell 1}(0)$. For readings displayed to one decimal place, each rounding error has magnitude at most $0.05\,\mu$V. Under the model,
 \[
- |E_\ell|\le(1+0{,}85)\,0{,}05=0{,}0925\,\mu\mathrm V.
+ |E_\ell|\le(1+0.85)\,0.05=0.0925\,\mu\mathrm V.
 \]
-En II con los valores iniciales, $206{,}9-0{,}85\times243{,}4=0{,}01\,\mu$V. La cota cubre solo el redondeo. La incertidumbre en la posición de J y la variación entre latidos de un registro real exigen un estudio distinto.
+In II with the initial settings, $206.9-0.85\times243.4=0.01\,\mu$V. The bound covers rounding alone. Uncertainty in the position of J and beat-to-beat variation in a recording call for a separate study.
 
-\subsection*{Una excepción al cálculo de la recuperación}
+\subsection*{When recovery cannot be calculated}
 
-La razón entre los cambios posterior y durante el inflado es $1-r$ donde el denominador sea distinto de cero. Con $r=1$ el posterior se superpone al previo en las doce derivaciones. Con $A=0$ las tres curvas coinciden sea cual sea la recuperación elegida. En ese caso el cociente es indeterminado.
+The ratio of the change after deflation to the change during inflation is $1-r$ wherever the denominator is non-zero. With $r=1$ the final trace coincides with the initial one in all twelve leads. With $A=0$ the three curves coincide for any recovery setting. The ratio is then undefined.
 
-\stnota{La recuperación es una fracción prescrita. Las tres fases representan escenarios independientes. Para interpretar una diferencia entre registros de una angioplastia habrá que estudiar cómo se eligieron el instante J, la referencia y los latidos.}
+\stnota{Recovery is a prescribed fraction. The three phases represent independent scenarios. To interpret a difference between angioplasty recordings, we need to examine how the J point, baseline and beats were chosen.}
 
-\chapter{La medida del ST en el piloto de STAFF III}\label{ch:staff}
+\chapter{Measuring ST in the STAFF III pilot study}\label{ch:staff}
 
-\section{Selección de los 16 participantes}
+\section{Selection of the 16 participants}
 
-Se pudo medir el ST en 44 de 48 ventanas de diez segundos. ¿De cuántas personas conocemos el cambio entre el previo y el inflado? Las cuatro ventanas sin estimación pertenecen a la fase de inflado. Quedan doce comparaciones. Para interpretar esa cifra necesitamos conocer la procedencia de las ventanas y los motivos de selección.
+The pilot yielded ST measurements in 44 of 48 ten-second windows. How many participants had measurements both before and during inflation? All four missing measurements were from the inflation phase, leaving twelve paired comparisons. To interpret that number, we need to know where the windows came from and how they were selected.
 
-La base STAFF III 1.0.0 de PhysioNet contiene ECG registrados durante angioplastias coronarias \cite{physionet,sornmo2017staffiii,martinez2017staffiii}. Una persona puede aportar varios archivos. La tabla reproduce los filtros acumulados de la hoja de anotaciones descritos en \path{staff/METODO.md}.
+The STAFF III Database 1.0.0 on PhysioNet contains ECGs recorded during coronary angioplasty \cite{physionet,sornmo2017staffiii,martinez2017staffiii}. One participant may contribute several files. The table reproduces the cumulative filters applied to the annotation sheet as described in \path{staff/METODO.md}.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
-Criterio aplicado & Inflados & Personas\\\midrule
-Hoja de origen &152&104\\
-Se excluyen archivos con inflados inferidos o final supuesto &138&100\\
-Se excluyen posibles inversiones de derivación o de signo &132&95\\
-Un solo inflado por archivo &126&92\\
-Al menos 30\,s antes, 60\,s de inflado y 60\,s después &51&48\\
-Sin marca de inyección en el intervalo principal &22&21\\
-Duración total según cabecera y hoja con discrepancia de hasta 2\,s &16&16\\
+Criterion applied & Inflations & Participants\\\midrule
+Original sheet &152&104\\
+Files with inferred inflations or an assumed end excluded &138&100\\
+Possible lead or polarity reversals excluded &132&95\\
+One inflation per file &126&92\\
+At least 30\,s before, 60\,s during and 60\,s after inflation &51&48\\
+No injection mark in the main interval &22&21\\
+Total duration in the header and sheet within 2\,s &16&16\\
 \bottomrule\end{tabularx}
 \end{center}
 
-El intervalo principal empieza 30\,s antes del inflado y termina 60\,s después del desinflado. Solo se buscaron marcas en grupos de columnas con campo de inyección. La ausencia de una marca deja abierta la posibilidad de una inyección sin anotar. Una comprobación adicional amplió el margen hasta 60\,s antes y 90\,s después.
+The main interval starts 30\,s before inflation and ends 60\,s after deflation. The search covered only groups of columns containing an injection field. An unmarked interval could still include an injection. A separate check extended the interval to 60\,s before inflation and 90\,s after deflation.
 
-Cuatro episodios siguieron a otro inflado. Exigir un inflado por archivo permite que haya inflados previos en la misma persona. El subgrupo de primeros inflados y el de margen ampliado sin marcas se solapan. Sumarlos contaría dos veces a algunas personas.
+Four of the selected episodes occurred after a previous inflation in the same participant. Requiring a single inflation per file still allows a participant to have had previous inflations. The subgroup of first inflations and the subgroup with no marks in the wider interval overlap. Adding their sizes would count some participants twice.
 
-\stnota{La unidad de observación es la persona. Las fases, los latidos y las derivaciones de una misma persona aportan medidas relacionadas. La arteria que identifica el visor procede de la hoja de anotaciones.}
+\stnota{The participant is the unit of observation. Phases, beats and leads from one participant provide related measurements. The vessel label in the viewer comes from the annotation sheet.}
 
-\clearpage\section{Dos orígenes para las ventanas de diez segundos}
+\clearpage\section{Two time origins for ten-second windows}
 
-Llamemos $T_i$ al inicio del inflado y $T_d$ al desinflado según la hoja. En los 16 registros, la marca de inflado del archivo de eventos está 1\,ms después y la de desinflado coincide. Los intervalos se fijaron antes de medir el cambio de ST. Se incluye el extremo izquierdo y se excluye el derecho.
+Let $T_i$ denote the onset of inflation and $T_d$ deflation according to the sheet. In all 16 recordings, the event file marks inflation 1\,ms later and deflation at the same time. The intervals were fixed before measuring ST changes. Each includes its left endpoint and excludes its right endpoint.
 
 \begin{center}\small\begin{tabular}{lcc}\toprule
-Ventana & Intervalo (s) & Origen\\\midrule
-Control adicional & $[-30,-20)$ & $T_i$\\
-Previo local & $[-15,-5)$ & $T_i$\\
-Inflado tardío & $[-15,-5)$ & $T_d$\\
-Posterior & $[45,55)$ & $T_d$\\
+Window & Interval (s) & Origin\\\midrule
+Additional control & $[-30,-20)$ & $T_i$\\
+Local baseline & $[-15,-5)$ & $T_i$\\
+Late inflation & $[-15,-5)$ & $T_d$\\
+After deflation & $[45,55)$ & $T_d$\\
 \bottomrule\end{tabular}\end{center}
-El control adicional utilizó solo el procedimiento A y queda fuera de las 48 ventanas del visor. Las dos ventanas con tiempos negativos idénticos en la tabla están separadas por la duración del inflado, $L=T_d-T_i$.
+Only procedure A was used for the additional control, which is separate from the 48 windows in the viewer. The two windows with identical negative times in the table are separated by the duration of inflation, $L=T_d-T_i$.
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=.036cm,y=1cm,font=\small]
@@ -283,46 +283,46 @@ El control adicional utilizó solo el procedimiento A y queda fuera de las 48 ve
 \fill[gk] (225,0) rectangle (235,.25);
 \fill[kk] (285,0) rectangle (295,.25);
 \draw[black!55] (-25,.28)--(-25,.80) node[above] {A};
-\draw[black!55] (-10,-.04)--(-10,-.34) node[below] {Previo};
-\draw[black!55] (230,-.04)--(230,-.34) node[below] {Inflado};
-\draw[black!55] (290,-.04)--(290,-.34) node[below] {Posterior};
+\draw[black!55] (-10,-.04)--(-10,-.34) node[below] {Before};
+\draw[black!55] (230,-.04)--(230,-.34) node[below] {Inflation};
+\draw[black!55] (290,-.04)--(290,-.34) node[below] {After};
 \end{tikzpicture}
-\caption{Ejemplo de cuatro minutos de inflado. A indica el control adicional. Los centros de las tres ventanas del visor quedan a $-10$, $230$ y $290$\,s del inicio. La longitud de cada barra representa diez segundos.}\label{fig:staffclock}
+\caption{Example of a four-minute inflation. A denotes the additional control. The three windows in the viewer have their centers at $-10$, $230$ and $290$\,s relative to inflation onset. Each bar spans ten seconds.}\label{fig:staffclock}
 \end{figure}
 
-En el piloto, $L$ varió entre 209 y 319\,s. El centro del intervalo tardío se situó a $L-10$ segundos del inicio, es decir, entre 199 y 309\,s de exposición. Su separación del centro posterior fue siempre $50-(-10)=60$\,s. Un mismo tiempo hasta el desinflado admite tiempos de exposición muy distintos.
+In the pilot study $L$ ranged from 209 to 319\,s. The center of the late interval fell $L-10$ seconds after onset, giving exposure times of 199 to 309\,s. Its separation from the center of the final window was always $50-(-10)=60$\,s. The same time to deflation can therefore correspond to markedly different exposure times.
 
-Los diez segundos de cada tira se cuentan desde el comienzo de esa ventana. El gráfico del complejo mediano utiliza otro reloj, en milisegundos desde J. El tiempo cero de ese gráfico cambia, por tanto, con la lectura de la unión QRS--ST.
+Each ten-second strip starts at the beginning of its window. The median complex plot measures time in milliseconds from J, so its time origin depends on where the reader places the QRS--ST junction.
 
-\stnota{La palabra «posterior» sitúa una ventana después del desinflado. Esa posición temporal por sí sola no demuestra recuperación eléctrica ni reperfusión. Tampoco fija el parámetro $r$ del capítulo~\ref{ch:st}.}
+\stnota{‘After’ places a window after deflation. This timing alone cannot establish electrical recovery or reperfusion. Nor does it determine the parameter $r$ in Chapter~\ref{ch:st}.}
 
-\clearpage\section{Selección y alineación de los complejos QRS}
+\clearpage\section{Selecting and aligning QRS complexes}
 
-Cada ventana conserva $10\,000$ muestras por canal a 1\,kHz. Se registraron I, II, III y V1--V6, con montaje de Mason--Likar en miembros y $0{,}625\,\mu$V por unidad digital. El visor conserva III tal como se adquirió, aunque difiera de II menos I. Calcula aVR, aVL y aVF muestra a muestra a partir de I y II. Las amplitudes se miden en la señal calibrada sin filtrar ni remuestrear.
+Each window retains $10\,000$ samples per channel at 1\,kHz. Leads I, II, III and V1--V6 were recorded with Mason--Likar limb electrode placement and a scale of $0.625\,\mu$V per digital unit. The viewer retains III as recorded even when it differs from II minus I. It calculates aVR, aVL and aVF sample by sample from I and II. Amplitude measurements use the calibrated signal without filtering or resampling.
 
-El orden de esas operaciones importa. Si en tres instantes I vale $(0,0,10)$ y II vale $(10,0,0)$ en $\mu$V, aVR vale $(-5,0,-5)$ y su mediana es $-5$. Calcular aVR con las medianas de I y II daría cero. Una desviación de las identidades de miembros en las curvas medianas puede aparecer aunque se hayan cumplido en cada muestra de las derivaciones calculadas.
+The order of these operations matters. Suppose I reads $(0,0,10)$ and II reads $(10,0,0)$ in $\mu$V at three instants. Then aVR reads $(-5,0,-5)$ and its median is $-5$. Calculating aVR from the medians of I and II would give zero. Median curves can depart from the limb lead identities even when these hold at every sample of the derived leads.
 
-\subsection*{Dos procedimientos en las mismas ocho señales}
+\subsection*{Two procedures on the same eight signals}
 
-Para detectar el QRS, A y B usan I, II y V1--V6. A filtra en ambos sentidos entre 9 y 32\,Hz, integra la energía multicanal en 32\,ms y exige una separación de al menos 290\,ms. Alinea cada complejo buscando en $\pm44$\,ms la máxima similitud normalizada con un complejo representativo de la ventana. Redondea el coeficiente a cuatro decimales antes de exigir un mínimo de $0{,}90$.
+Both A and B detect QRS complexes in I, II and V1--V6. Procedure A applies a 9--32\,Hz bandpass filter in both directions, integrates multichannel energy over 32\,ms, and requires at least 290\,ms between detections. It aligns each complex by searching within $\pm44$\,ms for maximum normalized similarity to a representative complex in the window. It rounds the coefficient to four decimal places before applying the minimum of $0.90$.
 
-B combina pendientes multicanal y exige al menos 235\,ms entre detecciones. Tras la revisión manual se retiraron 20 detecciones espurias de un total de 590 y se repitieron los controles. Cada complejo requiere 180\,ms antes y 220\,ms después de la marca. Se excluyen del emparejamiento los afectados por un RR que se aparte más del 20\,\% de la mediana, una correlación inferior a $0{,}95$ o un cociente de normas fuera de $[0{,}65,1{,}50]$.
+Procedure B combines multichannel slopes and requires at least 235\,ms between detections. After manual review ruled out 20 of the 590 detections as spurious, the checks were repeated. Each complex requires 180\,ms before and 220\,ms after its mark. Complexes affected by an RR interval deviating more than 20\% from the median, correlation below $0.95$ or a norm ratio outside $[0.65,1.50]$ are excluded from matching.
 
-\subsection*{Emparejamiento y elección del punto J}
+\subsection*{Matching marks and choosing the J point}
 
-Para cada marca admisible de A se buscó la marca apta de B más próxima a una distancia máxima de 55\,ms, sin reutilizarla. Hubo 526 pares aptos. Se exigieron al menos cuatro por ventana y una unión QRS--ST discernible. La inspección de la plantilla mediana y la comparación entre métodos orientaron la selección de J en pasos de 5\,ms. Se usaron 486 latidos de 44 ventanas.
+For each eligible A mark, the nearest eligible B mark was sought within 55\,ms, without reuse. There were 526 eligible pairs. Each window required at least four pairs and a discernible QRS--ST junction. Inspection of the median template and comparison of the procedures guided the choice of J in 5\,ms steps. The measurements used 486 beats in 44 windows.
 
-Como ejemplo de emparejamiento, supongamos que A sitúa un complejo en el milisegundo 500 de la tira y B en el 532. La distancia de 32\,ms permite emparejarlos si la marca B es la apta más próxima y sigue disponible. El intervalo $R_1$ de la sección siguiente comienza en el milisegundo $500-80=420$ de la tira. Usar la segunda marca desplazaría sus veinte muestras.
+For example, suppose A places a complex at 500\,ms from the start of the strip and B at 532\,ms. The separation of 32\,ms allows a match if that B mark is the nearest eligible one and still available. Interval $R_1$ in the next section starts at $500-80=420$\,ms on the strip. Using the second mark would shift all twenty samples.
 
-\stnota{La separación máxima de 55\,ms se aplica a las marcas de detección. El paso de 5\,ms describe las opciones de lectura de J. Ninguna de las dos cifras cuantifica el error de localización de J respecto a una referencia clínica.}
+\stnota{The maximum separation of 55\,ms applies to the detection marks. The 5\,ms step describes the available choices for J. Neither figure measures the error in locating J against a clinical reference.}
 
-\clearpage\section{Por qué el punto puede separarse de la curva}
+\clearpage\section{Why the dot can lie off the curve}
 
-En una ventana y una derivación dadas, sea $x_b(t)$ la señal del latido $b$ en ms desde la marca A. La lectura de J fija el desplazamiento $j$ respecto de esa marca. Para $R_1=[-80,-60)$ o $R_2=[-95,-75)$\,ms, alineamos y corregimos cada latido,
+For a given window and lead, let $x_b(t)$ denote the voltage of beat $b$ at time $t$ in milliseconds relative to mark A. The J point reading gives an offset $j$ from that mark. Using $R_1=[-80,-60)$ or $R_2=[-95,-75)$\,ms, we align and adjust each beat,
 \[
  z_b(u)=x_b(j+u)-M_R(x_b),\qquad -160\le u\le180 .
 \]
-En el visor, $u=0$ significa J. Los desplazamientos $d=0,20,40,60$ se expresan en ms. La curva $C$ resume los latidos en cada instante. El punto $S$ resume las lecturas de cada latido en una banda de once muestras,
+In the viewer, $u=0$ denotes J. The offsets $d=0,20,40,60$ are in ms. The curve $C$ summarizes the beats at each instant. The dot $S$ summarizes the readings taken from each beat over an eleven-sample band,
 \begin{equation}\label{eq:staffmed}
  \begin{aligned}
  C(u)&=\operatorname{med}_b z_b(u),\\
@@ -330,122 +330,122 @@ En el visor, $u=0$ significa J. Los desplazamientos $d=0,20,40,60$ se expresan e
  S(d)&=\operatorname{med}_b s_b(d).
  \end{aligned}
 \end{equation}
-El punto se dibuja en $(d,S(d))$. Puede separarse de $(d,C(d))$ incluso si se utilizan exactamente los mismos complejos.
+The dot is plotted at $(d,S(d))$. It may differ from $(d,C(d))$ even when the same complexes are used throughout.
 
-\subsection*{Ejemplo aritmético con seis latidos ficticios}
+\subsection*{A worked example with six fictitious beats}
 
-Cada celda central de la tabla indica el valor, en $\mu$V, de todas las muestras del bloque correspondiente. El tiempo $v$ se cuenta desde el centro de la banda.
+Each entry in the three middle columns gives the voltage in $\mu$V at every sample in that block. Time $v$ is measured from the center of the band.
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Latidos & $-5$ a $-2$ & $-1$ a $2$ & $3$ a $5$ & $s_b(d)$\\\midrule
-1 y 2 &0&100&100&100\\
-3 y 4 &100&0&100&100\\
-5 y 6 &100&100&0&100\\\midrule
+Beats & $-5$ to $-2$ & $-1$ to $2$ & $3$ to $5$ & $s_b(d)$\\\midrule
+1 and 2 &0&100&100&100\\
+3 and 4 &100&0&100&100\\
+5 and 6 &100&100&0&100\\\midrule
 $C(d+v)$ &100&100&100&\\
 \bottomrule\end{tabular}\end{center}
-En esta tabla la curva y el punto coinciden en 100. Sustituye ahora los dos primeros bloques de los latidos 5 y 6 por ceros. Sus medianas pasan a cero, mientras que las otras cuatro se mantienen en 100. Por tanto $S(d)=100$. En la columna central quedan cuatro ceros y dos valores de 100. Se obtiene $C(d)=0$. También la mediana temporal de la curva vale cero. Invertir el orden de las dos medianas cambiaría el resultado en $100\,\mu$V.
+In this table the curve and the dot agree at 100. Now replace the first two blocks of beats 5 and 6 with zeros. Their medians fall to zero, while the other four stay at 100. Hence $S(d)=100$. The central column now contains four zeros and two values of 100. This gives $C(d)=0$. The median of the curve over time is also zero. Reversing the order of the two medians would change the result by $100\,\mu$V.
 
-La razón se ve al contar. En cada uno de los cuatro primeros latidos hay siete valores de 100 entre once muestras. Estos valores se reparten entre bloques distintos. En el ejemplo modificado, solo en el último bloque hay más valores de 100 que ceros entre los seis latidos.
+Counting explains the difference. Each of the first four beats has seven readings of 100 among eleven samples. These readings occupy different blocks. In the modified example, readings of 100 outnumber zeros across the six beats only in the last block.
 
-\stnota{La referencia puede contener actividad auricular y la banda centrada en J puede recoger parte del QRS terminal. La resta de una mediana corrige una constante por latido. La elección de la banda sigue influyendo en el resultado.}
+\stnota{The baseline may contain atrial activity and the band centered at J may include part of the terminal QRS complex. Subtracting a median corrects for a constant in each beat. The choice of band still affects the result.}
 
-\clearpage\section{Dispersión entre latidos y avisos técnicos}
+\clearpage\section{Beat-to-beat spread and technical flags}
 
-Para la fase, derivación, referencia e instante elegidos, el visor muestra la dispersión de los valores $s_b$ del ST, en $\mu$V,
+For the selected phase, lead, baseline, and measurement time, the viewer reports the spread of ST measurements $s_b$ in $\mu$V,
 \begin{equation}\label{eq:staffmad}
- D=1{,}4826\,\operatorname{med}_b\!\left|s_b-S\right|.
+ D=1.4826\,\operatorname{med}_b\!\left|s_b-S\right|.
 \end{equation}
-Si cinco latidos ficticios dan $10,20,30,40,130\,\mu$V, su mediana es $30\,\mu$V. Ordenando las desviaciones absolutas se obtiene $0,10,10,20,100$. Aunque un latido se separa $100\,\mu$V del centro, la dispersión vale $14{,}826\,\mu$V. Dos secuencias en orden temporal distinto dan el mismo resultado. Conviene examinar también las tiras continuas.
+If five fictitious beats give $10,20,30,40,130\,\mu$V, their median is $30\,\mu$V. Sorting the absolute deviations gives $0,10,10,20,100$. Although one beat lies $100\,\mu$V from the center, the spread is $14.826\,\mu$V. Reordering the beats in time gives the same result. Inspect the continuous strips as well.
 
-\subsection*{Control principal de cada ventana}
+\subsection*{Primary check for each window}
 
-Con $R_1$ en J+20, se señala si el mayor $D$ de las doce derivaciones supera $40\,\mu$V. También se señala un cambio absoluto superior a $35\,\mu$V al sustituir $R_1$ por $R_2$. Basta una derivación para que la ventana reciba un aviso.
+With $R_1$ at J+20, a flag appears if the largest $D$ across the twelve leads exceeds $40\,\mu$V. An absolute shift greater than $35\,\mu$V when switching from $R_1$ to $R_2$ also triggers a flag. A single lead can cause a flag for the window.
 
-Los otros criterios incluyen menos de siete pares, ruido focal superior a $100\,\mu$V, recorrido de referencia superior a $250\,\mu$V, J inestable en B o discrepancia entre métodos superior a 10\,ms. La inspección de las secuencias motivó avisos por morfologías distintas y variación sistemática. Al fijar estos criterios ya se conocían los trazados.
+Other criteria include fewer than seven pairs, local noise above $100\,\mu$V, baseline range above $250\,\mu$V, unstable J in B or disagreement between procedures exceeding 10\,ms. Inspection of the sequences prompted flags for distinct morphologies and systematic variation. The criteria were set after the tracings had been reviewed.
 
-\subsection*{Control complementario B}
+\subsection*{Supplementary check B}
 
-B emplea sus propios latidos y su lectura de J. Compara $[J+10,J+30)$ con $[-110,-80)$\,ms respecto a su marca. Esa banda del ST tiene veinte muestras. El control principal usa once. Una discrepancia puede proceder tanto de la selección de complejos como de las bandas y marcas.
+Procedure B uses its own beats and J point. It compares the ST interval $[J+10,J+30)$\,ms with a baseline interval of $[-110,-80)$\,ms relative to its detection mark. Its ST band contains twenty samples. The primary check uses eleven. Disagreement can arise from the selection of complexes as well as the bands and marks.
 
-B señala dispersión superior a $25\,\mu$V, desviación individual superior a $100\,\mu$V respecto de la mediana, forma o RR atípicos, menos de seis complejos aptos, J ausente o variación de J superior a 10\,ms al cambiar el criterio de pendiente. También señala ruido superior a $25\,\mu$V en bloques de 100\,ms alejados del QRS y una diferencia entre los percentiles 90 y 10 de la referencia superior a $250\,\mu$V.
+B flags spread above $25\,\mu$V, an individual deviation above $100\,\mu$V from the median, an atypical waveform or RR interval, fewer than six eligible complexes, a missing J point, or a shift in J of more than 10\,ms when the slope criterion changes. Further flags cover noise above $25\,\mu$V in 100\,ms blocks away from the QRS complex and a difference between the 90th and 10th percentiles of the baseline exceeding $250\,\mu$V.
 
-\stnota{Si se distingue la unión QRS--ST y hay entre cuatro y seis pares, se puede estimar el ST. La ventana se clasifica en la categoría «Cautela principal» porque contiene menos de siete pares. La dispersión entre latidos no constituye un intervalo de confianza del cambio entre fases.}
+\stnota{If the QRS--ST junction is discernible and four to six pairs are available, ST can be estimated. The window falls under “Primary caution” because it contains fewer than seven pairs. Beat-to-beat spread does not give a confidence interval for the change between phases.}
 
-\clearpage\section{Qué cuentan los avisos y las ausencias}
+\clearpage\section{Counting flags and missing measurements}
 
-La tabla agrupa las ventanas en categorías excluyentes. La columna de cautela principal incluye los casos con y sin avisos de B. Las cuatro sin ST conservan la tira continua.
+The table groups windows into mutually exclusive categories. The primary caution column includes windows both with and without flags from B. All four windows without an ST reading retain the continuous strip.
 
 \begin{center}\small\begin{tabular}{lrrrrr}\toprule
-Fase & Sin avisos & Solo B & Cautela principal & Sin ST & Total\\\midrule
-Previo &5&5&6&0&16\\
-Inflado tardío &1&2&9&4&16\\
-Posterior &0&7&9&0&16\\\midrule
+Phase & No flags & B only & Primary caution & No ST & Total\\\midrule
+Before &5&5&6&0&16\\
+Late inflation &1&2&9&4&16\\
+After &0&7&9&0&16\\\midrule
 Total &6&14&24&4&48\\\bottomrule
 \end{tabular}\end{center}
-Se estimó el ST en $44/48$ ventanas, un $91{,}7$\,\%. En el inflado se estimó en $12/16$, un 75\,\%. Se dispone de 16 comparaciones entre posterior y previo. Restringirlas a las personas con medición en las tres fases dejaría doce y cambiaría el grupo descrito.
+ST was estimated in $44/48$ windows, or $91.7$\%. During inflation the figure was $12/16$, or 75\%. There are 16 comparisons between the final and initial phases. Restricting them to participants with readings in all three phases would leave twelve and change the group being described.
 
-¿Es posible encontrar un par previo e inflado sin ningún aviso? La tabla por sí sola permite cero o uno. Habría que saber si la única persona sin avisos durante el inflado pertenece a las cinco sin avisos antes. El recuento emparejado de \path{staff/METODO.md} resuelve la duda. Las doce comparaciones tienen al menos un aviso en alguna de las dos fases.
+Can we find a pair of pre-inflation and inflation windows without any flags? The table is consistent with either zero or one such pair. We need to know whether the only participant without flags during inflation belonged to the five without flags beforehand. The paired count in \path{staff/METODO.md} settles this question. All twelve comparisons have at least one flag in one or both phases.
 
-\subsection*{Qué cambia al mover el instante o la referencia}
+\subsection*{Changing the measurement time or baseline}
 
-El visor conserva los avisos anteriores y señala aparte si $D>40\,\mu$V con el ajuste actual. Incluye la fase previa aunque esté oculta cuando interviene en la comparación. Entre las $6+14=20$ ventanas con estimación y sin cautela principal, se pueden revisar
+The viewer retains the previous flags and indicates separately if $D>40\,\mu$V at the current settings. When a comparison uses the pre-inflation phase, the viewer checks that phase even if its trace is hidden. The $6+14=20$ windows with estimates and no primary caution allow
 \[
- 20\ \text{ventanas}\times12\ \text{derivaciones}\times
- 2\ \text{referencias}\times4\ \text{instantes}=1\,920
+ 20\ \text{windows}\times12\ \text{leads}\times
+ 2\ \text{baselines}\times4\ \text{times}=1\,920
 \]
-combinaciones. Superaron el corte 34, todas fuera del ajuste principal, repartidas en ocho ventanas. La proporción de combinaciones es $34/1\,920\simeq1{,}77$\,\%. La proporción de ventanas con alguna superación es $8/20=40$\,\%. Para pasar de la primera a la segunda hace falta conocer cómo se agrupan los avisos.
+combinations. Of these, 34 exceeded the cutoff, all outside the primary settings and spread across eight windows. The proportion of combinations is $34/1\,920\simeq1.77$\%. The proportion of windows exceeding the cutoff at least once is $8/20=40$\%. To go from the first proportion to the second we need to know how the flags cluster within windows.
 
-En cada derivación, se resta el ST previo del ST del inflado o del posterior con la misma referencia e instante. El visor calcula los valores antes de redondear a un decimal. Ocultar el previo conserva la resta. En la cuadrícula tiene prioridad el cambio durante el inflado. Si se oculta esa fase, aparece el cambio posterior. Si solo se muestra el previo, se lee su ST.
+For each lead, subtract pre-inflation ST from the reading during inflation or after deflation at the same baseline and time settings. The viewer calculates values before rounding to one decimal place. Hiding the initial phase leaves the calculation unchanged. The grid gives priority to the change during inflation. Hiding inflation brings up the change after deflation. If the initial phase alone is visible, the grid shows its ST reading.
 
-\stnota{Un guion indica que falta la estimación o la comparación. El valor cero representa una medida. Imputar un cambio nulo en los cuatro inflados sin estimación impondría un resultado precisamente en las ventanas donde la lectura falló.}
+\stnota{A dash means the estimate or comparison is missing. Zero is a measurement. Assigning zero change to the four inflations without estimates would impose a result precisely where measurement failed.}
 
-\clearpage\section{Cómo contrastar las fases}
+\clearpage\section{Comparing phases}
 
-\subsection*{Por qué importa elegir la referencia en las dos fases}
+\subsection*{Why the baseline matters in both phases}
 
-Supongamos que, al cambiar de $R_1$ a $R_2$, la mediana de la referencia aumenta en $c_p$ en todos los latidos del previo y en $c_i$ en todos los del inflado. Por la propiedad de traslación de la mediana, el cambio medido pasa de $\Delta S_1$ a
+Suppose switching from $R_1$ to $R_2$ increases the baseline median by $c_p$ in each pre-inflation beat and by $c_i$ in each inflation beat. A constant shift in every beat of a phase shifts its median by the same amount, so the measured change goes from $\Delta S_1$ to
 \[
  \Delta S_2=(S_i-c_i)-(S_p-c_p)=\Delta S_1+c_p-c_i .
 \]
-Si $c_p=10$ y $c_i=30$ en $\mu$V, una diferencia inicial de $+15\,\mu$V se convierte en $-5\,\mu$V. Este ejemplo aritmético muestra que pueden cambiar los signos aun con desplazamientos individuales inferiores a $35\,\mu$V. Si el desplazamiento varía de un latido a otro, hay que recalcular la mediana entre latidos.
+If $c_p=10$ and $c_i=30$ in $\mu$V, an initial difference of $+15\,\mu$V becomes $-5\,\mu$V. This arithmetic example shows that a sign can reverse even when the individual shifts are below $35\,\mu$V. If the shift varies from beat to beat, the median across beats must be recalculated.
 
-\subsection*{Una medida de magnitud por persona}
+\subsection*{One measure of magnitude per participant}
 
-Para resumir magnitudes, el piloto empleó las derivaciones $\mathcal L=\{\mathrm{I},\mathrm{II},\mathrm{V1},\ldots,\mathrm{V6}\}$. Para cada persona $a$ con comparación disponible se tomó la mediana de ocho valores absolutos, se redondeó a cuatro decimales y después se calculó la mediana del grupo,
+The pilot study summarized magnitudes using leads $\mathcal L=\{\mathrm{I},\mathrm{II},\mathrm{V1},\ldots,\mathrm{V6}\}$. For each participant $a$ with an available comparison, the median of eight absolute values was rounded to four decimal places before taking the group median,
 \[
  m_a=\operatorname{med}_{\ell\in\mathcal L}|\Delta S_{a\ell}|,\qquad
- M=\operatorname{med}_a\bigl(\operatorname{redondeo}_4(m_a)\bigr).
+ M=\operatorname{med}_a\bigl(\operatorname{round}_4(m_a)\bigr).
 \]
-Con ocho cambios ficticios de $-90,-40,-10,0,10,20,30,80\,\mu$V, la mediana con signo es $5\,\mu$V. Al ordenar las magnitudes, los dos valores centrales son 20 y 30. Su media da $25\,\mu$V. Invertir todos los signos dejaría $m_a$ intacto.
+For eight fictitious changes of $-90,-40,-10,0,10,20,30,80\,\mu$V, the signed median is $5\,\mu$V. Sorting the magnitudes gives central values of 20 and 30. Their mean yields $25\,\mu$V. Reversing all the signs would leave $m_a$ unchanged.
 
-\subsection*{Qué margen dejan cuatro observaciones ausentes}
+\subsection*{How far four missing observations could move the median}
 
-Si se conocieran los doce resúmenes ordenados $m_{(1)}\le\cdots\le m_{(12)}$, se podría acotar la mediana de las 16 personas. La mediana completa promedia las posiciones 8 y 9. Al colocar los cuatro valores desconocidos al principio o al final se alcanzan los extremos
+If we knew the twelve ordered summaries $m_{(1)}\le\cdots\le m_{(12)}$, we could bound the median for all 16 participants. The median for all 16 participants is the average of the eighth and ninth values in order. Placing the four unknown values at the beginning or end gives the extremes
 \[
  \frac{m_{(4)}+m_{(5)}}2\ \le\ M_{16}\ \le\
  \frac{m_{(8)}+m_{(9)}}2 .
 \]
-Aquí cada $m_{(j)}$ incorpora ya el redondeo. La cota usa el orden y prescinde de supuestos sobre la causa de la ausencia. Los recuentos públicos no incluyen esos doce valores.
+Here each $m_{(j)}$ already incorporates rounding. The bound uses the ordering alone, without assumptions about why observations are missing. The public counts do not supply those twelve values.
 
-\stnota{Las cuatro ausencias se concentran en una sola fase. Si la posibilidad de medir el ST depende del propio cambio, el resumen de las doce personas puede estar sesgado. Los recuentos públicos no permiten determinar cuánto ni en qué dirección.}
+\stnota{All four missing measurements fall in one phase. If the ability to measure ST depends on the change itself, the summary for the twelve participants may be biased. The published counts cannot determine the size or direction of this bias.}
 
-\clearpage\section{Alcance del piloto y acceso a los datos}
+\clearpage\section{Scope of the pilot study and data access}
 
-La ecuación~\eqref{eq:stfactor} predice que, al pasar de J a J+60, cada cambio se multiplica por $0{,}85$. Para examinar esa predicción en registros habría que conservar el signo, emparejar las medidas en cada persona y derivación y estudiar la sensibilidad a J y a la referencia. La mediana de magnitudes por sí sola pierde la dirección del cambio. Los recuentos de ventanas tampoco contienen las amplitudes necesarias.
+Equation~\eqref{eq:stfactor} predicts that moving from J to J+60 multiplies each change by $0.85$. Examining this prediction in recordings would require retaining the sign, pairing measurements within each participant and lead, and studying sensitivity to J and the baseline. The median magnitude alone loses the direction of change. Window counts also lack the necessary amplitudes.
 
-El piloto es exploratorio. Los dos procedimientos comparten señales y hubo decisiones manuales de lectura. La selección y las estimaciones carecen de adjudicación clínica independiente. Con esta muestra no se puede estimar prevalencia, localizar una lesión a partir del ECG, atribuir causalidad ni validar el modelo sintético.
+The pilot study is exploratory. Both procedures use the same signals. Some measurements required manual decisions, and neither the selection nor the estimates underwent independent clinical review. This sample cannot establish prevalence, locate a lesion from the ECG, support causal attribution or validate the synthetic model.
 
-\subsection*{Qué permite comprobar la edición pública}
+\subsection*{What the public edition allows readers to check}
 
-El laboratorio de \path{fisiopatologia.html} funciona sin conexión y con trazados sintéticos. El visor de \path{staff/index.html} se entrega vacío. Se puede comprobar la coherencia de los recuentos de \path{staff/METODO.md} y consultar las operaciones del visor en \path{staff/visor.js}. Los ejemplos aritméticos son ficticios.
+The lab in \path{fisiopatologia.html} works offline with synthetic traces. The viewer in \path{staff/index.html} ships without recordings. Readers can check the internal consistency of the counts in \path{staff/METODO.md} and inspect the viewer operations in \path{staff/visor.js}. The arithmetic examples are fictitious.
 
-Reproducir las medidas individuales requiere los registros de origen y el importador privado con las decisiones conservadas. El visor solo acepta el archivo privado intacto \mbox{\path{STAFFIII_48.js}}. Comprueba nombre, tamaño y huella SHA-256 y lee el contenido como JSON sin ejecutarlo. La huella comprueba la identidad del archivo. Tanto la validez de las medidas como la protección de las personas requieren controles adicionales.
+Reproducing individual measurements requires the source recordings and the private importer with the retained decisions. The viewer accepts only the unmodified private file \mbox{\path{STAFFIII_48.js}}. It checks the name, size and SHA-256 fingerprint and reads the contents as JSON without executing the file. The fingerprint verifies file identity. Measurement validity and participant protection require separate checks.
 
-\subsection*{Uso local y procedencia}
+\subsection*{Local use and provenance}
 
-Los fragmentos pueden vincularse con los registros de origen aun sin identificadores originales. Para consultarlos, \path{staff/LEEME.txt} indica usar una copia local verificada, sin conexión, en un equipo de acceso restringido y sin sincronización. El visor trabaja en memoria sin guardar ni enviar los ECG. «Cerrar archivo» libera las referencias, deja intacto el original y no garantiza el borrado físico inmediato en memoria. Los archivos y las capturas con señales deben quedar fuera de repositorios e informes de incidencias.
+The excerpts can be linked to the source records even without the original identifiers. For inspection, \path{staff/LEEME.txt} recommends using a verified local copy on an offline device with restricted access and synchronization disabled. The viewer works in memory without saving or sending ECGs. Selecting “Close file” releases the references to the data and leaves the original file intact. It cannot guarantee immediate physical erasure from memory. Keep files and screenshots with recordings out of repositories and issue reports.
 
-Al visitar el sitio, GitHub Pages registra la dirección IP. La versión en línea depende del código servido en ese momento. La descarga selectiva opcional del importador privado revela a PhysioNet la IP, las rutas y los intervalos solicitados. El visor no inicia esa descarga.
+GitHub Pages logs the IP address when the site loads. The online version depends on the code served at the time. The private importer's optional selective download reveals the IP address, paths and requested byte ranges to PhysioNet. The viewer does not initiate that download.
 
-\stnota{Los recuentos contienen información de \href{https://doi.org/10.13026/C20P4H}{STAFF III Database 1.0.0} de Leif Sörnmo, PhysioNet, 2017, bajo \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. La base derivada conserva esa licencia. \path{staff/datos/AVISO.txt} describe el recorte, la recodificación de nueve canales y las anotaciones añadidas.}
+\stnota{The counts contain information from \href{https://doi.org/10.13026/C20P4H}{STAFF III Database 1.0.0} by Leif Sörnmo, PhysioNet, 2017, made available under \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. The derivative database retains that license. The notice in \path{staff/datos/AVISO.txt} describes the extraction, recoding of nine channels and additional annotations.}
 \clearpage\endgroup

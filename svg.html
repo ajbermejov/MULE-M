@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ventricular gradient | MULE-M</title>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventricular gradient | MULE-M</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102f40;background:#f3f6f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;padding:24px;margin:auto}header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 b,.tag{font-weight:650}.tag,small{font-size:12px;letter-spacing:1.6px;color:#00665d;text-transform:uppercase}
@@ -26,7 +26,7 @@ svg{display:block;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
 #mapView{display:flex;align-items:center;gap:15px;justify-content:center;margin-top:8px}#mapKey{font-size:13px;color:#3e5666}.legend{width:16px;background:linear-gradient(to top,#214d94,#62c4cf,#f7edb6,#e26938,#923541);height:105px;border-radius:3px}
 canvas{image-rendering:pixelated;width:45%;max-width:215px;aspect-ratio:1;touch-action:pan-y}#mapField{width:auto;margin:0;padding:6px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #e1eaed;padding:7px 3px}th:first-child,td:first-child{text-align:left}#quality{white-space:pre-line;color:#415969;font-size:13px;margin:10px 0 0}#raw{max-width:100%;overflow-wrap:anywhere}#out{display:flex;gap:6px;flex-wrap:wrap}#modes button:hover{color:#006051}#runId{font-size:12px;color:#456174}.ctrl label{min-width:0}#notice{color:#8f301b}
 #overlay{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#684492;margin-top:10px}#copy{color:#005d53}
-@media(max-width:760px){#mapWrap{grid-template-columns:1fr}#modes button{font-size:14px;padding:6px}#modes a{margin-left:4px}#options{gap:8px}#options label{flex:1 1 43%;display:block}#options select{width:100%}#options button{margin-left:0}#choose{grid-template-columns:1fr 1fr}#choose span{margin-right:5px}header .tag{display:none}main{padding:10px}#copy,#lang,#reset{font-size:13px;padding:7px}article{padding:10px}table{font-size:13px}.ctrl{gap:8px}}
+@media(max-width:760px){#mapWrap{grid-template-columns:1fr}#modes button{font-size:14px;padding:6px}#modes a{margin-left:4px}#options{gap:8px}#options label{flex:1 1 43%;display:block}#options select{width:100%}#options button{margin-left:0}#choose{grid-template-columns:1fr 1fr}#choose span{margin-right:5px}header .tag{display:none}main{padding:10px}#copy,#reset{font-size:13px;padding:7px}article{padding:10px}table{font-size:13px}.ctrl{gap:8px}}
 #sequence{display:flex;flex-wrap:wrap;gap:7px 18px;font-size:14px;font-weight:600;margin:12px 0 2px}#sequence a{color:#04665e;text-underline-offset:3px}#preset{color:#526774;font-size:13px;margin:6px 0 8px}#pairSwitch{font-size:13px}#pairSwitch[hidden]{display:none}#feedback,#mapDesc{overflow-wrap:anywhere}
 #choose button{display:flex;align-items:baseline;min-width:0;overflow-wrap:anywhere}
 #mapKey{font-variant-numeric:tabular-nums}#mapField{max-width:100%}#mapView{gap:10px}
@@ -69,11 +69,11 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.7.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.8.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <main>
-<header><div><a id="home" href="index.html?lang=en">MULE-M</a><span id="brand" class="tag"></span></div><div class="right"><button id="copy"></button><button id="reset"></button><button id="lang">Español</button></div></header>
+<header><div><a id="home" href="index.html">MULE-M</a><span id="brand" class="tag"></span></div><div class="right"><button id="copy"></button><button id="reset"></button></div></header>
 <div id="feedback" role="status" aria-atomic="true"></div>
 <h1 id="title"></h1><p id="sub"></p>
 <nav id="sequence" aria-label="MULE-M"><a id="known"></a><a id="pair"></a><a id="replay"></a><a id="ord"></a></nav>
@@ -95,7 +95,7 @@ html.mm-shell.mm-lab .mast .brand:after{content:"1.7.0";font-size:12px;margin-le
 <article><h2 id="tissueTitle"></h2><table id="readings" aria-labelledby="tissueTitle"></table><p id="quality"></p></article></div>
 <div class="top"><div class="fine" id="raw"></div><div id="out"><button id="csv">CSV</button><button id="nodes"></button></div></div></div>
 <details id="methods"><summary id="method"></summary><p id="spec"></p>
-<p><a id="protocol"></a><a id="record" href="svg-verification.csv"></a>  <a href="https://doi.org/10.1016/S0092-8240(03)00041-7" target="_blank" rel="noopener">Mitchell &amp; Schaeffer (2003)</a>  <a href="https://doi.org/10.1109/TBME.1983.325172" target="_blank" rel="noopener">Geselowitz (1983)</a> 
+<p><a id="protocol"></a> <a id="record" href="svg-verification.csv"></a>  <a href="https://doi.org/10.1016/S0092-8240(03)00041-7" target="_blank" rel="noopener">Mitchell &amp; Schaeffer (2003)</a>  <a href="https://doi.org/10.1109/TBME.1983.325172" target="_blank" rel="noopener">Geselowitz (1983)</a> 
 <a href="https://doi.org/10.1016/j.jelectrocard.2016.07.025" target="_blank" rel="noopener">Global electrical heterogeneity (2016)</a> 
 <a href="https://doi.org/10.2478/msr-2022-0005" target="_blank" rel="noopener">Aidu &amp; Trunov (2022)</a></p></details>
 <p id="footer" class="fine"></p>
@@ -187,41 +187,41 @@ function experiment(geo,id,act,d,dt=.5,N=64){
 /* END PHYSICS */
 const el=s=>document.getElementById(s),txt=(id,s)=>el(id).textContent=s;
 const params=new URLSearchParams(location.search);
-let es=params.get('lang')==='es',key='flat',data,worker,pinned,autoPin,task=0;
+let key='flat',data,worker,pinned,autoPin,task=0;
 let paired=params.get('mode')!=='prescribed';
-const T=(en,sp)=>es?sp:en, blue='#125b95',red='#b14723',gray='#5d7580',green='#007567';
-const coupledCases={flat:['Uniform kinetics','Cinética uniforme'],long:['Longer τclose at +X','Mayor τclose en +X'],short:['Shorter τclose at +X','Menor τclose en +X'],tilt:['Oblique gradient','Gradiente oblicuo'],simple:['Sphere A, linear profile','Esfera A, perfil lineal'],hidden:['Sphere B, interior change','Esfera B, cambio interior']};
-const cases={flat:['Uniform waveform','Onda uniforme'],long:['Longer at +X','Mayor duración en +X'],short:['Shorter at +X','Menor duración en +X'],shape:['Same APD90, different area','Igual APD90, distinta área'],equal:['Same area, different APD90','Igual área, distinta APD90'],tilt:['Oblique gradient','Gradiente oblicuo'],simple:['Sphere A, linear profile','Esfera A, perfil lineal'],hidden:['Sphere B, interior change','Esfera B, cambio interior'],cubic:['Move the electrodes','Mover los electrodos']};
+const blue='#125b95',red='#b14723',gray='#5d7580',green='#007567';
+const coupledCases={flat:'Uniform kinetics',long:'Longer τclose at +X',short:'Shorter τclose at +X',tilt:'Oblique gradient',simple:'Sphere A, linear profile',hidden:'Sphere B, interior change'};
+const cases={flat:'Uniform waveform',long:'Longer at +X',short:'Shorter at +X',shape:'Same APD90, different area',equal:'Same area, different APD90',tilt:'Oblique gradient',simple:'Sphere A, linear profile',hidden:'Sphere B, interior change',cubic:'Move the electrodes'};
 const names={flat:'D = 280', long:'D = 280 + 18u',short:'D = 280 − 18u',shape:'D = 280, h = 20(1 + u)',equal:'D = 280 + 18u, h = 20(1 + u)',tilt:'D = 280 + 18(2u + v + w)/√6',simple:'D = 280 + 5u',hidden:'D = 280 + 5u − 16(1 − ρ²)(1 + u)',cubic:'D = 280 + 8(7u − 10u³)'};
 function message(){
  let ball=data.geo==='ball';
  if(paired){
  
- if(key==='flat')return data.act==='sync'?T('All sites receive the same pulse. Identical coupled cells activate together. Change the pacing site to launch a wave.','Todos los puntos reciben el mismo pulso. Las células idénticas se activan a la vez. Cambia el estímulo para propagar una onda.'):T('Kinetics are uniform. Local pacing and electrotonic currents let waveform areas differ. Reverse pacing and compare the sign of the integral.','La cinética es uniforme. Con estimulación local y corrientes electrotónicas, las áreas pueden diferir. Invierte el estímulo y compara el signo.');
- if(key==='simple'||key==='hidden')return T('A and B have identical boundary kinetics. Only B changes the interior. Pin one case and switch to the other. Compare the mean APD90 in the two halves.','A y B comparten la cinética del borde. Solo B modifica el interior. Fija un caso y abre el otro. Compara la APD90 media de las dos mitades.');
- if(key==='tilt')return T('The closing time varies along an oblique axis. Compare the components of the integrated dipole and the recorded lead vector below.','El tiempo de cierre varía en un eje oblicuo. Compara abajo las componentes del dipolo integrado y el vector registrado.');
- return T('We vary the closing time of the gate. The local APD90 is measured after propagation. Hold pacing fixed and reverse the kinetic gradient.','Variamos el tiempo de cierre de la compuerta. La APD90 se mide tras la propagación. Mantén el estímulo e invierte el gradiente de cinética.');
+ if(key==='flat')return data.act==='sync'?'All sites receive the same pulse. Identical coupled cells activate together. Change the pacing site to launch a wave.':'Even with uniform kinetics, local pacing and electrotonic currents can produce different waveform areas. Compare the sign of the X integral when pacing from the −X and +X caps.';
+ if(key==='simple'||key==='hidden')return 'A and B have identical boundary kinetics. Their kinetics differ only in the interior. Compare the mean APD90 in the two halves for A and B. If no trace is pinned, pin one case and switch to the other.';
+ if(key==='tilt')return 'The gate closing time constant varies along an oblique axis. Compare the integrated source direction with the direction of the vector of signed lead areas below.';
+ return 'The gate closing time constant varies across the tissue. Local APD90 is measured from activation at each site. Keep the pacing site fixed and switch between cases 02 and 03 to reverse the kinetic gradient.';
 }
 switch(key){
-  case 'flat':return T('Identical local waveforms cancel over the full beat. Reverse activation. The signals change but the signed areas stay near zero.','Las ondas locales idénticas se cancelan al integrar el latido. Invierte la activación. Los trazados cambian y las áreas siguen cerca de cero.');
-  case 'long':case 'short':return T('With a linear duration gradient, the vector points toward the shorter side. Compare 02 and 03 with activation fixed.','Con un gradiente lineal de duración, el vector apunta al lado de menor duración. Compara 02 y 03 con la misma activación.');
-  case 'equal':return T('A change in plateau offsets the difference in duration. All local action potential areas match, even though APD90 varies by 36 ms.','El cambio de meseta compensa la diferencia de duración. Las áreas locales coinciden aunque la APD90 varía 36 ms.');
-  case 'shape':return T('APD90 stays at 280 ms. The plateau changes the local area. Compare the resulting X integral with case 03.','La APD90 se mantiene en 280 ms. La meseta cambia el área local. Compara la integral X con la del caso 03.');
-  case 'simple':return T('The shortest APD90 is 275 ms at x = −20 mm. Select 08 to move the minimum inside the opposite half of the sphere.','La APD90 mínima es de 275 ms en x = −20 mm. Pulsa 08 para mover el mínimo al interior de la mitad opuesta.');
-  case 'hidden':return T('The minimum is now 262.5 ms at x = +5 mm. The surface waveform is unchanged everywhere, so every external trace matches case 07.','El mínimo ahora es de 262,5 ms en x = +5 mm. Las ondas de la superficie son idénticas y todos los registros externos coinciden con 07.');
-  case 'tilt':return T('The APD gradient has three components. Compare the sphere and sheet. Geometry affects how this lead system weights each axis.','El gradiente tiene tres componentes. Compara la esfera y la lámina. La geometría influye en la ponderación de cada eje.');
-  case 'cubic':return ball?T('The shortest APD90 stays at +X. Switch between 40 and 60 mm. Only the electrode distance changes, yet the X integral reverses sign.','La APD90 mínima sigue en +X. Alterna entre 40 y 60 mm. Solo cambia la distancia de los electrodos y la integral X invierte el signo.'):T('This is the same nonlinear APD profile in a sheet. Switch to the sphere for the reversal between 40 and 60 mm.','Es el mismo perfil no lineal en una lámina. Elige la esfera para ver la inversión entre 40 y 60 mm.');
+  case 'flat':return 'When local waveforms differ only in activation time, the signed area of each lead stays near zero over a full beat. Compare “Plane → +X” with “Plane → −X” to see how the signals change.';
+  case 'long':case 'short':return 'With a linear duration gradient, the vector points toward the side with shorter APD90. Compare 02 and 03 with activation fixed.';
+  case 'equal':return 'The change in plateau height offsets the difference in duration. All local action potential areas match, even though APD90 varies by 36 ms.';
+  case 'shape':return 'APD90 stays at 280 ms. Changing the plateau changes the local action potential area. Compare the resulting X integral with case 03.';
+  case 'simple':return 'The shortest APD90 is 275 ms at x = −20 mm. Select 08 to move the minimum inside the opposite half of the sphere.';
+  case 'hidden':return 'The minimum is now 262.5 ms at x = +5 mm. The waveforms at all surface sites remain unchanged, so the external traces match those in case 07.';
+  case 'tilt':return 'The APD gradient has three components. Compare the sphere and sheet. Geometry affects how this lead system weights each axis.';
+  case 'cubic':return ball?'The shortest APD90 stays at +X. Switch between 40 and 60 mm. Only the electrode distance changes, yet the X integral reverses sign.':'This is the same nonlinear APD profile in a sheet. Switch to the sphere for the reversal between 40 and 60 mm.';
  }
 }
-function local(value){return String(value).replace('.',es?',':'.').replace('-','−')}
+function local(value){return String(value).replace('-','−')}
 function number(v,p=3){return local((Math.abs(v)<.5*10**(-p)?0:v).toFixed(p))}
 function chart(id,arr,xmin,xmax,ymin,ymax,xt,yt,xunit,digits){
  const W=500,H=202,L=66,R=481,U=13,B=161;
  let X=x=>L+(x-xmin)/(xmax-xmin)*(R-L),Y=y=>B-(y-ymin)/(ymax-ymin)*(B-U);
  const values=arr.map(([line],i)=>{
-  const label=id===4?(i?'+X':'−X'):i?T('Pinned trace','Curva fijada'):T('Selected trace','Curva seleccionada');
+  const label=id===4?(i?'+X':'−X'):i?'Pinned trace':'Selected trace';
   const dp=Math.min(8,Math.max(digits,2));
-  return label+', '+T('minimum','mínimo')+' '+number(Math.min(...line),dp)+T(', maximum ',', máximo ')+number(Math.max(...line),dp);
+  return label+', '+'minimum'+' '+number(Math.min(...line),dp)+', maximum '+number(Math.max(...line),dp);
  }).join('. ');
  let g='<svg viewBox="0 0 500 202" role="img" aria-labelledby="h'+id+'" aria-describedby="p'+id+' summary'+id+'"><desc id="summary'+id+'">'+xunit+' '+local(xmin)+' – '+local(xmax)+'. '+values+'.</desc>';
  for(let x of xt)g+='<path d="M'+X(x)+' '+U+'V'+B+'" stroke="#e0e8ed"/><text x="'+X(x)+'" y="178" fill="'+gray+'" text-anchor="middle">'+local(x)+'</text>';
@@ -368,10 +368,10 @@ function plot(j,series,clr){
  const scale=limit<1e-8?1:Number((1.08*limit).toPrecision(2));
  const arr=[[series,clr]];
  if(other)arr.push([other,'#8446a9','5 4']);
- chart(j,arr,0,paired?800:500,-scale,scale,paired?[0,200,400,600,800]:[0,100,200,300,400,500],[-scale,0,scale],T('Time (ms)','Tiempo (ms)'),Math.max(0,1-Math.floor(Math.log10(scale))));
+ chart(j,arr,0,paired?800:500,-scale,scale,paired?[0,200,400,600,800]:[0,100,200,300,400,500],[-scale,0,scale],'Time (ms)',Math.max(0,1-Math.floor(Math.log10(scale))));
 }
 function xyz(v,p=3){return v.map((x,i)=>'XYZ'[i]+' = '+number(x,p)).join(', ')}
-function unit(v,tol){const m=Math.hypot(...v);return m<tol?T('undefined','indefinida'):xyz(v.map(x=>x/m),2)}
+function unit(v,tol){const m=Math.hypot(...v);return m<tol?'undefined':xyz(v.map(x=>x/m),2)}
 function tissue(){
  if(!paired||!data)return;
  const a=data,cv=el('map'),c=cv.getContext('2d'),f=el('mapField').value,v=a[f];
@@ -387,81 +387,82 @@ function tissue(){
  const units=f==='area'?'mV·ms':'ms';
  el('mapKey').innerHTML=number(max,2)+' '+units+'<br><br>+Y ↑<br>+X →<br><br>'+number(min,2)+' '+units;
  const fieldName=el('mapField').selectedOptions[0].textContent;
- cv.setAttribute('aria-label',T('Tissue map, ','Mapa tisular, ')+fieldName);
- const limits=range<1e-7?T('Uniform value ','Valor uniforme de ')+number(min,2)+' '+units:T('Tissue range from ','Intervalo del tejido de ')+number(min,2)+T(' to ',' a ')+number(max,2)+' '+units;
- txt('mapDesc',fieldName+T(' at z = +0.5 mm. +X points right and +Y points up. ',' en z = +0,5 mm. +X hacia la derecha y +Y hacia arriba. ')+limits+'.');
+ cv.setAttribute('aria-label','Tissue map, '+fieldName);
+ const limits=range<1e-7?'Uniform value '+number(min,2)+' '+units:'Tissue range from '+number(min,2)+' to '+number(max,2)+' '+units;
+ txt('mapDesc',fieldName+' at z = +0.5 mm. +X points right and +Y points up. '+limits+'.');
  el('mapView').querySelector('.legend').style.background=range<1e-7?'#f7edb6':'';
- const rows=[[T('Tissue mean','Media tisular'),'−X','+X'],['APD90 (ms)',...a.sides.map(x=>number(x,2))],[T('Action potential area (mV·ms)','Área del potencial de acción (mV·ms)'),...a.areas.map(x=>number(x,1))]];
+ const rows=[['Tissue mean','−X','+X'],['APD90 (ms)',...a.sides.map(x=>number(x,2))],['Action potential area (mV·ms)',...a.areas.map(x=>number(x,1))]];
  el('readings').innerHTML=rows.map((r,j)=>'<tr>'+r.map((v,k)=>(j*k?'<td>':j?'<th scope="row">':'<th scope="col">')+v+(j*k?'</td>':'</th>')).join('')+'</tr>').join('');
  const msg=[
- T('Activation','Activación')+'  '+number(a.first,2)+' – '+number(a.final,2)+' ms',
+ 'Activation'+'  '+number(a.first,2)+' – '+number(a.final,2)+' ms',
  'APD90   '+number(a.amin,2)+' – '+number(a.amax,2)+' ms',
- T('Integrated source direction','Dirección de la fuente integrada')+'  '+unit(a.source,1e-5),
- T('Max. APD90 change from prior beat','Cambio máx. de APD90 respecto al latido anterior')+'   '+number(a.drift,3)+' ms',
- T('One activation and recovery per site in each of the last two beats.','Una activación y una recuperación por punto en cada uno de los dos últimos latidos.')];
+ 'Integrated source direction'+'  '+unit(a.source,1e-5),
+ 'Max. change in APD90 since the previous beat'+'   '+number(a.drift,3)+' ms',
+ 'Each site activated and recovered once in each of the last two beats.'];
  txt('quality',msg.join('\n'));
 }
 function render(){
  if(!data)return;
  const a=data,j=el('axis').selectedIndex,ax='XYZ'[j],G=a.G;
- txt('metric',T('SIGNED FULL-BEAT AREAS','ÁREAS CON SIGNO DEL LATIDO')+' (mV·ms)');
+ txt('metric','SIGNED FULL-BEAT AREAS'+' (mV·ms)');
  el('stats').innerHTML=G.map((v,k)=>'<b><span>'+('XYZ'[k])+'</span> '+number(v)+'</b>').join('');
- txt('dim',T('Direction from projected areas','Dirección de las áreas proyectadas')+'  '+unit(a.direct,1e-7));
+ txt('dim','Direction from projected areas'+'  '+unit(a.direct,1e-7));
  txt('explain',message());
- txt('h1',T('Bipolar pseudo-ECG','Pseudo-ECG bipolar')+' '+ax+' (mV)');
+ txt('h1','Bipolar pseudo-ECG'+' '+ax+' (mV)');
  txt('p1','V'+ax+' = φ(+'+a.d+' mm) − φ(−'+a.d+' mm)');
- txt('h2',T('Cumulative signed area','Área acumulada con signo')+' '+ax+' (mV·ms)');
- txt('p2',T('Final area','Área final')+' = '+number(G[j],6)+' mV·ms');
- txt('h3',T('APD90 across X (ms)','APD90 a lo largo de X (ms)'));
- txt('h4',T('Local action potentials (mV above rest)','Potenciales locales (mV sobre el reposo)'));
- txt('pin',pinned?T('Clear comparison','Quitar comparación'):T('Pin traces for comparison','Fijar trazados para comparar'));
- txt('pinLabel',pinned?T('Dashed line, ','Línea discontinua, ')+pinText(pinned)+'. Δ'+ax+T(' (current − pinned)',' (actual − fijado)')+' = '+number(G[j]-pinned.G[j])+' mV·ms':T('Pin this beat, then change a parameter. The dashed trace stays fixed.','Fija este latido y cambia un parámetro. La curva discontinua permanece fija.'));
+ txt('h2','Cumulative signed area'+' '+ax+' (mV·ms)');
+ txt('p2','Final area'+' = '+number(G[j],6)+' mV·ms');
+ txt('h3','APD90 across X (ms)');
+ txt('h4','Local action potentials (mV above rest)');
+ txt('pin',pinned?'Clear comparison':'Pin traces for comparison');
+ txt('pinLabel',pinned?'Dashed line, '+pinText(pinned)+'. Δ'+ax+' (current − pinned)'+' = '+number(G[j]-pinned.G[j])+' mV·ms':'Pin this beat, then change a parameter. The dashed trace stays fixed.');
  const loc=local(paired?19.5:20);
- el('p4').innerHTML='<b style="color:'+blue+'">−X (−'+loc+' mm)</b> &nbsp; / &nbsp; <b style="color:'+red+'">+X (+'+loc+' mm)</b>. '+(paired?T('Same time origin','Origen temporal común'):T('Aligned on activation','Alineados al activarse'));
+ el('p4').innerHTML='<b style="color:'+blue+'">−X (−'+loc+' mm)</b> &nbsp; / &nbsp; <b style="color:'+red+'">+X (+'+loc+' mm)</b>. '+(paired?'Same time origin':'Aligned at activation');
  plot(1,a.traces[j],blue);plot(2,a.cumulative[j],green);
  if(paired){
   const map=a.line.map(k=>a.apd[k]),lo=Math.floor((Math.min(...map)-.1)/5)*5,hi=Math.ceil((Math.max(...map)+.1)/5)*5;
-  txt('p3',T('Central line at y = z = +0.5 mm','Línea central en y = z = +0,5 mm'));
+  txt('p3','Central line at y = z = +0.5 mm');
   chart(3,[[map,green]],-19.5,19.5,lo,hi,[-19.5,-10,0,10,19.5],[lo,(hi+lo)/2,hi],'x (mm)',1);
-  chart(4,[[a.cells[0],blue],[a.cells[1],red,'6 4']],0,800,-5,115,[0,200,400,600,800],[0,50,100],T('Time (ms)','Tiempo (ms)'),0);
-  txt('runId',a.count+T(' voxels, 1 mm spacing',' vóxeles, malla de 1 mm'));tissue();
+  chart(4,[[a.cells[0],blue],[a.cells[1],red,'6 4']],0,800,-5,115,[0,200,400,600,800],[0,50,100],'Time (ms)',0);
+  txt('runId',a.count+' voxels, 1 mm spacing');tissue();
  }else{
   const map=Array.from({length:401},(_,i)=>field(key,i/10-20,0,0)[0]);
   const hemi=key==='simple'?'278.125 / 281.875':key==='hidden'?'273.725 / 273.475':'';
-  txt('p3',names[key]+(hemi?'. '+T('Mean','Media')+' (−X / +X) '+hemi.replaceAll('.',es?',':'.')+' ms':''));
+  txt('p3',names[key]+(hemi?'. '+'Mean'+' (−X / +X) '+hemi+' ms':''));
   chart(3,[[map,green]],-20,20,250,310,[-20,-10,0,10,20],[250,265,280,295,310],'x (mm)',0);
   let local=[-20,20].map(x=>{let [D,h]=field(key,x,0,0);return Array.from({length:381},(_,i)=>vm(i-20,D,h))});
-  chart(4,[[local[0],blue],[local[1],red,'6 4']],-20,360,-5,110,[0,80,160,240,320],[0,50,100],T('Time from local activation (ms)','Desde la activación local (ms)'),0);
+  chart(4,[[local[0],blue],[local[1],red,'6 4']],-20,360,-5,110,[0,80,160,240,320],[0,50,100],'Time from local activation (ms)',0);
  }
- txt('raw',T('Projected local areas','Proyección de áreas locales')+'   '+xyz(a.direct)+' mV·ms. ‖Δ‖ = '+local(a.err.toExponential(2))+' mV·ms'+(!paired&&Math.hypot(...a.direct)<1e-7?T('. The projected integral is zero within tolerance. The sampled residual depends on the time step.','. La integral proyectada es nula dentro de tolerancia. El residuo del trazado depende del paso temporal.') : ''));
+ txt('raw','Projected local areas'+'   '+xyz(a.direct)+' mV·ms. ‖Δ‖ = '+local(a.err.toExponential(2))+' mV·ms'+(!paired&&Math.hypot(...a.direct)<1e-7?'. The projected integral is zero within tolerance. The sampled residual depends on the time step.' : ''));
  el('outputs').hidden=false;
 }
 function url(){
- const u=new URL(location.href);u.search='';u.hash='';
- const args={lang:es?'es':'en',mode:paired?'coupled':'prescribed',geo:el('geo').value,case:key,act:el('act').value,d:el('dist').value,lead:el('axis').value};
+ const u=new URL(location.href);
+ for(const k of ['lang','mode','geo','case','act','d','lead','compare','mapField','diff','beats','dt'])u.searchParams.delete(k);
+ const args={mode:paired?'coupled':'prescribed',geo:el('geo').value,case:key,act:el('act').value,d:el('dist').value,lead:el('axis').value};
  if(pinned&&pinned.id!==key&&pinned.setup===setupID())args.compare=pinned.id;
  if(autoPin)args.compare=autoPin;
  if(paired)Object.assign(args,{mapField:el('mapField').value,diff:el('diff').value,beats:el('beats').value,dt:el('step').value});
- u.search=new URLSearchParams(args).toString();
+ for(const [k,v] of Object.entries(args))u.searchParams.set(k,v);
  return u.href
 }
 function route(){
- const lang=es?'es':'en',act=el('act').value==='rev'?'rev':'fwd';
- el('known').href='svg.html?lang='+lang+'&mode=prescribed&geo=ball&case=flat';
- txt('known',T('1. Prescribed waveforms','1. Potenciales prescritos'));
- el('pair').href='svg.html?lang='+lang+'&mode=coupled&geo=ball&case=hidden&compare=simple&act='+act;
- txt('pair',T('2. Coupled spheres A and B','2. Esferas A y B acopladas'));
- el('replay').href='svg-replay.html?lang='+lang+'&lambda=1&act='+act+'&H=0&control=plateau';
- txt('replay',T('3. Replay','3. Reconstrucción'));
- el('ord').href='ord.html?lang='+lang+'&pole='+(act==='rev'?'plus':'minus');
- txt('ord',T('4. O’Hara–Rudy (44 beats)','4. O’Hara–Rudy (44 latidos)'));
- el('protocol').href='svg-protocol.md'+(es?'#español':'');
- txt('protocol',T('Full protocol','Protocolo completo'));
+ const act=el('act').value==='rev'?'rev':'fwd';
+ el('known').href='svg.html?mode=prescribed&geo=ball&case=flat';
+ txt('known','1. Prescribed waveforms');
+ el('pair').href='svg.html?mode=coupled&geo=ball&case=hidden&compare=simple&act='+act;
+ txt('pair','2. Coupled spheres A and B');
+ el('replay').href='svg-replay.html?lambda=1&act='+act+'&H=0&control=plateau';
+ txt('replay','3. Replay');
+ el('ord').href='ord.html?pole='+(act==='rev'?'plus':'minus');
+ txt('ord','4. O’Hara–Rudy (44 beats)');
+ el('protocol').href='svg-protocol.md';
+ txt('protocol','Full protocol');
  el(paired?'known':'pair').removeAttribute('aria-current');
  el(paired?'pair':'known').setAttribute('aria-current','step');
- txt('preset',T('Each link opens a reference configuration. Step 3 starts at H = 0 mV in sphere B with electrodes at ±60 mm, diffusion 0.2 mm²/ms and beat 3. Step 4 uses a separate ionic model.','Cada enlace abre una configuración de referencia. El paso 3 comienza en H = 0 mV en la esfera B, con electrodos a ±60 mm, difusión de 0,2 mm²/ms y el tercer latido. El paso 4 usa otro modelo iónico.'));
+ txt('preset','Each link opens a reference configuration. Step 3 starts with beat 3 in sphere B, H = 0 mV, electrodes at ±60 mm, and a diffusion coefficient of 0.2 mm²/ms. Step 4 uses a separate ionic model.');
  el('pairSwitch').hidden=!(paired&&['simple','hidden'].includes(key)&&['rev','fwd'].includes(el('act').value));
- txt('pairSwitch',T('Reverse both A and B','Invertir en A y B'));
+ txt('pairSwitch','Reverse pacing in A and B');
  el('pairSwitch').onclick=()=>{
   const q=new URL(url()).searchParams;
   q.set('act',act==='rev'?'fwd':'rev');q.set('compare',key==='hidden'?'simple':'hidden');q.set('lead','X');init(q)
@@ -479,19 +480,17 @@ function snapshot(v){
  return {id:v.id,setup:setupID(),traces:v.traces,cumulative:v.cumulative,G:v.G};
 }
 function pinText(v){
- const profile=T(...(paired?coupledCases:cases)[v.id]),settings=v.setup.split('/');
+ const profile=(paired?coupledCases:cases)[v.id],settings=v.setup.split('/');
  const info=['geo','act','dist'].map((id,i)=>[...el(id).options].find(o=>o.value===settings[i]).textContent);
- if(paired)info.push('D = '+local(settings[3])+' mm²/ms','Δt = '+local(settings[4])+' ms',T('beat ','latido ')+settings[5]);
+ if(paired)info.push('D = '+local(settings[3])+' mm²/ms','Δt = '+local(settings[4])+' ms','beat '+settings[5]);
  return [profile,...info].join(', ');
 }
 function markCase(){
  for(const b of el('choose').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
 }
-let stopped=false;
-const stopText=()=>T('Simulation stopped. Choose a case to start again.','Simulación detenida. Elige un caso para iniciarla.');
-const errorText=()=>T('The simulation did not finish or capture and recovery checks failed. Reset the settings and try again.','La simulación no terminó o fallaron los controles de captura y recuperación. Restablece los ajustes y repite.');
+const stopText=()=>'Simulation stopped. Choose a case to start again.';
+const errorText=()=>'The simulation could not finish or failed the capture and recovery checks. Select Reset and try again.';
 function update(initial=false){
- stopped=false;
  if(initial!==true)autoPin=null;
  halt();sync();const token=task;txt('notice','');txt('runId','');txt('feedback','');
  const opt={geo:el('geo').value,id:key,act:el('act').value,d:+el('dist').value,diff:+el('diff').value,dt:+el('step').value,beats:+el('beats').value};
@@ -503,7 +502,7 @@ function update(initial=false){
   data=experiment(opt.geo,key,opt.act,opt.d);render();sync();return
  }
  el('live').hidden=false;el('progress').value=0;
- txt('status',T('Simulating paced tissue…','Simulando el tejido estimulado…'));
+ txt('status','Simulating paced tissue…');
  function fail(){const focused=document.activeElement===el('stop');halt();txt('notice',errorText());if(focused)el('notice').focus()}
  if(autoPin)opt.id=autoPin;
  function accept(v){
@@ -529,34 +528,30 @@ function update(initial=false){
 function select(id,key){
  const e=el(id);if([...e.options].some(o=>o.value===key))e.value=key;
 }
-function init(q,translate=false){
- if(!translate){halt();data=null;pinned=null}
- const hadError=el('notice').textContent!=='';
- document.documentElement.lang=es?'es':'en';
- el('home').href='index.html?lang='+(es?'es':'en');
- el('lang').lang=es?'en':'es';
- el('sequence').setAttribute('aria-label',T('Experiments','Experimentos'));
- el('modes').setAttribute('aria-label',T('Model','Modelo'));
- el('choose').setAttribute('aria-label',T('Cases','Casos'));
- el('mapField').setAttribute('aria-label',T('Quantity shown in the tissue map','Magnitud del mapa tisular'));
- txt('brand',T('Forward electrocardiography','Problema directo del ECG'));
- txt('title',T('Where does the ventricular gradient point?','¿Hacia dónde apunta el gradiente ventricular?'));
- txt('coupled',T('Coupled cells','Células acopladas'));txt('prescribed',T('Prescribed waveforms','Potenciales prescritos'));
- txt('sub',paired?T('Pace a sheet or a solid sphere. Measure the action potentials that emerge and integrate three orthogonal pseudo-ECGs.','Estimula una lámina o una esfera maciza. Mide los potenciales de acción resultantes e integra tres pseudo-ECG ortogonales.'):T('Use a known waveform at each site. Test cancellation, change the plateau or move the electrodes.','Fija una onda conocida en cada punto. Comprueba la cancelación, cambia la meseta o mueve los electrodos.'));
- txt('lang',T('Español','English'));txt('copy',T('Copy link','Copiar enlace'));txt('reset',T('Reset','Reiniciar'));
- txt('lg',T('Tissue geometry','Geometría del tejido'));txt('ld',T('Distance from center','Distancia al centro'));
- txt('la',paired?T('Stimulus site','Zona de estímulo'):T('Activation','Activación'));txt('lc',T('Displayed lead','Derivación visible'));
- txt('lD',T('Diffusion (mm²/ms)','Difusión (mm²/ms)'));txt('lB',T('Beat (800 ms cycle)','Latido (ciclo de 800 ms)'));txt('lT',T('Time step (ms)','Paso temporal (ms)'));
- txt('reverse',T('Reverse X pacing','Invertir estímulo X'));txt('stop',T('Stop','Detener'));
- txt('mapTitle',T('Tissue section','Corte del tejido'));txt('tissueTitle',T('Measured values','Resultados medidos'));
- txt('jump',T('Methods','Método'));txt('record',T('Numerical checks (CSV)','Verificación numérica (CSV)'));txt('method',T('Equations, assumptions and checks','Ecuaciones, supuestos y comprobaciones'));txt('csv',T('Export XYZ traces','Exportar trazados XYZ')+' (CSV)');txt('nodes',T('Export tissue','Exportar tejido')+' (CSV)');
- txt('footer',T('Experimental lead system. Results are simulated and have no clinical calibration.','Sistema experimental de derivaciones. Resultados simulados sin calibración clínica.')+' MULE-M 1.7.0, Alejandro Jesús Bermejo Valdés.');
+function init(q){
+ halt();data=null;pinned=null;
+ el('sequence').setAttribute('aria-label','Experiments');
+ el('modes').setAttribute('aria-label','Model');
+ el('choose').setAttribute('aria-label','Cases');
+ el('mapField').setAttribute('aria-label','Quantity shown in the tissue map');
+ txt('brand','Forward electrocardiography');
+ txt('title','Direction of the ventricular gradient');
+ txt('coupled','Coupled cells');txt('prescribed','Prescribed waveforms');
+ txt('sub',paired?'Pace a sheet or a solid sphere. Measure the resulting action potentials and integrate three orthogonal pseudo-ECGs.':'Use a known waveform at each site. Test cancellation, change the plateau or move the electrodes.');
+ txt('copy','Copy link');txt('reset','Reset');
+ txt('lg','Tissue geometry');txt('ld','Distance from center');
+ txt('la',paired?'Stimulus site':'Activation');txt('lc','Displayed lead');
+ txt('lD','Diffusion (mm²/ms)');txt('lB','Beat (800 ms cycle)');txt('lT','Time step (ms)');
+ txt('reverse','Reverse X pacing');txt('stop','Stop');
+ txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
+ txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.8.0, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
- opt('geo',{ball:T('Sphere, R = 20 mm','Esfera, R = 20 mm'),sheet:T('Sheet, 40 × 40 × 2 mm','Lámina, 40 × 40 × 2 mm')});
- opt('act',paired?{fwd:T('−X cap','Extremo −X'),rev:T('+X cap','Extremo +X'),up:T('−Y cap','Extremo −Y'),sync:T('All sites','Todos los puntos')}:{fwd:T('Plane → +X','Plano → +X'),rev:T('Plane → −X','Plano → −X'),diag:T('Oblique plane','Plano oblicuo'),focus:T('Eccentric focus','Foco excéntrico')});
- opt('mapField',{apd:'APD90',at:T('Activation time','Tiempo de activación'),area:T('Action potential area','Área del potencial de acción'),tau:T('Gate closing time (τclose)','Tiempo de cierre (τclose)')});
+ opt('geo',{ball:'Sphere, R = 20 mm',sheet:'Sheet, 40 × 40 × 2 mm'});
+ opt('act',paired?{fwd:'−X cap',rev:'+X cap',up:'−Y cap',sync:'All sites'}:{fwd:'Plane → +X',rev:'Plane → −X',diag:'Oblique plane',focus:'Eccentric focus'});
+ opt('mapField',{apd:'APD90',at:'Activation time',area:'Action potential area',tau:'Gate closing time constant (τclose)'});
  for(const id of ['step','diff'])for(const o of el(id).options){
   const value=o.value;o.value=value;o.textContent=local(value);
  }
@@ -568,36 +563,25 @@ function init(q,translate=false){
  key=Object.keys(list).includes(q.get('case'))?q.get('case'):'flat';
  if(['simple','hidden'].includes(key))el('geo').value='ball';
  el('choose').replaceChildren(...Object.keys(list).map((id,i)=>{
-  let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span> '+T(...list[id]);b.dataset.key=id;
+  let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span> '+list[id];b.dataset.key=id;
   b.onclick=()=>{key=id;if(id==='simple'||id==='hidden'||id==='cubic')el('geo').value='ball';
    if(!paired||el('act').value!=='up')el('axis').selectedIndex=0;
    update()};return b;
  }));
- document.title=T('Ventricular gradient','Gradiente ventricular')+' | MULE-M';
+ document.title='Ventricular gradient'+' | MULE-M';
  txt('spec',methodText());
- if(translate){
-  markCase();sync();txt('feedback','');
-  if(data)render();
-  if(!el('live').hidden)txt('status',T('Simulating paced tissue…','Simulando el tejido estimulado…'));
-  if(hadError)txt('notice',stopped?stopText():errorText());
-  return;
- }
  const compare=q.get('compare');
  autoPin=Object.keys(list).includes(compare)&&compare!==key&&(!['simple','hidden'].includes(compare)||el('geo').value==='ball')?compare:null;
  update(true);
 }
 function methodText(){
- const common=T('Each lead is the positive minus negative point potential at equal distances from the center. The XYZ vector contains the three signed, full-beat integrals. This experimental lead system is distinct from a calibrated clinical vectorcardiogram. The infinite conductor is homogeneous and isotropic. Its source-to-conductor conductivity ratio is fixed at 0.5.','Cada derivación resta el potencial del punto negativo al del positivo a igual distancia del centro. El vector XYZ contiene las tres integrales con signo del latido completo. Estas derivaciones experimentales carecen de calibración vectorcardiográfica clínica. Conductor infinito homogéneo e isótropo. El cociente entre la conductividad de la fuente y la del conductor es 0,5.');
- const core=T('V denotes voltage above rest and A its local time integral. With K equal to the difference of inverse distances to the two electrodes, the lead is −0.5/(4π) times the volume integral of ∇V·∇K. Replacing V by A gives the area prediction. ‖Δ‖ compares this vector with the numerical integrals of the XYZ signals. It measures internal consistency. Vector directions are omitted below a numerical floor of 10⁻⁷ mV·ms. Small vectors are sensitive to numerical error.','V es el voltaje sobre el reposo y A su integral temporal local. K es la diferencia de distancias inversas a los dos electrodos. La derivación vale −0,5/(4π) por la integral de volumen de ∇V·∇K. Al sustituir V por A se predice el área. ‖Δ‖ compara este vector con la integración de los trazados XYZ y mide la coherencia interna. Se omite la dirección por debajo de 10⁻⁷ mV·ms. Los vectores pequeños son sensibles al error numérico.');
- const specific=paired?T(
- 'Mitchell–Schaeffer monodomain. ∂v/∂t = D∇²v + hv²(1−v)/0.3 − v/6 + I. V = 100v mV. Below v = 0.13, h relaxes to 1 with τopen = 120 ms. Otherwise h decays toward 0 with τclose. Initial v = 0 and h = 1. Pace for 1 ms starting at 5 ms in each 800 ms cycle, I = 0.6/ms within 3 mm of the selected end plane or everywhere. The diffusion setting changes propagation while the forward gain remains fixed.\n\nThe first three cases use τclose = 150 + g·x/20 ms (g = 0, +30, −30). The oblique case uses 30 times the normalized projection along (2,1,1) in the sphere and (2,1,0) in the sheet, added to 150 ms. In sphere A, τclose = 150 + 5u ms, u = x/20. Sphere B subtracts 16(1−ρ²)(1+u) ms from A at interior voxels only, with ρ = radius/20. Boundary voxels have at least one missing neighbor. These cases alter kinetics, allowing coupled cells to set their own APD90.\n\nCubic 1 mm finite volumes, six neighbors, insulated boundaries and exact symmetry reduction when available. Euler for v and exponential gate update using the old voltage. The final beat is integrated by trapezoids over 0–800 ms. Each internal face contributes the voltage difference times face area and midpoint kernel gradient. The source direction uses the negative sum of unweighted face differences by axis. APD90 starts at the upward 0.5 crossing and ends at 10% of the local peak on recovery. Crossings are interpolated. Results require one activation and recovery on the final two beats and final-cycle endpoints within 0.01 mV of rest. A finite pacing train does not establish a steady state.\n\nAn independent C++ solver reproduced the default X lead areas for 12 axial and 4 paired-sphere tests within 10⁻⁷ mV·ms. Reducing the voxel width to 0.5 mm and the step to 0.025 ms preserved all 16 signs. Magnitudes changed by up to 6.01% for cases 01–03 and 9.07% for the sphere pair. These checks cover ±X pacing, D = 0.2, beat 3 and electrodes at 60 mm. Other settings are exploratory. The paired-sphere boundary layer also changes thickness with resolution. These paired tests vary space and time together. Step 3 separates their effects in sphere B. The tissue CSV lists one representative per symmetry group and its voxel count. A shared link includes a pinned case when only the profile differs.',
- 'Monodominio Mitchell–Schaeffer. ∂v/∂t = D∇²v + hv²(1−v)/0,3 − v/6 + I. V = 100v mV. Por debajo de v = 0,13, h tiende a 1 con τopen = 120 ms. En otro caso decae hacia 0 con τclose. Inicio en v = 0 y h = 1. Pulso de 1 ms desde los 5 ms de cada ciclo de 800 ms, I = 0,6/ms a menos de 3 mm del plano extremo elegido o en todo el tejido. Cambiar la difusión modifica la propagación y conserva la ganancia del cálculo directo.\n\nLos tres primeros casos usan τclose = 150 + g·x/20 ms (g = 0, +30, −30). El oblicuo suma a 150 ms la proyección normalizada por 20 mm en la dirección (2,1,1) de la esfera o (2,1,0) de la lámina multiplicada por 30. En la esfera A, τclose = 150 + 5u ms, u = x/20. En B se resta 16(1−ρ²)(1+u) ms solo en los vóxeles interiores, con ρ = radio/20. El borde tiene al menos un vecino ausente. Se cambia la cinética y la APD90 surge del acoplamiento.\n\nVolúmenes finitos cúbicos de 1 mm y seis vecinos con contorno aislado. Se aprovechan las simetrías exactas. Euler para v y paso exponencial para h con el voltaje inicial del paso. Trapecios de 0 a 800 ms del último latido. Cada cara interna aporta la diferencia de voltaje por el área y el gradiente del núcleo en el punto medio. La dirección de la fuente usa la suma negativa por eje de las diferencias entre vecinos sin ponderación. APD90 desde el ascenso por 0,5 hasta la caída al 10 % del pico local, con interpolación. Se exige una activación y una recuperación en los dos últimos latidos y un retorno a menos de 0,01 mV del reposo en los extremos del ciclo final. No se presupone régimen estacionario.\n\nUn cálculo independiente en C++ reprodujo las áreas X en 12 casos axiales y 4 del par de esferas con diferencias inferiores a 10⁻⁷ mV·ms. Con vóxeles de 0,5 mm y paso de 0,025 ms se conservaron los 16 signos. La magnitud cambió hasta un 6,01 % en los casos 01–03 y un 9,07 % en el par de esferas. Controles con estímulos ±X, D = 0,2, tercer latido y electrodos a 60 mm. Los demás ajustes son exploratorios. En el par de esferas el espesor de la capa de borde también cambia con la resolución. Estas pruebas varían a la vez la malla y el paso temporal. El paso 3 separa sus efectos en la esfera B. El CSV tisular incluye un representante por grupo de simetría y su número de vóxeles. El enlace incluye el caso fijado si solo cambia el perfil.'
- ):T('Prescribed activation at 0.6 mm/ms with no electrotonic feedback. D = APD90 in ms measured from maximal upstroke. Coordinates u, v, w and radius ρ are normalized by 20 mm. The plateau dip has depth h (default 0 mV). A = 100(D + 30 − τ) − 90h, τ = 60 arccos(−0.8)/π. Surface quadrature uses the equivalent double layer with the external kernel. Lead areas use trapezoids from 0 to 500 ms every 0.5 ms. Identical surface waveforms imply identical external traces under these assumptions.','Activación prescrita a 0,6 mm/ms sin retroalimentación electrotónica. D = APD90 en ms desde el máximo ascenso. Coordenadas u, v, w y radio ρ normalizados por 20 mm. La profundidad del descenso de meseta es h (0 mV por defecto). A = 100(D + 30 − τ) − 90h, τ = 60 arccos(−0,8)/π. Cuadratura superficial por doble capa equivalente. Trapecios de 0 a 500 ms cada 0,5 ms. Con estos supuestos dos superficies de voltajes idénticos producen los mismos trazados externos.');
- const area=T('With fixed lead weights and a window covering every complete waveform, each projected area is a weighted sum of local areas. The weights sum to zero. A uniform local area therefore suffices for cancellation. Nonuniform areas can also cancel. Equal APD90 alone does not determine the integral. The plateau changes in steps 1 and 3 are mathematical controls applied to voltage. They do not model an ion channel.','Con pesos fijos y una ventana que incluye las ondas completas, cada área proyectada es una suma ponderada de las áreas locales. Los pesos suman cero. Un área uniforme basta para cancelar la integral. También pueden cancelarse áreas desiguales. La APD90 por sí sola no determina la integral. Los cambios de meseta de los pasos 1 y 3 son controles matemáticos sobre el voltaje. No representan la acción de un canal iónico.');
+ const common='Each lead measures the potential at the positive electrode minus the potential at the negative electrode. Both electrodes are the same distance from the center. The XYZ vector contains the three signed, full-beat integrals. This experimental lead system is distinct from a calibrated clinical vectorcardiogram. The infinite conductor is homogeneous and isotropic. Its source-to-conductor conductivity ratio is fixed at 0.5.';
+ const core='V denotes voltage above rest and A its local time integral. With K equal to the difference of inverse distances to the two electrodes, the lead is −0.5/(4π) times the volume integral of ∇V·∇K. Replacing V with A gives the predicted areas. The norm ‖Δ‖ measures the discrepancy between this prediction and the numerical integrals of the three lead signals, providing a check on internal consistency. The display omits the direction of the projected area vector when its magnitude falls below 10⁻⁷ mV·ms. Small vectors are sensitive to numerical error.';
+ const specific=paired?'Mitchell–Schaeffer monodomain. ∂v/∂t = D∇²v + hv²(1−v)/0.3 − v/6 + I. V = 100v mV. Below v = 0.13, h relaxes to 1 with τopen = 120 ms. Otherwise h decays toward 0 with τclose. Initially, v = 0 and h = 1. In each 800 ms cycle, a 1 ms stimulus starts at 5 ms. The stimulus I = 0.6/ms applies either within 3 mm of the selected end plane or throughout the tissue. The diffusion setting changes propagation while the forward gain remains fixed.\n\nThe first three cases use τclose = 150 + g·x/20 ms (g = 0, +30, −30). In the oblique case, project the position onto the direction (2,1,1) in the sphere or (2,1,0) in the sheet. Divide the projection by 20 mm, multiply by 30 ms and add 150 ms. In sphere A, τclose = 150 + 5u ms, u = x/20. Sphere B subtracts 16(1−ρ²)(1+u) ms from A at interior voxels only, with ρ = radius/20. Boundary voxels have at least one missing neighbor. In these cases, local APD90 depends on both cell kinetics and coupling.\n\nThe solver uses cubic 1 mm finite volumes, six neighbors, insulated boundaries and exact symmetry reduction where possible. It uses the Euler method for v and an exponential update for the gate, with voltage evaluated at the start of each step. The solver integrates the final beat over 0–800 ms using the trapezoidal rule. The contribution of each internal face is proportional to the voltage difference across the face, its area, and the normal derivative of the kernel at its center. The source direction uses the negative sum of unweighted face differences by axis. APD90 starts at the upward 0.5 crossing and ends at 10% of the local peak on recovery. Crossings are interpolated. Each site must activate and recover once on each of the last two beats. Voltage must be within 0.01 mV of rest at both ends of the final cycle. A finite pacing train does not establish a steady state.\n\nAn independent C++ solver reproduced the default X lead areas for 12 axial and 4 paired-sphere tests within 10⁻⁷ mV·ms. Reducing the voxel width to 0.5 mm and the step to 0.025 ms preserved all 16 signs. Magnitudes changed by up to 6.01% for cases 01–03 and 9.07% for the sphere pair. These checks cover ±X pacing, D = 0.2, beat 3 and electrodes at 60 mm. Other settings are exploratory. The paired-sphere boundary layer also changes thickness with resolution. These paired tests vary space and time together. Step 3 separates their effects in sphere B. The tissue CSV lists one representative per symmetry group and its voxel count. A shared link includes a pinned case when only the profile differs.':'Prescribed activation at 0.6 mm/ms with no electrotonic feedback. D denotes APD90 in ms, measured from the instant of maximum upstroke slope. Coordinates u, v, w and radius ρ are normalized by 20 mm. The plateau dip has depth h (default 0 mV). A = 100(D + 30 − τ) − 90h, τ = 60 arccos(−0.8)/π. Surface quadrature uses the equivalent double layer with the external kernel. The trapezoidal rule integrates each lead signal from 0 to 500 ms in 0.5 ms steps. Identical surface waveforms imply identical external traces under these assumptions.';
+ const area='With fixed lead weights and a window covering every complete waveform, each projected area is a weighted sum of local areas. The weights sum to zero. A uniform local area therefore suffices for cancellation. Non-uniform areas can also cancel. Equal APD90 alone does not determine the integral. The plateau changes in steps 1 and 3 are mathematical controls applied to voltage. They do not model an ion channel.';
  return [common,core,area,specific].join('\n\n')
 }
 el('reset').onclick=()=>init(new URLSearchParams());
-el('lang').onclick=()=>{const q=new URL(url()).searchParams;es=!es;init(q,true)};
 el('coupled').onclick=el('prescribed').onclick=e=>{
  const want=e.currentTarget.id==='coupled';if(want===paired)return;
  const q=new URLSearchParams({geo:el('geo').value,d:el('dist').value,case:['simple','hidden','tilt','long','short'].includes(key)?key:'flat'});
@@ -605,12 +589,12 @@ el('coupled').onclick=el('prescribed').onclick=e=>{
 };
 el('copy').onclick=async()=>{
  const u=new URL(url()),localFile=u.protocol==='file:';
- const v=localFile?'svg.html'+u.search:u.href;
- const omitted=pinned&&pinned.setup!==setupID()?T(' The pinned case has different settings and is omitted.',' El caso fijado tiene otros ajustes y se omite.'):'';
+ const v=localFile?'svg.html'+u.search+u.hash:u.href;
+ const omitted=pinned&&pinned.setup!==setupID()?' The link omits the pinned case because its settings differ.':'';
  try{
   await navigator.clipboard.writeText(v);
-  txt('feedback',(localFile?T('Relative link copied. Open it from the application folder.','Enlace relativo copiado. Ábrelo desde la carpeta de la aplicación.'):T('Current setup copied.','Configuración actual copiada.'))+omitted);
- }catch{txt('feedback',T('Copy this link manually. ','Copia este enlace manualmente. ')+v+omitted)}
+  txt('feedback',(localFile?'Relative link copied. Open it from the application folder.':'Current setup copied.')+omitted);
+ }catch{txt('feedback','Copy this link manually. '+v+omitted)}
 };
 el('jump').onclick=e=>{e.preventDefault();el('methods').open=true;el('method').focus();el('method').scrollIntoView()};
 el('geo').onchange=()=>{if(['simple','hidden'].includes(key))key='long';update()};
@@ -618,7 +602,7 @@ el('act').onchange=()=>{if(paired)el('axis').selectedIndex=el('act').value==='up
 el('dist').onchange=el('diff').onchange=el('step').onchange=el('beats').onchange=update;
 el('axis').onchange=()=>{sync();render()};el('mapField').onchange=()=>{sync();tissue()};
 el('reverse').onclick=()=>{el('act').value=el('act').value==='fwd'?'rev':'fwd';el('axis').selectedIndex=0;update()};
-el('stop').onclick=()=>{halt();stopped=true;txt('notice',stopText());el('notice').focus()};
+el('stop').onclick=()=>{halt();txt('notice',stopText());el('notice').focus()};
 el('pin').onclick=()=>{
  if(!data)return;
  pinned=pinned?null:snapshot(data);render();sync()
@@ -626,7 +610,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.7.0',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.8.0',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -640,10 +624,15 @@ el('nodes').onclick=()=>{
  exportTable(lines,'symmetry_groups');
 };
 init(params);
+function openLinkedMethod(){
+ if(['#method','#methods'].includes(location.hash))el('methods').open=true;
+}
+window.addEventListener('hashchange',openLinkedMethod);
+openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.7.0',pilot=version==='1.7.0';
+const version='1.8.0',pilot=version==='1.8.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -666,44 +655,69 @@ const launch=element('button','',bar);launch.type='button';launch.className='lau
 const nav=element('nav','',bar);nav.id='mmnav';
 const shade=element('button','',root);shade.className='shade';shade.tabIndex=-1;
 const numbers=['celula','tejido','bidominio','torso','ecg','integracion','corazon','torax','multiescala','bidominio3d','validacion','optimizacion','personalizacion','imagenes','validacion3d','optimizacion3d','clinica','multicentrica','prospectiva','internacional'];
-const names=[
- ['Célula cardíaca','Cardiac cell'],['Propagación tisular','Tissue propagation'],['Bidominio','Bidomain'],['Potenciales del torso','Torso potentials'],['Doce derivaciones','Twelve leads'],['ECG integrado','Integrated ECG'],
- ['Corazón 3D','3D heart'],['Corazón y tórax','Heart and thorax'],['Integración multiescala','Multiscale integration'],['Bidominio 3D','3D bidomain'],
- ['ECG medido','Measured ECG'],['Optimización','Optimisation'],['Personalización','Personalisation'],['Anatomía por imagen','Imaging anatomy'],['Evaluación individual','Individual assessment'],['Ajuste en 3D','3D fitting'],
- ['ECG pareados','Paired ECGs'],['Centros simulados','Simulated centres'],['Registro simulado','Simulated registry'],['Países simulados','Simulated countries']];
-const groupNames=[['Fundamentos','Foundations'],['Corazón y torso','Heart and torso'],['Ajuste y evaluación','Fitting and assessment'],['Estudios','Study design']];
-let english=false,expanded,folded=false;
+const names=["Cardiac cell", "Tissue propagation", "Bidomain", "Torso potentials", "Twelve leads", "Integrated ECG", "3D heart", "Heart and thorax", "Multiscale integration", "3D bidomain", "Measured ECG", "Optimization", "Personalization", "Imaging anatomy", "Individual assessment", "3D fitting", "Paired ECGs", "Simulated centers", "Simulated registry", "Simulated countries"];
+const groupNames=["Foundations", "Heart and torso", "Fitting and assessment", "Study design"];
+let expanded,folded=false;
 try{folded=sessionStorage.getItem('mule-narrow')==='1'}catch{}
-function tr(es,en){return english?en:es}
+
 function openMenu(open){
+ const opening=open&&!expanded;
  expanded=open;
  page.classList.toggle('mm-open',open);
  launch.setAttribute('aria-expanded',String(open));
  nav.hidden=!open;shade.hidden=!open||!mobile.matches;
- launch.textContent=(open?'‹  ':'☰  ')+tr('Navegación','Navigation');
- launch.title=open?tr('Ocultar navegación','Hide navigation'):tr('Mostrar navegación','Show navigation');
+ launch.textContent=(open?'‹  ':'☰  ')+'Navigation';
+ launch.title=open?'Hide navigation':'Show navigation';
  launch.setAttribute('aria-label',launch.title);
+ if(opening){
+  const group=nav.querySelector('[aria-current]')?.closest('details');
+  if(group&&!group.open)group.open=true;
+  revealCurrent();
+ }
  if(!mobile.matches){folded=!open;try{sessionStorage.setItem('mule-narrow',folded?'1':'0')}catch{}}
 }
-launch.onclick=()=>openMenu(!expanded);
-shade.onclick=()=>{openMenu(false);launch.focus()};
-root.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){e.preventDefault();openMenu(false);launch.focus()}});
+function revealCurrent(){
+ if(!expanded||nav.hidden)return;
+ const cur=nav.querySelector('[aria-current]');
+ if(!cur||!cur.getClientRects().length)return;
+ const box=nav.getBoundingClientRect(),row=cur.getBoundingClientRect();
+ if(row.top<box.top+8)nav.scrollTop+=row.top-box.top-12;
+ else if(row.bottom>box.bottom-8)nav.scrollTop+=row.bottom-box.bottom+12;
+}
+function dismiss(){openMenu(false);launch.focus({preventScroll:true})}
+launch.onclick=()=>{
+ openMenu(!expanded);
+ if(mobile.matches)launch.focus({preventScroll:true});
+};
+shade.onclick=dismiss;
+document.addEventListener('keydown',e=>{
+ if(!expanded||e.defaultPrevented||e.isComposing)return;
+ if(e.key==='Escape'&&(mobile.matches||root.activeElement)){
+  e.preventDefault();dismiss();return;
+ }
+ if(!mobile.matches||e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
+ const items=[launch,...nav.querySelectorAll('summary,a[href]')].filter(el=>el.getClientRects().length&&(!el.checkVisibility||el.checkVisibility()));
+ const at=items.indexOf(root.activeElement);
+ if(!items.length)return;
+ e.preventDefault();
+ const next=at<0?0:(at+(e.shiftKey?-1:1)+items.length)%items.length;
+ items[next].focus();
+},true);
 nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)openMenu(false)});
 mobile.addEventListener('change',()=>openMenu(!mobile.matches&&!folded));
 function populate(){
  const query=new URLSearchParams(location.search);
- english=file==='guia.html'?(/-en$/.test(location.hash)||(!location.hash&&query.get('lang')==='en')):page.lang.startsWith('en');
- const lng=english?'en':'es', lang='?lang='+lng, hash=location.hash;
+ const lng='en', lang='?lang='+lng, hash=location.hash;
  node.lang=lng;
- nav.setAttribute('aria-label',tr('Laboratorio y recursos','Laboratory and resources'));
- shade.setAttribute('aria-label',tr('Cerrar','Close'));
+ nav.setAttribute('aria-label','Laboratory and resources');
+ shade.setAttribute('aria-label','Close');
  const previous=nav.scrollTop;
  const wasOpen=new Set([...nav.querySelectorAll('details[open]')].map(d=>d.id));
  nav.replaceChildren();
  const mast=element('div','',nav);mast.className='signature';
  const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';
  element('span',version,mast);
- element('div','Multiscale Laboratory for Electrocardiology – Modelling',mast).lang='en';
+ element('div','Multiscale Laboratory for Electrocardiology – Modeling',mast).lang='en';
  element('small','Alejandro Bermejo',mast);
  const section=(id,title,badge,defaultOpen=false)=>{
   const d=element('details','',nav);d.id=id;
@@ -712,55 +726,54 @@ function populate(){
   d.open=defaultOpen||wasOpen.has(id);
   return d;
  };
- function item(d,url,es,en,active=false,num=''){
+ function item(d,url,en,active=false,num=''){
   const link=element('a','',d);link.href=url.startsWith('#')?url:base+url;
   if(num)element('b',num,link);
-  element('span',tr(es,en),link);
+  element('span',en,link);
   if(active){link.setAttribute('aria-current','page');d.open=true}
   return link;
  }
- element('p',tr('Módulos','Modules'),nav);
+ element('p','Modules',nav);
  const pos=lab?Math.max(0,numbers.indexOf(hash.slice(1))):-1;
  [0,6,10,16].forEach((lo,k)=>{
   const hi=[6,10,16,20][k],fmt=i=>String(i).padStart(2,'0');
-  const sec=section('g'+k,tr(...groupNames[k]),fmt(lo+1)+'–'+fmt(hi),home&&hash==='#modules');
-  for(let i=lo;i<hi;i++)item(sec,(lab?'':'laboratorio.html'+lang)+'#'+numbers[i],...names[i],i===pos,fmt(i+1));
+  const sec=section('g'+k,groupNames[k],fmt(lo+1)+'–'+fmt(hi),home&&hash==='#modules');
+  for(let i=lo;i<hi;i++)item(sec,(lab?'':'laboratorio.html'+lang)+'#'+numbers[i],names[i],i===pos,fmt(i+1));
  });
- element('p',tr('Laboratorios','Laboratories'),nav);
- const vg=section('vg',tr('Gradiente ventricular','Ventricular gradient'));
+ element('p','Laboratories',nav);
+ const vg=section('vg','Ventricular gradient');
  const svg=file==='svg.html',ord=file==='ord.html';
- item(vg,'svg.html'+lang+'&mode=prescribed&geo=ball&case=flat','Áreas uniformes','Uniform areas',svg&&query.get('mode')!=='coupled');
- item(vg,'svg.html'+lang+'&mode=coupled&geo=ball&case=hidden&compare=simple','Tejido acoplado','Coupled tissue',svg&&query.get('mode')==='coupled');
- item(vg,'svg-replay.html'+lang+'&lambda=1&act=fwd&H=0&control=plateau','Meseta y APD90','Plateau and APD90',file==='svg-replay.html');
- item(vg,'ord.html'+lang,'O’Hara–Rudy','O’Hara–Rudy',ord&&!['#pairs','#gkr'].includes(hash));
- item(vg,'ord.html'+lang+'#gkr','Gradiente de GKr','GKr gradient',ord&&hash==='#gkr');
- item(vg,'ord.html'+lang+'#pairs','Comparación de 88 pares','88 paired comparisons',ord&&hash==='#pairs');
- const phys=section('phys',tr('Fisiopatología ventricular','Ventricular pathophysiology'),'',lab&&pos===7);
- item(phys,'fisiopatologia.html'+lang,'Isquemia transitoria','Transient ischaemia',file==='fisiopatologia.html');
- item(phys,'staff/index.html'+lang,'Visor local de STAFF III','Local STAFF III viewer',staff);
+ item(vg,'svg.html'+lang+'&mode=prescribed&geo=ball&case=flat','Uniform areas',svg&&query.get('mode')==='prescribed');
+ item(vg,'svg.html'+lang+'&mode=coupled&geo=ball&case=hidden&compare=simple','Coupled tissue',svg&&query.get('mode')!=='prescribed');
+ item(vg,'svg-replay.html'+lang+'&lambda=1&act=fwd&H=0&control=plateau','Plateau and APD90',file==='svg-replay.html');
+ item(vg,'ord.html'+lang,'O’Hara–Rudy',ord&&!['#pairs','#gkr'].includes(hash));
+ item(vg,'ord.html'+lang+'#gkr','GKr gradient',ord&&hash==='#gkr');
+ item(vg,'ord.html'+lang+'#pairs','88 paired comparisons',ord&&hash==='#pairs');
+ const phys=section('phys','Ventricular pathophysiology','',lab&&pos===7);
+ item(phys,'fisiopatologia.html'+lang,'Transient ischemia',file==='fisiopatologia.html');
+ item(phys,'staff/index.html'+lang,'Local STAFF III viewer',staff);
  if(pilot){
-  item(phys,'brugada.html'+lang,'Patrón de Brugada','Brugada pattern',file==='brugada.html');
-  item(phys,'tv.html'+lang,'Taquicardia ventricular','Ventricular tachycardia',file==='tv.html');
+  item(phys,'brugada.html'+lang,'Brugada pattern',file==='brugada.html');
+  item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
  }
- const res=section('research',tr('Investigación','Research'));
- item(res,'identificabilidad.html'+lang,'Identificabilidad','Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
- item(res,'identificabilidad.html'+lang+'&mode=cell','Perfiles celulares y ECG','Cell profiles and ECG',file==='identificabilidad.html'&&query.get('mode')==='cell');
- item(res,'investigacion.html'+lang,'Cotas y sensibilidad','Bounds and sensitivity',file==='investigacion.html');
- const doc=section('docs',tr('Documentación','Documentation'),'',home);
- const anchor=(sect,id,es,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,es,en,home&&hash==='#'+id);
- anchor(res,'weights','Sensibilidad del RMSE','RMSE sensitivity');
- anchor(res,'experiment','Mapa de superficie','Surface map');
- anchor(doc,'anatomy','Presentación','Overview');
- anchor(doc,'books','Libros y cuadernos','Books and workbooks');
- item(doc,'guia.html'+(english?'#reading-en':'#reading'),'Guía de prácticas','Exercise guide',file==='guia.html');
- anchor(doc,'method','Método','Method');
- anchor(doc,'sources','Referencias','References');
- anchor(doc,'privacy','Privacidad y licencias','Privacy and licences');
- element('footer',tr('Docencia e investigación. Sin uso clínico.','Teaching and research. No clinical use.'),nav);
+ const res=section('research','Research');
+ item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
+ item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles and ECG',file==='identificabilidad.html'&&query.get('mode')==='cell');
+ item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
+ const doc=section('docs','Documentation','',home);
+ const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);
+ anchor(res,'weights','RMSE sensitivity');
+ anchor(res,'experiment','Surface map');
+ anchor(doc,'anatomy','Overview');
+ anchor(doc,'books','Books and workbooks');
+ item(doc,'guia.html'+'#reading-en','Exercise guide',file==='guia.html');
+ anchor(doc,'method','Method');
+ anchor(doc,'sources','References');
+ anchor(doc,'privacy','Privacy and licenses');
+ element('footer','Teaching and research. No clinical use.',nav);
  openMenu(hash==='#modules'&&home?true:(expanded??(!mobile.matches&&!folded)));
  nav.scrollTop=previous;
- const cur=nav.querySelector('[aria-current]');
- if(cur&&expanded&&cur.getBoundingClientRect().bottom>innerHeight-8)nav.scrollTop+=cur.getBoundingClientRect().bottom-innerHeight+28;
+ revealCurrent();
 }
 function mount(){
  if(!node.isConnected)document.body.prepend(node);

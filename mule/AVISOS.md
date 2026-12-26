@@ -1,10 +1,8 @@
-# MULE-M · Avisos de terceros / Third-party notices
+# MULE-M · Third-party notices
 
-Inventario de dependencias de ejecución de MULE-M según package-lock.json. Los textos se copian de los paquetes instalados. Incluye los créditos de Feather y las fuentes de KaTeX y Computer Modern Unicode. Los datos se documentan en LICENCIAS.txt.
+Runtime dependencies in the MULE-M lockfile (`package-lock.json`). License texts are copied from the installed packages. Includes Feather credits and notices for KaTeX fonts and Computer Modern Unicode. Data terms are available in [LICENCIAS.txt](LICENCIAS.txt).
 
-Runtime dependencies in the MULE-M lockfile. Licence texts are copied from the installed packages. Includes Feather credits and notices for KaTeX fonts and Computer Modern Unicode. Data terms are available in LICENCIAS.txt.
-
-| Paquete / Package | SPDX | Registro / Registry |
+| Package | SPDX | Registry |
 |---|---|---|
 | [commander@8.3.0](https://github.com/tj/commander.js) | MIT | [npm](https://www.npmjs.com/package/commander/v/8.3.0) |
 | [dicom-parser@1.8.21](https://github.com/cornerstonejs/dicomParser) | MIT | [npm](https://www.npmjs.com/package/dicom-parser/v/1.8.21) |
@@ -46,8 +44,6 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 ## dicom-parser@1.8.21
-
-La versión instalada y la del inventario de npm son 1.8.21. La cabecera y la propiedad de versión del archivo distribuido por el proveedor conservan la cadena 1.8.12. Se mantiene el aviso MIT original.
 
 The installed npm package and inventory identify version 1.8.21. The upstream file retains 1.8.12 in its header and version property. The original MIT notice is preserved.
 
@@ -289,7 +285,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-
 ## Computer Modern Unicode 0.7.0 · https://ctan.org/pkg/cm-unicode · OFL-1.1
 
 e956d496776533b0ca1b6e1acaeac896b81b81b908667cbf49840048ed16bd0c  cmunbx.otf
@@ -403,7 +398,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
 
 ## KaTeX · Font software · OFL-1.1
 
@@ -588,5 +582,3 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
-

@@ -3,12 +3,9 @@
 const $=id=>document.getElementById(id);
 const {leads,ranges,initial,compute}=STModel;
 const colors=['#15579d','#bd4312','#00715e'],dash=['6 4','','2 4'];
-const names={amp:['Amplitud A','Amplitude A',' µV'],theta:['Ángulo frontal θ','Frontal angle θ','°'],beta:['Inclinación anterior β','Anterior tilt β','°'],f:['Componente diastólico','Diastolic share',' %'],recovery:['Recuperación','Recovery',' %']};
-const english=()=>new URLSearchParams(location.search).get('lang')==='en';
-let en=english(),p={...initial},lead=1,zoom=false,offset=20,show=[true,true,true],data=[];
+const names={amp:['Amplitude A',' µV'],theta:['Frontal angle θ','°'],beta:['Anterior tilt β','°'],f:['Diastolic fraction',' %'],recovery:['Recovery',' %']};
+let p={...initial},lead=1,zoom=false,offset=20,show=[true,true,true],data=[];
 let oppositeTheta=null;
-const tr=(a,b)=>en?b:a;
-const textNodes=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent]);
 function rounded(n,d=0){
   const k=10**d;
   const x=Math.abs(n)*k;
@@ -17,14 +14,14 @@ function rounded(n,d=0){
 }
 const fmt=(n,d=0)=>{
   const v=rounded(n,d);
-  return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d).replace('.',en?'.':',');
+  return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
 };
 const pressed=(btn,value)=>btn.setAttribute('aria-pressed',String(value));
 const buttons=id=>Array.from($(id).querySelectorAll('button'));
 const svgText=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>';
 const line=(x,y,X,Y,s='#c7d6e0',w=1,pattern='')=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+s+'" stroke-width="'+w+'" stroke-dasharray="'+pattern+'"/>';
 const rect=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>';
-const name=i=>tr('Derivación ','Lead ')+leads[i];
+const name=i=>'Lead '+leads[i];
 function settings(){
   for(const [key,[lo,hi,step]] of Object.entries(ranges)){
     const row=document.createElement('div');
@@ -58,15 +55,6 @@ function settings(){
     refresh();
   };
   $('reset').onclick=()=>{oppositeTheta=null;p={...initial};lead=1;zoom=false;offset=20;show=[true,true,true];$('phase').selectedIndex=0;$('align').checked=false;refresh()};
-  $('lang').onclick=()=>{
-    en=!en;
-    try{
-      const url=new URL(location.href);
-      url.searchParams.set('lang',en?'en':'es');
-      history.replaceState(history.state,'',url.href);
-    }catch{}
-    language();
-  };
   $('csv').onclick=csv;
   $('ecg').onclick=e=>{
     const el=$('ecg'),{left,width}=el.getBoundingClientRect();
@@ -82,18 +70,10 @@ function openMethod(){
   $('model').open=true;
 }
 function restoreView(){
-  const next=english();
-  if(next!==en){en=next;language()}
   if(location.hash==='#method')openMethod();
 }
-function language(){
-  const lng=en?'en':'es';
-  document.documentElement.lang=lng;
-  for(const [el,es] of textNodes)el.textContent=tr(es,el.dataset.en);
-  $('lang').textContent=tr('English','Español');$('lang').lang=tr('en','es');
-  document.title=tr('Laboratorio ST','ST teaching lab')+' | MULE-M 1.7.0';
-  for(const key of Object.keys(names))$('params').querySelector('label[for="'+key+'"]').textContent=names[key][+en];
-  for(const key of ['staff','research','home','back'])$(key).href=(key==='home'||key==='back'?'index.html':'staff/index.html')+'?lang='+lng;
+function labelControls(){
+  for(const key of Object.keys(names))$('params').querySelector('label[for="'+key+'"]').textContent=names[key][0];
   refresh();
 }
 function dial(){
@@ -134,7 +114,7 @@ function chart(el,idx,small){
     const vy=detail?200:500;
     for(let i=-vy*2;i<=vy*2;i+=vy)html+=line(l,y(i),r,y(i),i?'#d7e2ea':'#a3b6c5')+svgText(l-7,y(i)+4,fmt(i),'end');
     html+=svgText(l-7,top-9,'µV','end')+svgText(r,bot+18,'ms','end');
-    if(!detail)html+=rect(x(-80),top,x(-60)-x(-80),bot-top,'#e1eaf2')+svgText(x(-70),top-8,tr('Ref.','Ref.'));
+    if(!detail)html+=rect(x(-80),top,x(-60)-x(-80),bot-top,'#e1eaf2')+svgText(x(-70),top-8,'Ref.');
     html+=rect(x(55+offset),top,x(65+offset)-x(55+offset),bot-top,'#ffecce');
     if(offset)html+=line(x(60),top,x(60),bot,'#8195a5',1,'3 4');
     const t=x(60+offset);
@@ -168,7 +148,7 @@ function refresh(){
     b.querySelector('b').textContent=fmt(data[lead][i].st,1)+' µV';
     const only=show[i]&&show.filter(Boolean).length===1;
     b.setAttribute('aria-disabled',String(only));
-    b.title=only?tr('Mantén una curva visible','Keep one curve visible'):show[i]?tr('Ocultar curva','Hide trace'):tr('Mostrar curva','Show trace');
+    b.title=only?'Keep at least one phase visible':show[i]?'Hide this phase in all leads':'Show this phase in all leads';
     pressed(b,show[i]);
   });
   buttons('leads').forEach((b,i)=>{
@@ -179,33 +159,33 @@ function refresh(){
   });
   for(const key of Object.keys(names)){
     $(key).value=p[key];
-    $('out-'+key).textContent=String(p[key]).replace('-','−')+names[key][2];
+    $('out-'+key).textContent=String(p[key]).replace('-','−')+names[key][1];
     $(key).setAttribute('aria-valuetext',$('out-'+key).textContent);
   }
   const f=data[lead][which],ref=$('align').checked?0:f.ref;
   const point=offset?'J+'+offset:'J';
   const field=(title,value)=>title+' '+fmt(value,1)+' µV';
   const current=buttons('legend')[which].querySelector('span').textContent;
-  const phaseLabel=current+(show[which]?'':tr(' (curva oculta)',' (trace hidden)'));
-  const entries=[phaseLabel,field(tr('Nivel en ','Level at ')+point,f.sample-f.ref+ref),field(tr('Referencia','Baseline'),ref),field('ΔST',f.st-data[lead][0].st)];
+  const phaseLabel=current+(show[which]?'':' (trace hidden)');
+  const entries=[phaseLabel,field('Level at '+point,f.sample-f.ref+ref),field('Baseline',ref),field('ΔST',f.st-data[lead][0].st)];
   $('caption').replaceChildren(...entries.map(t=>{const el=document.createElement('span');el.textContent=t;return el}));
-  $('interpret').textContent=$('align').checked?tr('Al alinear cada fase se resta su referencia previa al QRS. La fracción diastólica deja de distinguirse.','Aligning each phase subtracts its pre-QRS baseline. The diastolic share can no longer be distinguished.'):tr('Al variar la fracción diastólica, el nivel del ST y la referencia previa al QRS se desplazan por igual. Su diferencia se mantiene.','Varying the diastolic fraction shifts the ST level and the pre-QRS baseline equally. Their difference remains constant.');
+  $('interpret').textContent=$('align').checked?'Alignment subtracts each phase’s pre-QRS baseline from its trace. The curves no longer show the diastolic contribution.':'Varying the diastolic fraction shifts the ST level and the pre-QRS baseline equally. Their difference remains constant.';
   dial();draw();
 }
 function csv(){
   const rows=[['version','source','lead','A_uV','theta_deg','beta_deg','diastolic_pct','recovery_pct','J_offset_ms','before_uV','inflation_uV','after_uV','inflation_minus_before_uV','after_minus_before_uV']];
   data.forEach((v,i)=>{
     const a=v.map(z=>z.st);
-    rows.push(['1.7.0','synthetic',leads[i],p.amp,p.theta,p.beta,p.f,p.recovery,offset,...[...a,a[1]-a[0],a[2]-a[0]].map(x=>rounded(x,5))]);
+    rows.push(['1.8.0','synthetic',leads[i],p.amp,p.theta,p.beta,p.f,p.recovery,offset,...[...a,a[1]-a[0],a[2]-a[0]].map(x=>rounded(x,5))]);
   });
   const anchor=document.createElement('a');
   const url=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-  anchor.href=url;anchor.download='MULE-M_1.7.0_ST_synthetic.csv';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  anchor.href=url;anchor.download='MULE-M_1.8.0_ST_synthetic.csv';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 settings();
 $('align').checked=false;
 $('phase').selectedIndex=0;
-language();
+labelControls();
 restoreView();
 new ResizeObserver(draw).observe(document.querySelector('.plot'));
 })();

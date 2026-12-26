@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Laboratorio ST | MULE-M 1.7.0</title>
+<title>ST teaching lab | MULE-M 1.8.0</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fisiopatologia.css">
 <script defer src="segmento-st.js"></script>
@@ -14,88 +14,75 @@
 <link rel="stylesheet" href="mule/shell.css"></head>
 <body>
 <header><div class="wrap top">
-<a id="home" class="brand" href="index.html?lang=es"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M</a>
-<span class="ver">1.7.0</span><span class="division" data-en="Ventricular pathophysiology">Fisiopatología ventricular</span>
-<nav><a id="back" href="index.html?lang=es" data-en="Home">Portada</a><a href="#method" data-en="Method">Método</a><button type="button" id="lang" lang="en">English</button></nav>
+<a id="home" class="brand" href="index.html"><svg width="42" height="24" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#ffa461" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>MULE-M</a>
+<span class="ver">1.8.0</span><span class="division">Ventricular pathophysiology</span>
+<nav><a id="back" href="index.html">Home</a><a href="#method">Method</a></nav>
 </div></header>
 <main class="wrap">
-<noscript>Activa JavaScript para ver los trazados. Enable JavaScript to display the tracings.</noscript>
+<noscript>Enable JavaScript to display the traces.</noscript>
 <section class="heading row">
-<div><h1 data-en="Transient ischaemia">Isquemia transitoria</h1>
-<p data-en="ST-segment displacement in synthetic ECG traces before, during and after coronary balloon inflation.">Desnivel del segmento ST en trazados sintéticos antes, durante y después del inflado de un balón coronario.</p></div>
-<nav class="modes"><span aria-current="page" data-en="Teaching lab">Laboratorio docente</span><a id="staff" href="staff/index.html?lang=es"><span data-en="Local STAFF III viewer →">Visor local de STAFF III →</span><small data-en="Requires the private pilot file">Requiere el archivo privado del piloto</small></a></nav>
+<div><h1>Transient ischemia</h1>
+<p>Compare ST-segment displacement in synthetic ECGs before, during, and after coronary balloon inflation.</p></div>
+<nav class="modes"><span aria-current="page">Teaching lab</span><a id="staff" href="staff/index.html"><span>Local STAFF III viewer →</span><small>Requires the private pilot file</small></a></nav>
 </section>
 <div class="layout">
 <section class="plot">
 <div class="row plotTitle">
-<h2 id="leadTitle">Derivación II</h2>
-<div class="seg" id="view"><button data-en="Full beat">Latido completo</button><button data-en="ST detail">Detalle ST</button></div>
+<h2 id="leadTitle">Lead II</h2>
+<div class="seg" id="view"><button>Full beat</button><button>ST detail</button></div>
 </div>
 <div class="legend" id="legend">
-<button><i></i><span data-en="Before">Previo</span><b></b></button>
-<button><i></i><span data-en="Inflation">Inflado</span><b></b></button>
-<button><i></i><span data-en="After">Posterior</span><b></b></button>
+<button><i></i><span>Before</span><b></b></button>
+<button><i></i><span>Inflation</span><b></b></button>
+<button><i></i><span>After</span><b></b></button>
 </div>
 <svg id="ecg" role="img" aria-labelledby="leadTitle" aria-describedby="caption"></svg>
 <div class="row lower"><div id="times" class="seg"><button>J</button><button>J+20</button><button>J+40</button><button>J+60</button></div>
-<label class="check"><input type="checkbox" id="align" autocomplete="off"><span data-en="Align baselines">Alinear referencias</span></label></div>
+<label class="check"><input type="checkbox" id="align" autocomplete="off"><span>Align baselines</span></label></div>
 <p id="caption" aria-live="polite" aria-atomic="true"></p>
 </section>
 <aside>
-<div class="row"><h2 data-en="ST displacement">Desnivel del ST</h2><button class="link" id="reset" data-en="Reset">Restablecer</button></div>
+<div class="row"><h2>ST displacement</h2><button class="link" id="reset">Reset</button></div>
 <div class="axis"><svg id="dial" viewBox="-80 -80 160 160" aria-hidden="true"></svg>
-<div><div id="front" data-en="Frontal projection">Proyección frontal</div><b id="angle"></b>
-<button id="reverse" data-en="Reverse vector">Invertir vector</button></div></div>
+<div><div id="front">Frontal projection</div><b id="angle"></b>
+<button id="reverse">Reverse vector</button></div></div>
 <div id="params"></div>
 <p id="interpret"></p>
 </aside>
-<section class="overview"><div class="row"><h2 data-en="Twelve leads">Doce derivaciones</h2>
-<div class="miniTools"><label for="phase">ΔST</label> <select id="phase" autocomplete="off"><option data-en="Inflation − before">Inflado − previo</option><option data-en="After − before">Posterior − previo</option></select>
-<button class="link" id="csv" data-en="Download CSV ↓">Descargar CSV ↓</button></div></div>
+<section class="overview"><div class="row"><h2>Twelve leads</h2>
+<div class="miniTools"><label for="phase">ΔST</label> <select id="phase" autocomplete="off"><option>Inflation − before</option><option>After − before</option></select>
+<button class="link" id="csv">Download CSV ↓</button></div></div>
 <div id="leads"></div>
-<p class="hint" data-en="All twelve tracings share the same scale. The phase switches control the curves. The selected difference is always shown in µV.">Las doce curvas comparten escala. Los botones de fase controlan los trazados. La diferencia elegida siempre se muestra en µV.</p>
+<p class="hint">All twelve leads use the same scale. Select Before, Inflation, or After to show or hide that phase in all leads. At least one phase stays visible. ΔST is shown in µV.</p>
 </section>
 </div>
 <section class="more" id="method">
-<details><summary data-en="How to interpret the traces">Cómo interpretar los trazados</summary>
-<div lang="es">
-<p>Durante la isquemia pueden cambiar tanto el potencial de reposo como la meseta de los potenciales de acción. Las diferencias entre regiones generan corrientes de lesión y modifican el nivel registrado en diástole y durante el ST. La diferencia entre ambos niveles depende de la dirección desde la que se observa.</p>
-<p><strong>Prueba 1.</strong> Con la configuración inicial, compara II y aVR. Invierte el vector. El cambio de ST invierte su signo en cada derivación, aunque la forma del latido previo se conserva.</p>
-<p><strong>Prueba 2.</strong> Sin alinear las referencias, mueve el componente diastólico entre 0 y 100 %. Observa cuánto se desplaza el segmento previo al QRS. Activa «Alinear referencias». Un mismo desnivel medido puede corresponder a contribuciones distintas.</p>
-<p><strong>Prueba 3.</strong> Lleva la recuperación al 100 %. Compara la fase posterior con la previa y comprueba el resultado en las doce derivaciones. La fracción de recuperación es un parámetro del ejemplo, sin equivalencia con el tiempo transcurrido ni con el flujo coronario.</p>
-</div>
-<div lang="en">
-<p>Ischaemia can change both resting potential and the plateau of cardiac action potentials. Voltage differences between regions generate injury currents and can shift the recorded levels in diastole and during ST. Their difference depends on the viewing direction.</p>
-<p><strong>Exercise 1.</strong> Compare II and aVR using the initial settings. Reverse the vector. The ST change reverses sign in each lead while the initial beat keeps its shape.</p>
-<p><strong>Exercise 2.</strong> With baselines unaligned, vary the diastolic component from 0 to 100%. Watch the level before QRS. Select “Align baselines”. The same measured displacement can arise from different contributions.</p>
-<p><strong>Exercise 3.</strong> Set recovery to 100%. Compare the final phase with the first in all twelve leads. The recovery fraction is a parameter of this example. It does not represent elapsed time or coronary flow.</p>
+<details><summary>How to interpret the traces</summary>
+<div>
+<p>Ischemia can alter both the resting potential and the plateau of cardiac action potentials. Voltage differences between regions generate injury currents that can shift the recorded potential in diastole and during the ST segment. The difference between these levels depends on the lead direction.</p>
+<p><strong>Exercise 1.</strong> Compare II and aVR using the initial settings. Reverse the vector. The ST change reverses sign in both leads. The pre-inflation beat keeps its shape.</p>
+<p><strong>Exercise 2.</strong> Make sure “Align baselines” is unchecked. Set “Diastolic fraction” to 0%, then move it to 100%. Watch the baseline just before the QRS complex. Select “Align baselines” and move the slider again. The same ST displacement can reflect different combinations of systolic and diastolic shifts.</p>
+<p><strong>Exercise 3.</strong> Set Recovery to 100% and choose “After − before” in the ΔST menu. Compare the traces before inflation and after deflation in all twelve leads. The recovery fraction is a parameter of this example. It does not represent elapsed time or coronary flow.</p>
 </div>
 <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4853261/" target="_blank" rel="noopener noreferrer">Aras et al. (2016). Spatial Organization of Acute Myocardial Ischemia</a></p>
 </details>
-<details id="model"><summary data-en="Model, measurements and limitations">Modelo, medidas y límites</summary>
-<div lang="es">
-<p>El ejemplo superpone una perturbación analítica a un latido esquemático. Las tres fases son escenarios independientes. No se resuelven corrientes iónicas ni la conducción en el torso. La intensidad, el reparto diastólico y la recuperación se prescriben. El sentido del vector no localiza una arteria.</p>
-<p>Los ejes x, y, z apuntan respectivamente a la izquierda del sujeto, hacia los pies y hacia delante. El ángulo θ se mide de I hacia aVF. La inclinación β se mide desde el plano frontal hacia delante. La contribución en una derivación con eje e es A⟨e, u⟩, con u = (cos β cos θ, cos β sen θ, sen β). El diagrama muestra la dirección y amplitud frontales. Los ejes de I, II y III forman 0°, 60° y 120°. Las aumentadas se obtienen por las identidades de Goldberger. Los ejes torácicos son ilustrativos, con ángulos de 120°, 100°, 75°, 50°, 25° y 0° en el plano xz desde x hacia z.</p>
-<p>En cada fase se añade A⟨e, u⟩ k [g(t) − f] al latido de referencia. Los factores k son 0, 1 y 1 menos la recuperación fraccional. La fracción f del desnivel en J se asigna a un desplazamiento diastólico de signo opuesto. Al restar la referencia se cancela el término constante que contiene f. Por eso el ST medido permanece igual al variar el reparto. El ST aislado no distingue esas contribuciones.</p>
-<p>El tiempo cero marca el centro de la onda R. Se fija J en +60 ms por convenio. El perfil g empieza a subir desde cero a −40 ms, dos milisegundos antes del inicio de la Q esquemática. Alcanza 1 a +55 ms, se mantiene hasta J y luego desciende linealmente hasta 0,85 en J+60 ms. Para J, J+20, J+40 y J+60 ms, los factores que multiplican A⟨e, u⟩ k son 1, 0,95, 0,90 y 0,85, respectivamente.</p>
-<p>A 1 kHz, ST es la mediana de 11 muestras centradas en el instante elegido menos la mediana entre −80 y −60 ms, extremo derecho excluido. El sombreado indica las ventanas de medida. ΔST resta el ST previo de la misma derivación. El CSV contiene las tres fases y ambas diferencias, incluso si se ocultan las curvas.</p>
-</div>
-<div lang="en">
-<p>An analytic perturbation is superimposed on a schematic beat. The three phases are separate scenarios with prescribed amplitude, diastolic fraction and recovery. No ionic or torso equations are solved. The direction cannot identify a coronary artery.</p>
-<p>Axes x, y and z point to the subject’s left, towards the feet and forwards. Angle θ runs from I towards aVF, while β tilts the vector forwards from the frontal plane. Each lead axis e receives A⟨e, u⟩, where u = (cos β cos θ, cos β sin θ, sin β). The diagram shows the frontal projection. Limb axes I, II and III are at 0°, 60° and 120°. The augmented leads follow Goldberger’s identities. The illustrative chest axes are at 120°, 100°, 75°, 50°, 25° and 0° in the xz plane from x towards z.</p>
-<p>Each phase adds A⟨e, u⟩ k [g(t) − f] to the reference beat. The three values of k are 0, 1 and 1 minus fractional recovery. The model assigns a fraction f of the displacement at J to a diastolic shift of opposite sign. Subtracting the baseline cancels the constant term containing f. This explains why measured ST stays the same as the fraction changes. ST alone cannot distinguish these contributions.</p>
-<p>Time zero marks the centre of the R wave. J is set at +60 ms by convention. The profile g starts rising from zero at −40 ms, two milliseconds before the schematic Q wave begins. It reaches 1 at +55 ms, stays there until J and then falls linearly to 0.85 at J+60 ms. The factors multiplying A⟨e, u⟩ k at J, J+20, J+40 and J+60 ms are 1, 0.95, 0.90 and 0.85, respectively.</p>
-<p>At 1 kHz, ST is the median of 11 samples centred at the chosen time minus the median from −80 to −60 ms, right endpoint excluded. Shading marks the measurement windows. ΔST subtracts the initial value for the same lead. The CSV includes all phases and both differences even when traces are hidden.</p>
+<details id="model"><summary>Model, measurements and limitations</summary>
+<div>
+<p>The model adds a mathematically defined perturbation to a schematic beat. The three phases are separate scenarios with prescribed amplitude, diastolic fraction and recovery. The model does not solve equations for ionic currents or conduction through the torso. The vector direction cannot identify a coronary artery.</p>
+<p>The positive x, y, and z axes point to the subject’s left, toward the feet, and anteriorly, respectively. Angle θ runs from I toward aVF. Angle β measures the anterior tilt from the frontal plane. The contribution to a lead with axis e is A⟨e, u⟩, where u = (cos β cos θ, cos β sin θ, sin β). The diagram shows the direction and magnitude of the frontal projection. Limb axes I, II and III are at 0°, 60° and 120°. The augmented leads follow Goldberger’s identities. In this schematic, the axes for V1 through V6 lie at 120°, 100°, 75°, 50°, 25°, and 0°, respectively, measured in the xz plane from +x toward +z.</p>
+<p>Each phase adds A⟨e, u⟩ k [g(t) − f] to the reference beat. The factor k is 0 before inflation, 1 during inflation, and 1 minus the recovery fraction after deflation. The model assigns a fraction f of the displacement at J to a diastolic shift of opposite sign. Subtracting the baseline cancels the constant term containing f. The measured ST displacement therefore stays the same as the fraction changes. ST displacement alone cannot distinguish these contributions.</p>
+<p>Time zero marks the center of the R wave. J is set at +60 ms by convention. The profile g starts rising from zero at −40 ms, two milliseconds before the schematic Q wave begins. It reaches 1 at +55 ms, stays there until J and then falls linearly to 0.85 at J+60 ms. The factors multiplying A⟨e, u⟩ k at J, J+20, J+40 and J+60 ms are 1, 0.95, 0.90 and 0.85, respectively.</p>
+<p>At 1 kHz, the model measures ST displacement by subtracting the baseline median from the median of 11 samples centered on the selected time. The baseline runs from −80 ms up to but excluding −60 ms. Shading marks the measurement windows. To obtain ΔST, subtract the pre-inflation ST value for the same lead. The CSV includes all phases and both differences even when traces are hidden.</p>
 </div>
 </details>
-<details><summary data-en="ST measurements in the STAFF III pilot study">Medición del ST en el estudio piloto de STAFF III</summary>
-<p data-en="The 16 participants contributed 48 ten-second windows. ST could be estimated in 44. Six had no technical flags, 14 had only supplementary flags and 24 warranted caution on the primary check. Four inflation windows retained only the tracing. The missing measurements may bias the comparison.">Las 16 personas aportaron 48 ventanas de diez segundos. Se estimó el ST en 44. Seis quedaron sin avisos técnicos, 14 recibieron solo avisos complementarios y 24 exigieron cautela en el control principal. En cuatro inflados se conservó solo el trazado. Estas ausencias pueden sesgar la comparación.</p>
-<p data-en="All 12 available comparisons between baseline and inflation had at least one flag in either phase. A flag may concern a single lead. These exploratory measurements lack clinical adjudication and do not validate the teaching model.">Las 12 comparaciones disponibles entre el previo y el inflado tuvieron al menos un aviso en alguna de las dos fases. Un aviso puede afectar a una sola derivación. Las medidas son exploratorias, carecen de adjudicación clínica y no validan el modelo docente.</p>
-<p data-en="The public ZIP includes an empty viewer. The pilot file and importer are private.">El ZIP público incluye el visor vacío. El archivo del piloto y el importador son privados.</p>
-<p><a id="research" href="staff/index.html?lang=es" data-en="Open local STAFF III viewer →">Abrir visor local de STAFF III →</a></p>
-<p><a href="staff/METODO.md" data-en="Participant selection, measurements and checks (ES/EN)">Selección, medidas y controles (ES/EN)</a></p>
+<details><summary>ST measurements in the STAFF III pilot study</summary>
+<p>The 16 participants contributed 48 ten-second windows. Of the 44 windows with ST estimates, six had no technical flags, 14 had only supplementary flags and 24 warranted caution on the primary check. Four windows during inflation have traces but no ST estimates. The missing measurements may bias the comparison.</p>
+<p>Each of the 12 available comparisons between baseline and inflation had at least one flag in one or both phases. A flag may concern a single lead. These exploratory measurements lack clinical adjudication and do not validate the teaching model.</p>
+<p>The public ZIP includes the viewer without recordings. The pilot file and importer are private.</p>
+<p><a id="research" href="staff/index.html">Open local STAFF III viewer →</a></p>
+<p><a href="staff/METODO.md">Participant selection, measurements and checks</a></p>
 <p lang="en">Contains information from <a href="https://physionet.org/content/staffiii/1.0.0/" target="_blank" rel="noopener noreferrer">STAFF III Database 1.0.0</a> (Leif Sörnmo, PhysioNet, 2017) made available under <a href="https://opendatacommons.org/licenses/by/1-0/" rel="noopener noreferrer" target="_blank">ODC-By 1.0</a>.</p>
 </details>
 </section>
-</main><footer class="wrap row"><span>MULE-M 1.7.0</span><span data-en="Teaching and research only. No clinical use.">Solo para docencia e investigación. Sin uso clínico.</span><span>Alejandro Jesús Bermejo Valdés</span></footer>
+</main><footer class="wrap row"><span>MULE-M 1.8.0</span><span>Teaching and research only. No clinical use.</span><span>Alejandro Jesús Bermejo Valdés</span></footer>
 <script src="mule/menu.js"></script></body></html>

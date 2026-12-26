@@ -1,142 +1,142 @@
 \newcommand{\nuevoCatorce}{%
-\clearpage\section{Duración celular y tiempo del pico de superficie}
+\clearpage\section{Cellular duration and surface peak timing}
 
-En el primer latido del modelo ORd, la APD$_{90}$ de M supera a la de Endo en unos $130{,}93$ ms. ¿Dónde buscar ese intervalo en el ECG? Si ambos perfiles se activan al mismo tiempo en un nodo, la diferencia entre sus tiempos de recuperación al 90\,\% coincide allí con la diferencia de duraciones. La medida del electrodo incluye también la actividad de otros nodos.
+In the first beat of the ORd model, APD$_{90}$ is about $130.93$ ms longer for M than for Endo. Where might this interval appear on the ECG? If the two profiles activate at the same time at a node, the difference between their local times of 90\% recovery equals the difference in duration. The electrode also records contributions from other nodes.
 
-Para contrastar los dos relojes, asigna Endo a ambos ventrículos y repite la lectura con M. Conserva la activación. En cada derivación $\ell$, mide el instante del mayor voltaje en valor absoluto entre 180 y 560 ms. Llamemos $t^*_{\ell,p}$ a ese instante para el perfil $p$. Podemos calcular cuánto se aparta la separación de picos de la diferencia celular.
+To compare the two time scales, assign Endo to both ventricles and repeat the measurement with M. Keep activation fixed. For each lead $\ell$, record the time at which the absolute voltage is greatest between 180 and 560 ms. Write $t^*_{\ell,p}$ for that time in profile $p$. We can now measure how far the peak separation departs from the cellular difference.
 \[
  r_\ell=(t^*_{\ell,\mathrm M}-t^*_{\ell,\mathrm{Endo}})
  -(\mathrm{APD}_{90,\mathrm M}-\mathrm{APD}_{90,\mathrm{Endo}}).
 \]
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Derivación & Endo & M & M menos Endo & $r_\ell$ aprox.\\\midrule
-I &372&502&130&$-0{,}93$\\
-II &346&480&134&$+3{,}07$\\
-V1 &344&478&134&$+3{,}07$\\
-V2 &346&478&132&$+1{,}07$\\
-V3 &352&488&136&$+5{,}07$\\
-V6 &354&488&134&$+3{,}07$\\\bottomrule
+Lead & Endo & M & M minus Endo & Approx. $r_\ell$\\\midrule
+I &372&502&130&$-0.93$\\
+II &346&480&134&$+3.07$\\
+V1 &344&478&134&$+3.07$\\
+V2 &346&478&132&$+1.07$\\
+V3 &352&488&136&$+5.07$\\
+V6 &354&488&134&$+3.07$\\\bottomrule
 \end{tabular}\end{center}
 
-Todos los tiempos están en ms. V1 y V2 comparten el instante del pico de M. El de Endo aparece una muestra antes en V1. Ese único paso de 2 ms basta para cambiar la separación, aunque hayamos utilizado exactamente las mismas curvas celulares.
+All times are in ms. V1 and V2 share the same peak time for M. The Endo peak occurs one sample earlier in V1. This single 2 ms step changes the separation even though the underlying cellular traces are identical across leads.
 
-Si cada señal de M fuese una copia de la de Endo trasladada en el tiempo, un extremo aislado se trasladaría con ella siempre que siguiera dentro de la ventana y el desplazamiento fuese un múltiplo del paso. Los perfiles también difieren en las pendientes de repolarización. Al combinar esas pendientes con distintos pesos espaciales, el extremo de cada derivación puede desplazarse de forma distinta.
+If each M trace were a time-shifted copy of its Endo counterpart, an isolated extremum would move by the same amount, provided that it remained inside the window and the shift was an integer number of sampling intervals. The profiles also differ in repolarization slope. Weighting those slopes differently across space can shift the extremum by a different amount in each lead.
 
-\reviewnote{Los decimales de $r_\ell$ proceden de la duración celular interpolada. Los instantes de los picos del ECG siguen en una rejilla de 2 ms.}
+\reviewnote{The decimal places in $r_\ell$ come from the interpolated cellular duration. ECG peak times remain on a 2 ms grid.}
 }
 \newcommand{\nuevoQuince}{%
-\clearpage\section{Medición de la onda T con dos cursores}
+\clearpage\section{T-wave measurements with two cursors}
 
-En el módulo 01 de MULE-M 1.7.0, selecciona ambos ventrículos y deja visibles Endo y M. Abre V1 y pulsa \emph{Medir $\Delta$}. Coloca A en 344 ms y B en 478 ms. Cada cursor corta las dos señales en un mismo instante.
+Under Research, open Cell profiles and ECG. Select both ventricles and keep Endo and M visible. Open V1 and choose \emph{Measure $\Delta$}. Set A to 344 ms and B to 478 ms. Each cursor intersects both traces at a common time.
 
 \begin{figure}[h!]\centering\input{figures/onda12-cursores.tex}
-\caption{V1 con activación fija. El cursor A pasa por el pico de Endo y B por el de M. La posición de los cursores se ha elegido después de localizar los picos.}\end{figure}
+\caption{V1 at fixed activation. Cursor A passes through the Endo peak and B through the M peak. The cursor positions were chosen after locating the peaks.}\end{figure}
 
 \begin{center}\small\begin{tabular}{lrrr}\toprule
-Perfil & $V(A)$ & $V(B)$ & $V(B)-V(A)$\\\midrule
-Endo & $51{,}90$ & $0{,}06$ & $-51{,}84$\\
-M & $13{,}38$ & $52{,}10$ & $+38{,}72$\\\bottomrule
+Profile & $V(A)$ & $V(B)$ & $V(B)-V(A)$\\\midrule
+Endo & $51.90$ & $0.06$ & $-51.84$\\
+M & $13.38$ & $52.10$ & $+38.72$\\\bottomrule
 \end{tabular}\end{center}
 
-Las cifras son voltajes en $\mu$V respecto a cero. Leer una fila indica cuánto cambia un perfil entre los cursores. Leer una columna permite restar dos perfiles en un instante fijo. En A, M menos Endo da $-38{,}52\,\mu$V. En B da $+52{,}04\,\mu$V.
+Voltages are in $\mu$V relative to zero. Reading along a row shows how much one profile changes between the cursors. Reading down either voltage column compares the profiles at one time. At A, M minus Endo gives $-38.52\,\mu$V. At B it gives $+52.04\,\mu$V.
 
-La comparación de picos utiliza la diagonal de esta tabla. La resta $V_{\rm M}(B)-V_{\rm Endo}(A)$ da apenas $+0{,}20\,\mu$V. Es posible reproducir con precisión la altura de un pico y discrepar en casi toda esa altura al comparar las señales simultáneamente.
+Comparing peaks uses the diagonal of the table. The difference $V_{\rm M}(B)-V_{\rm Endo}(A)$ is only $+0.20\,\mu$V. Two traces can agree closely in peak height yet differ by almost the entire peak height when compared at the same instant.
 
-Como control, lleva los dos cursores a 344 ms. El cambio entre cursores se anula en los dos perfiles. La separación temporal entre los picos sigue siendo de 134 ms, pues el detector examina las 191 muestras de la ventana.
+As a check, place both cursors at 344 ms. The change between cursors vanishes for both profiles. The peak separation remains 134 ms because the detector examines all 191 samples in the window.
 
-\reviewnote{Intercambia A y B. Las diferencias entre cursores cambian de signo. La fila de picos M menos Endo conserva el orden de los perfiles.}
+\reviewnote{Restore the original cursor positions, then swap A and B. The cursor differences change sign, but the peak comparison still subtracts Endo from M.}
 
-\clearpage\section{Polaridad y ambigüedad de los extremos}
+\clearpage\section{Peak polarity and ambiguity}
 
-En aVF, sustituye el perfil del tercio exterior y utiliza Epi como fondo. La señal de Endo tiene un valle seguido de una elevación. En M predomina la elevación. La elección del lóbulo modifica el resultado incluso si las dos señales se mantienen fijas.
+In aVF, vary the profile in the outer third of the wall and use Epi as the background. The Endo trace has a trough followed by an upward deflection. In M the upward deflection dominates. The choice of lobe changes the result even when both traces remain fixed.
 
 \begin{figure}[h!]\centering\input{figures/onda12-polaridad.tex}
-\caption{Extremos positivos y negativos de aVF. Los círculos identifican las cuatro muestras que intervienen en las tres comparaciones de la tabla.}\end{figure}
+\caption{Positive and negative extrema in aVF. Circles mark the four samples used in the three comparisons below.}\end{figure}
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Criterio & Endo (ms)&M (ms)& $\Delta t$ (ms)& $\Delta V$ ($\mu$V)\\\midrule
-Mayor $|V|$&264&346&$+82$&$+171{,}13$\\
-Máximo positivo&340&346&$+6$&$+72{,}09$\\
-Mínimo negativo&264&260&$-4$&$+27{,}50$\\\bottomrule
+Criterion & Endo (ms)&M (ms)& $\Delta t$ (ms)& $\Delta V$ ($\mu$V)\\\midrule
+Largest $|V|$&264&346&$+82$&$+171.13$\\
+Positive maximum&340&346&$+6$&$+72.09$\\
+Negative minimum&264&260&$-4$&$+27.50$\\\bottomrule
 \end{tabular}\end{center}
 
-Todas las diferencias se calculan como M menos Endo antes de redondear. Al pasar del primer criterio al segundo, el pico de M permanece en 346 ms. En Endo ahora se selecciona la muestra de 340 ms en lugar de la de 264 ms. Los 76 ms que desaparecen del contraste corresponden exactamente a la separación entre dos extremos del propio trazado de Endo.
+All differences are M minus Endo, calculated before rounding. Switching from the first criterion to the second leaves the M peak at 346 ms. The Endo peak moves from 264 to 340 ms. The 76 ms removed from the contrast are precisely the separation between two extrema of the Endo trace itself.
 
-El mínimo de M es menos negativo y aparece antes. De ahí que en la última fila $\Delta V$ sea positivo y $\Delta t$ negativo. Elegir la misma polaridad facilita comparar lóbulos, aunque su origen espacial puede diferir.
+The M trough is shallower and occurs earlier. This explains the positive $\Delta V$ and negative $\Delta t$ in the last row. Matching polarity helps compare lobes, although their spatial origins may differ.
 
-\reviewnote{Un cambio de criterio puede invertir el orden temporal de los perfiles. Anota el criterio antes de interpretar una diferencia como adelanto o retraso.}
+\reviewnote{The choice of peak can reverse the temporal order of the profiles. Record the criterion before interpreting a difference as a lead or a lag.}
 
 
-\clearpage\subsection*{Extremos ausentes, ambiguos y situados en el borde}
+\clearpage\subsection*{Absent, ambiguous and boundary extrema}
 
-Mantén la misma región y activa también Epi. En este perfil coincide el tipo celular de la zona elegida con el del fondo. La señal de aVF permanece por debajo de cero entre 180 y 560 ms. Su mayor valor algebraico es aproximadamente $-0{,}03\,\mu$V en el extremo derecho. Al seleccionar el máximo positivo aparece «Sin pico» y queda sin determinar su instante.
+Keep the same region and display Epi as well. This profile matches the cell type in the background. The aVF trace stays below zero from 180 to 560 ms. Its algebraic maximum is about $-0.03\,\mu$V at the right boundary. Selecting the positive maximum gives “Absent” and leaves the peak time undefined.
 
-La regla para una polaridad determinada se puede ilustrar con cuatro muestras. Sea $s=+1$ para el máximo positivo y $s=-1$ para el mínimo negativo. Formamos
+Four samples suffice to illustrate the rule for a specified polarity. Set $s=+1$ for the positive maximum and $s=-1$ for the negative minimum. Define
 \[
  m_s=\max_k sV_k,\qquad
  J_s=\{k:m_s-sV_k\le 10^{-9}\,\mu\mathrm V\}.
 \]
-Si $m_s\le0$, el signo solicitado está ausente. Si $m_s>0$ y hay más de un índice en $J_s$, el extremo es ambiguo. Si hay un único índice, debe estar en el interior de la ventana. Estos ejemplos numéricos usan $s=+1$ y voltajes en $\mu$V.
+If $m_s\le0$, the requested sign is absent. If $m_s>0$ and $J_s$ contains more than one index, the extremum is ambiguous. A unique extremum is accepted only if it lies strictly between the two endpoints. The following numerical examples use $s=+1$ and voltages in $\mu$V.
 
 \begin{center}\small\begin{tabular}{rrrrl}\toprule
-$V_1$&$V_2$&$V_3$&$V_4$&Resultado\\\midrule
-$-3$&$-2$&0&$-1$&Sin pico\\
-0&4&4&1&Ambiguo\\
-4&3&2&1&En el borde\\
-1&4&3&2&Pico en la muestra 2\\\bottomrule
+$V_1$&$V_2$&$V_3$&$V_4$&Result\\\midrule
+$-3$&$-2$&0&$-1$&Absent\\
+0&4&4&1&Ambiguous\\
+4&3&2&1&At edge\\
+1&4&3&2&Peak at sample 2\\\bottomrule
 \end{tabular}\end{center}
 
-En el modo de mayor $|V|$ se conserva el signo de la primera muestra que alcanza el máximo absoluto, incluso en los extremos de la ventana. En la segunda fila se elegiría la muestra 2 y en la tercera la 1. La tolerancia del modo positivo o negativo se aplica a los voltajes originales. Dos lecturas iguales con dos decimales pueden corresponder a muestras distintas con un máximo único.
+In largest $|V|$ mode the first sample attaining the absolute maximum retains its sign, even at a boundary. This selects sample 2 in the second row and sample 1 in the third. The positive and negative modes apply the tolerance to the original voltages. Two readings rounded to the same two decimal places may conceal a unique maximum.
 
-Si falta uno de los picos, falta también el contraste de picos que lo utiliza. Los cursores y las integrales siguen definidos porque operan directamente sobre las muestras.
+When a peak is unavailable, any peak contrast requiring it is also unavailable. Cursor readings and integrals remain defined because they use the samples directly.
 
-\reviewnote{La tolerancia de $10^{-9}\,\mu$V sirve para comparar números almacenados. La resolución de un instrumento real requiere una caracterización independiente.}
+\reviewnote{The $10^{-9}\,\mu$V tolerance compares stored numbers. The resolution of a physical instrument requires independent characterization.}
 
-\clearpage\section{Anchura y área de la onda T}
+\clearpage\section{T-wave width and area}
 
-Para el perfil Endo del ejemplo regional de aVF, el pico positivo vale $42{,}13174\,\mu$V. Tomamos como referencia cero y buscamos a ambos lados del pico los cruces más próximos de $h=21{,}06587\,\mu$V.
+For the Endo profile in the regional aVF example, the positive peak is $42.13174\,\mu$V. Taking zero as the reference, find the nearest crossing of $h=21.06587\,\mu$V on each side of the peak.
 
 \begin{figure}[h!]\centering\input{figures/onda12-ancho.tex}
-\caption{Anchuras de los dos lóbulos de Endo. Cada segmento horizontal une los cruces de la mitad del voltaje firmado de su propio extremo.}\end{figure}
+\caption{Widths of the two Endo lobes. Each horizontal segment joins the crossings at half the signed voltage of its own extremum.}\end{figure}
 
-Entre dos muestras que encierran el nivel, el interpolante lineal alcanza $h$ en
+Between samples bracketing the level, the linear interpolant reaches $h$ at
 \[
  t_h=t_k+(t_{k+1}-t_k)\frac{h-V_k}{V_{k+1}-V_k}.
 \]
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Cruce & $t_k$ (ms)& $V_k$ ($\mu$V)&$V_{k+1}$ ($\mu$V)& $t_h$ (ms)\\\midrule
-Izquierdo&326&17{,}7713&24{,}5246&326{,}9757\\
-Derecho&362&22{,}1270&19{,}8952&362{,}9509\\\bottomrule
+Crossing & $t_k$ (ms)& $V_k$ ($\mu$V)&$V_{k+1}$ ($\mu$V)& $t_h$ (ms)\\\midrule
+Left&326&17.7713&24.5246&326.9757\\
+Right&362&22.1270&19.8952&362.9509\\\bottomrule
 \end{tabular}\end{center}
 
-La resta da $35{,}98$ ms al redondear. Al elegir el mínimo negativo, el nivel pasa a $-28{,}45116\,\mu$V y la anchura a $85{,}34$ ms. Ambas cifras describen el mismo trazado. Con el perfil M, el lóbulo positivo mide $136{,}23$ ms.
+The crossing times differ by $35.98$ ms after rounding. For the negative lobe of the same trace, the half-amplitude level is $-28.45116\,\mu$V and the width is $85.34$ ms. For profile M the positive lobe spans $136.23$ ms.
 
-Si falta un cruce, la anchura queda indeterminada. Sustituir ese cruce por el borde de la ventana produciría una anchura truncada.
+If either crossing is missing, the width is undefined. Substituting the window boundary for the missing crossing would give a truncated width.
 
-\reviewnote{La anchura mide un lóbulo a un nivel concreto. Para definir la duración total de la onda T habría que fijar otros criterios de inicio y final.}
+\reviewnote{Width measures one lobe at a specified level. Measuring total T-wave duration would require separate onset and end criteria.}
 
-\clearpage\subsection*{Cancelación de áreas en una deflexión bifásica}
+\clearpage\subsection*{Area cancellation in a biphasic deflection}
 
-El pico y la anchura dependen del lóbulo elegido. Las dos áreas de la aplicación usan la ventana completa $W_T=[180,560]$ ms. Sus 191 muestras definen 190 segmentos de 2 ms. Para el interpolante lineal $V(t)$ calculamos
+Peak and width depend on the selected lobe. Both areas in the application use the entire window $W_T=[180,560]$ ms. Its 191 samples define 190 segments of 2 ms. For the linear interpolant $V(t)$, compute
 \[
  S=\int_{W_T}V(t)\,dt,\qquad U=\int_{W_T}|V(t)|\,dt,\qquad |S|\le U.
 \]
 
-Un segmento de duración $h$ con voltajes extremos $x,y$ aporta $h(x+y)/2$ a $S$. Si $xy\ge0$, el módulo de ese aporte se suma a $U$. Si cambia el signo, el cruce por cero divide el intervalo en dos triángulos cuyas bases son proporcionales a $|x|$ e $|y|$. Su área conjunta es
+A segment of duration $h$ with endpoint voltages $x,y$ contributes $h(x+y)/2$ to $S$. If $xy\ge0$, add the magnitude of that contribution to $U$. If the sign changes, the zero crossing splits the interval into two triangles with bases proportional to $|x|$ and $|y|$. Their combined area is
 \[
  U_k=\frac h2\frac{x^2+y^2}{|x|+|y|}.
 \]
 
-En aVF, Endo pasa de $-7{,}431$ a $+1{,}575\,\mu$V entre 320 y 322 ms. Unir directamente los módulos de las dos muestras daría un área excesiva porque esa recta pasa por encima del cruce. En este tramo, las aportaciones a $S$ y $U$ son $-5{,}856$ y $6{,}407$. Si hubiéramos interpolado los módulos habríamos obtenido $9{,}006$. La tabla recoge los totales en $\mu\mathrm V\cdot\mathrm{ms}$.
+In aVF, Endo rises from $-7.431$ to $+1.575\,\mu$V between 320 and 322 ms. Connecting the magnitudes of the two samples directly would overestimate the area because that line passes above the zero crossing. This segment contributes $-5.856$ to $S$ and $6.407$ to $U$. Interpolating the magnitudes would have given $9.006$. The table reports totals in $\mu\mathrm V\cdot\mathrm{ms}$.
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Perfil & $S$ & $U$ & $(U+S)/2$ & $(U-S)/2$\\\midrule
-Endo & $-3\,745{,}38$ & $6\,845{,}64$ & $1\,550{,}13$ & $5\,295{,}51$\\
-M & $13\,019{,}14$ & $16\,214{,}81$ & $14\,616{,}98$ & $1\,597{,}84$\\
-Epi & $-7\,425{,}69$ & $7\,425{,}69$ & 0 & $7\,425{,}69$\\\bottomrule
+Profile & $S$ & $U$ & $(U+S)/2$ & $(U-S)/2$\\\midrule
+Endo & $-3\,745.38$ & $6\,845.64$ & $1\,550.13$ & $5\,295.51$\\
+M & $13\,019.14$ & $16\,214.81$ & $14\,616.98$ & $1\,597.84$\\
+Epi & $-7\,425.69$ & $7\,425.69$ & 0 & $7\,425.69$\\\bottomrule
 \end{tabular}\end{center}
 
-Las dos últimas columnas recuperan por separado el área positiva y la magnitud del área negativa. En Endo domina la contribución negativa aunque el lector haya seleccionado un pico positivo. En Epi se cumple $U=-S$ porque la señal mantiene el signo negativo en toda la ventana.
+The final two columns recover the positive area and the magnitude of the negative area separately. The negative contribution dominates in Endo even when the reader selects a positive peak. In Epi, $U=-S$ because the voltage stays negative throughout the window.
 
-\reviewnote{Para reproducir la tabla en el módulo 01, selecciona aVF, tercio exterior y fondo Epi. El CSV conserva los tres perfiles si los tres están visibles.}
+\reviewnote{In Cell profiles and ECG, select aVF, outer third and Epi background. The CSV includes all three profiles when all three are visible.}
 }

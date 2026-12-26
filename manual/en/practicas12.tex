@@ -22,13 +22,13 @@ The products were computed before rounding. Their sum is $+5.80365$ ms. Direct s
 
 Each coefficient lies between $-25$ and $25$ ms. The difference between two such coefficients can have magnitude up to 50 ms. This accounts for the two values of $u_j$ above 25 ms in the table.
 
-\reviewnote{The first row has index 0 in JSON. Use the centred fields stored with the mesh. Centring with equal weights would change the interpretation of the gradients.}
+\reviewnote{The first row has index 0 in JSON. Use the centered fields stored with the mesh. Centering with equal weights would change the interpretation of the gradients.}
 
 \clearpage\subsection*{Different distributions with the same mean}
 
 In Q both volume-weighted mean recovery times equal $334.74921$ ms. Subtracting these means would suggest that the maps agree. To measure local disagreement, we must preserve the spatial correspondence between nodes.
 
-Let $m$ denote the vector of normalised nodal masses. By construction, $m^\top F=0$. Three summaries of $x$ over the same 2195 nodes illustrate the effect of centring.
+Let $m$ denote the vector of normalized nodal masses. The columns of $F$ are centered so that $m^\top F=0$. Three summaries of $x$ over the same 2195 nodes illustrate the effect of centering.
 \[
  \sum_i m_ix_i=0,\qquad
  \sum_i m_i|x_i|\simeq 8.64065\ \mathrm{ms},\qquad
@@ -40,9 +40,9 @@ The first equality holds up to rounding. To check the ordering of the other two 
 \]
 At 931 nodes, A recovers later than B. These nodes account for less than half the vertices yet carry $51.22\,\%$ of the nodal mass. The proportions differ because the elements adjoining each vertex occupy unequal volumes. Neither proportion gives the exact volume in which $x$ is positive. The field can change sign inside a tetrahedron.
 
-As a check, assign weight $1/2195$ to every node. The signed mean drops to $-1.95863$ ms and the RMS rises to $10.62822$ ms. The times are unchanged. The change comes from the measure used to summarise them.
+As a check, assign weight $1/2195$ to every node. The signed mean drops to $-1.95863$ ms and the RMS rises to $10.62822$ ms. The times are unchanged. The change comes from the measure used to summarize them.
 
-\reviewnote{Different activations would add $a_A-a_B$. Cancellation of the mean in this example relies on common activation and centring.}
+\reviewnote{Different activations would add $a_A-a_B$. Cancellation of the mean in this example relies on common activation and centering.}
 }
 
 \newcommand{\nuevoDiecinueve}{%
@@ -54,13 +54,13 @@ The figure shows a section of Q at $z=-12$ mm in mesh coordinates. The shared sc
 \caption{Section through 512 KCL 01 tetrahedra for Q. The first three panels show the interpolant at the mean position of each section polygon's vertices. The last panel shows 1000 times the contribution of the full tetrahedron to the excess under nodal quadrature, in ms$^2$.}
 \end{figure}
 
-A band of high local excess appears near the centre of the section. There the nodal differences vary rapidly and may cancel on interpolation. In a region of uniform sign and little variation the reverse can occur, with an appreciable contribution to the integral and little quadrature excess.
+A band of high local excess appears near the center of the section, where nodal differences vary rapidly and may cancel during interpolation. Where those differences have the same sign and vary little, the integral can be large even when the quadrature excess is small.
 
 \reviewnote{Section computed from the Q export. Mesh adapted from KCL 01, Qian and Bishop, CC BY 4.0. The section selects elements for display. Totals in the study include all 6066.}
 
 \clearpage\subsection*{Two tetrahedra of similar volume}
 
-In “Bounds and sensitivity”, select Q and enter 3643 under “Tetrahedron”. Compare its contribution to the integral with that of element 1652. Each occupies about 35 mm$^3$, but the four recovery differences follow very different patterns.
+Under Research, open “Bounds and sensitivity” and select Q. Enter 3643 in the “Tetrahedron” field. Compare its contribution to the integral with that of element 1652. Each occupies about 35 mm$^3$, but the four recovery differences follow very different patterns.
 
 \begin{center}\small\begin{tabular}{lrr}\toprule
 Quantity&3643&1652\\\midrule
@@ -96,11 +96,11 @@ Let $D_v$ denote nodal RMS with masses computed from geometric volumes. Then $H^
  \simeq\frac{24.20301}{10.20211+8.93757}\ \mathrm{ms}
  \simeq1.26455\ \mathrm{ms}.
 \]
-The archived distance $d_R$ uses stored masses. Export limits their decimal precision. For Q, the absolute value of $d_R^2-H^2-\sum_e g_e$ is below $10^{-8}$ ms$^2$. The exact identity applies to $D_v$.
+The archived distance $d_R$ uses nodal masses stored with limited decimal precision in the export. For Q, the absolute value of $d_R^2-H^2-\sum_e g_e$ is below $10^{-8}$ ms$^2$. The exact identity applies to $D_v$.
 
 Sort $h_e$ and $g_e$ separately in descending order. The first 607 elements account for $31.12\,\%$ of the integral total in the first list and $59.53\,\%$ of the excess in the second. Only two elements belong to both groups of 607.
 
-\reviewnote{The percentages describe contributions for Q on a fixed mesh. Assessing spatial discretisation error requires other element sizes and a rule for comparing meshes.}
+\reviewnote{The percentages describe contributions for Q on a fixed mesh. Assessing spatial discretization error requires other element sizes and a rule for comparing meshes.}
 
 \clearpage\section{Sensitivity of the electrical compatibility decision}
 
@@ -115,7 +115,7 @@ Torso at $0.25$ S/m&$+4.60$&$-0.47$\\
 Mesh spacing of 6 mm&$-1.59$&$+1.35$\\\bottomrule
 \end{tabular}\end{center}
 
-Increasing torso conductivity widens the headroom for P and changes its sign for Q. Refer to the table in Section 19.3. For Q, V3 replaces V5 as the limiting lead. Checking only the original limiting lead could obscure a change in the decision.
+Increasing torso conductivity increases the positive margin for P but makes the margin negative for Q. In Section 19.3, V3 replaces V5 as the limiting lead for Q. Checking V5 alone could miss the change in compatibility.
 
 For perturbed lead RMS values $r'_\ell=r_\ell+\delta_\ell$, the maxima satisfy
 \[
@@ -130,7 +130,7 @@ Each $r'_\ell$ is at most $\max r_\ell+\max|\delta_\ell|$. Exchange the two meas
 \newcommand{\nuevoVeinte}{%
 \clearpage\section{Comparing peaks and cursor readings in aVF}
 
-Repeat the outer-third substitution with an Epi background from Section 20.1. Keep all three profiles visible and open aVF. In “Measure $\Delta$”, select the positive peak. Set A to 412 ms and B to 286 ms. In this order, $t_B-t_A=-126$ ms.
+Repeat the outer-third substitution with an Epi background from Section 20.1. Keep all three profiles visible and open aVF. In the enlarged view, choose “Measure $\Delta$” ($\Delta$ on narrow screens), then select “Positive maximum” to compare peaks. Set A to 412 ms and B to 286 ms. In this order, $t_B-t_A=-126$ ms.
 
 \begin{center}\small\begin{tabular}{lrrr}\toprule
 Profile&$V_A$ ($\mu$V)&$V_B$ ($\mu$V)&$V_B-V_A$ ($\mu$V)\\\midrule
@@ -139,7 +139,7 @@ M&$+87.60$&$-16.53$&$-104.13$\\
 Epi&$-0.08$&$-75.87$&$-75.79$\\\bottomrule
 \end{tabular}\end{center}
 
-Now leave the cursors in place and compare the peaks. Endo reaches $+42.13\,\mu$V at 340 ms and M reaches $+114.22\,\mu$V at 346 ms. M minus Endo gives $+72.09\,\mu$V and $+6$ ms. Returning to the largest absolute peak changes the Endo extremum and increases the time difference to $+82$ ms.
+Now leave the cursors in place and compare the peaks. Endo reaches $+42.13\,\mu$V at 340 ms and M reaches $+114.22\,\mu$V at 346 ms. M minus Endo gives $+72.09\,\mu$V and $+6$ ms. Switching back to “Largest $\lvert V\rvert$” changes the Endo extremum and increases the time difference to $+82$ ms.
 
 Epi has no positive peak. Save the CSV and locate the Epi row. Both cursor voltages remain defined. The signed area is $-7425.69\,\mu$V\,ms and the absolute area is $7425.69\,\mu$V\,ms over the window from 180 to 560 ms.
 
@@ -150,7 +150,7 @@ Epi has no positive peak. Save the CSV and locate the Epi row. Both cursor volta
 Open \href{https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en}{Bounds and sensitivity} and select $50\,\mu$V per lead. On the interval plot locate 10 ms and then the right endpoint of the bound. Before changing the margin, reproduce the calculation from the \path{manual/} directory.
 \begin{center}\small\texttt{python3 anexo/cotas12.py anexo/cotas.json}\end{center}
 
-To check the counts, distinguish the mathematical screen from the archived electrical study. The screen retains a pair until a necessary condition rules it out. The electrical study directly compares the twelve lead RMS values with the margin.
+The counts come from different tests. The mathematical filters retain each pair until it fails a necessary condition. The archived electrical study compares the RMS in each of the twelve leads directly with the margin.
 
 \begin{center}\small\begin{tabular}{rrrr}\toprule
 Margin ($\mu$V)&After nodal limit&After both filters&Compatible\\\midrule
@@ -159,7 +159,7 @@ Margin ($\mu$V)&After nodal limit&After both filters&Compatible\\\midrule
 75&43\,793&19\,222&1759\\\bottomrule
 \end{tabular}\end{center}
 
-At $50\,\mu$V take the largest $H^2$ after both filters. Its square root is $9.422832\ldots$ ms. Rounding upwards to five decimal places preserves the inequality. Rounding to the nearest value would reduce it to $9.42283$ ms and invalidate the guarantee at this step.
+At $50\,\mu$V take the largest $H^2$ after both filters. Its square root is $9.422832\ldots$ ms. Rounding upward to five decimal places preserves the inequality. Rounding to the nearest value would reduce it to $9.42283$ ms and invalidate the guarantee at this step.
 
 The file \path{cotas.json} supports verification of the two filters. An independent check of the final count and the compatibility of each example would also require the original electrical errors.
 
@@ -179,7 +179,7 @@ Eight&38.06672&49.62385&V5\\
 Eight without V5&36.11505&48.39856&V3\\\bottomrule
 \end{tabular}\end{center}
 
-Going from eight to twelve adds four leads with a pooled RMS of $32.19934\,\mu$V. This explains the drop in pooled RMS. The maximum stays fixed. Enlarging a set of leads can only preserve or increase its maximum.
+The four additional leads have a pooled RMS of $32.19934\,\mu$V. Adding them lowers the pooled RMS for the set and leaves the maximum unchanged. Adding leads can never lower the maximum.
 
 Now select the $60\,\mu$V example with a nodal target of 15 ms. Over eight leads the maximum is $57.05\,\mu$V in V5. Over twelve it reaches $63.23\,\mu$V in III. The same pair goes from compatible to incompatible. It supplies an upper bound for $E^*$ even if another pair might require a smaller margin.
 
@@ -187,15 +187,15 @@ Now select the $60\,\mu$V example with a nodal target of 15 ms. Over eight leads
 
 \clearpage\subsection*{A reproducible session with two margins}
 
-Select Q in “Pair sensitivity” and $75\,\mu$V in the upper selector. The sensitivity table keeps its $50\,\mu$V reference. The upper scenario uses a different pair. This separation lets us examine a variant of Q while keeping the interval for $M(75)$ in view.
+Select Q in “Pair sensitivity” and $75\,\mu$V in the upper selector. The sensitivity table keeps its $50\,\mu$V reference. The scenario above uses a different pair. You can examine a variant of Q while keeping the interval for $M(75)$ in view.
 
-\textbf{1. Check both margins.} Save the CSV and JSON files from the bounds page. In both files, \texttt{margin\_uV} equals 75. In JSON, \texttt{sensitivity\_margin\_uV} equals 50. In the sensitivity rows of the CSV, check that \texttt{reference\_margin\_uV} equals 50. Use the matrix margin to interpret the shifted chest electrodes.
+\textbf{1. Check both margins.} Save the CSV and JSON files from the bounds page. In both files, \texttt{margin\_uV} equals 75. In JSON, \texttt{sensitivity\_margin\_uV} equals 50. In the sensitivity rows of the CSV, check that \texttt{reference\_margin\_uV} equals 50. Use the sensitivity table's reference margin to interpret the shifted chest electrodes.
 \[
  50-61.64574=-11.64574\ \mu\mathrm V .
 \]
 Using 75 would reverse the sign of the headroom and answer a different question.
 
-\textbf{2. Document the calculation.} Record the pair, anatomy, time window and step. The 1 ms variant changes the sampling interval. Read the other rows using the step for each condition. If integral RMS has not been verified for a variant, keep that value missing.
+\textbf{2. Document the calculation.} Record the pair, anatomy, time window, and sampling interval. Use the interval listed for each condition, including the 1 ms variant. Record the integral RMS as missing if it has not been verified for that variant.
 
 \textbf{3. Restore the view.} Change the selection and load the JSON file with “Open session”. Check both reference settings and the selected leads. Save the map and the interval separately. The map SVG includes a raster image of the mesh and a vector legend.
 

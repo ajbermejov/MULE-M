@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Si utilizas MULE-M, cita esta versión del software. If you use MULE-M, please cite this software version."
+message: "If you use MULE-M, please cite this software version."
 type: software
-title: "MULE-M — Multiscale Laboratory for Electrocardiology – Modelling"
-version: "1.7.0"
+title: "MULE-M — Multiscale Laboratory for Electrocardiology – Modeling"
+version: "1.8.0"
 authors:
   - family-names: "Bermejo Valdés"
     given-names: "Alejandro Jesús"

@@ -1,9 +1,6 @@
-MULE-M · Datos anatómicos y electrocardiográficos
-Anatomical and electrocardiographic data
+MULE-M · Anatomical and electrocardiographic data
 
-El acceso al laboratorio es gratuito. El uso del corazón de Gerach y de las mallas que lo incorporan está limitado a fines no comerciales. Los archivos originales conservan sus licencias. El código propio de MULE-M tiene derechos reservados y permisos limitados de uso en navegador, ejecución local de los verificadores Python y compilación local de las fuentes LaTeX (archivo LICENSE). Se excluyen los datos y el software de terceros.
-
-Access to the laboratory is free. The Gerach heart and meshes incorporating it are restricted to noncommercial use. The original data retain their respective licences. The original MULE-M code is subject to limited permissions for browser use, local execution of Python checkers and local compilation of LaTeX sources (see LICENSE). Data and third-party software are excluded.
+Access to the laboratory is free. The Gerach heart and meshes incorporating it are restricted to noncommercial use. The original data retain their respective licenses. Rights in the original MULE-M code are reserved, with limited permissions for browser use, local execution of Python checkers and local compilation of LaTeX sources (see LICENSE). Data and third-party software are excluded.
 
 1. BodyParts3D · PART-OF 4.0
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
@@ -13,10 +10,8 @@ https://creativecommons.org/licenses/by/4.0/
 Mitsuhashi N et al. BodyParts3D. Nucleic Acids Research, 2009.
 https://doi.org/10.1093/nar/gkn613
 
-Cambios. Se transformaron las coordenadas y se recortó, muestreó y suavizó la piel. Los volúmenes pulmonares son envolventes aproximadas de los árboles bronquiales izquierdo y derecho. El registro reserva espacio para el corazón y sus desplazamientos. Se generaron superficies, volúmenes finitos y pesos de interpolación.
 Changes. Coordinate transformation, skin cropping, sampling and smoothing. Lung boundaries approximate the envelopes of the left and right bronchial trees. Registration allows space for the heart and its motion. Surfaces, finite volumes and interpolation weights were generated.
 
-Para el atlas de referencia anterior también se transformaron, recortaron y simplificaron las superficies de la caja torácica, las clavículas, la columna torácica, la tráquea y los bronquios. Se muestran únicamente como referencias visuales.
 In the previous reference atlas, the rib cage, clavicles, thoracic spine, trachea and bronchi were also transformed, cropped and simplified. They serve as visual landmarks only.
 
 2. Four-Chamber Human Heart Model for the Simulation of Cardiac Electrophysiology and Cardiac Mechanics
@@ -25,11 +20,9 @@ https://doi.org/10.5281/zenodo.10526554
 Creative Commons Attribution-NonCommercial 4.0 International
 https://creativecommons.org/licenses/by-nc/4.0/
 
-Cambios. Se seleccionaron los materiales de M.vtu y superficies endocárdicas de Surfaces.zip. Se transformaron las coordenadas y las fibras, se separaron los nodos auriculoventriculares y se cuantificaron las fibras. La malla acoplada incluye un nuevo muestreo del miocardio y el torso, tetraedrización, asignación de materiales y proyección sobre la piel.
-Changes. Selected tissues and endocardial surfaces, transformed coordinates and fibres, separated atrioventricular nodes and quantised fibres. Coupled meshes include heart and torso resampling, tetrahedralisation, material mapping and skin projection.
+Changes. Selected materials from M.vtu and endocardial surfaces from Surfaces.zip, transformed coordinates and fibers, separated atrioventricular nodes and quantized fibers. Coupled meshes include heart and torso resampling, tetrahedralization, material mapping and skin projection.
 
-La condición CC BY-NC 4.0 del corazón de Gerach se aplica a su adaptación y debe respetarse al redistribuir el conjunto registrado, las mallas acopladas de 10 y 7,5 mm y las copias que contienen estos materiales. Se conserva la atribución de BodyParts3D bajo CC BY 4.0. No se restringe la utilización independiente de la base original.
-The Gerach heart's CC BY-NC 4.0 terms apply to the adapted heart and must be respected when redistributing the registered anatomy, the 10 and 7.5 mm coupled meshes and copies containing these materials. BodyParts3D retains its CC BY 4.0 attribution and the original database remains independently available under that licence.
+The Gerach heart's CC BY-NC 4.0 terms apply to the adapted heart and must be respected when redistributing the registered anatomy, the 10 and 7.5 mm coupled meshes and copies containing these materials. BodyParts3D retains its CC BY 4.0 attribution and the original database remains independently available under that license.
 
 3. PTB-XL, a large publicly available electrocardiography dataset, version 1.0.3
 Patrick Wagner, Nils Strodthoff, Ralf-Dieter Bousseljot, Wojciech Samek, Tobias Schaeffter. PhysioNet, 2022.
@@ -40,11 +33,9 @@ https://creativecommons.org/licenses/by/4.0/
 https://doi.org/10.1038/s41597-020-0495-6
 Goldberger et al., PhysioNet, Circulation (2000). https://doi.org/10.1161/01.CIR.101.23.e215
 
-Cambios. Se seleccionaron diez registros de 500 Hz y se conservaron las muestras comprimidas sin pérdidas, el número de registro y la partición. Las medianas, comparaciones y agrupaciones son cálculos del laboratorio. Las imágenes sintéticas y los centros ficticios no corresponden a los participantes de PTB-XL.
 Changes. Ten 500 Hz recordings were selected. Samples use lossless compression. Only record identifiers and folds accompany the signals. Median beats, comparisons and groupings are laboratory calculations. The synthetic scans and fictional study sites have no patient-level correspondence with PTB-XL.
 
-Las licencias no aportan garantías ni implican el aval de los autores originales. La simulación se destina a docencia e investigación, sin validación para decisiones clínicas.
-The licences provide no warranty and imply no endorsement by the original authors. The simulation is intended for education and research. It has not been validated for clinical decisions.
+The licenses provide no warranty and imply no endorsement by the original authors. The simulation is intended for education and research. It has not been validated for clinical decisions.
 
 4. KCL Whole Torso Computational Models · King’s College London
 Shuang Qian and Martin J. Bishop. Zenodo, v1.0, 2022.
@@ -52,31 +43,24 @@ https://doi.org/10.5281/zenodo.7253863
 https://zenodo.org/records/7253863/files/KCL_TorsoComputationalModels_Info.pdf?download=1
 Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
-Ficha técnica / Technical sheet
+Technical sheet
 Shuang Qian, Sofia Monaci, Caroline Mendonca-Costa, Fernando Campos, Philip Gemmell, Syed Zaidi, Ronak Rajani, John Whitaker, Christopher A. Rinaldi, Martin J. Bishop.
-Artículo asociado / Associated paper
+Associated paper
 https://doi.org/10.1093/europace/euad146
 
-Los módulos 08–10 y la rama predeterminada de 11–20 utilizan el caso 01. Se calcularon métricas de los cinco modelos. Se cambiaron unidades y ejes, se extrajeron y simplificaron las superficies, se remalló el miocardio y el conductor, se muestrearon fibras ventriculares y se calcularon pesos de interpolación. Se agruparon materiales pasivos y se supuso isotropía auricular. Las ubicaciones de electrodos y estímulos son aproximadas. El crédito corresponde a las mallas originales. La selección, adaptaciones, parametrización y simulaciones corresponden a MULE-M.
-
-Modules 08–10 and the default branch of 11–20 use case 01. All five meshes were measured. Changes include unit and axis conversion, surface extraction and simplification, remeshing of heart and conductor, sampling of ventricular fibres and calculation of interpolation weights. Passive materials were grouped and atrial isotropy assumed. Electrode and stimulus positions are approximate. The attribution applies to the source meshes. Selection, adaptation, parameters and simulations are the work of MULE-M.
+Modules 08–10 and the default branch of 11–20 use case 01. All five meshes were measured. Changes include unit and axis conversion, surface extraction and simplification, remeshing of heart and conductor, sampling of ventricular fibers and calculation of interpolation weights. Passive materials were grouped and atrial isotropy assumed. Electrode and stimulus positions are approximate. The attribution applies to the source meshes. Selection, adaptation, parameters and simulations are the work of MULE-M.
 
 src/kcl*Data.ts · src/kclSummary.json · results/kcl/comparison.csv · KCL.md
 
+5. Modules 11–20
 
-5. Módulos 11–20 / Modules 11–20
+Both branches retain the PTB-XL ECGs and their attribution. Modules 14–20 use two synthetic CT and MRI pairs. Surfaces were rescaled, repositioned and rasterized with illustrative contrasts and deterministic noise to produce NIfTI volumes and contours. The KCL 01 pair derives from Qian and Bishop under CC BY 4.0. The earlier pair combines Gerach and BodyParts3D with both attributions and noncommercial terms. Previous technical controls are retained separately. Examples incorporating Gerach material are distributed for noncommercial use even when KCL 01 is selected. Publication rights for reproductions of that material must be compatible with CC BY-NC 4.0. No rights are granted over external files opened locally.
 
-Las dos ramas conservan el conjunto de ECG de PTB-XL y sus créditos. El ensayo cruzado de 14–20 usa dos pares de TAC y RM sintéticos. Se rasterizaron las superficies con cambios de escala y posición, contrastes ilustrativos y ruido determinista. Se exportaron imágenes NIfTI y contornos. El par KCL 01 deriva de Qian y Bishop, CC BY 4.0. El par histórico combina Gerach y BodyParts3D, con los créditos de ambos y uso no comercial. Los controles técnicos previos se conservan aparte. Los ejemplos que incorporan material de Gerach se distribuyen para fines no comerciales, incluso al seleccionar KCL 01. Antes de otorgar derechos editoriales sobre reproducciones de ese material hay que comprobar la compatibilidad con CC BY-NC 4.0. No se conceden derechos sobre archivos externos abiertos localmente.
-
-Both branches retain the PTB-XL ECGs and their attribution. Modules 14–20 use two synthetic CT and MRI pairs. Surfaces were transformed and rasterised with illustrative contrasts and deterministic noise to produce NIfTI volumes and contours. The KCL 01 pair derives from Qian and Bishop under CC BY 4.0. The earlier pair combines Gerach and BodyParts3D with both attributions and noncommercial terms. Previous technical controls are retained separately. Examples incorporating Gerach material are distributed for noncommercial use even when KCL 01 is selected. Publication rights for reproductions of that material must be compatible with CC BY-NC 4.0. No rights are granted over external files opened locally.
-
-Las descargas del ejemplo sintético incluyen los créditos de la fuente de imagen seleccionada, los cambios y las licencias en el campo attribution de los contornos JSON y en una extensión de texto de cada NIfTI. Conserva estos avisos al convertir los archivos o reproducir sus imágenes. El material cardíaco de Gerach sigue sujeto a CC BY-NC 4.0 aunque el modelo de cálculo sea KCL.
-
-The synthetic example downloads include the selected image source credits, changes and licence links in the JSON attribution field and a text extension in each NIfTI file. Preserve these notices when converting files or reproducing images. The Gerach heart remains subject to CC BY-NC 4.0 even when KCL is the solver model.
+The synthetic example downloads include the selected image source credits, changes and license links in the JSON attribution field and a text extension in each NIfTI file. Preserve these notices when converting files or reproducing images. The Gerach heart remains subject to CC BY-NC 4.0 even when KCL is the solver model.
 
 DERECHOS.md · CRUCE.md · COMPARACION.md · mule/datos.bib · mule/metadata.json · mule/inventario.csv
 
-6. Módulo 08 / Module 08 · Transferencia y registros de Glasgow
+6. Module 08 · Transfer and Glasgow recordings
 
 Contains information from Electrocardiographic Imaging of Myocardial Infarction, PhysioNet/CinC Challenge 2007, v1.0.0, made available under the Open Data Commons Attribution License 1.0.
 https://physionet.org/content/challenge-2007/1.0.0/
@@ -85,61 +69,49 @@ https://physionet.org/files/challenge-2007/1.0.0/data/readme.txt
 
 VVRED, MALT, Milan Horáček, Galen Wagner, John Foster and Adriaan van Oosterom. Fady Dawoud, Dalhousie University, provided the case 3 geometry. Jim Warren documented the Glasgow file format and leads.
 
-Se extrajeron los índices de los 120 sitios del caso 3 y se calcularon las doce derivaciones de los cuatro ciclos promediados. Se reconstruyeron superficies y campos y se calcularon errores por sitio. Se excluyeron las cabeceras personales y las imágenes originales. La licencia se aplica a la base. Se conservan las condiciones de sus contenidos. El CSV del visor de Glasgow incluye los enlaces a la fuente y la licencia. Las tablas estáticas llevan un aviso común en results/torso/AVISO.txt. Consérvalo al separar una tabla. La licencia de la base no se atribuye automáticamente a cada métrica.
-
-The 120 site indices of case 3 were selected and twelve leads were computed for each of the four averaged beats. Surfaces, fields and site errors were derived. Personal headers and original images are excluded. The licence applies to the database. Rights in individual contents are retained. The Glasgow viewer CSV includes the source and licence links. The static tables share the notice in results/torso/AVISO.txt. Keep it with any separate table. The database licence does not automatically apply to every metric.
+The 120 site indices of case 3 were selected and twelve leads were computed for each of the four averaged beats. Surfaces, fields and site errors were derived. Personal headers and original images are excluded. The license applies to the database. Rights in individual contents are retained. The Glasgow viewer CSV includes the source and license links. The static tables share the notice in results/torso/AVISO.txt. Keep it with any separate table. The database license does not automatically apply to every metric.
 
 KCL 01–05 · Shuang Qian and Martin Bishop, King's College London, Whole Torso Computational Models v1.0 · CC BY 4.0
 https://doi.org/10.5281/zenodo.7253863
 https://creativecommons.org/licenses/by/4.0/
 
-Se calcularon operadores de transferencia, se interpolaron campos de piel y se registró la geometría 01 en el caso 3. La adaptación conjunta mantiene las dos atribuciones.
 Transfer operators, skin interpolation and registration of model 01 to case 3 are adaptations. The joint analysis retains both attributions.
 
 src/glasgow.json · src/registeredTransfer.json · src/nativeTransfer.json · src/torsoDynamic.json · src/torsoRegistration.json · results/torso/ · TORSO.md
 
+Bidomain refinement
 
-Refinamiento del bidominio / Bidomain refinement
+The new heart and conductor meshes (src/kclBath6Data.ts, kclBath5Data.ts, kclBath4Data.ts, kclBath3_5Data.ts and kclBath3Data.ts) are resamplings of KCL 01, Qian and Bishop, v1.0, DOI 10.5281/zenodo.7253863, CC BY 4.0, generated with scripts/refine_mesh.py. The browser includes 6, 5 and 4 mm meshes. The 3.5 and 3 mm meshes are in the source archive. The ECGs under results/convergencia/ondas are simulations. The repeated studies retain the respective anatomical data terms and PTB-XL attribution above. See CONVERGENCIA.md.
 
-Las nuevas mallas cardíacas y del conductor (src/kclBath6Data.ts, kclBath5Data.ts, kclBath4Data.ts, kclBath3_5Data.ts y kclBath3Data.ts) son remuestreos de KCL 01, Qian y Bishop, v1.0, DOI 10.5281/zenodo.7253863, CC BY 4.0. Generación con scripts/refine_mesh.py. El navegador incluye las tres primeras. Las mallas de 3,5 y 3 mm se distribuyen en las fuentes. Los ECG de results/convergencia/ondas son simulaciones. Las ramas de comparación conservan las condiciones de cada anatomía y las atribuciones de PTB-XL descritas arriba. Véase CONVERGENCIA.md.
-
-The new volume meshes are resamplings of KCL 01 under CC BY 4.0. The browser includes 6, 5 and 4 mm meshes. The 3.5 and 3 mm meshes are in the source archive. The ECGs under results/convergencia/ondas are simulations. The repeated studies retain the respective anatomical data terms and PTB-XL attribution above. See CONVERGENCIA.md.
-
-
-
-7. MULE-M 1.6.0 | Identificabilidad y perfiles celulares / Identifiability and cell profiles
+7. MULE-M 1.6.0 | Identifiability and cell profiles
 
 O’Hara, Virág, Varró & Rudy (2011) | ORd | https://doi.org/10.1371/journal.pcbi.1002061
 The ORd human ventricular action potential model | Physiome Model Repository, SAN-ORd e65b98c
-Codificación en CellML 1.0 / CellML 1.0 encoding | Steven Niederer
+CellML 1.0 encoding | Steven Niederer
 https://models.physiomeproject.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/index.html
 CC BY 3.0 | https://creativecommons.org/licenses/by/3.0/
-Traducción a JavaScript, adaptación del cálculo de compuertas e interpolación de perfiles.
 JavaScript translation, adapted gate integration and profile interpolation.
 
 KCL 01 | Qian & Bishop | https://doi.org/10.5281/zenodo.7253863
 CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/
-Remallado, registro espacial y transferencia a diez contactos.
 Remeshing, spatial registration and transfer to ten contacts.
 
-Fuentes, versiones y modificaciones / Sources, versions and changes | DERECHOS.md
+Sources, versions and changes | DERECHOS.md
 
-8. STAFF III | Piloto local / Local pilot
+8. STAFF III | Local pilot
 
 Leif Sörnmo. STAFF III Database, v1.0.0, PhysioNet (2017).
-Pablo Laguna, Leif Sörnmo, Juan Pablo Martínez (preparación / preparation).
+Pablo Laguna, Leif Sörnmo, Juan Pablo Martínez (preparation).
 https://physionet.org/content/staffiii/1.0.0/
 https://doi.org/10.13026/C20P4H
 Open Data Commons Attribution License 1.0 (ODC-By)
 https://physionet.org/content/staffiii/view-license/1.0.0/
 https://opendatacommons.org/licenses/by/1-0/
 
-Los recuentos del piloto proceden de esta base. En la copia privada se seleccionaron y recodificaron 48 fragmentos de 10 s de 16 registros y se añadieron marcas y medidas exploratorias. La aplicación incluye el visor vacío y los recuentos. El archivo de señales del piloto y el importador quedan fuera de la entrega pública. La base derivada conserva ODC-By 1.0. Los permisos del programa, los derechos sobre contenidos y la protección de datos se consideran por separado.
-
 Contains information from STAFF III Database v1.0.0 made available under ODC-By 1.0. The private pilot selected and recoded 48 ten-second excerpts from 16 records and added annotations and exploratory measurements. The application includes the empty viewer and aggregate counts. The public distribution excludes the pilot signal file and importer. The derivative database retains ODC-By 1.0. Software permissions, individual content rights and data protection remain separate.
 
-Aviso completo y citas / Full notice and references
-staff/datos/AVISO.txt (desde la raíz de la aplicación / from the application root)
+Full notice and references
+staff/datos/AVISO.txt (from the application root)
 mule/datos.bib
 Martínez et al. (2017). https://doi.org/10.22489/CinC.2017.266-133
 Pollard et al. (2026). https://doi.org/10.1038/s44360-026-00096-z

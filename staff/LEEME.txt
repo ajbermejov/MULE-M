@@ -1,50 +1,13 @@
-MULE-M 1.7.0    Visor local de STAFF III
+MULE-M 1.8.0    Local STAFF III viewer
 
-El ZIP público incluye el visor vacío. Para practicar sin archivo, abre
-../fisiopatologia.html. La ficha METODO.md explica la selección, los
-recuentos y las limitaciones. El ZIP público no permite reproducir las
-medidas del piloto ni contiene sus ECG o el importador.
-
-Para consultar las señales, utiliza la copia local verificada sin conexión
-en un equipo de acceso restringido. Comprueba los archivos extraídos con
-../SHA256SUMS.txt y una referencia de confianza. Abre index.html en un
-navegador actualizado. Solo se admite el archivo privado STAFFIII_48.js
-generado por Importador_LOCAL sin modificaciones. El visor no abre los
-registros originales de PhysioNet ni funciona como lector WFDB general.
-
-El navegador comprueba el nombre, el tamaño y la huella SHA-256 antes de
-leer los datos como JSON sin ejecutar el archivo. La huella comprueba la
-identidad del archivo. No garantiza el anonimato ni valida las medidas.
-Los ECG pueden vincularse con los registros de origen. Guárdalos en una
-carpeta privada sin sincronización. No compartas archivos ni capturas
-con señales en repositorios o informes de incidencias.
-
-El visor trabaja en memoria sin guardar ni enviar los ECG. Al pulsar
-«Cerrar archivo» o abandonar la página, libera las referencias a los datos.
-El archivo original permanece en disco y el borrado físico inmediato de
-la memoria no está garantizado.
-
-GitHub Pages registra la dirección IP al cargar el sitio. Si se abre el
-archivo en línea, su lectura depende del código servido, que puede cambiar.
-Los enlaces externos están sujetos a las políticas de cada sitio. La
-descarga selectiva opcional del importador privado revela a PhysioNet la
-IP, las rutas y los intervalos de bytes solicitados. El visor no inicia
-esa descarga.
-
-Privacidad y contacto en ../index.html?lang=es#privacy.
-Fuente, modificaciones y condiciones en datos/AVISO.txt.
-Solo para docencia e investigación. Sin validación clínica.
-
-MULE-M 1.7.0    Local STAFF III viewer
-
-The public ZIP includes an empty viewer. Open ../fisiopatologia.html?lang=en
-to practise without a file. METODO.md describes selection, counts and
+The public ZIP includes an empty viewer. Open ../fisiopatologia.html
+to practice without a file. METODO.md describes selection, counts and
 limitations. The public ZIP cannot reproduce the pilot measurements and
 includes neither the pilot ECGs nor the importer.
 
 To inspect recordings, use the verified local copy offline on a device with
 restricted access. Check the extracted files against ../SHA256SUMS.txt
-and a trusted reference. Open index.html?lang=en in an up-to-date browser.
+and a trusted reference. Open index.html in an up-to-date browser.
 The viewer accepts only the unmodified private STAFFIII_48.js file generated
 by Importador_LOCAL. It cannot open original PhysioNet recordings or serve
 as a general WFDB reader.
@@ -67,9 +30,9 @@ are subject to each site's policies. The private importer's optional
 selective download reveals the IP address, paths and requested byte ranges
 to PhysioNet. The viewer does not initiate that download.
 
-Privacy and contact at ../index.html?lang=en#privacy.
+Privacy and contact at ../index.html#privacy.
 Source, modifications and terms in datos/AVISO.txt.
 For teaching and research only. No clinical validation.
 
-Código del visor / Viewer code
+Viewer code
 Copyright © 2026 Alejandro Jesús Bermejo Valdés

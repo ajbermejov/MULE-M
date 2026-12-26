@@ -1,5 +1,5 @@
-"""MULE-M 1.7.0. Comprobación de exportaciones / Checks on exported arrays.
-Python >= 3.9. No simulation, optimisation or network access.
+"""MULE-M 1.8.0. Checks on exported arrays.
+Python >= 3.9. No simulation, optimization or network access.
 """
 import argparse
 import json
@@ -11,10 +11,10 @@ LEADS = "I II III aVR aVL aVF V1 V2 V3 V4 V5 V6".split()
 
 def require(ok, field):
     if not ok:
-        raise ValueError("Revisar / Check: " + field)
+        raise ValueError("Check: " + field)
 
 
-VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.3.4", "1.3.5", "1.4.0", "1.4.1", "1.4.2", "1.5.0", "1.5.1", "1.5.2", "1.6.0", "1.6.1", "1.7.0")
+VERSIONS = ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.2.2", "1.2.3", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.3.4", "1.3.5", "1.4.0", "1.4.1", "1.4.2", "1.5.0", "1.5.1", "1.5.2", "1.6.0", "1.6.1", "1.7.0", "1.8.0")
 PROFILES = ["endo", "M", "epi"]
 
 
@@ -135,7 +135,7 @@ def traces(matrix):
 
 
 def integrated_rms(mesh, delta, mass):
-    """Integración del campo lineal / Exact integration of the P1 field squared."""
+    """Exact integration of the P1 field squared."""
     xyz = mesh["xyz"]
     elements = mesh["tet"]
     require(len(xyz) == len(delta) and len(elements) == 6066, "mesh")
@@ -335,11 +335,11 @@ def peaks(data, override=None):
                 and all(a[k] in range(180,561,2) and integer(a[k]) for k in ("A","B")), "T12/1")
         a = dict(a, A=int(a["A"]), B=int(a["B"]))
     kind = override or a.get("kind","abs")
-    label = {"abs":"mayor |V| / largest |V|", "pos":"máximo positivo / positive maximum",
-             "neg":"mínimo negativo / negative minimum"}[kind]
-    source = "opción / override" if override else ("guardado / saved" if a else "predeterminado / default")
-    print(f"Picos / Peaks: 180-560 ms  {kind}  ({label}, {source})")
-    print("Perfiles visibles / Visible profiles:", ", ".join(visible))
+    label = {"abs":"largest |V|", "pos":"positive maximum",
+             "neg":"negative minimum"}[kind]
+    source = "override" if override else ("saved" if a else "default")
+    print(f"Peaks: 180-560 ms  {kind}  ({label}, {source})")
+    print("Visible profiles:", ", ".join(visible))
     print("profile lead    uV     ms    width_ms  area_uV_ms  abs_uV_ms")
     samples = {}
     for signal in data["signals"]:
@@ -356,7 +356,7 @@ def peaks(data, override=None):
                 x,y = (row[a[k]//2] for k in ("A","B"))
                 print(f"  B-A: {a['B']-a['A']:+d} ms, {y-x:+.5f} uV")
     if {"M","endo"} <= samples.keys():
-        print(f"M - Endo ({kind}): uV ms (* = polaridad opuesta / opposite polarity)")
+        print(f"M - Endo ({kind}): uV ms (* = opposite polarity)")
         for name in LEADS:
             m,e = (samples[k][name] for k in ("M","endo"))
             if m["status"] != "ok" or e["status"] != "ok":
@@ -370,7 +370,7 @@ def peaks(data, override=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("json", type=Path)
-    parser.add_argument("--margin", type=float, help="I11-A: tolerancia / tolerance (uV)")
+    parser.add_argument("--margin", type=float, help="I11-A: tolerance (uV)")
     parser.add_argument("--peak", choices=["abs","pos","neg"], help="ORd: peak polarity")
     args = parser.parse_args()
     try:

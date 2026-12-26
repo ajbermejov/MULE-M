@@ -1,20 +1,63 @@
 # Computational Electrocardiography
 
+<a id="electrocardiografía-computacional"></a>
+
 *Biophysical Foundations and Numerical Methods*
 
-**Alejandro Jesús Bermejo Valdés** | [Edición española](README.md) | [Open MULE-M](https://ajbermejov.github.io/MULE-M/?lang=en)
+**Alejandro Jesús Bermejo Valdés** | [Open MULE-M](../index.html) | [Online application](https://ajbermejov.github.io/MULE-M/?lang=en)
 
-Can adding four ECG leads reverse the ranking of two models if their predictions stay fixed? Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I, II and V1–V6. Adding III, aVR, aVL and aVF with unit weights gave the Gerach-based model the lower error. The manual explains how to calculate body surface potentials and how the choice of error measure affects the comparison between models.
+Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I, II and V1–V6. Adding III, aVR, aVL and aVF with unit weights reversed the ranking. The Gerach-based model now had the lower error, although both models retained the same predictions. The manual explains how to calculate body surface potentials and how the choice of error measure affects the comparison between models.
 
-| Reading | English | Español |
-|---|---|---|
-| Theory and methods (174 pages) | [Manual](en/manual.pdf) | [Manual](es/manual.pdf) |
-| 60 worked problems (72 pages) | [Problem book](en/problemas.pdf) | [Cuaderno](es/problemas.pdf) |
-| Supplementary analyses (8 pages) | [Pages 3 and 4](anexo/anexo.pdf#page=3) and [6](anexo/anexo.pdf#page=6), [8](anexo/anexo.pdf#page=8) | [Páginas 1 y 2](anexo/anexo.pdf) y [5](anexo/anexo.pdf#page=5), [7](anexo/anexo.pdf#page=7) |
+| Reading | PDF |
+|---|---|
+| Theory and methods | [Manual, 174 pages](en/manual.pdf) |
+| 60 worked problems | [Problem book, 72 pages](en/problemas.pdf) |
+| Supplementary analyses and checks | [A–B, page 1](anexo/anexo.pdf#page=1) · [C–D, page 2](anexo/anexo.pdf#page=2) · [E–F, page 3](anexo/anexo.pdf#page=3) · [Brugada and ventricular tachycardia, page 4](anexo/anexo.pdf#page=4) |
 
-This 1.7.0 edition covers 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
+This 1.8.0 edition covers 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
 
-**Offline use.** Extract the whole 1.7.0 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
+**Offline use.** Extract the whole 1.8.0 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
+
+**Predictions to record before opening the worked examples**
+
+1. Assign each of the Endo, M and Epi profiles to both ventricles in turn. Rank them by action potential duration at 90% repolarization. Would you expect the T-wave peaks in V1 to occur in the same order? [Measure in Cells and ECG](../identificabilidad.html?mode=cell) · [Check the result in Chapter 20](en/manual.pdf#page=126).
+2. In the synthetic ST experiment, set the amplitude to 200 µV, the frontal angle to 0° and the anterior tilt to 30°. Predict the changes during inflation at J in I and V1 if you rotate the frontal angle to 180°. What would happen if you returned to 0° and selected **Reverse vector**? [Measure the changes](../fisiopatologia.html) · [Check problem 51](en/problemas.pdf#page=62).
+3. Keep J at 260 ms in the first Brugada diagram. If the reference level rose by 40 µV, how would the three amplitudes and the secant slope change? [Inspect the original V1 trace](../brugada.html) · [Check problem 56](en/problemas.pdf#page=68).
+
+## Chapters and worked problems
+
+Links use PDF page numbers, including the cover and contents. Each problem includes its solution and sources.
+
+| Chapter | Worked problems |
+|---|---|
+| [1. The forward problem in electrocardiography](en/manual.pdf#page=9) | [01](en/problemas.pdf#page=5), [05](en/problemas.pdf#page=9) |
+| [2. Effect of mesh refinement on the ECG](en/manual.pdf#page=15) | [06](en/problemas.pdf#page=10) |
+| [3. Lead weighting and rank reversal](en/manual.pdf#page=18) | [01](en/problemas.pdf#page=5), [04](en/problemas.pdf#page=8) |
+| [4. Effect of synthetic images on individual fitting](en/manual.pdf#page=22) | [02](en/problemas.pdf#page=6), [03](en/problemas.pdf#page=7), [17](en/problemas.pdf#page=21) |
+| [5. Parameter identifiability and ECG fitting](en/manual.pdf#page=27) | [07](en/problemas.pdf#page=11), [13](en/problemas.pdf#page=17), [18](en/problemas.pdf#page=22) |
+| [6. Temporal and spatiotemporal ECG weighting](en/manual.pdf#page=40) | [09](en/problemas.pdf#page=13) |
+| [7. Smoothness constraints on the weights](en/manual.pdf#page=44) | [10](en/problemas.pdf#page=14) |
+| [8. Error covariance and weighting](en/manual.pdf#page=47) | [10](en/problemas.pdf#page=14) |
+| [9. Decomposition of ECG error](en/manual.pdf#page=51) | [13](en/problemas.pdf#page=17), [14](en/problemas.pdf#page=18) |
+| [10. Timing, gain and residual patterns](en/manual.pdf#page=56) | [11](en/problemas.pdf#page=15), [15](en/problemas.pdf#page=19), [20](en/problemas.pdf#page=24) |
+| [11. Uncertainty in the reference ECG](en/manual.pdf#page=61) | [11](en/problemas.pdf#page=15), [16](en/problemas.pdf#page=20) |
+| [12. Uncertainty in the weights and the ECG](en/manual.pdf#page=65) | [12](en/problemas.pdf#page=16), [19](en/problemas.pdf#page=23) |
+| [13. Reproducing the results and limits of inference](en/manual.pdf#page=70) | [04](en/problemas.pdf#page=8), [08](en/problemas.pdf#page=12), [17](en/problemas.pdf#page=21), [18](en/problemas.pdf#page=22) |
+| [14. Ventricular electrophysiology and the ORd model](en/manual.pdf#page=75) | [21](en/problemas.pdf#page=29) |
+| [15. Cellular heterogeneity and T-wave morphology](en/manual.pdf#page=80) | [22](en/problemas.pdf#page=30), [23](en/problemas.pdf#page=31), [31](en/problemas.pdf#page=40), [32](en/problemas.pdf#page=41), [33](en/problemas.pdf#page=42), [34](en/problemas.pdf#page=43) |
+| [16. Spatial distribution of recovery](en/manual.pdf#page=90) | [24](en/problemas.pdf#page=32), [35](en/problemas.pdf#page=44) |
+| [17. ECG compatibility](en/manual.pdf#page=97) | [25](en/problemas.pdf#page=33), [26](en/problemas.pdf#page=34), [40](en/problemas.pdf#page=49), [41](en/problemas.pdf#page=50), [42](en/problemas.pdf#page=51) |
+| [18. Sensitivity and identifiability](en/manual.pdf#page=106) | [27](en/problemas.pdf#page=35), [28](en/problemas.pdf#page=36), [37](en/problemas.pdf#page=46), [38](en/problemas.pdf#page=47), [39](en/problemas.pdf#page=48), [40](en/problemas.pdf#page=49) |
+| [19. Verification and limits of interpretation](en/manual.pdf#page=117) | [29](en/problemas.pdf#page=37), [30](en/problemas.pdf#page=38), [35](en/problemas.pdf#page=44), [36](en/problemas.pdf#page=45) |
+| [20. Practical work with MULE-M 1.8.0](en/manual.pdf#page=126) | [26](en/problemas.pdf#page=34), [30](en/problemas.pdf#page=38), [34](en/problemas.pdf#page=43), [42](en/problemas.pdf#page=51) |
+| [21. Ventricular gradient and action potential area](en/manual.pdf#page=135) | [43](en/problemas.pdf#page=54), [44](en/problemas.pdf#page=55), [45](en/problemas.pdf#page=56) |
+| [22. Direction of the integral during adaptation in ORd](en/manual.pdf#page=143) | [46](en/problemas.pdf#page=57), [47](en/problemas.pdf#page=58), [48](en/problemas.pdf#page=59) |
+| [23. ST displacement and its baseline](en/manual.pdf#page=151) | [49](en/problemas.pdf#page=60), [50](en/problemas.pdf#page=61), [51](en/problemas.pdf#page=62) |
+| [24. Measuring ST in the STAFF III pilot study](en/manual.pdf#page=157) | [52](en/problemas.pdf#page=63), [53](en/problemas.pdf#page=64), [54](en/problemas.pdf#page=65) |
+| [25. The J point in the Brugada pattern](en/manual.pdf#page=166) | [55](en/problemas.pdf#page=67), [56](en/problemas.pdf#page=68), [57](en/problemas.pdf#page=69) |
+| [26. Measuring ventricular tachycardia](en/manual.pdf#page=168) | [58](en/problemas.pdf#page=70), [59](en/problemas.pdf#page=71), [60](en/problemas.pdf#page=72) |
+
+[Notation and data sources](en/manual.pdf#page=170) · [Bibliography](en/manual.pdf#page=172) · [Proof for problem 10](en/problemas.pdf#page=25) · [Checking all ten bounds](en/problemas.pdf#page=52)
 
 <a id="reading-alongside-mule-m-10"></a>
 
@@ -36,16 +79,20 @@ This 1.7.0 edition covers 26 chapters and 60 worked problems. Part V examines ve
 
 <a id="working-with-mule-m-160"></a>
 
-## Working with MULE-M 1.7.0
+<a id="del-modelo-a-la-aplicación"></a>
+<a id="capítulos-y-prácticas-en-mule-m"></a>
+<a id="working-with-mule-m-170"></a>
+## Working with MULE-M 1.8.0
 
 | Question | Chapters | Practical work |
 |---|---|---|
-| How does cardiac activity reach the electrodes? | 1 | [09 Multiscale](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala) and [08 Thorax](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) |
-| What changes with mesh refinement? | 2 | [10 Field](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en&view=resolution#bidominio3d) |
-| Why does the ranking change and how much does one recording matter? | 3 and 13 | [Lead weights](https://ajbermejov.github.io/MULE-M/index.html?lang=en#weights) and [12 Influence](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en&view=influence#optimizacion) |
-| How does the synthetic image source affect the fit? | 4 and 5 | [16 Images](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en&view=comparison#optimizacion3d) and the twelve-lead atlas |
+| How does cardiac activity reach the electrodes? | 1 | [09 Multiscale integration](../laboratorio.html#multiescala) and [08 Heart and thorax](../laboratorio.html#torax) |
+| What changes with mesh refinement? | 2 | [10 3D bidomain, field resolution](../laboratorio.html?view=resolution#bidominio3d) |
+| Why does the ranking change and how much does one recording matter? | 3 and 13 | [Lead weights](../index.html#weights) and [12 Optimization, influence of individual records](../laboratorio.html?view=influence#optimizacion) |
+| How does the synthetic image source affect the fit? | 4 and 5 | [16 3D fitting, image comparison](../laboratorio.html?view=comparison#optimizacion3d) and the twelve-lead atlas |
 | How sensitive is the result to weights, timing and the observed ECG? | 6–12 | Problems 9–16 and 19–20, with the appendix |
 
+<a id="parte-v-gradiente-ventricular-y-segmento-st"></a>
 ## Part V. Ventricular gradient and ST segment
 
 | Chapter | Practical work | Workbook |
@@ -53,10 +100,11 @@ This 1.7.0 edition covers 26 chapters and 60 worked problems. Part V examines ve
 | [21. Action potential area](en/manual.pdf#page=135) | [Prescribed sources, coupling and replay](../guia.html#svg-en) | [43–45](en/problemas.pdf#page=54) |
 | [22. Adaptation in ORd](en/manual.pdf#page=143) | [I − B differences](../ord.html?lang=en#pairs) and [GKr](../ord.html?lang=en#gkr) | [46–48](en/problemas.pdf#page=57) |
 | [23. ST displacement](en/manual.pdf#page=151) | [Synthetic traces](../fisiopatologia.html?lang=en#method) | [49–51](en/problemas.pdf#page=60) |
-| [24. STAFF III pilot](en/manual.pdf#page=157) | [Selection, measurements and missing values](../staff/METODO.md#english) | [52–54](en/problemas.pdf#page=63) |
+| [24. STAFF III pilot](en/manual.pdf#page=157) | [Selection, measurements and missing values](../staff/METODO.md) | [52–54](en/problemas.pdf#page=63) |
 
-From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [checker](anexo/verificar_gradiente.py) reads three archived ORd tables. [Appendix E–F](anexo/anexo.pdf#page=6) separates numerical verification from the interpretation of aggregate counts. No private pilot file is required.
+From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [checker](anexo/verificar_gradiente.py) reads three archived ORd tables. [Sections E and F of the appendix](anexo/anexo.pdf#page=3) separate numerical verification from the interpretation of aggregate counts. No private pilot file is required.
 
+<a id="parte-vi-mediciones-en-registros-ventriculares"></a>
 ## Part VI. Measurements in ventricular recordings
 
 | Chapter | Exercise | Workbook |
@@ -64,12 +112,14 @@ From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [che
 | [25. The J point in the Brugada pattern](en/manual.pdf#page=166) | [Sensitivity to J point placement](../brugada.html?lang=en) | [55–57](en/problemas.pdf#page=67) |
 | [26. Measuring ventricular tachycardia](en/manual.pdf#page=168) | [Episode duration, cycle length and A–B interval](../tv.html?lang=en) | [58–60](en/problemas.pdf#page=70) |
 
-Repeat the [appendix checks](anexo/anexo.pdf#page=8) with the teaching diagrams. [Local file import](../PILOTOS.md) is optional. All eight Leipzig episodes come from a single recording. Obtain original HUCA and Leipzig files separately.
+Repeat the [appendix checks](anexo/anexo.pdf#page=4) with the teaching diagrams. [Local file import](../PILOTOS.md) is optional. All eight Leipzig episodes come from a single recording. Obtain original HUCA and Leipzig files separately.
 
+<a id="ponderación-de-las-derivaciones"></a>
 ## Lead weighting
 
-For a first check, open **Experiments** and select **When do the models tie?** Move the common weight for III, aVR, aVL and aVF from zero to one. The pooled RMSE difference, K minus G, moves from −2.382 to +1.864 µV. Section 13.5 of the manual shows the calculation on either side of the crossing.
+In the navigation menu, select **Research**, then **[RMSE sensitivity](../index.html#weights)**. Find the heading **When do the models tie?** Move the common weight for III, aVR, aVL and aVF from zero to one. The pooled RMSE difference, K minus G, moves from −2.382 to +1.864 µV. Section 13.5 of the manual shows the calculation on either side of the crossing.
 
+<a id="recuperación-ventricular-en-mule-m-120"></a>
 ## Ventricular recovery in MULE-M 1.2.0
 
 [Problems 31–42](en/problemas.pdf#page=40) start on page 40 of the workbook PDF. To check the bounds in Chapter 18, use the supplied [matrices](anexo/cotas.json) and [verification script](anexo/cotas12.py). From this directory, with Python 3.9 or later and no additional packages, run
@@ -78,15 +128,16 @@ For a first check, open **Experiments** and select **When do the models tie?** M
 
 At 50 µV, 7,425 candidates pass the screens and 450 pairs are electrically compatible according to the archive. The maximum integral RMS among compatible pairs lies between 8.93756 and 9.42284 ms under the [method assumptions](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md#en). The 56,635 comparisons cover the finite four-axis design on KCL 01. The check uses archived nodal maxima and electrical errors for the examples. It neither reconstructs the ECGs nor repeats the search.
 
-Open [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html?lang=en) and save a JSON session. To check the parameters, distances, margins and selected lead statistics, replace the example filename with your own.
+Open [Bounds and sensitivity](../investigacion.html) and save a JSON session. To check the parameters, distances, margins and selected lead statistics, replace the example filename with your own.
 
     python3 anexo/cotas12.py anexo/cotas.json --session study.json
 
 The [version 1.2.0 matrix file](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/cotas.json) is reproduced unchanged. It credits the geometry to Shuang Qian and Martin J. Bishop, KCL 01, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+<a id="medidas-de-la-onda-t-y-comparación-ab"></a>
 ### T-wave measurements and the A/B comparison
 
-[Part IV](en/manual.pdf#page=74) covers Chapters 14–20. In [Cells and ECG](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en) and examine pairs P and Q. [Problems 21–30](en/problemas.pdf#page=29) follow the index on page 28.
+[Part IV](en/manual.pdf#page=74) covers Chapters 14–20. In [Cells and ECG](../identificabilidad.html?mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](../identificabilidad.html) and examine pairs P and Q. [Problems 21–30](en/problemas.pdf#page=29) follow the index on page 28.
 
 [Protocol I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#en) uses a prescribed source distinct from the ORd cell profiles. The 56,635 synthetic comparisons in the four-axis design form a separate study from the five PTB-XL records. No pair met both the 10 ms and 25 µV criteria. The result applies only to the pairs examined.
 
@@ -103,12 +154,12 @@ For Q, increasing the margin from 25 to 50 µV raises the number of leads meetin
 
 The script checks the leads against the contacts, verifies parameters and recalculates map metrics from the exported arrays. It calculates both distances from nodal differences, weights and tetrahedra (Chapters 17 and 19). For an ORd signal export it reports extrema, their times and M minus Endo differences. An asterisk marks opposite polarities. Obtain JSON files from the application.
 
-In module 01 keep M and Endo visible when saving the “Measure Δ” JSON to obtain their difference. Measurements use the visible profiles. The general signal export retains all three. The script uses the saved criterion, defaulting to absolute mode if no measurement was saved. Override it with `--peak abs`, `--peak pos` or `--peak neg`. It reports width at half height, signed and absolute areas and, when cursors are available, B minus A. Missing measurements remain undefined. Replace T.json with your exported filename.
+To obtain the M − Endo difference, open **Cell profiles and ECG** under **Research** and keep M and Endo visible. Open a lead, select **Measure Δ** (**Δ** on narrow screens), and save the JSON file. Measurements use the visible profiles. The general signal export retains all three. The script uses the saved criterion, defaulting to absolute mode if no measurement was saved. Override it with `--peak abs`, `--peak pos` or `--peak neg`. It reports width at half height, signed and absolute areas and, when cursors are available, B minus A. Missing measurements remain undefined. Replace T.json with your exported filename.
 
     python3 anexo/comprobar11.py T.json --peak abs
     python3 anexo/comprobar11.py T.json --peak pos
 
-The bilingual appendix presents four supplementary analyses of the archived predictions. The original model fits remain fixed.
+Sections A–D of the appendix examine the archived predictions in four supplementary analyses. All four keep the original model fits fixed.
 
 <a id="reading-the-results-in-version-120"></a>
 
@@ -130,16 +181,36 @@ The bilingual appendix presents four supplementary analyses of the archived pred
 
 <a id="reading-the-results-in-version-160"></a>
 
-### Reading the results in version 1.7.0
+<a id="lectura-de-la-versión-120"></a>
+<a id="lectura-de-la-versión-152"></a>
+<a id="lectura-de-la-versión-151"></a>
+<a id="lectura-de-la-versión-150"></a>
+<a id="lectura-de-la-versión-142"></a>
+<a id="lectura-de-la-versión-141"></a>
+<a id="lectura-de-la-versión-140"></a>
+<a id="lectura-de-la-versión-135"></a>
+<a id="lectura-de-la-versión-134"></a>
+<a id="lectura-de-la-versión-133"></a>
+<a id="lectura-de-la-versión-132"></a>
+<a id="lectura-de-la-versión-131"></a>
+<a id="lectura-de-la-versión-130"></a>
+<a id="lectura-de-la-versión-123"></a>
+<a id="lectura-de-la-versión-122"></a>
+<a id="lectura-de-la-versión-121"></a>
+<a id="lectura-de-la-versión-160"></a>
+<a id="lectura-de-la-versión-170"></a>
+<a id="reading-the-results-in-version-170"></a>
+### Reading the results in version 1.8.0
 
 In the A/B comparator, green requires electrical compatibility in all twelve leads and at least 10 ms under both spatial measures. Q meets two of the three conditions at 50 µV. The indicator stays amber. See the sensitivity table in Chapter 19 for changes in mesh and electrode placement.
 
-When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1 or 1.7.0, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
+When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, or 1.8.0, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
 
-The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1 and 1.7.0 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
+The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, and 1.8.0 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
 
-[Complete 1.7.0 package](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[MULE-M 1.8.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip.sha256)), [original bilingual 1.7.0 release](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
+<a id="datos-y-alcance"></a>
 ## Data and scope
 
 The five assessment records illustrate a retrospective comparison. Results depend on the archived predictions and the scoring rule. The images are synthetic. These examples do not establish which leads to use for clinical diagnosis.
@@ -150,21 +221,21 @@ The [lead errors](https://github.com/ajbermejov/MULE-M/blob/v1.0.0/results/selec
 
 The script also accepts the path to the application ZIP or `ESM_1.zip`. It enumerates 3,125 ordered resamples without running the simulation engine. Sections B–D and the detailed waveform analyses require intermediate data that are not distributed in this directory.
 
+<a id="edición-y-compilación"></a>
 ## Editing and building
 
 The [manual](en/manual.tex) and [problem book](en/problemas.tex) are written in LaTeX. Edit the references in [refs.bib](en/refs.bib). All figures are vector graphics. TikZ draws the cover from the [V6 coordinates](en/figures/v6.tex). The books use Libertinus and LibertinusT1Math. From this directory, with TeX Live, pdfLaTeX, BibTeX and latexmk, run
 
-    latexmk -cd -pdf -halt-on-error es/manual.tex es/problemas.tex
     latexmk -cd -pdf -halt-on-error en/manual.tex en/problemas.tex
     latexmk -cd -pdf -halt-on-error anexo/anexo.tex
 
-Building the books requires no clinical recordings. See the provenance section of the manual, [rights and attribution](../DERECHOS.md#english) and the [project licence](../LICENSE) for data sources and terms of use.
+Building the books requires no clinical recordings. The files under `en/` are the master copies. To maintain older links after a rebuild, copy the updated sources, figures and PDFs to `es/` and keep both README files identical. See the provenance section of the manual, [rights and attribution](../DERECHOS.md) and the [project license](../LICENSE) for data sources and terms of use.
 
-Workbook sources [21–30](en/casos11.tex), [31–42](en/casos12.tex) and [43–54](en/casos15.tex). [55–60](en/casos17.tex).
+The problem book includes [problems 1–20](en/problemas.tex), [21–30](en/casos11.tex), [31–42](en/casos12.tex), [43–54](en/casos15.tex) and [55–60](en/casos17.tex).
 
-Book sources [14–20](en/recuperacion.tex), [21–22](en/gradiente.tex) and [23–24](en/isquemia.tex). [25–26](en/pilotos17.tex). [Appendix](anexo/pilotos17.tex).
+The manual includes [Chapters 1–13](en/manual.tex), [14–20](en/recuperacion.tex), [21–22](en/gradiente.tex), [23–24](en/isquemia.tex) and [25–26](en/pilotos17.tex). The [appendix](anexo/anexo.tex) includes the [checks for Chapters 25 and 26](anexo/pilotos17.tex).
 
-Use the checkers in package 1.7.0 for its exports. They check numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+Use the checkers in package 1.8.0 for its exports. They check numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
 
 [ZIP 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256)
 

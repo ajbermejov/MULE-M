@@ -1,36 +1,36 @@
 \documentclass[11pt,oneside,openany]{book}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[american]{babel}
 \usepackage[paperwidth=170mm,paperheight=234mm,left=19mm,right=19mm,top=21mm,bottom=20mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,tikz,libertinus,libertinust1math,microtype,fancyhdr,xurl,hyperref,bookmark}
 \definecolor{navy}{HTML}{151515}\definecolor{ink}{HTML}{151515}\definecolor{sea}{HTML}{151515}\definecolor{rust}{HTML}{30343A}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Electrocardiografía computacional — Cuaderno de problemas resueltos (MULE-M 1.7.0)},pdfsubject={Sesenta problemas resueltos de electrocardiografía computacional},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III, Brugada, HUCA, Leipzig},pdflang={es-ES}}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Alejandro Jesús Bermejo Valdés},pdftitle={Computational Electrocardiography — Worked Problems (MULE-M 1.8.0)},pdfsubject={Sixty worked problems in computational electrocardiography},pdfkeywords={MULE-M, ECG, PTB-XL, RMSE, ORd, ST, STAFF III, Brugada, HUCA, Leipzig},pdflang={en-US}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
 \raggedbottom\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape Electrocardiografía computacional\qquad \hyperref[index]{Índice}}
+\fancyhead[L]{\small\itshape Computational Electrocardiography\qquad \hyperref[index]{Contents}}
 \fancyhead[R]{\small\rmfamily\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\uv}{\,\mu\mathrm V}
 \newcommand{\bigtitle}[1]{{\raggedright\bfseries\fontsize{16}{19}\selectfont\color{navy}#1\par}\vspace{2pt}}
 \newcommand{\groupname}[1]{\par\vspace{6pt}{\rmfamily\bfseries\color{navy}#1\par}}
 \newcommand{\entry}[2]{\hyperref[c:#1]{\makebox[7mm][l]{\textrm{#1}}#2\dotfill\pageref*{c:#1}}\par}
-\newcommand{\casepage}[4]{\clearpage\pdfbookmark[1]{#1. #3}{q#1}\phantomsection\label{c:#1}{\small\scshape Problema #1\qquad #2\hfill\textnormal{Cap.\enspace #4}\par}\bigtitle{#3}}
+\newcommand{\casepage}[4]{\clearpage\pdfbookmark[1]{#1. #3}{q#1}\phantomsection\label{c:#1}{\small\scshape Problem #1\qquad #2\hfill\textnormal{Ch.\enspace #4}\par}\bigtitle{#3}}
 \newcommand{\objection}[1]{{\color{sea}\normalsize\itshape #1\par}\smallskip}
 \newcommand{\proofhead}[1]{\par{\bfseries\color{sea}#1\par}\nopagebreak}
 \newcommand{\reply}[1]{\par\smallskip{\leftskip=1em\rightskip=1em\itshape #1\par}\smallskip}
 \newcommand{\source}[1]{\vfill{\color{sea}\hrule}\smallskip{\small\raggedright #1\par}}
 \definecolor{kk}{HTML}{007571}
 \definecolor{gk}{HTML}{B0541D}
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.7.0/manual/es/problemas}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.8.0/manual/en/problemas}\fi
 \begin{document}
 \thispagestyle{empty}
 \begingroup\centering\setlength{\parskip}{0pt}
 \vspace*{7mm}
 {\fontsize{13}{16}\selectfont Alejandro Jesús Bermejo Valdés\par}
 \vspace{19mm}
-{\fontsize{22}{29}\selectfont\bfseries Electrocardiografía computacional\par}
+{\fontsize{22}{29}\selectfont\bfseries Computational Electrocardiography\par}
 \vspace{4mm}
-{\fontsize{11.5}{14}\selectfont\itshape Cuaderno de problemas resueltos\par}
+{\fontsize{11.5}{14}\selectfont\itshape Worked Problems\par}
 \vspace{6mm}
 \rule{19mm}{.45pt}\par
 \vfill
@@ -38,406 +38,406 @@
 \input{figures/v6}
 \end{tikzpicture}}\par
 \vspace{4mm}
-{\small\itshape Derivación V6\qquad Registro\,00057\par}
+{\small\itshape Lead V6\qquad Record\,00057\par}
 \vfill
 {\scshape\large MULE-M\par}
 \vspace{1.5mm}
-{\small Versión 1.7.0\par}
+{\small Version 1.8.0\par}
 \vspace{3mm}
 \endgroup
 \clearpage
-\pdfbookmark[0]{Índice}{list}\phantomsection\label{index}\bigtitle{Índice de problemas}
+\pdfbookmark[0]{Contents}{list}\phantomsection\label{index}\bigtitle{Index of problems}
 \begingroup\setlength{\parskip}{1pt}
-\groupname{R1\enspace Diseño e inferencia}
-\entry{01}{Reevaluación y reajuste de los modelos}
-\entry{02}{La interacción antes del ajuste conjunto}
-\entry{03}{Condiciones de existencia del umbral del 19,1~\%}
-\entry{04}{Frecuencia de inversión en los remuestreos}
-\groupname{R2\enspace Bioelectricidad y discretización}
-\entry{05}{La referencia de las precordiales}
-\entry{06}{Paso temporal y convergencia espacial}
-\entry{07}{Diferenciabilidad del ECG alineado}
-\entry{08}{Una tolerancia para dos criterios}
-\groupname{R3\enspace Validez de las demostraciones}
-\entry{09}{Mínimo global y tangencia}
-\entry{10}{Alcance del margen del cinco por ciento}
-\entry{11}{El empate al reducir la amplitud a la mitad}
-\entry{12}{Proyección nula del vector normal}
-\groupname{R4\enspace Interpretación del ECG}
-\entry{13}{Una deflexión y tres amplitudes}
-\entry{14}{Duración de una deflexión con límites incompletos}
-\entry{15}{El desfase cuando la ganancia es cero}
-\entry{16}{El pico mínimo y la ley de Einthoven}
-\groupname{R5\enspace Reproducibilidad}
-\entry{17}{Dos errores distintos para un mismo registro}
-\entry{18}{Reproducibilidad de los cálculos}
-\entry{19}{Cinco personas, diez predicciones}
-\entry{20}{Rango doce y número de fuentes}
+\groupname{R1\enspace Design and inference}
+\entry{01}{Rescoring and refitting the models}
+\entry{02}{Interaction before joint fitting}
+\entry{03}{Conditions for the 19.1\% threshold}
+\entry{04}{Frequency of rank reversal in resamples}
+\groupname{R2\enspace Bioelectricity and discretization}
+\entry{05}{The chest-lead reference}
+\entry{06}{Time step and spatial convergence}
+\entry{07}{Differentiability of the aligned ECG}
+\entry{08}{One tolerance for two criteria}
+\groupname{R3\enspace Mathematical arguments}
+\entry{09}{Global minimum and tangency}
+\entry{10}{Scope of the five percent margin}
+\entry{11}{Why halving the amplitude gives a tie}
+\entry{12}{Zero projection of the normal vector}
+\groupname{R4\enspace Interpreting the ECG}
+\entry{13}{One deflection, three amplitudes}
+\entry{14}{Deflection duration with incomplete boundaries}
+\entry{15}{Lag when the fitted gain is zero}
+\entry{16}{Minimum peak and Einthoven's law}
+\groupname{R5\enspace Reproducibility}
+\entry{17}{Two different errors for one record}
+\entry{18}{Reproducibility of the calculations}
+\entry{19}{Five people, ten predictions}
+\entry{20}{Rank twelve and the number of sources}
 \medskip
-\hyperref[opening]{Planteamiento y cálculo inicial}\hfill 3--4\par
-\hyperref[certificate]{Demostración y síntesis}\hfill 25--26\par
-\hyperref[records]{Fuentes y condiciones de reproducción}\hfill 27\par
-\hyperref[recidx]{Problemas 21--30. Recuperación ventricular}\hfill\pageref*{recidx}\par
-\hyperref[new12]{Problemas 31--42. Medición y cotas}\hfill\pageref*{new12}\par
-\hyperref[new15]{Problemas 43--54. Gradiente ventricular y ST}\hfill\pageref*{new15}\par
-\hyperref[new17]{Problemas 55--60. Patrón de Brugada y taquicardia ventricular}\hfill\pageref*{new17}\par
+\hyperref[opening]{Study design and opening calculation}\hfill 3--4\par
+\hyperref[certificate]{Proof and discussion}\hfill 25--26\par
+\hyperref[records]{Sources and reproducibility}\hfill 27\par
+\hyperref[recidx]{Problems 21--30. Ventricular recovery}\hfill\pageref*{recidx}\par
+\hyperref[new12]{Problems 31--42. Measurements and bounds}\hfill\pageref*{new12}\par
+\hyperref[new15]{Problems 43--54. Ventricular gradient and ST}\hfill\pageref*{new15}\par
+\hyperref[new17]{Problems 55--60. Brugada pattern and ventricular tachycardia}\hfill\pageref*{new17}\par
 \endgroup
-\clearpage\pdfbookmark[0]{El estudio}{start}\phantomsection\label{opening}\bigtitle{La comparación de partida}
-En los cinco registros de evaluación, KCL 01 obtuvo el menor RMSE agrupado con I, II y V1--V6. Con las doce derivaciones, el menor error correspondió al modelo basado en Gerach. El primer problema del cuaderno examina si una nueva ponderación de las derivaciones equivale a volver a ajustar los modelos.
+\clearpage\pdfbookmark[0]{The study}{start}\phantomsection\label{opening}\bigtitle{The initial comparison}
+Across the five assessment recordings, KCL 01 had the lower pooled RMSE with I, II and V1--V6. With all twelve leads, the Gerach-based model gave the lower error. The first problem asks whether reweighting the leads is equivalent to refitting the models.
 
-\proofhead{Ajuste de grupo y ajuste individual}
-K designa KCL 01 y G un corazón basado en Gerach registrado en un torso BodyParts3D. MULE-M resuelve el problema directo. A partir de una fuente cardíaca y un conductor de volumen predice voltajes en la superficie. Ninguna de las dos anatomías procede de las personas evaluadas.
+\proofhead{Group and individual fitting}
+K denotes KCL 01 and G a Gerach-based heart registered to a BodyParts3D torso. MULE-M solves the forward problem. Given a cardiac source and a volume conductor, it predicts body surface voltages. Neither model used anatomy from the participants whose ECGs I evaluated.
 
-En el ajuste de grupo seleccioné parámetros con cinco registros de la partición 9 de PTB-XL y evalué en otros cinco de la partición 10. Como ya había examinado la partición 10, la comparación es exploratoria. Los identificadores de evaluación son 00057, 00079, 00129, 00201 y 00203.
+For the group fit, I used five records from PTB-XL fold 9 to select the parameters and five other records from fold 10 to assess the predictions. The comparison is exploratory because I had already inspected fold 10. The assessment identifiers are 00057, 00079, 00129, 00201 and 00203.
 
-En el ajuste individual utilicé los primeros siete segundos de cada registro de evaluación para ajustar y los tres restantes para puntuar. La primera letra indica el modelo de cálculo y la segunda el origen de la imagen sintética. Así, KG y GG comparan dos modelos con imágenes G. Cada latido mediano contiene doce derivaciones de 281 muestras a 500 Hz.
+For each individual fit, I used the first seven seconds of the recording to fit the model and the last three to score its predictions. The first letter identifies the solver and the second the synthetic image source. Thus KG and GG compare two solvers with G images. Each median beat has 281 samples per lead across twelve leads at 500 Hz.
 
-\proofhead{Cómo trabajar con los casos}
-Antes de leer el desarrollo, identifica qué datos se mantienen fijos. Intenta predecir el signo del resultado y escribe sus unidades. Al pie de cada caso encontrarás la fuente del cálculo. Los capítulos indicados en el encabezado corresponden al manual.
+\proofhead{Working through the cases}
+Before reading the solution, identify what stays fixed. Predict the sign of the result and write down its units. Each case ends with the source of the calculation. The chapter numbers in the heading refer to the manual.
 
-\source{Estos casos se han preparado para la discusión en seminarios. Los ejemplos numéricos adicionales se distinguen de los resultados del artículo.}
-\clearpage\bigtitle{Cálculo del punto de inversión}
-Sea $q_{sr\ell}$ la raíz del error cuadrático medio (RMSE) de una derivación $\ell$, un registro $r$ y un modelo $s$. Sumo sus cuadrados sobre los cinco registros. Llamo $A_s$ a la suma de I, II y V1--V6 y $B_s$ a la de III, aVR, aVL y aVF. Cada canal del segundo grupo recibe peso $w$.
+\source{For seminar discussion, use the source notes to distinguish results reported in the article from supplementary calculations.}
+\clearpage\bigtitle{Calculation of the reversal point}
+Let $q_{sr\ell}$ be the root mean square error (RMSE) of lead $\ell$ in record $r$ for model $s$. I sum its square over five records. Write $A_s$ for the sum over I, II and V1--V6 and $B_s$ for the sum over III, aVR, aVL and aVF. Each lead in the second group receives weight $w$.
 \[
 R_s(w)=\sqrt{\frac{A_s+wB_s}{5(8+4w)}},\qquad \Delta(w)=R_K(w)-R_G(w).
 \]
-Como las raíces son no negativas, el empate equivale a igualar sus cuadrados. Multiplico por el denominador común y despejo $w$.
+Both scores are nonnegative, so I can square them, cancel the common denominator, and solve for the weight $w$ that gives a tie.
 \[
-w_*=\frac{A_G-A_K}{B_K-B_G}\simeq\frac{45\,186{,}605647}{91\,449{,}239174}\simeq0{,}4941168.
+w_*=\frac{A_G-A_K}{B_K-B_G}\simeq\frac{45\,186.605647}{91\,449.239174}\simeq0.4941168.
 \]
 \includegraphics[width=\linewidth]{figures/cross.pdf}
-{\small La curva continua usa los cinco registros. Cada curva fina omite una persona. En los extremos la diferencia conjunta vale $-2{,}382$ y $+1{,}864\uv$. Al retirar 00079 el cruce se desplaza a $1{,}1566$, fuera del intervalo.\par}
-\source{Artículo, ec. 8--9 y figura 1a. La pendiente del numerador es distinta de cero. Si se anulara, tendríamos empate permanente u orden constante.}
+{\small The solid curve uses all five records. The dashed curve omits 00079 and the dotted curve omits 00203. With all five records, the difference rises from $-2.382$ to $+1.864\uv$. Removing 00079 moves the crossing to $1.1566$, outside the interval.\par}
+\source{Article, Eqs. 8--9 and Fig. 1a. The difference between the two numerators varies linearly with $w$. With zero slope, the models would tie at every weight or retain the same ranking throughout.}
 
-\casepage{01}{Diseño e inferencia}{Reevaluación y reajuste de los modelos}{1, 3}
-\objection{¿Habría cambiado el orden si los modelos se hubieran ajustado con ocho derivaciones?}
-Mi diseño solo responde a la pregunta de puntuación. Congelé los parámetros elegidos en la partición 9 antes de cambiar los pesos de evaluación. Así pude atribuir el cambio de orden a la regla de comparación. Si permitiese a cada modelo adaptarse al nuevo objetivo, también podrían cambiar las ondas.
-\proofhead{Las cuatro comparaciones posibles}
-Sea $\theta_s^{(a)}$ el candidato elegido para cada modelo $s$ con $a$ derivaciones y sea $\Delta_{a,b}$ la diferencia de RMSE (K menos G) al evaluar ambos candidatos con $b$ derivaciones. La variación entre estrategias completas admite una descomposición exacta.
+\casepage{01}{Design and inference}{Rescoring and refitting the models}{1, 3}
+\objection{Would the ranking have changed if the models had been fitted on eight leads?}
+I changed the scoring weights while holding the parameters selected on fold 9 fixed. That isolates the effect of rescoring on the ranking. Refitting on eight leads could also change the waveforms, so the ranking after refitting remains unknown.
+\proofhead{Four possible comparisons}
+Let $\theta_s^{(a)}$ denote the candidate selected for model $s$ using $a$ leads and $\Delta_{a,b}$ the RMSE difference (K minus G) when both candidates are evaluated on $b$ leads. Two terms account for the change in the RMSE difference when we switch both fitting and scoring to eight leads.
 \[
 \Delta_{8,8}-\Delta_{12,12}=
 (\Delta_{12,8}-\Delta_{12,12})+(\Delta_{8,8}-\Delta_{12,8}).
 \]
-El primer término vale aproximadamente $-4{,}245\uv$, calculado antes de redondear. El segundo exige la selección con ocho derivaciones. Los costes globales de los veinte ensayos por modelo no conservan esa información. Incluso si pudiéramos reordenar esos ensayos, una búsqueda adaptativa podría explorar otros candidatos.
-\reply{En una réplica cruzaría ambos criterios con el mismo presupuesto de búsqueda. Si el reajuste elimina la inversión, habrá que estudiar cómo se adaptó cada modelo al nuevo criterio. El cruce de las predicciones congeladas sigue siendo comprobable.}
-\par\smallskip{\small\textbf{¿Favorece a G ajustar los modelos con doce derivaciones?} El criterio de entrenamiento también incluye correlación y regularización. Conocer el RMSE final no permite reconstruir la selección alternativa.\par}
-\source{Artículo, 2.3--2.4 y 4.3. Suplemento, \path{seleccion/population.csv} y \path{seleccion/errores.csv}.}
-\casepage{02}{Diseño e inferencia}{La interacción antes del ajuste conjunto}{4}
-\objection{¿Cuánto de la interacción final de $-23{,}64\uv$ estaba ya presente antes de la búsqueda conjunta?}
-Al iniciar el ajuste conjunto, los parámetros eléctricos ya se habían seleccionado y la interacción era apreciable. Para medir el cambio comparo los resultados inicial y final de cada participante.
-\proofhead{Una diferencia de diferencias en dos momentos}
-Para cada registro y etapa $t$ uso las siglas de las celdas para designar sus RMSE. La interacción mide cuánto cambia el contraste entre modelos cuando cambio el origen de la imagen de G a K.
+The first term is approximately $-4.245\uv$, calculated before rounding. The second requires selection on eight leads. The overall costs for the twenty trials per model do not identify which candidate an eight-lead fit would select. Even if we could reorder those trials, an adaptive search might visit other candidates.
+\reply{In a replication, I would test all four fitting and scoring combinations with equal search budgets. If refitting removes the reversal, that would provide evidence of adaptation to the objective. The crossing for frozen predictions remains testable.}
+\par\smallskip{\small\textbf{Does fitting the models on twelve leads favor G?} The training criterion also includes correlation and regularization. The final RMSE alone cannot tell us which candidate the alternative criterion would select.\par}
+\source{Article, 2.3--2.4 and 4.3. Supplement, \path{seleccion/population.csv} and \path{seleccion/errores.csv}.}
+\casepage{02}{Design and inference}{Interaction before joint fitting}{4}
+\objection{How much of the final $-23.64\uv$ interaction was already present before joint fitting?}
+I compare the interaction for each participant at two stages, just after selecting the electrical parameters and at the end of joint fitting.
+\proofhead{A difference of differences at two stages}
+For record $r$ at stage $t$, each two-letter label denotes the RMSE for that solver and image source. The interaction measures how much the solver contrast changes when I switch the image source from G to K.
 \[
  I_{rt}=(KK-GK)_{rt}-(KG-GG)_{rt},\qquad
  \overline{\delta I}=\frac15\sum_r(I_{r1}-I_{r0}).
 \]
 \begin{center}\small\begin{tabular}{lrrrrr}\toprule
  &00057&00079&00129&00201&00203\\\midrule
-$\delta I_r$ ($\mu$V)&$-9{,}617$&$-1{,}559$&$-4{,}350$&$-6{,}112$&$-14{,}356$\\\bottomrule\end{tabular}\end{center}
-La media inicial era $-16{,}44069\uv$ y la final $-23{,}63947\uv$. Al restarlas obtengo $-7{,}19878\uv$. La identidad se sigue de la linealidad de la media. La amplitud del cambio varía mucho entre registros aun cuando todos compartan signo.
-\reply{La interacción se hizo más negativa durante el ajuste. Al cambiar los contornos también pueden cambiar la transferencia al torso y la trayectoria de optimización. Para aislar la geometría necesitaría mantener fija la fuente eléctrica y controlar la búsqueda.}
-\par\smallskip{\small\textbf{¿Podría bastar una sola persona para explicar el cambio medio?} Aquí los cinco cambios son negativos. La dirección persiste al excluir cualquiera de ellos.\par}
-\source{Artículo, 3.2. Cálculo adicional con \path{uniforme/contrastes.csv}, L2, doce derivaciones, etapas inicial y seleccionada.}
-\casepage{03}{Diseño e inferencia}{Condiciones de existencia del umbral del 19,1~\%}{4}
-\objection{¿Qué hacemos con los remuestreos en los que ningún peso admisible produce un empate?}
-Primero compruebo si existe una raíz admisible. Denoto por $d_G$ la media de KG menos GG y por $d_K$ la de KK menos GK. El parámetro $p$ es la fracción de la media comunicada que procede de imágenes K. Las cuatro predicciones de cada persona ya están ajustadas.
-\proofhead{Clasificar antes de dividir}
+$\delta I_r$ ($\mu$V)&$-9.617$&$-1.559$&$-4.350$&$-6.112$&$-14.356$\\\bottomrule\end{tabular}\end{center}
+The initial mean was $-16.44069\uv$ and the final mean $-23.63947\uv$. By linearity, the difference between these means equals the mean of the five paired changes, $-7.19878\uv$. All five changes are negative, but their magnitudes vary considerably.
+\reply{The interaction became more negative during fitting. Changing contours can also alter transfer to the torso and the optimization path. Isolating geometry would require holding the electrical source fixed and controlling the search.}
+\par\smallskip{\small\textbf{Could one person alone explain the mean change?} The mean change stays negative whichever participant we omit.\par}
+\source{Article, 3.2. Additional calculation from \path{uniforme/contrastes.csv}, L2, twelve leads, initial and selected stages.}
+\casepage{03}{Design and inference}{Conditions for the 19.1\% threshold}{4}
+\objection{How should we handle resamples in which no admissible weight produces a tie?}
+Let $d_G$ and $d_K$ be the mean differences KG minus GG and KK minus GK, respectively. I assign weight $p$ to the contrast for K images and $1-p$ to the contrast for G images, keeping all four fits per participant fixed.
+\proofhead{Classify before dividing}
 \[
  f(p)=(1-p)d_G+pd_K,\qquad
  p_*=\frac{d_G}{d_G-d_K}\quad(d_G\ne d_K).
 \]
-Si los signos son opuestos, la raíz es interior. Si solo uno es cero, el empate se da en ese extremo. Con ambos nulos toda mezcla empata. Si ambos contrastes son positivos o ambos son negativos, toda combinación convexa conserva su signo, incluso si el denominador se anula.
-En los cinco registros $d_G=4{,}51655$ y $d_K=-19{,}12292\uv$. Resulta $p_*\simeq0{,}19106$. Repetí el cálculo para las $5^5$ extracciones ordenadas con reposición. En 272 ambas medias son negativas. Las otras 2\,853 tienen cruce interior. No hubo empates extremos.
-\reply{Comunicaría por separado el $8{,}704\%$ de secuencias sin raíz y los cuantiles condicionados a que exista. Asignar cero a las raíces ausentes inventaría empates con imágenes G.}
-\par\smallskip{\small\textbf{¿Por qué no truncar la raíz a cero?} Truncar el parámetro no anula el contraste. En cero sigue valiendo $d_G$.\par}
-\source{Artículo, tabla 3. Enumeración complementaria, \path{anexo/remuestreo.py}. El porcentaje se refiere a secuencias de estos registros.}
-\casepage{04}{Diseño e inferencia}{Frecuencia de inversión en los remuestreos}{3, 13}
-\objection{El orden de los modelos solo se invierte para una persona. ¿Por qué se invierte también para el grupo?}
-Al contar victorias individuales, cada persona aporta un voto. La puntuación agrupada conserva además la magnitud de los errores cuadrados. Un participante puede contribuir mucho a la suma sin que su voto pese más que el de otros en un recuento.
-\proofhead{Dos unidades de análisis}
-Sea $H_r(w)$ la suma por derivaciones de las diferencias de cuadrados K menos G ponderadas para la persona $r$. Para la dirección observada, comparo dos indicadores.
+Opposite signs give an interior root. A single zero gives a tie at that endpoint. Two zeros give a tie for every mixture. If both contrasts are positive or both are negative, every convex combination retains their sign, even when the denominator vanishes.
+For the five records $d_G=4.51655$ and $d_K=-19.12292\uv$, giving $p_*\simeq0.19106$. I repeated the calculation for all $5^5$ ordered resamples with replacement. Both means are negative in 272 resamples. The other 2\,853 have an interior crossing. There were no endpoint ties.
+\reply{I would report that $8.704\%$ of resamples have no root and calculate quantiles only for those with a root. Assigning zero to a missing root would imply a tie with G images alone.}
+\par\smallskip{\small\textbf{Why not truncate the root to zero?} Truncating the parameter does not cancel the contrast. At zero its value is still $d_G$.\par}
+\source{Article, Table 3. Supplementary enumeration, \path{anexo/remuestreo.py}. The percentage refers to resamples from these records.}
+\casepage{04}{Design and inference}{Frequency of rank reversal in resamples}{3, 13}
+\objection{The model ranking reverses for only one participant. Why does it also reverse for the group?}
+A count of individual wins gives each participant one vote. The pooled score depends on the sizes of the squared errors, so a single record can outweigh the others.
+\proofhead{Two units of analysis}
+Let $H_r(w)$ sum the weighted K minus G differences of squared errors across leads for participant $r$. For the observed direction I compare two indicators.
 \[
  I_r=\mathbf1\{H_r(0)<0<H_r(1)\},\quad
- I_{\rm grupo}=\mathbf1\left\{\sum_r H_r(0)<0<\sum_r H_r(1)\right\}.
+ I_{\rm group}=\mathbf1\left\{\sum_r H_r(0)<0<\sum_r H_r(1)\right\}.
 \]
-Solo en 00079 cambia de signo la diferencia de RMSE, K menos G, de $-2{,}398$ a $+9{,}587\uv$. Con doce canales aporta $+51\,094{,}63\uv^2$ frente a $+46\,262{,}63\uv^2$ en el grupo. La suma restante es negativa. Así se explica que la omisión de esa persona cambie el ganador en ese extremo.
-De 3\,125 secuencias, 1\,461 pasan de K a G, 992 mantienen K y 672 mantienen G. Solo hay $\binom95=126$ vectores de multiplicidades. Cada vector tiene peso proporcional a $5!/\prod_r n_r!$.
-\reply{Para estimar frecuencia individual reclutaría personas independientes. Para estimar frecuencia de grupo fijaría el tamaño de cohorte y repetiría el protocolo en cohortes independientes. Ninguna de las dos frecuencias se estima con precisión aquí.}
-\par\smallskip{\small\textbf{¿Aumenta la muestra al probar quince parejas de derivaciones?} Cada comparación reutiliza los mismos cinco participantes. Cambia la métrica, no la unidad experimental.\par}
-\source{Artículo, tabla 2. Anexo del manual, apartado A. Cada extracción conserva todas las derivaciones.}
-\casepage{05}{Bioelectricidad y discretización}{La referencia de las precordiales}{1}
-\objection{¿Hasta qué punto puede un error de posición en el brazo alterar el voltaje de V4?}
-La señal de V4 incluye información de cuatro contactos. Aunque el potencial local del pecho se reproduzca bien, un error en el terminal central de Wilson modifica el voltaje comunicado. La aproximación de los contactos limita la atribución fisiológica de los residuos.
-\proofhead{Propagación de un error de referencia}
-Sean $A,B,C$ los potenciales de brazo derecho, brazo izquierdo y pierna izquierda, y $P_j$ el del contacto precordial. Si solo $A$ cambia en $\delta(t)$, sustituyo $A+\delta$ en las tres expresiones.
+Only in record 00079 does the RMSE difference, K minus G, change sign, from $-2.398$ to $+9.587\uv$. With twelve channels this record contributes $+51\,094.63\uv^2$ compared with $+46\,262.63\uv^2$ overall. The remainder is negative. This explains why omitting this participant changes the winner at that endpoint.
+Of 3\,125 resamples, 1\,461 switch from K to G, 992 retain K and 672 retain G. There are only $\binom95=126$ count vectors. Each has weight proportional to $5!/\prod_r n_r!$.
+\reply{To estimate how often the ranking reverses for individuals, I would recruit independent participants. For groups, I would repeat the protocol in independent cohorts of the same size. These five records give imprecise estimates of both frequencies.}
+\par\smallskip{\small\textbf{Do the fifteen pairs of limb leads enlarge the sample?} Each comparison reuses the same five participants. The metric changes while the experimental unit stays the same.\par}
+\source{Article, Table 2. Appendix, section A. Each draw retains all leads.}
+\casepage{05}{Bioelectricity and discretization}{The chest-lead reference}{1}
+\objection{How can misplacing an arm electrode affect the voltage in V4?}
+V4 contains information from four contacts. Even with accurate reproduction of the local chest potential, an error in the Wilson central terminal alters the reported voltage. Uncertainty about electrode locations makes it harder to attribute residuals to physiology.
+\proofhead{Propagation of a reference error}
+Let $A,B,C$ denote right arm, left arm and left leg potentials and $P_j$ a chest contact potential. If only $A$ changes by $\delta(t)$, I substitute $A+\delta$ in the three expressions.
 \begin{align*}
  \mathrm I=B-A&\quad\Rightarrow\quad\delta\mathrm I=-\delta,\\
  \mathrm {II}=C-A&\quad\Rightarrow\quad\delta\mathrm {II}=-\delta,\\
  V_j=P_j-(A+B+C)/3&\quad\Rightarrow\quad\delta V_j=-\delta/3.
 \end{align*}
-Por ejemplo, un cambio instantáneo hipotético de $30\uv$ en $A$ desplaza las seis precordiales en $-10\uv$. En cambio, $V_4-V_3=P_4-P_3$ elimina la referencia común. Esto permite examinar un patrón compartido, pero la diferencia también elimina componentes cardíacos comunes.
-\reply{Para separar colocación y anatomía mediría las coordenadas de los electrodos en cada participante y repetiría la transferencia con la misma fuente. Aquí solo puedo cuantificar la dependencia algebraica.}
-\par\smallskip{\small\textbf{¿Y si cambia el potencial de todos los contactos por igual?} El potencial del terminal de Wilson cambia en la misma cantidad que el de cada contacto. Como se restan potenciales, las derivaciones no cambian.\par}
-\source{Artículo, 2.2, ecuación 6. El ejemplo de $30\uv$ ilustra la identidad y no procede de una medición.}
-\casepage{06}{Bioelectricidad y discretización}{Paso temporal y convergencia espacial}{2}
-\objection{Al refinar la malla cambia el ECG. ¿Cómo distinguimos ese efecto del que produce el paso temporal?}
-Puedo comparar dos pasos con una malla fija. En la serie nominal L mantuve el mismo reloj de 0 a 800 ms, sin realinear los complejos. Tomé como denominador la norma de la señal obtenida con el paso menor.
+For example, a hypothetical instantaneous $30\uv$ change in $A$ shifts all six chest leads by $-10\uv$. By contrast, $V_4-V_3=P_4-P_3$ removes the common reference. This helps examine a shared pattern, although differencing also removes shared cardiac components.
+\reply{To separate placement from anatomy I would measure electrode coordinates in each participant and repeat the transfer with the same source. Here I can quantify only the algebraic dependence.}
+\par\smallskip{\small\textbf{What if all contact potentials shift equally?} The potential of the Wilson central terminal shifts by the same amount as each contact potential. The shift cancels in every lead difference.\par}
+\source{Article, 2.2, Eq. 6. The $30\uv$ example illustrates the identity and is not a measurement.}
+\casepage{06}{Bioelectricity and discretization}{Time step and spatial convergence}{2}
+\objection{The ECG changes with mesh refinement. How can we distinguish this effect from a change in time step?}
+I compared two time steps on each fixed mesh. In the nominal L series, I kept the original 0--800 ms time axis without realigning the complexes. I used the signal computed with the smaller step as the reference.
 \[
- e_h=\frac{\|Y_h-Y_{h/2}\|_F}{\|Y_{h/2}\|_F},\qquad h=0{,}25\,\mathrm{ms}.
+ e_h=\frac{\|Y_h-Y_{h/2}\|_F}{\|Y_{h/2}\|_F},\qquad h=0.25\,\mathrm{ms}.
 \]
 \begin{center}\begin{tabular}{lrr}\toprule
 &K&G\\\midrule
-L2&$0{,}5402\%$&$0{,}4554\%$\\
-L4&$0{,}7587\%$&$0{,}6678\%$\\\bottomrule
+L2&$0.5402\%$&$0.4554\%$\\
+L4&$0.7587\%$&$0.6678\%$\\\bottomrule
 \end{tabular}\end{center}
-\proofhead{Por qué falta un tercer paso}
-Si $Y_h=Y+C h^p+o(h^p)$, al restar dos aproximaciones aparece el factor $1-2^{-p}$. Una única diferencia no separa la amplitud desconocida de $C$ del orden $p$. En régimen asintótico podría estimar
+\proofhead{Why a third step matters}
+If $Y_h=Y+C h^p+o(h^p)$, subtracting two approximations introduces the factor $1-2^{-p}$. A single difference cannot separate the unknown magnitude of $C$ from the order $p$. In the asymptotic regime I could estimate
 \[
  p\simeq\log_2\frac{\|Y_h-Y_{h/2}\|_F}{\|Y_{h/2}-Y_{h/4}\|_F}.
 \]
-Los cambios espaciales L3--L4 fueron $21{,}48\%$ y $30{,}08\%$. La diferencia de escala merece atención, pero restar los porcentajes mezclaría comparaciones con señales de referencia distintas.
-\reply{En estos latidos nominales la variación temporal fue menor que la espacial. Para defender convergencia de las predicciones ajustadas necesitaría series completas con parámetros fijos y el mismo criterio de evaluación.}
-\par\smallskip{\small\textbf{¿Y el residuo lineal inferior a $9{,}02\times10^{-10}$?} Comprueba la solución del sistema discreto para la carga dada. No mide la distancia al límite continuo.\par}
-\source{Suplemento, \path{espacial/convergencia.csv}, filas \texttt{dt} y \texttt{nested}, serie \texttt{baseline}.}
-\casepage{07}{Bioelectricidad y discretización}{Diferenciabilidad del ECG alineado}{5}
-\objection{¿Puede variar bruscamente el ECG alineado cuando el parámetro cambia muy poco?}
-La alineación selecciona un índice discreto. Es posible que una perturbación pequeña cambie qué máximo gana. Distingo la derivada de la onda a referencia fija de la derivada de todo el procedimiento de medida.
-\proofhead{Un salto con dos candidatos}
-Consideremos dos muestras contiguas de energía $1+\theta$ y $1-\theta$, ambas mayores que sus vecinos exteriores. El primero gana para $\theta>0$ y el segundo para $\theta<0$. En el empate la regla escoge el primero. Sean $S_1,S_2$ los correspondientes operadores de extracción de ventana y $y$ una señal suave en $\theta$.
+The spatial L3--L4 changes were $21.48\%$ and $30.08\%$. The spatial and temporal comparisons use different reference signals, so subtracting their percentages would be misleading.
+\reply{In these nominal beats the time-step effect was smaller than the mesh effect. To assess convergence of the fitted predictions, I would need complete refinement sequences with fixed parameters and a common scoring rule.}
+\par\smallskip{\small\textbf{What about the linear residual below $9.02\times10^{-10}$?} It checks the discrete solve for the given load. It cannot measure distance to the continuum limit.\par}
+\source{Supplement, \path{espacial/convergencia.csv}, \texttt{dt} and \texttt{nested} rows, \texttt{baseline} series.}
+\casepage{07}{Bioelectricity and discretization}{Differentiability of the aligned ECG}{5}
+\objection{Can a small parameter change cause a jump in the aligned ECG?}
+The alignment procedure selects a sample index. A small perturbation can change which peak it selects. I distinguish the derivative of the waveform at a fixed reference from the derivative of the entire measurement procedure.
+\proofhead{A jump between two candidates}
+Consider two adjacent energy samples $1+\theta$ and $1-\theta$, both higher than their outer neighbors. The first wins for $\theta>0$ and the second for $\theta<0$. The tie rule picks the first. Let $S_1,S_2$ extract the corresponding windows and let $y$ depend smoothly on $\theta$.
 \[
  \frac{S_1y(h)-S_2y(-h)}{2h}
  =\frac{(S_1-S_2)y(0)}{2h}+O(1)\qquad(h\downarrow0).
 \]
-Si el numerador del primer término no se anula, la norma del cociente tiende a infinito. El desplazamiento es de solo 2 ms en esta rejilla. La regla de procesamiento permite ese salto. El ejemplo no demuestra que se produjera en los mínimos obtenidos.
-\reply{Registraría el índice a ambos lados de cada perturbación y calcularía diferencias laterales. El rango seis del diseño de siete controles describe las propuestas ensayadas. No determina el rango de la jacobiana.}
-\par\smallskip{\small\textbf{¿Basta mantener fijo el índice?} También necesito regularidad de la evolución y del resto del procesamiento. Fijar el índice elimina solo una fuente de discontinuidad.\par}
-\source{Artículo, 2.3 y 4.2. Suplemento, \path{seleccion/population.csv}. La continuidad del solucionador es una hipótesis del ejemplo.}
-\casepage{08}{Bioelectricidad y discretización}{Una tolerancia para dos criterios}{13}
-\objection{¿Basta una cota por modelo de $0{,}931769\uv$ en doce derivaciones para conservar ambos signos?}
-Compruebo cada extremo con su propio denominador. A peso cero la puntuación ignora cuatro canales. Sobre el espacio completo es una seminorma. Sobre las ocho derivaciones activas es una norma RMS.
-\proofhead{La peor concentración del error}
-Para el cambio $e_s$ de la predicción del modelo $s$, la desigualdad triangular inversa aplicada al residuo da
+If $(S_1-S_2)y(0)\ne0$, the norm of the difference quotient tends to infinity. The shift is only 2 ms on this grid. The processing rule allows such a jump. The example does not establish that it occurred at any of the fitted minima.
+\reply{I would record the index on both sides of each perturbation and compute one-sided differences. Rank six in a seven-control design describes the sampled proposals. It does not determine the rank of the Jacobian.}
+\par\smallskip{\small\textbf{Is fixing the index sufficient?} I would also check the differentiability of the evolution and the remaining processing steps. Fixing the index removes only one source of discontinuity.\par}
+\source{Article, 2.3 and 4.2. Supplement, \path{seleccion/population.csv}. Solver continuity is an assumption of this example.}
+\casepage{08}{Bioelectricity and discretization}{One tolerance for two criteria}{13}
+\objection{Does a bound of $0.931769\uv$ per model on twelve leads preserve both signs?}
+I check each endpoint with its own denominator. At zero weight the score ignores four channels. It is a seminorm on the whole space and an RMS norm on the eight active leads.
+\proofhead{Worst-case concentration of error}
+For prediction change $e_s$ in model $s$, the reverse triangle inequality applied to its residual gives
 \[
  |\Delta'_m-\Delta_m|\le\|e_K\|_m+\|e_G\|_m=B_m,\quad m\in\{8,12\}.
 \]
-Al restringir la suma de cuadrados a ocho columnas de igual longitud solo puede disminuir. El divisor cambia de doce a ocho. Por tanto,
+Restricting the sum of squares to eight equal-length channels can only decrease it. The divisor changes from twelve to eight. Thus
 \[
  \|e_s\|_8^2\le\tfrac{12}{8}\|e_s\|_{12}^2,\qquad
  B_8\le\sqrt{12/8}\,B_{12}.
 \]
-Aquí exigir que $B_{12}$ sea menor que el margen exacto de doce canales, aproximadamente $1{,}8635377759\uv$, implica $B_8<2{,}283\uv$, por debajo de $2{,}381675\uv$. Para dos cotas iguales se exige menos de la mitad del margen exacto de doce canales. La cifra de la pregunta está redondeada al alza.
-\reply{La relación entre ambos márgenes permite esa transferencia en este caso. Todavía carezco de cotas numéricas de ese tamaño para las ondas ajustadas. No afirmo que el signo se conserve al refinar la malla.}
-\par\smallskip{\small\textbf{¿Se pierde la inversión si la suma excede el margen?} La cota se vuelve inconcluyente. Los errores podrían compensarse.\par}
-\source{Artículo, 4.2. En el límite, la cota admite la posibilidad de empate. Para garantizar el signo exijo desigualdad estricta.}
-\casepage{09}{Validez de las demostraciones}{Mínimo global y tangencia}{6}
-\objection{Una circunferencia puede tocar una curva en varios puntos. ¿Cómo identificamos el más próximo?}
-En las predicciones individuales con imágenes G reduzco dos pesos. El espacial $w$ afecta a las cuatro derivaciones adicionales y el temporal $c$ a la franja central de $-80$ a $+100$ ms. En la intersección se multiplican. Para la media de raíces la frontera de empate se expresa como $c=g(w)$ en el cuadrado unidad.
-\proofhead{Convexidad de la distancia al cuadrado en la frontera de empate}
-Sea $U(w,c)$ la suma de las raíces de las energías ponderadas de KG menos la de GG. El divisor común desaparece al imponer $U=0$. Si $U_c\ne0$, dos derivaciones implícitas dan
+If $B_{12}$ is strictly below the twelve-lead gap (about $1.8635377759\uv$), then $B_8<2.283\uv$, below the eight-lead gap of $2.381675\uv$. If the two allowances are equal, each must be strictly below half the exact twelve-lead gap. The value in the question rounds that limit up.
+\reply{The stated bound is therefore too large to guarantee both signs. I lack sufficiently tight numerical error bounds for the fitted waveforms to say whether mesh refinement preserves the ranking.}
+\par\smallskip{\small\textbf{Is the reversal lost if the sum exceeds the gap?} The bound becomes inconclusive. The changes could cancel.\par}
+\source{Article, 4.2. Equality in the bound leaves a tie possible. I require a strict inequality to guarantee the sign.}
+\casepage{09}{Mathematical arguments}{Global minimum and tangency}{6}
+\objection{Several circles centered at $(1,1)$ may be tangent to the tie boundary. Which point on that boundary is closest to $(1,1)$?}
+For individual predictions with G images I reduce two weights. The spatial weight $w$ acts on the four extra leads and the temporal weight $c$ on the central band from $-80$ to $+100$ ms. Where the two weights overlap, their product applies. For the mean of the individual RMSEs, the tie boundary in the unit square is $c=g(w)$.
+\proofhead{Convexity of the squared distance along the tie boundary}
+Let $U(w,c)$ be the sum of the square roots of the weighted KG energies minus the corresponding sum for GG. The common divisor drops out of $U=0$. With $U_c\ne0$, implicit differentiation twice gives
 \[
  g'=-U_w/U_c,\qquad
  g''=-[U_{ww}+2U_{wc}g'+U_{cc}(g')^2]/U_c .
 \]
-Para $F=[(1-w)^2+(1-g)^2]/2$, derivar da
+Differentiating $F=[(1-w)^2+(1-g)^2]/2$ gives
 \[
  F'=w-1-(1-g)g',\qquad F''=1+(g')^2-(1-g)g''.
 \]
-En 128 subintervalos se obtuvo $g\ge0{,}57458$ y $|g''|<0{,}074$. Así $F''>0{,}968$. Como $F'(0)<0<F'(1)$, la derivada creciente cruza cero una sola vez. Las coordenadas aproximadas son $(0{,}979808\,;\,0{,}575543)$.
-\reply{La convexidad estricta justifica el mínimo global sobre esa frontera. Las cotas se calcularon en doble precisión sin redondeo dirigido. La ventaja en distancia respecto a modificar solo el tiempo es apenas $0{,}000475$.}
-\par\smallskip{\small\textbf{¿Es la solución más próxima para cualquier coste?} La distancia depende de las unidades y de la norma. Con coste $|1-w|+|1-c|$ el mínimo se alcanza en $w=1$.\par}
-\source{Manual, capítulo 6. La conclusión depende de la distancia euclídea en el espacio de los dos controles.}
-\casepage{10}{Validez de las demostraciones}{Alcance del margen del cinco por ciento}{7, 8}
-\objection{Una perturbación concreta conserva el signo de la media. ¿Podría cambiarlo otra de igual tamaño?}
-Una dirección aislada no basta. Para imágenes G reúno los diez vectores residuales de 3\,372 entradas como columnas de $A$. Aplico a todas la misma matriz $W=I+E$, con $E$ simétrica y $\|E\|_2\le\varepsilon<1$. Distingo la raíz agrupada de la media de cinco raíces.
-\proofhead{Por qué la raíz agrupada admite una fórmula}
-Sea $H=A\,\mathrm{diag}(I_5,-I_5)A^\top/5$ con K primero. El signo agrupado depende de $\mathrm{tr}(WH)$. En una base propia de $H$ las entradas diagonales de $E$ están entre $\pm\varepsilon$. Las elijo con signo opuesto al de cada autovalor para alcanzar
+Across 128 subintervals the numerical bounds give $g\ge0.57458$ and $|g''|<0.074$. Hence $F''>0.968$. Since $F'(0)<0<F'(1)$, the increasing derivative crosses zero exactly once. The approximate coordinates are $(0.979808,0.575543)$.
+\reply{Strict convexity establishes the global minimum on that boundary. The bounds used double precision without directed rounding. Varying both weights reduces the distance by only $0.000475$ compared with varying the temporal weight alone.}
+\par\smallskip{\small\textbf{Does the same point minimize every cost function?} Distance depends on scaling and norm. With cost $|1-w|+|1-c|$ the minimum occurs at $w=1$.\par}
+\source{Manual, Chapter 6. The conclusion depends on Euclidean distance in the two-control space.}
+\casepage{10}{Mathematical arguments}{Scope of the five percent margin}{7, 8}
+\objection{One particular perturbation preserves the sign of the mean. Could another of the same size change it?}
+To check all directions for G images, I arrange the ten residual vectors of length 3\,372 as columns of $A$. I use the same matrix $W=I+E$ for all of them, with $E$ symmetric and $\|E\|_2\le\varepsilon<1$. I distinguish a pooled root from the mean of five roots.
+\proofhead{A closed form for the pooled tie radius}
+Let $H=A\,\mathrm{diag}(I_5,-I_5)A^\top/5$ with K first. The pooled sign depends on $\mathrm{tr}(WH)$. In an eigenbasis of $H$, the diagonal entries of $E$ lie in $[-\varepsilon,\varepsilon]$. Taking $E$ diagonal with entries $-\varepsilon\operatorname{sign}(\lambda_i(H))$ gives
 \[
  \min\mathrm{tr}(WH)=\mathrm{tr}(H)-\varepsilon\sum_i|\lambda_i(H)|.
 \]
-El radio agrupado es $3{,}7695\%$. Al $5\%$ esa dirección da $-1{,}098504\uv$ al agrupar y $+0{,}011107\uv$ al promediar. Para la media uso $A=UZ$, con columnas ortonormales en $U$. Toda compresión $M=U^\top WU$ conserva las cotas espectrales y admite extensión $I+U(M-I)U^\top$. Basta comprobar diez dimensiones.
-\reply{La prueba de la página~\pageref{certificate} excluye el empate de la media al $5{,}005\%$ con los datos archivados. Al $5{,}009\%$ existe inversión. La garantía del $5\%$ depende de la agregación elegida.}
-\par\smallskip{\small\textbf{¿Podría usar esta matriz en un paciente nuevo?} La dirección extrema se construyó con ambos residuos conocidos. Una regla predictiva exigiría fijarla antes de observar el nuevo registro.\par}
-\source{Manual, capítulo 8. Las matrices se construyen con los residuos ya observados.}
-\casepage{11}{Validez de las demostraciones}{El empate al reducir la amplitud a la mitad}{10, 11}
-\objection{¿Basta con exigir una ganancia no negativa para que los modelos empaten al reducir a la mitad el ECG observado?}
-La identidad depende de la minimización. Si el registro es $x=2z$ con $z\ne0$, una ganancia fija de uno es admisible y sin embargo $\langle x,z\rangle=2\|z\|^2$. La igualdad que necesito procede de ajustar la ganancia para el desfase elegido.
-\proofhead{Condición de optimalidad}
-Uso el producto escalar medio en cada región. Con $B=\langle x,z\rangle$ y $Z=\|z\|^2>0$, el ajuste retrospectivo de amplitud y tiempo (AT) minimiza, para cada desplazamiento,
+The pooled radius is $3.7695\%$. At $5\%$ that direction yields $-1.098504\uv$ pooled and $+0.011107\uv$ averaged. For the mean I use $A=UZ$ with orthonormal columns in $U$. Each compression $M=U^\top WU$ preserves the spectral bounds and admits the extension $I+U(M-I)U^\top$. Ten dimensions suffice.
+\reply{The argument on page~\pageref{certificate} excludes a mean tie at $5.005\%$ for the archived data. A reversal exists at $5.009\%$. The $5\%$ guarantee depends on the aggregation rule.}
+\par\smallskip{\small\textbf{Could you use this matrix for a new patient?} The extreme direction depends on the observed residuals of both models. A predictive rule would have to be fixed before seeing the new recording.\par}
+\source{Manual, Chapter 8. The matrices are constructed from observed residuals.}
+\casepage{11}{Mathematical arguments}{Why halving the amplitude gives a tie}{10, 11}
+\objection{Is nonnegative gain enough to make both models tie when we halve the observed ECG?}
+The identity relies on minimization. If the recording is $x=2z$ with $z\ne0$, a fixed gain of one is admissible, yet $\langle x,z\rangle=2\|z\|^2$. The equality I need follows from fitting the gain at the chosen lag.
+\proofhead{Optimality condition}
+I use the mean inner product in each region. With $B=\langle x,z\rangle$ and $Z=\|z\|^2>0$, retrospective amplitude and timing correction (AT) minimizes, for each shift,
 \[
  L(g)=\|x\|^2-2gB+g^2 Z,\qquad g_*=\max(0,B/Z).
 \]
-Si la solución es interior, $B=g_*Z$. En la frontera $g_*=0$. En ambos casos $g_*(B-g_*Z)=0$. Para $y=g_*z$ se sigue que $\langle x,y\rangle=\|y\|^2$. Si $Z=0$, $y=0$ y la identidad sigue siendo cierta.
+An interior solution gives $B=g_*Z$. At the boundary $g_*=0$. Both yield $g_*(B-g_*Z)=0$. Thus $y=g_*z$ satisfies $\langle x,y\rangle=\|y\|^2$. If $Z=0$, then $y=0$ and the identity still holds.
 \[
  \|y-x/2\|^2=\|y\|^2-\langle x,y\rangle+\|x\|^2/4=\|x\|^2/4.
 \]
-\reply{Cada modelo queda a la misma distancia de la mitad del registro en cada ventana. El empate se conserva al sumar las energías. Mantengo las predicciones fijas. Una penalización, un techo activo o un nuevo ajuste exigirían otra demostración.}
-\par\smallskip{\small\textbf{¿Qué pasa si vuelve a estimar la ganancia con $x/2$?} Para un desfase fijo y $Z>0$ la nueva ganancia es $g_*/2$. El error cuadrático mínimo se divide por cuatro.\par}
-\source{Manual, capítulo 10. La igualdad se deduce del criterio de ajuste. No admite por sí sola una interpretación fisiológica.}
-\casepage{12}{Validez de las demostraciones}{Proyección nula del vector normal}{12}
-\objection{¿Qué ocurre si el denominador de la distancia se anula en un vértice?}
-Escribo $C=(Y_K+Y_G)/2-X$ y $D=(Y_K-Y_G)/2$, donde $X$ es la observación. Para $N$ muestras usamos $\langle u,v\rangle=u^\top v/N$ y su norma RMS. Para una matriz diagonal $W$ con pesos positivos, sea $J(w)=\langle C,WD\rangle$ y $s$ el signo inicial, distinto de cero. Si la perturbación $E$ pertenece al subespacio con proyector ortogonal $P$, el empate exige
+\reply{With the fitted predictions held fixed, both models are equally far from the half-amplitude recording in each window. Summing the window energies preserves the tie. A penalty, an active upper bound or a new fit would require a separate argument.}
+\par\smallskip{\small\textbf{What if you refit the gain to $x/2$?} At fixed lag and $Z>0$ the new gain is $g_*/2$. The minimum squared error is divided by four.\par}
+\source{Manual, Chapter 10. The equality follows from retrospective least squares. It has no direct physiological interpretation.}
+\casepage{12}{Mathematical arguments}{Zero projection of the normal vector}{12}
+\objection{What happens when the denominator in the distance formula vanishes at a vertex?}
+Write $C=(Y_K+Y_G)/2-X$ and $D=(Y_K-Y_G)/2$, where $X$ is the observation. For $N$ samples we use $\langle u,v\rangle=u^\top v/N$ and the induced RMS norm. For a diagonal matrix $W$ of positive weights, let $J(w)=\langle C,WD\rangle$ and let $s$ be the nonzero initial sign. If the perturbation $E$ lies in the subspace with orthogonal projector $P$, a tie requires
 \[
  \langle E,P(WD)\rangle=J(w).
 \]
-\proofhead{Primero compruebo el signo}
-Con radio RMS $r$, Cauchy--Schwarz da el peor contraste orientado, salvo un factor positivo común,
+\proofhead{Check the sign first}
+For RMS radius $r$, the Cauchy--Schwarz inequality gives the minimum of the contrast multiplied by $s$, up to a common positive factor,
 \[
  g(w,r)=sJ(w)-r\|P(WD)\|.
 \]
-Es cóncavo en los pesos. Cada punto de la caja es combinación convexa de vértices, así que el mínimo se alcanza en alguno de ellos. Si en un vértice $sJ(w)\le0$, los pesos solos permiten llegar al empate por continuidad. En otro caso descarto las normales nulas y minimizo $sJ(w)/\|P(WD)\|$ sobre las restantes. Si no queda ninguna, el margen es infinito.
-\reply{Con $D=(1,1)$, $W=\mathrm{diag}(1{,}5\,;\,0{,}5)$ y proyección sobre $(1,-3)$ se anula $P(WD)$ aunque $PD\ne0$. Si $PD=D\ne0$, la igualdad $\langle D,P(WD)\rangle=\langle D,WD\rangle>0$ excluye ese caso.}
-\par\smallskip{\small\textbf{¿Y si $D=0$?} Ambas predicciones coinciden. El empate es permanente y no existe un orden estricto que invertir.\par}
-\source{Manual, capítulo 12. La comprobación de vértices supone una caja de pesos y una perturbación de observación medida en RMS sin ponderar.}
-\casepage{13}{Interpretación del ECG}{Una deflexión y tres amplitudes}{5, 9}
-\objection{¿Cómo puede una deflexión positiva tener un voltaje de $-4{,}157\uv$?}
-Antes de asignar polaridad especifico el nivel desde el que mido. El centrado temporal resta la media de toda la ventana. Una elevación local puede quedar por debajo de esa media global. Tampoco puedo inferir el origen de una onda solo a partir de su signo.
-\proofhead{Derivación II de 00057 a $-152$ ms}
-Sea $x$ la muestra centrada y $b$ el nivel local expresado en las mismas coordenadas. La amplitud es $a_b=x-b$. Con dos referencias, $a_{b_1}-a_{b_2}=b_2-b_1$. La muestra permanece fija.
+It is concave in the weights. Every point in the box is a convex combination of vertices, so a vertex attains the minimum. If any vertex has $sJ(w)\le0$, the weights alone permit a tie by continuity. Otherwise I discard zero normals and minimize $sJ(w)/\|P(WD)\|$ over the others. If none remain, the margin is infinite.
+\reply{For $D=(1,1)$, $W=\mathrm{diag}(1.5,0.5)$ and projection onto $(1,-3)$, $P(WD)$ vanishes although $PD\ne0$. When $PD=D\ne0$, the identity $\langle D,P(WD)\rangle=\langle D,WD\rangle>0$ rules this out.}
+\par\smallskip{\small\textbf{What if $D=0$?} The predictions coincide. Every observation ties, leaving no strict ranking to reverse.\par}
+\source{Manual, Chapter 12. The vertex argument assumes a weight box and an observation change measured in unweighted RMS.}
+\casepage{13}{Interpreting the ECG}{One deflection, three amplitudes}{5, 9}
+\objection{How can a positive deflection have a voltage of $-4.157\uv$?}
+Polarity depends on the reference level. Temporal centering subtracts the mean over the entire window, so a rise above the local baseline can still fall below the global mean. The sign alone cannot identify the origin of a wave.
+\proofhead{Lead II of 00057 at $-152$ ms}
+Let $x$ denote the centered sample and $b$ a local level in the same coordinates. The amplitude is $a_b=x-b$. For two references, $a_{b_1}-a_{b_2}=b_2-b_1$. The sample stays fixed.
 \begin{center}\small\begin{tabular}{lrr}\toprule
-Referencia & $b$ ($\mu$V)&$a_b$ ($\mu$V)\\\midrule
-Media de la ventana completa&0&$-4{,}157$\\
-Media de $-80$ a $-60$ ms&$-129{,}702$&$+125{,}545$\\
-Mediana de $-100$ a $-82$ ms&$-124{,}157$&$+120{,}000$\\\bottomrule
+Reference & $b$ ($\mu$V)&$a_b$ ($\mu$V)\\\midrule
+Whole-window mean&0&$-4.157$\\
+Mean from $-80$ to $-60$ ms&$-129.702$&$+125.545$\\
+Median from $-100$ to $-82$ ms&$-124.157$&$+120.000$\\\bottomrule
 \end{tabular}\end{center}
-La primera referencia local cae en la región central del análisis. La utilizo para explicar el trazado. La segunda es la referencia operativa para buscar el lóbulo dominante. Su diferencia de $5{,}545\uv$ cuantifica cuánto cambia la lectura sin tocar la señal.
-\reply{Describiría una elevación relativa a las dos referencias locales. Para defender que corresponde a actividad auricular pediría marcas independientes y comprobaría la concordancia entre derivaciones.}
-\par\smallskip{\small\textbf{¿Se altera el RMSE de la comparación original?} La referencia local se usa al interpretar amplitudes. El cálculo del error conserva los trazados archivados.\par}
-\source{Archivo local, \path{00057-curvas.csv}, fase de evaluación, columna \texttt{II\_measured\_mV}. Para convertir de mV a $\mu$V, multiplica por mil. El archivo no se distribuye con MULE-M. La tabla contiene todos los valores necesarios para resolver el problema.}
-\casepage{14}{Interpretación del ECG}{Duración de una deflexión con límites incompletos}{9}
-\objection{Si el contraste central mantiene el signo, ¿podemos dar por válida la duración estimada del QRS?}
-Probé sensibilidad a la configuración del detector. Cada uno de los cinco latidos observados se evaluó con tres suavizados, tres multiplicadores del umbral y tres posiciones de referencia. Los 135 resultados por banda corresponden a mediciones repetidas de cinco señales.
-\proofhead{Cuántas duraciones pueden medirse}
+The first local baseline falls within the central analysis region. I use it to explain the trace. The second is the operational baseline for locating the dominant lobe. Their $5.545\uv$ difference quantifies how much the reading changes with the signal held fixed.
+\reply{I would describe an elevation relative to both local baselines. To argue that it reflects atrial activity I would seek independent annotations and check agreement across leads.}
+\par\smallskip{\small\textbf{Does the original RMSE change?} I use the local baseline when interpreting amplitudes. The error calculation retains the archived traces.\par}
+\source{Local archive, \path{00057-curvas.csv}, assessment phase, \texttt{II\_measured\_mV}. Multiply by 1,000 to convert mV to $\mu$V. The file is not distributed with MULE-M. The table gives all the values needed to solve the problem.}
+\casepage{14}{Interpreting the ECG}{Deflection duration with incomplete boundaries}{9}
+\objection{If the central contrast retains its sign, can we trust the estimated QRS duration?}
+I tested sensitivity to detector settings. Each of five observed beats was assessed with three smoothing widths, three threshold multipliers and three baseline positions. The 135 outputs per band are repeated measurements on five signals.
+\proofhead{How many durations can be measured?}
 \begin{center}\begin{tabular}{lrrrr}\toprule
-Banda&Inicio&Pico&Final&Ambos límites\\\midrule
+Band&Onset&Peak&End&Both boundaries\\\midrule
 P* &0&126&120&0\\
 QRS* &135&135&130&130\\
 T* &93&135&131&89\\\bottomrule
 \end{tabular}\end{center}
-Si $A$ y $B$ indican detección de inicio y final, el denominador de una media de duraciones observadas es $\sum_i A_i B_i$. En T* solo 89 configuraciones tienen ambos límites. En P* el denominador es cero. Una media de duraciones sería indefinida.
-Para contabilizar energía puedo extender un intervalo incompleto al borde y conservar todas las muestras. Para estimar duración tendría que saber dónde se produjo el cruce. Una pendiente pequeña amplifica la incertidumbre temporal, pues localmente $|\delta t|\simeq|\delta V|/|x'(t)|$.
-\reply{La contribución central media mantuvo signo positivo entre $9{,}609$ y $10{,}110\uv$. Defendería la estabilidad de ese signo dentro del barrido. Las bandas con asterisco son definiciones operativas y no sustituyen anotaciones clínicas.}
-\par\smallskip{\small\textbf{¿Que no se detecte el inicio implica ausencia de onda?} Puede quedar fuera de la ventana o no satisfacer el umbral. Solo sé que la regla no lo identificó.\par}
-\source{Anexo, apartado D, marcas del ECG observado. El recuento exige coincidencia en la misma fila.}
-\casepage{15}{Interpretación del ECG}{El desfase cuando la ganancia es cero}{10}
-\objection{De las once ventanas con desfase registrado nulo, ocho tienen ganancia nula. ¿Coinciden los tiempos de las ondas?}
-Un desplazamiento solo resulta identificable a través de cambios que sobreviven en la predicción. Para cada ventana probé desplazamientos de hasta 20 ms en ambos sentidos, con una ganancia no negativa común a las doce derivaciones. Si la ganancia se anula, desaparece toda la predicción de esa ventana.
-\proofhead{Por qué todos los desfases empatan}
-Sea $X=\|x\|^2$ y sean $B_q,Z_q$ el producto con la predicción desplazada y su energía, como en el problema 11. El error mínimo para cada $q$ es
+If $A$ and $B$ indicate detected onset and end, the denominator for a mean observed duration is $\sum_i A_iB_i$. Only 89 T* configurations have both boundaries. For P* the denominator vanishes. Mean duration would be undefined.
+For energy accounting I can extend an incomplete interval to the edge and retain all samples. To estimate duration I would need to know where the crossing occurred. A shallow slope amplifies timing uncertainty since locally $|\delta t|\simeq|\delta V|/|x'(t)|$.
+\reply{The mean central contribution stayed positive between $9.609$ and $10.110\uv$. The sign was stable across the detector settings tested. The starred bands are operational definitions and cannot replace clinical annotations.}
+\par\smallskip{\small\textbf{Does a missing onset imply an absent wave?} It could fall outside the window or fail the threshold. I know only that the rule did not detect it.\par}
+\source{Appendix, section D, observed ECG boundaries. Both detections must occur in the same row.}
+\casepage{15}{Interpreting the ECG}{Lag when the fitted gain is zero}{10}
+\objection{Of the eleven windows with zero recorded lag, eight have zero gain. Do the waveforms agree in time?}
+Once the fitted gain is zero, the predicted waveform contains no timing information. Within each window I tested shifts up to 20 ms in either direction, using a common nonnegative gain across the twelve leads. A zero gain removes the entire prediction for that window.
+\proofhead{Why all shifts tie}
+Write $X=\|x\|^2$ and let $B_q,Z_q$ be the inner product with the shifted prediction and its energy, as in Problem 11. The minimum error at each $q$ is
 \[
  L_q^*=\begin{cases}X-\max(0,B_q)^2/Z_q&Z_q>0,\\ X&Z_q=0.\end{cases}
 \]
-Como $g=0$ siempre es admisible, cada $L_q^*\le X$. Si el mínimo global vale $X$, ningún desfase puede ofrecer menos y todos empatan. Un algoritmo puede registrar cero para resolver el empate.
-De veinte ventanas por región, siete tuvieron ganancia nula en P*, ninguna en QRS* y una en T*. De las once ventanas con desfase registrado como cero, tres tuvieron ganancia positiva. En las ocho de ganancia nula, cualquier reducción del error se debe a la supresión de la predicción.
-\reply{Al informar del valor del criterio conservaría esas ocho filas y marcaría el desfase como indeterminado en cualquier resumen de sincronía. Una ganancia estrictamente positiva tampoco garantiza un mínimo único.}
-\par\smallskip{\small\textbf{¿Eliminaría las filas del cálculo global?} Excluirlas seleccionaría casos según el resultado. Conservo el error de todos y separo los desfases interpretables.\par}
-\source{Anexo, apartado D, ajustes regionales. Regla libre, radio de 20 ms. Los ajustes utilizan la propia onda de evaluación.}
-\casepage{16}{Interpretación del ECG}{El pico mínimo y la ley de Einthoven}{11}
-\objection{¿Puede una perturbación de pico $10{,}038\uv$ empatar los modelos sin alterar las relaciones de miembros?}
-Para 00057 con imágenes G, esa cifra se obtiene dejando libres todas las entradas. Con $C,D$ del problema 12 y pesos unitarios, el empate requiere $\sum E_iD_i=\sum C_iD_i$. Si $|E_i|\le m$, el valor absoluto de la izquierda no supera $m\sum|D_i|$.
-\proofhead{El caso de igualdad obliga a saturar}
-Para alcanzar el límite se necesita saturar cada entrada con $D_i\ne0$, con signos alineados salvo una inversión global. A $+2$ ms, I, II y III dan $D=(-144{,}316,\,32{,}215,\,176{,}531)\uv$. Las dos primeras perturbaciones valdrían $-m$ y $m$, o al revés. La tercera exigiría magnitud $2m$.
-Para pico unitario las coordenadas de I y II cumplen $|u|,|v|,|v-u|\le1$. Las aumentadas también respetan ese límite. Para formar las seis derivaciones, $A$ apila la identidad $I_2$ sobre la matriz $H$ de (6). La máxima contribución se alcanza en los vértices $\mathcal V=\{\pm(1,0),\pm(0,1),\pm(1,1)\}$.
+Since $g=0$ is always admissible, every $L_q^*\le X$. If the global minimum is $X$, no shift can do better and all tie. An algorithm may record zero to break that tie.
+Of twenty windows per region, seven had zero gain in P*, none in QRS* and one in T*. Of the eleven windows with a recorded lag of zero, three had positive gain. In the eight zero-gain windows, any reduction in error comes from suppressing the prediction.
+\reply{I would retain these eight rows when reporting the objective and mark their lag as indeterminate in any summary of synchrony. Strictly positive gain alone does not ensure a unique minimum either.}
+\par\smallskip{\small\textbf{Would you remove these rows from the overall score?} Excluding them would select cases by outcome. I keep all errors and report interpretable lags separately.\par}
+\source{Appendix, section D, regional fits. Free gain, 20 ms radius. These fits use the assessment waveform itself.}
+\casepage{16}{Interpreting the ECG}{Minimum peak and Einthoven's law}{11}
+\objection{Can a peak change of $10.038\uv$ bring the models to a tie while preserving the limb identities?}
+For 00057 with G images that figure allows all entries to vary independently. With $C,D$ from Problem 12 and unit weights, a tie requires $\sum E_iD_i=\sum C_iD_i$. If $|E_i|\le m$, the absolute value of the left side cannot exceed $m\sum|D_i|$.
+\proofhead{Equality forces saturation}
+Attaining the bound requires saturation wherever $D_i\ne0$, with aligned signs up to a global reversal. At $+2$ ms, I, II and III give $D=(-144.316,\,32.215,\,176.531)\uv$. The first two changes would be $-m$ and $m$, or vice versa. The third would require magnitude $2m$.
+For a unit peak the I and II coordinates satisfy $|u|,|v|,|v-u|\le1$. The augmented leads also obey the bound. To form all six leads, $A$ stacks the identity $I_2$ above $H$ from Eq. (6). The maximum contribution occurs at vertices $\mathcal V=\{\pm(1,0),\pm(0,1),\pm(1,1)\}$.
 \[
  m_*=\frac{|\sum_i C_iD_i|}{\sum_t[\max_{z\in\mathcal V}D_{L,t}^{\top}Az+\|D_{V,t}\|_1]}.
 \]
-\reply{Maximizo por instante en miembros $L$ y dejo libres las precordiales $V$. Obtengo $11{,}028\uv$, un $9{,}86\%$ más. Una restricción de suavidad adicional cambiaría el conjunto admisible.}
-\par\smallskip{\small\textbf{¿Es realizable el patrón óptimo?} Cumple las identidades de miembros. Para exigir continuidad temporal o movimiento físico de electrodos necesitaría más restricciones.\par}
-\source{Anexo, apartado C. Se comparan KG y GG seleccionados, antes de AT.}
-\casepage{17}{Reproducibilidad}{Dos errores distintos para un mismo registro}{4, 13}
-\objection{Para 00057 hay dos errores GG de evaluación en L2 tras el ajuste. ¿Qué filas corresponden a cada uno?}
-Empiezo por identificar el registro como texto para conservar los ceros iniciales. En \path{uniforme/contrastes.csv} cada registro aparece en cuatro protocolos, dos etapas y dos conjuntos de derivaciones. Hay dieciséis filas posibles incluso antes de elegir una columna de modelo.
-\proofhead{Una comprobación reproducible}
-Filtro por \texttt{record=00057}, \texttt{scheme=l2}, \texttt{stage=selected} y \texttt{leads=12}. En \path{seleccion/individual.csv} tomo las doce filas de ese registro con modelo e imagen \texttt{gerach}. Si $q_\ell$ es \texttt{RMSE\_mV}, entonces
+\reply{At each instant, I maximize the contribution from the limb leads $L$ and let the chest leads $V$ vary independently within the peak bound. I obtain $11.028\uv$, an increase of $9.86\%$. A smoothness constraint would change the admissible set.}
+\par\smallskip{\small\textbf{Is the optimum physically attainable?} It meets the limb identities. Temporal continuity or physical electrode motion would require additional constraints.\par}
+\source{Appendix, section C. The comparison uses selected KG and GG before AT.}
+\casepage{17}{Reproducibility}{Two different errors for one record}{4, 13}
+\objection{For 00057 there are two selected L2 assessment errors for GG. Which rows give each result?}
+I first read the record identifier as text to preserve leading zeros. In \path{uniforme/contrastes.csv} each record appears under four protocols, two stages and two lead sets. There are sixteen possible rows even before choosing a model column.
+\proofhead{A reproducible check}
+I filter by \texttt{record=00057}, \texttt{scheme=l2}, \texttt{stage=selected} and \texttt{leads=12}. In \path{seleccion/individual.csv} I take the twelve rows for that record with both model and image set to \texttt{gerach}. If $q_\ell$ is \texttt{RMSE\_mV}, then
 \[
  R_{GG}=1000\sqrt{\frac{1}{12}\sum_{\ell=1}^{12}q_\ell^2}
- \simeq189{,}186343\uv .
+ \simeq189.186343\uv .
 \]
-Cada canal contiene el mismo número de muestras. Eso permite promediar sus cuadrados sin una corrección por longitud. Con I, II y V1--V6 uso divisor ocho y obtengo $220{,}817718\uv$. Al cambiar a la etapa inicial necesito \texttt{initial\_RMSE\_mV}.
-\reply{La columna \texttt{fit\_RMSE\_mV} de los candidatos mide el segmento de ajuste. Si la utilizara para evaluar el resultado, respondería a una pregunta distinta. Tampoco promediaría directamente los doce RMSE.}
-\par\smallskip{\small\textbf{¿En qué momento redondea?} Conservo los valores de entrada hasta calcular el contraste. Restar celdas ya redondeadas puede cambiar la última cifra.\par}
-\source{Suplemento, instrucciones del README y tablas de selección. El factor 1000 convierte mV en $\mu$V.}
-\casepage{18}{Reproducibilidad}{Reproducibilidad de los cálculos}{5, 13}
-\objection{¿Por qué podemos reconstruir el cruce de los modelos con el suplemento y, en cambio, necesitamos más datos para el atlas?}
-Con los errores por derivación puedo ponderar cada canal completo. Para cambiar el peso de una parte del latido necesito conocer la distribución temporal de su energía.
-\proofhead{Dos residuos que producen el mismo resumen}
-Consideremos cuatro muestras y dos residuos centrados en unidades arbitrarias. En ambos casos, la suma de cuadrados es dos y el RMSE es $1/\sqrt2$.
+Each channel contains the same number of samples. I can therefore average their squares without a length correction. For the row with \texttt{leads=8}, I sum over I, II, and V1--V6, divide by eight, and take the square root to obtain $220.817718\uv$ after conversion. Switching to the initial stage requires \texttt{initial\_RMSE\_mV}.
+\reply{The field \texttt{fit\_RMSE\_mV} reports error on the fitting segment. Using it for assessment would answer a different question. I would also avoid taking the direct arithmetic mean of the twelve RMSEs.}
+\par\smallskip{\small\textbf{When do you round?} I retain input precision through the contrast calculation. Subtracting rounded cells can change the final digit.\par}
+\source{Supplement, README instructions and selection tables. The factor 1000 converts mV to $\mu$V.}
+\casepage{18}{Reproducibility}{Reproducibility of the calculations}{5, 13}
+\objection{Why can we reconstruct the crossing from the supplement while the atlas requires more data?}
+Per-lead RMSEs let me reweight entire channels. To reweight part of a beat, I need to know how the squared error varies over time.
+\proofhead{Two residuals with the same summary}
+Consider four samples and two centered residuals in arbitrary units. Each residual has a sum of squares of two and an RMSE of $1/\sqrt2$.
 \[
  e_1=(1,-1,0,0),\qquad e_2=(0,0,1,-1).
 \]
-Con pesos $(2,2,1,1)$, el primer error ponderado es $\sqrt{4/6}$ y el segundo $\sqrt{2/6}$. El resumen inicial no permite decidir cuál corresponde a la señal. Más generalmente, una permutación temporal común de observación y predicción conserva su correlación y su RMSE, aunque cambie la localización de los picos.
-Los catorce CSV del suplemento permiten reconstruir el cruce del grupo. Para el atlas y las ventanas AT utilicé veinte archivos de curvas. Para generar trayectorias nuevas harían falta además el motor y los archivos de búsqueda correspondientes.
-\reply{Una lámina permite inspeccionar la forma del QRS. Para verificar el valor de cada muestra hacen falta las curvas de evaluación y las reglas de procesamiento. El apartado A del anexo se puede reproducir con las tablas del repositorio.}
-\par\smallskip{\small\textbf{¿Puede comprobarse la inversión sin el motor?} Sí, basta con las sesenta parejas de errores por registro y derivación para obtener las cuatro sumas de la página 4.\par}
-\source{Artículo, 4.1 y declaraciones. Véase la guía de fuentes al final del libro.}
-\casepage{19}{Reproducibilidad}{Cinco personas, diez predicciones}{12}
-\objection{¿Cómo se llega a $N=16\,860$ con solo cinco participantes?}
-Para una fuente de imágenes fija tengo cinco pares de predicciones. Cada modelo produce cinco matrices de $12\times281$ entradas. La diferencia se calcula entre predicciones emparejadas, de modo que ambos modelos comparten las mismas $N=5\cdot12\cdot281$ coordenadas. El número de personas sigue siendo cinco.
-\proofhead{Probabilidad de inversión del orden con ruido gaussiano}
-Para pesos unitarios y con la notación del problema 12, la diferencia de errores cuadrados tras añadir ruido $E$ al ECG es $4(J-E^\top D/N)$, con $J=C^\top D/N$. Si $E$ es gaussiano de esperanza cero y covarianza $\Sigma$, su proyección es gaussiana. Para $J\ne0$ y $\tau>0$,
+With weights $(2,2,1,1)$ the first weighted error is $\sqrt{4/6}$ and the second $\sqrt{2/6}$. The original summary cannot identify which applies to a given signal. More generally, a common time permutation of observation and prediction preserves their correlation and RMSE while moving peaks.
+The fourteen supplementary CSV files support reconstruction of the group crossing. I used twenty waveform files for the atlas and AT windows. Generating new trajectories would additionally require the engine and corresponding search archives.
+\reply{The atlas figures show QRS morphology. Checking individual samples requires assessment waveforms and processing rules. Section A of the appendix can be reproduced from the tables in the repository.}
+\par\smallskip{\small\textbf{Can the reversal be checked without the engine?} Yes. The sixty record--lead error pairs suffice to compute the four sums on page 4.\par}
+\source{Article, 4.1 and declarations. See \hyperref[records]{Sources and reproducibility} on page~\pageref*{records}.}
+\casepage{19}{Reproducibility}{Five people, ten predictions}{12}
+\objection{How do five participants yield $N=16\,860$?}
+For a fixed image source I have five pairs of predictions. Each model produces five matrices with $12\times281$ entries. The contrast compares paired predictions, so both models share the same $N=5\cdot12\cdot281$ coordinates. The number of participants remains five.
+\proofhead{Probability of a ranking reversal under Gaussian noise}
+With unit weights and the notation of Problem 12, adding noise $E$ to the ECG gives a squared-error difference of $4(J-E^\top D/N)$, where $J=C^\top D/N$. If $E$ is zero-mean Gaussian with covariance $\Sigma$, its projection is Gaussian. For $J\ne0$ and $\tau>0$,
 \[
  \tau^2=D^\top\Sigma D/N^2,\qquad
- \Pr(\text{inversión})=\Phi(-|J|/\tau).
+\ \Pr(\text{reversal})=\Phi(-|J|/\tau).
 \]
-Con AT e imágenes K, $J=1{,}933178\uv^2$. Para escala de $10\uv$, correlación temporal $0{,}9^{|t-u|}$ entre muestras y relaciones ideales de miembros, $\tau=11{,}27259\uv^2$. Resulta $43{,}19\%$. Si resto la media temporal del ruido en cada canal mediante $P$, sustituyo $D$ por $PD$ solo en la varianza y obtengo $42{,}76\%$.
-\reply{La escala es previa a la proyección. La probabilidad describe perturbaciones hipotéticas de cinco registros fijos. Para estimar ruido real necesitaría mediciones repetidas.}
-\par\smallskip{\small\textbf{¿Equivale a una probabilidad de superioridad del modelo?} Solo cambia el ECG de referencia bajo una ley fijada. No se asigna probabilidad a la validez de los modelos.\par}
-\source{Manual, capítulo 12 y apartado B del anexo. $\Phi$ es la distribución normal estándar acumulada. Con varianza nula se comparan directamente los signos.}
-\casepage{20}{Reproducibilidad}{Rango doce y número de fuentes}{10}
-\objection{Si las doce derivaciones ideales tienen ocho grados de libertad, ¿cómo puede un residuo tener rango doce?}
-Las relaciones algebraicas se aplican a las columnas de la predicción sintética ideal. El procesamiento del registro observado puede romperlas. En particular, la mediana muestra a muestra no conserva todas las combinaciones lineales.
-\proofhead{Un contraejemplo con tres latidos}
-En un mismo instante, supongamos que I toma valores $(0,1,3)$ y II valores $(0,3,1)$. Entonces III vale $(0,2,-2)$. En este caso las medianas todavía cumplen la identidad. Cambiemos solo II a $(3,0,1)$ y recalculemos III.
+With AT and K images, $J=1.933178\uv^2$. At scale $10\uv$, temporal correlation $0.9^{|t-u|}$ between samples and ideal limb relations, $\tau=11.27259\uv^2$. This gives $43.19\%$. If I subtract each channel's temporal noise mean using $P$, I replace $D$ by $PD$ in the variance alone and obtain $42.76\%$.
+\reply{I set the noise scale before projection. The probability describes hypothetical perturbations of five fixed records. Estimating actual noise would require repeated measurements.}
+\par\smallskip{\small\textbf{Is this a probability of model superiority?} Only the reference ECG varies under a specified law. I assign no probability to the validity of either model.\par}
+\source{Manual, Chapter 12 and section B of the appendix. $\Phi$ is the standard normal cumulative distribution function. With zero variance compare signs directly.}
+\casepage{20}{Reproducibility}{Rank twelve and the number of sources}{10}
+\objection{If twelve ideal leads have eight degrees of freedom, how can a residual have rank twelve?}
+The algebraic relations apply to columns of the ideal synthetic prediction. Processing the observation can break them. In particular, a pointwise median need not preserve linear combinations.
+\proofhead{A three-beat counterexample}
+At the same instant in three beats, suppose lead I takes values $(0,1,3)$ and lead II takes $(0,3,1)$. Lead III then takes $(0,2,-2)$. Here the medians still satisfy the identity. Change only II to $(3,0,1)$ and recompute III.
 \[
  \mathrm{med}(\mathrm{II})-\mathrm{med}(\mathrm I)=1-1=0,\qquad
  \mathrm{med}(3,-1,-2)=-1 .
 \]
-Si $P$ proyecta sobre las derivaciones ideales y $H=Y-X$ con $PY=Y$, entonces $(I-P)H=-(I-P)X$. Un residuo puede contener componentes fuera del espacio ideal aunque la predicción lo respete.
-En los veinte residuos AT, con NumPy 2.3.5 y doble precisión, el menor cociente $\sigma_{12}/(281\,\epsilon_{\rm mach}\sigma_1)$ supera $3{,}96\times10^9$. El rango doce queda lejos del umbral. La energía, en cambio, puede concentrarse en pocos modos.
-\reply{Distingo el rango numérico del número de fuentes. En estos residuos la razón de participación media es $1{,}78$. Mide concentración de energía y no localiza generadores cardíacos.}
-\par\smallskip{\small\textbf{¿Basta el ejemplo para explicar todo el rango?} Demuestra que puede perderse una identidad. El rango observado procede del cálculo singular sobre los veinte residuos.\par}
-\source{Manual, capítulo 10 y apartado D del anexo. Las ternas son un ejemplo construido para mostrar la falta de linealidad.}
-\clearpage\pdfbookmark[0]{Demostración del problema 10}{appendix}\phantomsection\label{certificate}\bigtitle{Cómo excluir un empate de medias}
-Esta página completa el problema 10. En la base reducida escribo $X_i$ e $Y_i$ para los productos exteriores de los residuos de K y G divididos por 3\,372, con imágenes G. Defino $A:B=\mathrm{tr}(AB)$ para matrices simétricas. K parte con mayor error. El empate o la inversión exigirían
+If $P$ projects onto ideal leads and $H=Y-X$ with $PY=Y$, then $(I-P)H=-(I-P)X$. A residual can contain components outside the ideal space even when the prediction obeys its constraints.
+Across the twenty AT residuals in NumPy 2.3.5 with double precision, the smallest ratio $\sigma_{12}/(281\,\epsilon_{\rm mach}\sigma_1)$ exceeds $3.96\times10^9$. Even the twelfth singular value is well above the rank threshold. Energy can still concentrate in a few modes.
+\reply{I distinguish numerical rank from source count. The mean participation ratio in these residuals is $1.78$. It measures energy concentration and cannot locate cardiac generators.}
+\par\smallskip{\small\textbf{Does the example explain the full rank?} It shows how one identity can fail. The observed rank comes from singular value calculations on the twenty residuals.\par}
+\source{Manual, Chapter 10 and section D of the appendix. The triples are a constructed example of nonlinearity.}
+\clearpage\pdfbookmark[0]{Proof for problem 10}{appendix}\phantomsection\label{certificate}\bigtitle{Excluding a tie between means}
+This page completes Problem 10. In the reduced basis let $X_i$ and $Y_i$ be the outer products of K and G residuals divided by 3\,372, with G images. Write $A:B=\mathrm{tr}(AB)$ for symmetric matrices. K starts with higher error. A tie or reversal requires
 \[
  \sum_i\sqrt{M:X_i}\le\sum_i\sqrt{M:Y_i}.
 \]
-Para referencias positivas $a_i$, sean $Z_i=X_i/a_i^2$ y $T_i=M:Z_i$. Al expandir los cuadrados y agrupar por pares obtengo
+For positive references $a_i$, let $Z_i=X_i/a_i^2$ and $T_i=M:Z_i$. Expanding the squares and collecting pairs gives
 \[
  \left(\sum_i a_i\sqrt{T_i}\right)^2=
  \left(\sum_i a_i\right)\sum_i a_iT_i
  -\underbrace{\sum_{i<j} a_i a_j(\sqrt{T_i}-\sqrt{T_j})^2}_{P_X}.
 \]
-Repito con $Y_i,b_i$. Sea $G_0=(\sum a_i)\sum X_i/a_i-(\sum b_i)\sum Y_i/b_i$. La condición necesaria es $G_0:M\le P_X-P_Y\le P_X$. Si $\|M-I\|_2\le r$, por dualidad espectral se cumple $G_0:M\ge g=\mathrm{tr}(G_0)-r\|G_0\|_*$. La norma nuclear suma los valores singulares.
-\proofhead{Cómo se estrecha la cota}
-Parto de $B=\mathrm{tr}(G_0)+r\|G_0\|_*$. Si $G_0:M\le B$, para $V=\pm(Z_i-Z_j)$ y $\lambda\ge0$ separo $V-\lambda G_0$ y obtengo
+Repeat with $Y_i,b_i$. Let $G_0=(\sum a_i)\sum X_i/a_i-(\sum b_i)\sum Y_i/b_i$. Necessarily $G_0:M\le P_X-P_Y\le P_X$. For $\|M-I\|_2\le r$, spectral duality gives $G_0:M\ge g=\mathrm{tr}(G_0)-r\|G_0\|_*$. The nuclear norm is the sum of the singular values.
+\proofhead{Tightening the bound}
+Start at $B=\mathrm{tr}(G_0)+r\|G_0\|_*$. If $G_0:M\le B$, then for $V=\pm(Z_i-Z_j)$ and $\lambda\ge0$, separating $V-\lambda G_0$ gives
 \[
  V:M\le\mathrm{tr}(V-\lambda G_0)+r\|V-\lambda G_0\|_*+\lambda B .
 \]
-Si ambos signos quedan acotados por $v$ y $T_i,T_j\ge u>0$, la diferencia absoluta de las raíces no supera $\sqrt{u+v}-\sqrt u$. Sustituyo en $P_X$ para actualizar $B$. En el cálculo matricial, tres pasos dan $B=14{,}264<29{,}323=g$ en $\mu\mathrm V^2$ al $5{,}005\%$. Esto contradice la condición necesaria.
-\source{Para $\eta=10^{-10}$ se verificó $(1-\eta)Z_0^\top Z_0\prec A^\top A\prec(1+\eta)Z_0^\top Z_0$ con $Z_0$ redondeada. Se amplió $r$ en $2\eta$. Los valores de las cotas proceden del verificador local y requieren sus matrices.}
-\clearpage\bigtitle{Tres preguntas de síntesis}
-\proofhead{¿Por qué no elegir el modelo con menor error?}
-El criterio depende del uso previsto. Con I, II y las seis derivaciones precordiales, K tiene el menor RMSE agrupado. Con las doce a peso unitario, G obtiene el menor error. Al incorporar las cuatro derivaciones adicionales, cambia el peso relativo de los errores de unas mismas predicciones.
-\proofhead{¿Qué mide entonces el $8{,}94\%$?}
-Sea $h_\ell$ la suma por participantes de las diferencias entre errores cuadrados, $S=\sum h_\ell$ y $L=\sum|h_\ell|$. Cada peso puede cambiar en $\delta_\ell$ con $|\delta_\ell|\le\varepsilon<1$. Si $SL\ne0$, el peor valor orientado es
+If both signs are bounded by $v$ and $T_i,T_j\ge u>0$, the absolute difference between the square roots is at most $\sqrt{u+v}-\sqrt u$. Substitution into $P_X$ updates $B$. In the matrix calculation, three steps give $B=14.264<29.323=g$ in $\mu\mathrm V^2$ at $5.005\%$. This contradicts the necessary condition.
+\source{For $\eta=10^{-10}$ the local check established $(1-\eta)Z_0^\top Z_0\prec A^\top A\prec(1+\eta)Z_0^\top Z_0$ with rounded $Z_0$. The radius $r$ was enlarged by $2\eta$. Numerical bounds come from the local verifier and require its matrices.}
+\clearpage\bigtitle{Three questions for discussion}
+\proofhead{Why not choose the model with the lower error?}
+The criterion depends on the intended use. K has the lower pooled RMSE with I, II and the six precordial leads. G has the lower error with unit weights on all twelve. Adding the four leads changes the relative weight of the errors in the same predictions.
+\proofhead{What does $8.94\%$ measure?}
+Let $h_\ell$ sum squared-error differences across participants, $S=\sum h_\ell$ and $L=\sum|h_\ell|$. Each weight may change by $\delta_\ell$ with $|\delta_\ell|\le\varepsilon<1$. If $SL\ne0$, the smallest value after multiplying by $\operatorname{sign}(S)$ is
 \[
  \min_\delta\operatorname{sign}(S)\left(S+\sum_\ell\delta_\ell h_\ell\right)
  =|S|-\varepsilon L .
 \]
-Elijo $\delta_\ell=-\varepsilon\operatorname{sign}(S h_\ell)$ para alcanzar la igualdad. Con $46\,262{,}63/517\,323{,}85\simeq0{,}08943$ obtengo el primer empate. Si $L=0$ todo peso empata. Si solo $S=0$, el punto inicial ya empata. Un cociente uno excluye un empate con pesos estrictamente positivos.
-\proofhead{¿Qué resultado refutaría la hipótesis de inversión en otra cohorte?}
-En una cohorte nueva fijaría por adelantado la dirección $\Delta(0)<0<\Delta(1)$. La hipótesis falla si $\Delta(0)\geq0$ o $\Delta(1)\leq0$. Después repetiría la selección con cada conjunto de derivaciones y comprobaría los cambios de las predicciones ajustadas al refinar la malla. Si el primer ensayo falla, retiraría la hipótesis de repetición en esa cohorte, manteniendo el ejemplo observado.
-\source{El peso común $0{,}4941$, el radio independiente $8{,}94\%$ y la mezcla de imágenes $19{,}1\%$ responden a tres preguntas distintas.}
-\clearpage\phantomsection\label{records}\bigtitle{Fuentes y condiciones de reproducción}
-\proofhead{Manuscrito de referencia}
+I can attain the bound by setting $\delta_\ell=-\varepsilon\operatorname{sign}(S h_\ell)$ in each lead. The first tie follows from $46\,262.63/517\,323.85\simeq0.08943$. If $L=0$, the models tie for every choice of weights. If $S=0$ but $L>0$, they tie at the initial weights. A ratio of one excludes a tie with strictly positive weights.
+\proofhead{What result would refute the predicted reversal in a new cohort?}
+In a new cohort I would prespecify the direction $\Delta(0)<0<\Delta(1)$. The prediction fails if $\Delta(0)\geq0$ or $\Delta(1)\leq0$. I would then repeat selection under each lead set and check changes in fitted predictions under mesh refinement. If the first test fails, I would withdraw the replication claim for that cohort while retaining the observed example.
+\source{The tie occurs at a common weight of $0.4941$ for four leads, a maximum relative change of $8.94\%$ for independently varied lead weights, or a $19.1\%$ share of K images in the individual comparison.}
+\clearpage\phantomsection\label{records}\bigtitle{Sources and reproducibility}
+\proofhead{Reference manuscript}
 Alejandro Jesús Bermejo Valdés. \emph{Lead weighting and rank reversal in a forward ECG comparison. A retrospective analysis of two heart--torso models in MULE-M}. \texttt{ESM\_1.zip}.
-Las ecuaciones (1)--(13) conservan la numeración del artículo. Para los problemas 1--20 consulta las tablas de MULE-M 1.0 y el capítulo indicado en cada encabezado. Los problemas 21--42 remiten a la parte IV. Los problemas 43--54 desarrollan la parte V. La parte VI corresponde a los problemas 55--60.
-\proofhead{Resultados que se pueden volver a calcular}
-El suplemento contiene catorce tablas CSV. Con \path{seleccion/errores.csv} se reconstruye la figura de la página 4. Las tablas \path{seleccion/robustness.csv} y \path{seleccion/pairs.csv} permiten contrastar omisiones y parejas. Para el análisis individual se cruzan \path{seleccion/individual.csv} y \path{uniforme/contrastes.csv}.
-El anexo bilingüe detalla los análisis que requieren las ondas de evaluación, además de las tablas. En la portada, V6 del registro 00057 aparece en negro (observación), verde azulado (KK) y naranja (GK). GK reproduce mejor la altura del pico y KK tiene menor RMSE en la ventana completa.
-\proofhead{Datos del estudio y atribución}
+Equations (1)--(13) retain the article numbering. For Problems 1--20, see the MULE-M 1.0 tables and the chapter listed in each heading. Problems 21--42 refer to Part IV. Problems 43--54 cover Part V. Part VI covers Problems 55--60.
+\proofhead{Results that can be recalculated}
+The supplement contains fourteen CSV tables. The figure on page 4 can be reconstructed from \path{seleccion/errores.csv}. Check omissions and pairs against \path{seleccion/robustness.csv} and \path{seleccion/pairs.csv}. For individual analyses match \path{seleccion/individual.csv} to \path{uniforme/contrastes.csv}.
+The appendix identifies the analyses that require assessment waveforms as well as the tables. The cover shows lead V6 of record 00057 in black (observed), teal (KK) and orange (GK). GK matches the peak amplitude more closely, but KK has the lower RMSE over the full window.
+\proofhead{Study data and attribution}
 PTB-XL 1.0.3, Wagner et al., \href{https://doi.org/10.13026/kfzx-aw45}{PhysioNet}. KCL 01, Qian \& Bishop, \href{https://doi.org/10.5281/zenodo.7253863}{Whole Torso Computational Models}. Gerach et al., \href{https://doi.org/10.5281/zenodo.10526554}{Heart model 1.1}. BodyParts3D, \textcopyright{} The Database Center for Life Science. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} (PTB-XL, KCL, BodyParts3D), \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0} (Gerach).
-\source{Alejandro Jesús Bermejo Valdés desarrolló MULE-M. La \href{https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md}{guía de la versión 1.0} describe los módulos y las tablas de resultados.}
+\source{Alejandro Jesús Bermejo Valdés developed MULE-M. The \href{https://github.com/ajbermejov/MULE-M/blob/v1.0.0/GUIA.md}{version 1.0 guide} describes the modules and result tables.}
 \input{casos11}
 \input{casos12}
 \input{indice15}

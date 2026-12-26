@@ -7,9 +7,9 @@
 
 \section{Two readings with the same ST displacement}
 
-In lead II, 20\,ms after the J point, the signal is $+110\,\mu$V. Moving a single control in the teaching lab takes it to $-10\,\mu$V. Why does the display still show an ST displacement of $+190\,\mu$V?
+In lead II, 20\,ms after the J point, the signal is $+110\,\mu$V. Adjusting one control in the teaching lab lowers it to $-10\,\mu$V. Why does the display still show an ST displacement of $+190\,\mu$V?
 
-The J point marks the junction of the QRS complex and the ST segment. Measuring displacement also requires a baseline, here an interval before the QRS complex. Ischaemia can alter both the resting potential and the plateau of the action potential. Regional differences can generate injury currents and shift both levels on the ECG \cite{aras2016}.
+The J point marks the junction of the QRS complex and the ST segment. We measure displacement relative to a baseline, here the signal level in an interval before the QRS complex. Ischemia can alter both the resting potential and the plateau of the action potential. Regional differences can generate injury currents and shift both levels on the ECG \cite{aras2016}.
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=.050cm,y=.013cm,font=\small,line cap=round,line join=round]
@@ -41,15 +41,15 @@ The J point marks the junction of the QRS complex and the ST segment. Measuring 
 \caption{Perturbation added to the beat in lead II during inflation. Shading marks the measurement bands. The two dots on each curve have the same vertical separation. Subtracting the pre-inflation beat removes its QRS complex and reveals the added term.}\label{fig:stniveles}
 \end{figure}
 
-For the solid curve, $110-(-80)=190$. For the dashed curve, $-10-(-200)=190$. The control apportions the change measured at J between diastole and systole. Moving from one curve to the other subtracts $120\,\mu$V at every instant. The change of sign at J+20 disappears when each curve is referred to its own baseline.
+For the solid curve, $110-(-80)=190$. For the dashed curve, $-10-(-200)=190$. The control sets how much of the displacement at J comes from the diastolic shift and how much from the systolic shift. Moving from one curve to the other subtracts $120\,\mu$V at every instant. Relative to their own baselines, both curves are positive at J+20.
 
-\stnota{To check the readings in both shaded bands in \path{fisiopatologia.html}, select II, inflation, $A=200\,\mu$V, $\theta=60^\circ$, $\beta=0^\circ$ and J+20. With baselines unaligned, change the diastolic share from 40 to 100\%. The viewer retains the QRS. The pre-inflation beat is zero in both bands.}
+\stnota{In \path{fisiopatologia.html}, select “Reset” and keep II, J+20 and “Inflation $-$ before”. Set $A=200\,\mu$V, $\theta=60^\circ$ and $\beta=0^\circ$. With baselines unaligned, change the diastolic fraction from 40 to 100\%. The viewer retains the QRS. The pre-inflation beat is zero in both bands.}
 
 \clearpage\section{Projecting the vector onto twelve leads}
 
-We studied the ventricular gradient by integrating a signal over time. Here we compare two short intervals. The lab adds a change of prescribed direction and amplitude to a schematic beat. It omits the ionic equations and the electric field in the torso.
+We studied the ventricular gradient by integrating a signal over time. Here we compare two short intervals. The lab adds a perturbation with a specified direction and amplitude to a schematic beat. It omits the ionic equations and the electric field in the torso.
 
-The $x,y,z$ axes point to the subject's left, towards the feet and forwards. Angle $\theta$ runs from I towards aVF, and $\beta$ is the anterior tilt from the frontal plane. The frontal projection has length $A\cos\beta$. Resolving this projection along its two axes and adding the anterior component gives the change vector in $\mu$V,
+The positive $x$, $y$, and $z$ axes point to the subject's left, toward the feet, and anteriorly, respectively. Angle $\theta$ runs from I toward aVF, and $\beta$ is the anterior tilt from the frontal plane. The frontal projection has length $A\cos\beta$. Resolving this projection along its two axes and adding the anterior component gives the change vector in $\mu$V,
 \begin{equation}\label{eq:stvector}
  \mathbf p=(X,Y,Z)=A(\cos\beta\cos\theta,\cos\beta\sin\theta,\sin\beta).
 \end{equation}
@@ -58,15 +58,15 @@ The ST displacement at J in lead $\ell$ during inflation is $P_\ell=\mathbf e_\e
  P_{\rm I}=X,\qquad P_{\rm II}=\tfrac12 X+\tfrac{\sqrt3}{2}Y,\qquad
  P_{\rm III}=P_{\rm II}-P_{\rm I}.
 \]
-Lead aVR subtracts the mean of the other two contacts from the right arm potential. Taking the right arm as the origin, Goldberger's identities in Chapter~\ref{ch:phys} give
+Lead aVR measures the right arm potential relative to the mean of the left arm and left leg potentials. Taking the right arm as the origin, Goldberger's identities in Chapter~\ref{ch:phys} give
 \[
  P_{\rm aVR}=-\tfrac12(P_{\rm I}+P_{\rm II}),\quad
  P_{\rm aVL}=P_{\rm I}-\tfrac12P_{\rm II},\quad
  P_{\rm aVF}=P_{\rm II}-\tfrac12P_{\rm I}.
 \]
-Thus $\mathbf e_{\rm aVF}=(0,\sqrt3/2,0)$. Normalising these axes would change the amplitudes.
+Thus $\mathbf e_{\rm aVF}=(0,\sqrt3/2,0)$. Normalizing these axes would change the amplitudes.
 
-For V1--V6, taking $\alpha=120^\circ,100^\circ,75^\circ,50^\circ,25^\circ,0^\circ$ from $x$ towards $z$ gives
+For V1--V6, taking $\alpha=120^\circ,100^\circ,75^\circ,50^\circ,25^\circ,0^\circ$ from $x$ toward $z$ gives
 \[
  P_{\rm V}=X\cos\alpha+Z\sin\alpha.
 \]
@@ -91,7 +91,7 @@ The circles have unit radius. In Figure~\ref{fig:stniveles}, $X=100$, $Y=100\sqr
 
 \clearpage\section{Constructing the beat and the perturbation}
 
-The clock runs from $-220$ to $380$\,ms in steps of 1\,ms. Time zero is the centre of the R wave. J is set at $60$\,ms by convention. The pre-inflation beat $b_\ell$ combines five pulses of amplitude $a_{\ell i}$, centre $c_i$ and half-width $w_i$. With $[x]_+=\max(x,0)$,
+The model samples the beat from $-220$ to $380$\,ms at 1\,ms intervals. Time zero is the center of the R wave. J is set at $60$\,ms by convention. The pre-inflation beat $b_\ell$ combines five pulses of amplitude $a_{\ell i}$, center $c_i$ and half-width $w_i$. With $[x]_+=\max(x,0)$,
 \[
  b_\ell(t)=\sum_{i=1}^{5} a_{\ell i}
  \left[1-\left(\frac{t-c_i}{w_i}\right)^2\right]_+^3 .
@@ -112,7 +112,7 @@ S&$-820$&$-990$&$-630$&$-240$&$-150$&$-119$\\\bottomrule
 \end{tabular}\end{center}
 The pulse endpoints show whether the waves reach the measurement bands. P ends at $-97$\,ms, Q starts at $-38$\,ms, S ends at $54$\,ms and T starts at $133$\,ms.
 
-Let $f$ and $r$ be the diastolic and recovery fractions. The phase factor $k$ equals 0 before inflation, 1 during inflation and $1-r$ afterwards. With $t$ in ms, put $s=(t+40)/95$ and $h=(t-130)/205$. The dimensionless profile is
+Let $f$ and $r$ be the diastolic and recovery fractions. The phase factor $k$ equals 0 before inflation, 1 during inflation, and $1-r$ after deflation. With $t$ in ms, put $s=(t+40)/95$ and $h=(t-130)/205$. The dimensionless profile is
 \[
  g(t)=
  \begin{cases}
@@ -139,7 +139,7 @@ For a given lead the lab performs two different subtractions,
  S_{\ell k}(d)&=M_{W_d}(y_{\ell k})-M_R(y_{\ell k}),\label{eq:stmed}\\
  \Delta S_{\ell k}(d)&=S_{\ell k}(d)-S_{\ell 0}(d).\label{eq:stchange}
 \end{align}
-The first measures ST in one phase. The second compares that reading with the one before inflation. In the synthetic beat, $b_\ell$ vanishes over $R$ and all four $W_d$ bands, which lie between 55 and 125\,ms. Hence $S_{\ell 0}=0$.
+The first gives the ST displacement in a single phase. The second gives the change in displacement relative to the pre-inflation phase. In the synthetic beat, $b_\ell$ vanishes over $R$ and all four $W_d$ bands, which lie between 55 and 125\,ms. Hence $S_{\ell 0}=0$.
 
 The profile $g$ also vanishes over $R$. In $W_0$ six values equal one, from 55 to 60\,ms. In the other three bands $g$ falls linearly, so the central value is the median. A negative multiplier reverses the order but preserves the middle position. Thus even for $P_\ell<0$,
 \[
@@ -152,11 +152,11 @@ Subtracting gives
 \end{equation}
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
-Centre & J & J+20 & J+40 & J+60\\\midrule
+Center & J & J+20 & J+40 & J+60\\\midrule
 $d$ (ms)&0&20&40&60\\
 $q_d$&1&$0.95$&$0.90$&$0.85$\\
 II during inflation ($\mu$V)&200&190&180&170\\
-II afterwards ($\mu$V)&50&$47.5$&45&$42.5$\\
+II after deflation ($\mu$V)&50&$47.5$&45&$42.5$\\
 \bottomrule\end{tabular}\end{center}
 The last two rows use Figure~\ref{fig:stniveles} with $r=0.75$. The cancellation of $f$ is more general than the formula for $q_d$. Adding a constant to the entire signal adds the same constant to each median. A time-varying drift can survive subtraction.
 
@@ -166,13 +166,13 @@ For example, if both bands contained only a straight line $y(t)=a+mt$, the J+20 
 
 \clearpage\section{Checks with the initial settings}
 
-Open \path{fisiopatologia.html} and select ‘Reset’. The lab selects II and J+20. The amplitude and direction controls determine the projection. The last two controls act on different phases or levels.
+Open \path{fisiopatologia.html} and select ‘Reset’. The lab selects II and J+20. The amplitude and direction controls determine the projection. Diastolic fraction sets the baseline shift. Recovery determines how much of the perturbation remains after deflation.
 \begin{center}\small\begin{tabular}{lrrr}\toprule
 Control & Range & Step & Initial\\\midrule
 Amplitude $A$ ($\mu$V)&$[0,400]$&5&260\\
 Frontal angle $\theta$ (degrees)&$[-180,180]$&5&65\\
 Anterior tilt $\beta$ (degrees)&$[-90,90]$&5&20\\
-Diastolic share $100f$ (\%)&$[0,100]$&5&40\\
+Diastolic fraction $100f$ (\%)&$[0,100]$&5&40\\
 Recovery $100r$ (\%)&$[0,100]$&5&75\\
 \bottomrule\end{tabular}\end{center}
 The arrow in the frontal plane represents $260\cos20^\circ\simeq244.32\,\mu$V. The axis of II makes an angle of $5^\circ$ with the arrow. From equation~\eqref{eq:stvector},
@@ -194,7 +194,7 @@ II&$-97.4$&$+133.9$&$+231.2$&$+57.8$\\
 aVR&$+69.3$&$-95.3$&$-164.7$&$-41.2$\\
 V1&$-10.2$&$+14.0$&$+24.1$&$+6.0$\\
 \bottomrule\end{tabular}\end{center}
-Subtracting the two displayed levels in II gives $231.3\,\mu$V. To check the last digit, select ‘Download CSV’. The row for II gives a change of $231.22085\,\mu$V during inflation and $57.80521\,\mu$V afterwards. The file includes three ST readings and both differences for every lead, even when traces are hidden.
+Subtracting the displayed baseline from the J+20 level in lead II gives $231.3\,\mu$V. To check the last digit, select ‘Download CSV’. The row for II gives a change of $231.22085\,\mu$V during inflation and $57.80521\,\mu$V afterward. The file includes three ST readings and both differences for every lead, even when traces are hidden.
 
 Select ‘Reverse vector’. The angles become $-115^\circ$ and $-20^\circ$. All three components of $\mathbf p$ reverse sign and so does every ST change. The pre-inflation R wave retains its polarity. Selecting the same button again restores the original direction.
 
@@ -208,7 +208,7 @@ During inflation we know that $k=1$ and all four $q_d$ factors are positive. Div
  Y=\frac{2P_{\rm II}-P_{\rm I}}{\sqrt3},\qquad
  Z=\frac{2P_{\rm V1}+P_{\rm I}}{\sqrt3}.
 \]
-In the example in Figure~\ref{fig:stniveles}, the three J+20 readings are $95$, $190$ and $-47.5\,\mu$V. Dividing by $0.95$ gives $100$, $200$ and $-50\,\mu$V. Hence $Z=0$ and $A=\sqrt{X^2+Y^2+Z^2}=200\,\mu$V. With only the limb leads, any admissible $Z$ gives the same readings for these $X,Y$.
+In the example in Figure~\ref{fig:stniveles}, the three J+20 readings are $95$, $190$ and $-47.5\,\mu$V. Dividing by $0.95$ gives $100$, $200$ and $-50\,\mu$V. Hence $Z=0$ and $A=\sqrt{X^2+Y^2+Z^2}=200\,\mu$V. For fixed $X$ and $Y$, the limb leads give the same readings for every admissible value of $Z$.
 
 \subsection*{A testable prediction}
 
@@ -236,7 +236,7 @@ The ratio of the change after deflation to the change during inflation is $1-r$ 
 
 \section{Selection of the 16 participants}
 
-It was possible to measure ST in 44 of 48 ten-second windows. For how many participants do we know the change from before to during inflation? All four windows without an estimate belong to the inflation phase. This leaves twelve comparisons. To interpret that number, we need to know where the windows came from and how they were selected.
+The pilot yielded ST measurements in 44 of 48 ten-second windows. How many participants had measurements both before and during inflation? All four missing measurements were from the inflation phase, leaving twelve paired comparisons. To interpret that number, we need to know where the windows came from and how they were selected.
 
 The STAFF III Database 1.0.0 on PhysioNet contains ECGs recorded during coronary angioplasty \cite{physionet,sornmo2017staffiii,martinez2017staffiii}. One participant may contribute several files. The table reproduces the cumulative filters applied to the annotation sheet as described in \path{staff/METODO.md}.
 
@@ -253,9 +253,9 @@ Total duration in the header and sheet within 2\,s &16&16\\
 \bottomrule\end{tabularx}
 \end{center}
 
-The main interval starts 30\,s before inflation and ends 60\,s after deflation. The search covered only groups of columns containing an injection field. An injection may have gone unrecorded even in the absence of a mark. A separate check extended the interval to 60\,s before inflation and 90\,s after deflation.
+The main interval starts 30\,s before inflation and ends 60\,s after deflation. The search covered only groups of columns containing an injection field. An unmarked interval could still include an injection. A separate check extended the interval to 60\,s before inflation and 90\,s after deflation.
 
-Four episodes followed another inflation. Requiring a single inflation per file still allows a participant to have had previous inflations. The subgroup of first inflations and the subgroup with no marks in the wider interval overlap. Adding their sizes would count some participants twice.
+Four of the selected episodes occurred after a previous inflation in the same participant. Requiring a single inflation per file still allows a participant to have had previous inflations. The subgroup of first inflations and the subgroup with no marks in the wider interval overlap. Adding their sizes would count some participants twice.
 
 \stnota{The participant is the unit of observation. Phases, beats and leads from one participant provide related measurements. The vessel label in the viewer comes from the annotation sheet.}
 
@@ -270,7 +270,7 @@ Local baseline & $[-15,-5)$ & $T_i$\\
 Late inflation & $[-15,-5)$ & $T_d$\\
 After deflation & $[45,55)$ & $T_d$\\
 \bottomrule\end{tabular}\end{center}
-The additional control used procedure A alone and lies outside the 48 windows in the viewer. The two windows with identical negative times in the table are separated by the duration of inflation, $L=T_d-T_i$.
+Only procedure A was used for the additional control, which is separate from the 48 windows in the viewer. The two windows with identical negative times in the table are separated by the duration of inflation, $L=T_d-T_i$.
 
 \begin{figure}[h!]\centering
 \begin{tikzpicture}[x=.036cm,y=1cm,font=\small]
@@ -287,12 +287,12 @@ The additional control used procedure A alone and lies outside the 48 windows in
 \draw[black!55] (230,-.04)--(230,-.34) node[below] {Inflation};
 \draw[black!55] (290,-.04)--(290,-.34) node[below] {After};
 \end{tikzpicture}
-\caption{Example of a four-minute inflation. A denotes the additional control. The three windows in the viewer have their centres at $-10$, $230$ and $290$\,s relative to inflation onset. Each bar spans ten seconds.}\label{fig:staffclock}
+\caption{Example of a four-minute inflation. A denotes the additional control. The three windows in the viewer have their centers at $-10$, $230$ and $290$\,s relative to inflation onset. Each bar spans ten seconds.}\label{fig:staffclock}
 \end{figure}
 
-In the pilot study $L$ ranged from 209 to 319\,s. The centre of the late interval fell $L-10$ seconds after onset, giving exposure times of 199 to 309\,s. Its separation from the centre of the final window was always $50-(-10)=60$\,s. The same time to deflation can therefore correspond to markedly different exposure times.
+In the pilot study $L$ ranged from 209 to 319\,s. The center of the late interval fell $L-10$ seconds after onset, giving exposure times of 199 to 309\,s. Its separation from the center of the final window was always $50-(-10)=60$\,s. The same time to deflation can therefore correspond to markedly different exposure times.
 
-The ten seconds of each strip run from the start of that window. The plot of the median complex uses another clock, in milliseconds from J. Its time origin therefore depends on the reading of the QRS--ST junction.
+Each ten-second strip starts at the beginning of its window. The median complex plot measures time in milliseconds from J, so its time origin depends on where the reader places the QRS--ST junction.
 
 \stnota{‘After’ places a window after deflation. This timing alone cannot establish electrical recovery or reperfusion. Nor does it determine the parameter $r$ in Chapter~\ref{ch:st}.}
 
@@ -304,9 +304,9 @@ The order of these operations matters. Suppose I reads $(0,0,10)$ and II reads $
 
 \subsection*{Two procedures on the same eight signals}
 
-Both A and B detect QRS complexes in I, II and V1--V6. Procedure A filters in both directions between 9 and 32\,Hz, integrates multichannel energy over 32\,ms and requires a minimum separation of 290\,ms. It aligns each complex by searching within $\pm44$\,ms for maximum normalised similarity to a representative complex in the window. It rounds the coefficient to four decimal places before applying the minimum of $0.90$.
+Both A and B detect QRS complexes in I, II and V1--V6. Procedure A applies a 9--32\,Hz bandpass filter in both directions, integrates multichannel energy over 32\,ms, and requires at least 290\,ms between detections. It aligns each complex by searching within $\pm44$\,ms for maximum normalized similarity to a representative complex in the window. It rounds the coefficient to four decimal places before applying the minimum of $0.90$.
 
-Procedure B combines multichannel slopes and requires at least 235\,ms between detections. Manual review removed 20 spurious detections out of 590 and the checks were repeated. Each complex requires 180\,ms before and 220\,ms after its mark. Complexes affected by an RR interval deviating more than 20\% from the median, correlation below $0.95$ or a norm ratio outside $[0.65,1.50]$ are excluded from matching.
+Procedure B combines multichannel slopes and requires at least 235\,ms between detections. After manual review ruled out 20 of the 590 detections as spurious, the checks were repeated. Each complex requires 180\,ms before and 220\,ms after its mark. Complexes affected by an RR interval deviating more than 20\% from the median, correlation below $0.95$ or a norm ratio outside $[0.65,1.50]$ are excluded from matching.
 
 \subsection*{Matching marks and choosing the J point}
 
@@ -318,11 +318,11 @@ For example, suppose A places a complex at 500\,ms from the start of the strip a
 
 \clearpage\section{Why the dot can lie off the curve}
 
-For a given window and lead, let $x_b(t)$ denote the signal of beat $b$ in ms from mark A. The J point reading gives an offset $j$ from that mark. Using $R_1=[-80,-60)$ or $R_2=[-95,-75)$\,ms, we align and adjust each beat,
+For a given window and lead, let $x_b(t)$ denote the voltage of beat $b$ at time $t$ in milliseconds relative to mark A. The J point reading gives an offset $j$ from that mark. Using $R_1=[-80,-60)$ or $R_2=[-95,-75)$\,ms, we align and adjust each beat,
 \[
  z_b(u)=x_b(j+u)-M_R(x_b),\qquad -160\le u\le180 .
 \]
-In the viewer, $u=0$ denotes J. The offsets $d=0,20,40,60$ are in ms. The curve $C$ summarises the beats at each instant. The dot $S$ summarises the readings taken from each beat over an eleven-sample band,
+In the viewer, $u=0$ denotes J. The offsets $d=0,20,40,60$ are in ms. The curve $C$ summarizes the beats at each instant. The dot $S$ summarizes the readings taken from each beat over an eleven-sample band,
 \begin{equation}\label{eq:staffmed}
  \begin{aligned}
  C(u)&=\operatorname{med}_b z_b(u),\\
@@ -334,7 +334,7 @@ The dot is plotted at $(d,S(d))$. It may differ from $(d,C(d))$ even when the sa
 
 \subsection*{A worked example with six fictitious beats}
 
-Each of the three central columns gives the value in $\mu$V repeated at every sample of the indicated block. Time $v$ runs from the centre of the band.
+Each entry in the three middle columns gives the voltage in $\mu$V at every sample in that block. Time $v$ is measured from the center of the band.
 
 \begin{center}\small\begin{tabular}{lrrrr}\toprule
 Beats & $-5$ to $-2$ & $-1$ to $2$ & $3$ to $5$ & $s_b(d)$\\\midrule
@@ -347,27 +347,27 @@ In this table the curve and the dot agree at 100. Now replace the first two bloc
 
 Counting explains the difference. Each of the first four beats has seven readings of 100 among eleven samples. These readings occupy different blocks. In the modified example, readings of 100 outnumber zeros across the six beats only in the last block.
 
-\stnota{The baseline may contain atrial activity and the band centred at J may include part of the terminal QRS complex. Subtracting a median corrects for a constant in each beat. The choice of band still affects the result.}
+\stnota{The baseline may contain atrial activity and the band centered at J may include part of the terminal QRS complex. Subtracting a median corrects for a constant in each beat. The choice of band still affects the result.}
 
 \clearpage\section{Beat-to-beat spread and technical flags}
 
-For the chosen phase, lead, baseline and instant, the viewer reports the spread of ST measurements $s_b$ in $\mu$V,
+For the selected phase, lead, baseline, and measurement time, the viewer reports the spread of ST measurements $s_b$ in $\mu$V,
 \begin{equation}\label{eq:staffmad}
  D=1.4826\,\operatorname{med}_b\!\left|s_b-S\right|.
 \end{equation}
-If five fictitious beats give $10,20,30,40,130\,\mu$V, their median is $30\,\mu$V. Sorting the absolute deviations gives $0,10,10,20,100$. Although one beat lies $100\,\mu$V from the centre, the spread is $14.826\,\mu$V. Reordering the beats in time gives the same result. Inspect the continuous strips as well.
+If five fictitious beats give $10,20,30,40,130\,\mu$V, their median is $30\,\mu$V. Sorting the absolute deviations gives $0,10,10,20,100$. Although one beat lies $100\,\mu$V from the center, the spread is $14.826\,\mu$V. Reordering the beats in time gives the same result. Inspect the continuous strips as well.
 
 \subsection*{Primary check for each window}
 
 With $R_1$ at J+20, a flag appears if the largest $D$ across the twelve leads exceeds $40\,\mu$V. An absolute shift greater than $35\,\mu$V when switching from $R_1$ to $R_2$ also triggers a flag. A single lead can cause a flag for the window.
 
-Other criteria include fewer than seven pairs, local noise above $100\,\mu$V, baseline range above $250\,\mu$V, unstable J in B or disagreement between procedures exceeding 10\,ms. Inspection of the sequences prompted flags for distinct morphologies and systematic variation. The tracings were already known when these criteria were set.
+Other criteria include fewer than seven pairs, local noise above $100\,\mu$V, baseline range above $250\,\mu$V, unstable J in B or disagreement between procedures exceeding 10\,ms. Inspection of the sequences prompted flags for distinct morphologies and systematic variation. The criteria were set after the tracings had been reviewed.
 
 \subsection*{Supplementary check B}
 
-Procedure B uses its own beats and J point. It compares $[J+10,J+30)$ with $[-110,-80)$\,ms relative to its mark. Its ST band contains twenty samples. The primary check uses eleven. Disagreement can arise from the selection of complexes as well as the bands and marks.
+Procedure B uses its own beats and J point. It compares the ST interval $[J+10,J+30)$\,ms with a baseline interval of $[-110,-80)$\,ms relative to its detection mark. Its ST band contains twenty samples. The primary check uses eleven. Disagreement can arise from the selection of complexes as well as the bands and marks.
 
-B flags spread above $25\,\mu$V, an individual deviation above $100\,\mu$V from the median, atypical shape or RR, fewer than six eligible complexes, missing J or J varying by more than 10\,ms when changing the slope criterion. Further flags cover noise above $25\,\mu$V in 100\,ms blocks away from the QRS complex and a difference between the 90th and 10th percentiles of the baseline exceeding $250\,\mu$V.
+B flags spread above $25\,\mu$V, an individual deviation above $100\,\mu$V from the median, an atypical waveform or RR interval, fewer than six eligible complexes, a missing J point, or a shift in J of more than 10\,ms when the slope criterion changes. Further flags cover noise above $25\,\mu$V in 100\,ms blocks away from the QRS complex and a difference between the 90th and 10th percentiles of the baseline exceeding $250\,\mu$V.
 
 \stnota{If the QRS--ST junction is discernible and four to six pairs are available, ST can be estimated. The window falls under “Primary caution” because it contains fewer than seven pairs. Beat-to-beat spread does not give a confidence interval for the change between phases.}
 
@@ -384,18 +384,18 @@ Total &6&14&24&4&48\\\bottomrule
 \end{tabular}\end{center}
 ST was estimated in $44/48$ windows, or $91.7$\%. During inflation the figure was $12/16$, or 75\%. There are 16 comparisons between the final and initial phases. Restricting them to participants with readings in all three phases would leave twelve and change the group being described.
 
-Can we find a pair of pre-inflation and inflation windows without any flags? The table alone allows either zero or one. We need to know whether the only participant without flags during inflation belonged to the five without flags beforehand. The paired count in \path{staff/METODO.md} settles this question. All twelve comparisons have at least one flag in one or both phases.
+Can we find a pair of pre-inflation and inflation windows without any flags? The table is consistent with either zero or one such pair. We need to know whether the only participant without flags during inflation belonged to the five without flags beforehand. The paired count in \path{staff/METODO.md} settles this question. All twelve comparisons have at least one flag in one or both phases.
 
 \subsection*{Changing the measurement time or baseline}
 
-The viewer retains the previous flags and indicates separately if $D>40\,\mu$V at the current settings. It includes a hidden pre-inflation phase whenever that phase enters the comparison. The $6+14=20$ windows with estimates and no primary caution allow
+The viewer retains the previous flags and indicates separately if $D>40\,\mu$V at the current settings. When a comparison uses the pre-inflation phase, the viewer checks that phase even if its trace is hidden. The $6+14=20$ windows with estimates and no primary caution allow
 \[
  20\ \text{windows}\times12\ \text{leads}\times
  2\ \text{baselines}\times4\ \text{times}=1\,920
 \]
-combinations. Of these, 34 exceeded the cut-off, all outside the primary settings and spread across eight windows. The proportion of combinations is $34/1\,920\simeq1.77$\%. The proportion of windows exceeding the cut-off at least once is $8/20=40$\%. To go from the first proportion to the second we need to know how the flags cluster within windows.
+combinations. Of these, 34 exceeded the cutoff, all outside the primary settings and spread across eight windows. The proportion of combinations is $34/1\,920\simeq1.77$\%. The proportion of windows exceeding the cutoff at least once is $8/20=40$\%. To go from the first proportion to the second we need to know how the flags cluster within windows.
 
-For each lead, subtract pre-inflation ST from the reading during inflation or after deflation at the same baseline and time settings. The viewer calculates values before rounding to one decimal place. Hiding the initial phase preserves the subtraction. The grid gives priority to the change during inflation. Hiding inflation brings up the change after deflation. If the initial phase alone is visible, the grid shows its ST reading.
+For each lead, subtract pre-inflation ST from the reading during inflation or after deflation at the same baseline and time settings. The viewer calculates values before rounding to one decimal place. Hiding the initial phase leaves the calculation unchanged. The grid gives priority to the change during inflation. Hiding inflation brings up the change after deflation. If the initial phase alone is visible, the grid shows its ST reading.
 
 \stnota{A dash means the estimate or comparison is missing. Zero is a measurement. Assigning zero change to the four inflations without estimates would impose a result precisely where measurement failed.}
 
@@ -403,7 +403,7 @@ For each lead, subtract pre-inflation ST from the reading during inflation or af
 
 \subsection*{Why the baseline matters in both phases}
 
-Suppose switching from $R_1$ to $R_2$ increases the baseline median by $c_p$ in each pre-inflation beat and by $c_i$ in each inflation beat. By translation of the median, the measured change goes from $\Delta S_1$ to
+Suppose switching from $R_1$ to $R_2$ increases the baseline median by $c_p$ in each pre-inflation beat and by $c_i$ in each inflation beat. A constant shift in every beat of a phase shifts its median by the same amount, so the measured change goes from $\Delta S_1$ to
 \[
  \Delta S_2=(S_i-c_i)-(S_p-c_p)=\Delta S_1+c_p-c_i .
 \]
@@ -411,7 +411,7 @@ If $c_p=10$ and $c_i=30$ in $\mu$V, an initial difference of $+15\,\mu$V becomes
 
 \subsection*{One measure of magnitude per participant}
 
-The pilot study summarised magnitudes using leads $\mathcal L=\{\mathrm{I},\mathrm{II},\mathrm{V1},\ldots,\mathrm{V6}\}$. For each participant $a$ with an available comparison, the median of eight absolute values was rounded to four decimal places before taking the group median,
+The pilot study summarized magnitudes using leads $\mathcal L=\{\mathrm{I},\mathrm{II},\mathrm{V1},\ldots,\mathrm{V6}\}$. For each participant $a$ with an available comparison, the median of eight absolute values was rounded to four decimal places before taking the group median,
 \[
  m_a=\operatorname{med}_{\ell\in\mathcal L}|\Delta S_{a\ell}|,\qquad
  M=\operatorname{med}_a\bigl(\operatorname{round}_4(m_a)\bigr).
@@ -420,7 +420,7 @@ For eight fictitious changes of $-90,-40,-10,0,10,20,30,80\,\mu$V, the signed me
 
 \subsection*{How far four missing observations could move the median}
 
-If we knew the twelve ordered summaries $m_{(1)}\le\cdots\le m_{(12)}$, we could bound the median for all 16 participants. The full median averages positions 8 and 9. Placing the four unknown values at the beginning or end gives the extremes
+If we knew the twelve ordered summaries $m_{(1)}\le\cdots\le m_{(12)}$, we could bound the median for all 16 participants. The median for all 16 participants is the average of the eighth and ninth values in order. Placing the four unknown values at the beginning or end gives the extremes
 \[
  \frac{m_{(4)}+m_{(5)}}2\ \le\ M_{16}\ \le\
  \frac{m_{(8)}+m_{(9)}}2 .
@@ -433,19 +433,19 @@ Here each $m_{(j)}$ already incorporates rounding. The bound uses the ordering a
 
 Equation~\eqref{eq:stfactor} predicts that moving from J to J+60 multiplies each change by $0.85$. Examining this prediction in recordings would require retaining the sign, pairing measurements within each participant and lead, and studying sensitivity to J and the baseline. The median magnitude alone loses the direction of change. Window counts also lack the necessary amplitudes.
 
-The pilot study is exploratory. The two procedures share signals and some reading decisions were manual. Selection and estimates lack independent clinical adjudication. This sample cannot establish prevalence, locate a lesion from the ECG, support causal attribution or validate the synthetic model.
+The pilot study is exploratory. Both procedures use the same signals. Some measurements required manual decisions, and neither the selection nor the estimates underwent independent clinical review. This sample cannot establish prevalence, locate a lesion from the ECG, support causal attribution or validate the synthetic model.
 
 \subsection*{What the public edition allows readers to check}
 
-The lab in \path{fisiopatologia.html} works offline with synthetic traces. The viewer in \path{staff/index.html} is supplied empty. Readers can check the internal consistency of the counts in \path{staff/METODO.md} and inspect the viewer operations in \path{staff/visor.js}. The arithmetic examples are fictitious.
+The lab in \path{fisiopatologia.html} works offline with synthetic traces. The viewer in \path{staff/index.html} ships without recordings. Readers can check the internal consistency of the counts in \path{staff/METODO.md} and inspect the viewer operations in \path{staff/visor.js}. The arithmetic examples are fictitious.
 
 Reproducing individual measurements requires the source recordings and the private importer with the retained decisions. The viewer accepts only the unmodified private file \mbox{\path{STAFFIII_48.js}}. It checks the name, size and SHA-256 fingerprint and reads the contents as JSON without executing the file. The fingerprint verifies file identity. Measurement validity and participant protection require separate checks.
 
 \subsection*{Local use and provenance}
 
-The excerpts can be linked to the source records even without the original identifiers. For inspection, \path{staff/LEEME.txt} recommends a verified local copy offline on a device with restricted access and synchronisation disabled. The viewer works in memory without saving or sending ECGs. ‘Close file’ releases references, leaves the original intact and cannot guarantee immediate physical erasure from memory. Keep files and screenshots with recordings out of repositories and issue reports.
+The excerpts can be linked to the source records even without the original identifiers. For inspection, \path{staff/LEEME.txt} recommends using a verified local copy on an offline device with restricted access and synchronization disabled. The viewer works in memory without saving or sending ECGs. Selecting “Close file” releases the references to the data and leaves the original file intact. It cannot guarantee immediate physical erasure from memory. Keep files and screenshots with recordings out of repositories and issue reports.
 
 GitHub Pages logs the IP address when the site loads. The online version depends on the code served at the time. The private importer's optional selective download reveals the IP address, paths and requested byte ranges to PhysioNet. The viewer does not initiate that download.
 
-\stnota{The counts contain information from \href{https://doi.org/10.13026/C20P4H}{STAFF III Database 1.0.0} by Leif Sörnmo, PhysioNet, 2017, made available under \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. The derivative database retains that licence. The notice in \path{staff/datos/AVISO.txt} describes the extraction, recoding of nine channels and additional annotations.}
+\stnota{The counts contain information from \href{https://doi.org/10.13026/C20P4H}{STAFF III Database 1.0.0} by Leif Sörnmo, PhysioNet, 2017, made available under \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}. The derivative database retains that license. The notice in \path{staff/datos/AVISO.txt} describes the extraction, recoding of nine channels and additional annotations.}
 \clearpage\endgroup

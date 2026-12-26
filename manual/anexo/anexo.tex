@@ -1,98 +1,92 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage[british,spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[american]{babel}
 \usepackage[paperwidth=188mm,paperheight=252mm,margin=21mm,headheight=15pt]{geometry}
 \usepackage{amsmath,booktabs,xcolor,libertinus,libertinust1math,microtype,fancyhdr}
 \definecolor{sea}{HTML}{151515}\definecolor{ink}{HTML}{151515}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{sea}\rmfamily MULE-M 1.7.0\qquad  Alejandro Jesús Bermejo Valdés}\fancyhead[R]{\rmfamily\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{sea}\rmfamily MULE-M 1.8.0\qquad  Alejandro Jesús Bermejo Valdés}\fancyhead[R]{\rmfamily\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.15}
-\newif\ifES
-\newcommand{\bi}[2]{\ifES#1\else#2\fi}
-\newcommand{\dec}{\bi{{,}}{.}}
+\newcommand{\dec}{.}
 \newcommand{\uv}{\,\mu\mathrm V}
 \newcommand{\titulo}[1]{{\bfseries\color{ink}\fontsize{16}{19}\selectfont #1\par}\smallskip}
 \newcommand{\tema}[1]{\par\medskip{\bfseries\fontsize{12}{14}\selectfont\color{sea}#1\par}}
 \newcommand{\analisis}{
-\titulo{\bi{Análisis complementarios}{Supplementary analyses}}
-\bi{Los cuatro análisis utilizan las predicciones archivadas del estudio original. En todos los casos se mantienen fijos los ajustes de los modelos.}{All four analyses use archived predictions from the original study and hold the fitted model parameters fixed.}
+\titulo{Supplementary analyses}
+Sections A--D use archived predictions from the original study. The fitted model parameters remain fixed throughout these analyses.
 
-\tema{\bi{A \quad Efecto del remuestreo de participantes en la clasificación}{A \quad Effect of participant resampling on the ranking}}
-\bi{Para cada extracción conservamos juntas todas las derivaciones de una persona. Enumeramos las $5^5$ secuencias ordenadas con reposición. En cada extremo sumamos los errores de K al cuadrado menos los de G al cuadrado. El signo coincide con el de la diferencia de RMSE agrupados porque el denominador es común.}{Each draw retains all leads of one participant. We enumerate the $5^5$ ordered resamples with replacement. At either endpoint we sum squared K errors minus squared G errors. The common denominator ensures that the sign agrees with the difference in pooled RMSE.}
+\tema{A \quad Effect of participant resampling on the ranking}
+Each draw retains all leads of one participant. We enumerate the $5^5$ ordered resamples with replacement. For each lead set, we subtract the sum of squared errors for G from the sum for K. Both models use the same denominator, so this difference has the same sign as the difference in pooled RMSE.
 \begin{center}\begin{tabular}{lrr}\toprule
-\bi{Menor error, de ocho a doce derivaciones}{Lower error, eight to twelve leads}&\bi{Secuencias}{Resamples}&\%\\\midrule
+Model with lower RMSE (8 leads $\to$ 12 leads)&Resamples&\%\\\midrule
 K $\to$ G&1\,461&$46\dec752$\\
 K $\to$ K&992&$31\dec744$\\
 G $\to$ G&672&$21\dec504$\\
 G $\to$ K&0&0\\\bottomrule
 \end{tabular}\end{center}
-\bi{No hubo empates en los extremos. Las secuencias representan 126 combinaciones de recuentos con frecuencias distintas. Proceden de cinco personas y no permiten estimar la prevalencia clínica.}{Neither endpoint produced ties. The resamples represent 126 distinct count vectors with unequal frequencies. They come from five people and do not establish clinical prevalence.}
+Neither endpoint produced ties. The resamples represent 126 distinct count vectors with unequal frequencies. These frequencies describe resampling from five participants. They cannot establish how often rankings reverse in a clinical population.
 
-\bi{En el experimento individual, con doce derivaciones y L2, se conservan juntos los cuatro ajustes de cada participante. En 272 secuencias tanto $d_G$ como $d_K$ son negativos. En ellas no existe una mezcla que empate. Las otras 2\,853 tienen cruce interior. La interacción ya era negativa antes del ajuste conjunto. Su media pasó de $-16\dec441$ a $-23\dec639\uv$, un cambio emparejado de $-7\dec199\uv$ calculado antes de redondear.}{In the individual L2 experiment with twelve leads, each draw keeps the four fits together. In 272 resamples both $d_G$ and $d_K$ are negative, so no mixture produces a tie. The other 2\,853 have an interior crossing. The interaction was already negative before joint fitting. Its mean went from $-16\dec441$ to $-23\dec639\uv$, a paired change of $-7\dec199\uv$ computed before rounding.}
+In the twelve-lead L2 experiment, each draw retains all four individual fits for a participant. In 272 resamples both $d_G$ and $d_K$ are negative, so no mixture produces a tie. The other 2\,853 have an interior crossing. The interaction was already negative before joint fitting. Its mean went from $-16\dec441$ to $-23\dec639\uv$, a paired change of $-7\dec199\uv$ computed before rounding.
 
-\tema{\bi{B \quad Ruido con media temporal nula}{B \quad Noise with zero temporal average}}
-\bi{En el ejemplo AT con imágenes K y pesos unitarios, proyectamos el ruido para restar su media temporal por derivación y persona. Sea $P$ esa proyección, $D$ la semidiferencia de predicciones y $J$ el producto escalar inicial del capítulo 11. Como $\langle PE,D\rangle=\langle E,PD\rangle$, para $N=16\,860$ obtenemos}{In the AT example with K images and unit weights we project the noise to remove its temporal mean for each lead and participant. Let $P$ denote that projection, $D$ half the prediction difference and $J$ the baseline inner product in Chapter 11. Since $\langle PE,D\rangle=\langle E,PD\rangle$, for $N=16\,860$ we obtain}
+\tema{B \quad Noise with zero temporal average}
+In the AT example with K images and unit weights we project the noise to remove its temporal mean for each lead and participant. Let $P$ denote that projection, $D$ half the prediction difference and $J$ the baseline inner product in Chapter 11. Since $\langle PE,D\rangle=\langle E,PD\rangle$, for $N=16\,860$ we obtain
 \[
  \tau_P^2=(PD)^\top\Sigma(PD)/N^2,\qquad
  p_P=\Phi(-|J|/\tau_P).
 \]
-\bi{Con ruido gaussiano de media cero y correlación temporal y entre derivaciones de miembros (capítulo 12), la probabilidad de inversión baja del $43\dec192\%$ al $42\dec764\%$. El margen RMS pasa de $0\dec04667$ a $0\dec04835\uv$. Fijamos la escala en $10\uv$ antes de proyectar. La proyección reduce la varianza media. No modelamos de nuevo la detección de latidos.}{For zero-mean Gaussian noise with temporal and limb-lead correlations (Chapter 12), the reversal probability falls from $43\dec192\%$ to $42\dec764\%$. The RMS margin rises from $0\dec04667$ to $0\dec04835\uv$. We fix the scale at $10\uv$ before projection. Projection reduces mean variance. We do not repeat beat detection.}
+For zero-mean Gaussian noise with temporal and limb-lead correlations (Chapter 12), the reversal probability falls from $43\dec192\%$ to $42\dec764\%$. The RMS margin rises from $0\dec04667$ to $0\dec04835\uv$. We fix the scale at $10\uv$ before projection. Projection reduces the average noise variance. We do not repeat beat detection.
 \newpage
-\titulo{\bi{Restricciones y medidas de las ondas}{Constraints and waveform measurements}}
-\tema{\bi{C \quad Pico mínimo con derivaciones ideales}{C \quad Minimum peak with ideal leads}}
-\bi{En 00057 con imágenes G, comparamos KG y GG seleccionados. Si cada entrada de la perturbación es libre, el mínimo de pico para empatar es $10\dec038\uv$. A $+2$ ms, $D$ en I, II y III vale $(-144\dec316,\,32\dec215,\,176\dec531)\uv$. Saturar I y II con signos opuestos exigiría en III el doble del pico permitido.}{For record 00057, we compare the selected KG and GG predictions with G images. If each perturbation can vary independently, the smallest peak amplitude that produces a tie is $10\dec038\uv$. At $+2$ ms, $D$ in leads I, II and III is $(-144\dec316,\,32\dec215,\,176\dec531)\uv$. Saturating I and II with opposite signs would require twice the allowed peak in III.}
+\pdfbookmark[0]{Constraints and waveform measurements}{constraints}\titulo{Constraints and waveform measurements}
+\tema{C \quad Minimum peak with ideal leads}
+For record 00057, we compare the selected KG and GG predictions with G images. If each perturbation can vary independently, the smallest peak amplitude that produces a tie is $10\dec038\uv$. At $+2$ ms, $D$ in leads I, II and III is $(-144\dec316,\,32\dec215,\,176\dec531)\uv$. Saturating I and II with opposite signs would require twice the allowed peak in III.
 
-\bi{Para un pico unitario, las perturbaciones $u,v$ de I y II cumplen $|u|,|v|,|v-u|\le1$. Las aumentadas también respetan el límite. El máximo de cualquier función lineal se alcanza en algún vértice del hexágono admisible.}{For a unit peak, the changes $u,v$ in I and II satisfy $|u|,|v|,|v-u|\le1$. The augmented leads also respect the bound. A linear function attains its maximum at a vertex of the admissible hexagon.}
+For a unit peak, the changes $u,v$ in I and II satisfy $|u|,|v|,|v-u|\le1$. The augmented leads also respect the bound. A linear function attains its maximum at a vertex of the admissible hexagon.
 \[
  \mathcal V=\{\pm(1,0),\pm(0,1),\pm(1,1)\},\qquad
  m_\infty=\frac{|\sum_i C_iD_i|}
  {\sum_t\left[\max_{z\in\mathcal V}D_{L,t}^{\top}Az+\|D_{V,t}\|_1\right]} .
 \]
-\bi{$C$ es el residuo común. Para obtener las seis derivaciones de miembros, $A$ apila $I_2$ sobre $H$ de (6). Los índices $L,V$ distinguen miembros y precordiales. Con las precordiales libres obtenemos $11\dec028\uv$, un aumento del $9\dec86\%$. No imponemos centrado ni suavidad.}{Here $C$ is the common residual. To form all six limb leads, $A$ stacks $I_2$ above $H$ from Eq. (6). The indices $L,V$ denote limb and chest leads. With unrestricted chest leads we obtain $11\dec028\uv$, an increase of $9\dec86\%$. We impose neither centring nor smoothness.}
+Here $C$ is the common residual. To form all six limb leads, $A$ stacks $I_2$ above $H$ from Eq. (6). The indices $L,V$ denote limb and chest leads. Allowing the chest leads to vary independently within the peak bound gives $11\dec028\uv$, an increase of $9\dec86\%$. We impose neither centering nor smoothness.
 
-\tema{\bi{D \quad Rango, límites y ganancia}{D \quad Rank, boundaries and gain}}
-\bi{Los veinte residuos AT tienen rango doce con NumPy 2.3.5 y doble precisión. El menor cociente entre el último valor singular y $281\,\epsilon_{\rm maq}\sigma_1$ supera $3\dec96\times10^9$. El rango numérico no permite contar fuentes fisiológicas.}{All twenty AT residual matrices have rank twelve in NumPy 2.3.5 with double precision. The smallest ratio of the last singular value to $281\,\epsilon_{\rm mach}\sigma_1$ exceeds $3\dec96\times10^9$. Numerical rank does not determine the number of physiological sources.}
+\tema{D \quad Rank, boundaries and gain}
+All twenty AT residual matrices have rank twelve in NumPy 2.3.5 with double precision. The smallest ratio of the last singular value to $281\,\epsilon_{\rm mach}\sigma_1$ exceeds $3\dec96\times10^9$. Numerical rank does not determine the number of physiological sources.
 \begin{center}\small\begin{tabular}{lrrrrr}\toprule
-\bi{Banda}{Band}&\bi{Inicio}{Onset}&\bi{Pico}{Peak}&\bi{Final}{End}&\bi{Ambos límites}{Both limits}&\bi{Ganancia AT nula}{Zero AT gain}\\\midrule
+Band&Onset&Peak&End&Both boundaries&Zero AT gain\\\midrule
 P* &0&126&120&0&7/20\\
 QRS* &135&135&130&130&0/20\\
 T* &93&135&131&89&1/20\\\bottomrule
 \end{tabular}\end{center}
-\bi{Cada columna de detección cuenta los casos con la marca indicada entre 135 combinaciones por banda (cinco registros y 27 configuraciones). La última columna usa veinte predicciones por ventana fija con radio de 20 ms y ganancia libre no negativa. De los once desfases registrados como cero, ocho corresponden a ganancia nula. En esos ocho casos todos los desfases empatan.}{Each detection column counts cases with the indicated landmark or landmarks among 135 combinations per band (five records and 27 settings). The last column uses twenty predictions per fixed window with a 20 ms radius and a free non-negative gain. Of the eleven zero lags, eight correspond to zero gain. In those eight cases all lags tie.}
+The first four counts show how often the detector found each landmark or both boundaries in 135 combinations per band (five records and 27 settings). The last column uses twenty predictions per fixed window, shifts up to 20 ms in either direction, and a fitted nonnegative gain. Of the eleven zero lags, eight correspond to zero gain. In those eight cases all lags tie.
 \par\smallskip\hrule\smallskip
-{\small\bi{El apartado A se puede repetir con las tablas de MULE-M 1.0 y \texttt{remuestreo.py}. Los apartados B--D requieren también las curvas y los resultados intermedios del análisis de las ondas, que no se distribuyen con este manual.}{Section A can be repeated with the MULE-M 1.0 tables and \texttt{remuestreo.py}. Sections B--D also require the waveforms and intermediate results of waveform analysis, which are not distributed with this manual.}}
+{\small Section A can be repeated with the MULE-M 1.0 tables and \texttt{remuestreo.py}. Sections B--D also require the waveforms and intermediate results of waveform analysis, which are not distributed with this manual.}
 }
-\usepackage{hyperref}\hypersetup{pdftitle={MULE-M 1.7.0. Análisis complementarios / Supplementary analyses},pdfauthor={Alejandro Jesús Bermejo Valdés},pdfsubject={ECG, PTB-XL, RMSE}}
+\usepackage{hyperref}\hypersetup{pdftitle={MULE-M 1.8.0. Supplementary analyses},pdflang={en-US},pdfauthor={Alejandro Jesús Bermejo Valdés},pdfsubject={ECG, PTB-XL, RMSE}}
 
-\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.7.0/manual/anexo}\fi
+\ifdefined\pdftrailerid\pdftrailerid{MULE-M/1.8.0/manual/anexo}\fi
 \newcommand{\control}{
-\titulo{\bi{Controles de los capítulos 21--24}{Checks for Chapters 21--24}}
-\tema{\bi{E \quad Signo de la integral y cambio emparejado}{E \quad Integral sign and paired change}}
-\bi{Con la polaridad $+X$ menos $-X$, sea $\Delta a=a_{-}-a_{+}$ el contraste de duración entre hemisferios. Si $G_x\Delta a>0$, la integral apunta al hemisferio de menor duración. El producto nulo no asigna dirección. La media y el mínimo de APD90 dan resultados opuestos en las mismas cuatro series de 44 latidos.}{For a lead with polarity $+X$ minus $-X$, let $\Delta a=a_{-}-a_{+}$ denote the duration contrast between hemispheres. If $G_x\Delta a>0$, the integral points towards the hemisphere with shorter duration. A zero product assigns no direction. Mean and minimum APD90 give opposite results in the same four series of 44 beats.}
+\titulo{Checks for Chapters 21--24}
+\tema{E \quad Integral sign and paired change}
+For a lead with polarity $+X$ minus $-X$, let $\Delta a=a_{-}-a_{+}$ denote the duration contrast between hemispheres. If $G_x\Delta a>0$, the integral points toward the hemisphere with shorter duration. A zero product does not count as agreement. With threshold-based activation, mean and minimum APD90 give opposite results in the same four series of 44 beats.
 \begin{center}\small\begin{tabular}{lll}\toprule
-\bi{Archivo}{File}&\bi{Comprobación}{Check}&\bi{Resultado}{Result}\\\midrule
-\texttt{ord-beats.csv}& $G_x\Delta a>0$ \bi{con la media por umbral}{with threshold mean}&176/176\\
- & $G_x\Delta a>0$ \bi{con el mínimo por umbral}{with threshold minimum}&0/176\\
+File&Check&Result\\\midrule
+\texttt{ord-beats.csv}& $G_x\Delta a>0$ for mean APD90&176/176\\
+ & $G_x\Delta a>0$ for minimum APD90&0/176\\
 \texttt{ord-pairs.csv}& $G_x^{I}-G_x^{B}>0$&88/88\\
- & $\Delta a^{I}-\Delta a^{B}<0$ \bi{para la media}{for the mean}&87/88\\
+ & $\Delta a^{I}-\Delta a^{B}<0$ for the mean&87/88\\
 \texttt{ord-gkr.csv}& $G_x<0$, \texttt{left}, \texttt{right}, \texttt{fine}&3/3\\\bottomrule
 \end{tabular}\end{center}
-\bi{Se emparejan B e I por polo y número de latido. La excepción en la diferencia de medias corresponde al primer latido estimulado en $-X$, tanto por umbral como por pendiente. Ese recuento depende de la malla de $1/8$ mm. Los latidos consecutivos comparten historia iónica.}{Match B and I by pacing pole and beat number. For both activation markers the exception in the mean contrast occurs on the first beat paced at $-X$. This count applies to the $1/8$ mm mesh. Consecutive beats share an ionic history.}
-\bi{Desde la carpeta que contiene \texttt{index.html}, con Python 3.9 o posterior, ejecuta}{In the folder containing \texttt{index.html}, run the following command using Python 3.9 or later}\par
+Match B and I by pacing pole and beat number. For both activation markers (threshold and slope), the exception in the mean contrast occurs on the first beat paced at $-X$. This count applies to the $1/8$ mm mesh. Consecutive beats share an ionic history.
+Run this command with Python 3.9 or later in the folder containing \texttt{index.html}.\par
 \centerline{\small\texttt{python3 manual/anexo/verificar\_gradiente.py}}
-\bi{El programa coteja los tres CSV con el manifiesto y comprueba el cierre de la descomposición en ambos marcadores a $10^{-9}$ mV\,ms. Esta tolerancia es aritmética. No estima el error del modelo ni el de discretización.}{The script matches the three CSV files to the manifest and checks closure of the decomposition for both markers to $10^{-9}$ mV\,ms. This numerical tolerance does not estimate model or discretisation error.}
-\tema{\bi{F \quad Disponibilidad de la medida del ST}{F \quad Availability of ST measurements}}
-\bi{El piloto seleccionó 16 personas con tres ventanas por persona. Se pudo medir el ST en 16 ventanas previas, 12 de inflado tardío y 16 posteriores. Por tanto, $44/48$ mide la disponibilidad por ventana y $12/16$ la disponibilidad del contraste entre inflado y fase previa. Cada uno de esos doce contrastes tenía algún aviso.}{The pilot selected 16 participants with three windows each. ST could be measured in 16 baseline, 12 late inflation and 16 post-deflation windows. Thus $44/48$ quantifies window availability and $12/16$ the availability of the inflation versus baseline contrast. All twelve contrasts carried at least one flag.}
-\bi{El programa solo verifica E. El archivo \texttt{staff/METODO.md} permite reconstruir los denominadores. Sustituir por cero los cuatro cambios ausentes alteraría la distribución observada. Los resúmenes públicos no permiten recalcular las medidas individuales.}{The script checks E only. The denominators can be reconstructed from \texttt{staff/METODO.md}. Setting the four missing changes to zero would alter the observed distribution. The published summaries do not allow individual measurements to be recomputed.}
+The script checks the three CSV files against the manifest. For each marker, it verifies that the contributions sum to the change in the integral within $10^{-9}$ mV\,ms. This numerical tolerance does not estimate model or discretization error.
+\tema{F \quad Availability of ST measurements}
+The pilot selected 16 participants with three windows each. ST could be measured in 16 baseline, 12 late inflation and 16 post-deflation windows. This gives ST measurements for $44/48$ windows and a paired change from baseline to late inflation for $12/16$ participants. All twelve comparisons had at least one flag.
+The script checks section E only. The denominators can be reconstructed from \texttt{staff/METODO.md}. Setting the four missing changes to zero would alter the observed distribution. The published summaries do not allow individual measurements to be recomputed.
 \par\smallskip\hrule\smallskip
 {\small L. Sörnmo. \emph{STAFF III Database} 1.0.0, PhysioNet, 2017. \href{https://doi.org/10.13026/C20P4H}{DOI 10.13026/C20P4H}. \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}.\par}
 }
 \begin{document}
-\EStrue\selectlanguage{spanish}\pdfbookmark[0]{Análisis complementarios}{aes}\analisis
+\pdfbookmark[0]{Supplementary analyses}{aen}\analisis
 \clearpage
-\ESfalse\selectlanguage{british}\pdfbookmark[0]{Supplementary analyses}{aen}\analisis
-\clearpage
-\EStrue\selectlanguage{spanish}\pdfbookmark[0]{Controles de los capítulos 21--24}{ces}\control
-\clearpage
-\ESfalse\selectlanguage{british}\pdfbookmark[0]{Checks for Chapters 21--24}{cen}\control
+\pdfbookmark[0]{Checks for Chapters 21--24}{cen}\control
 \input{pilotos17}
 \end{document}

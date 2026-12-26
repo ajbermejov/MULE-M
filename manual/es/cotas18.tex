@@ -1,80 +1,80 @@
-\clearpage\section{Comparación de las formas cuadráticas}\label{formas12}
-La cota $0{,}778\,e_W$ de la sección anterior permite recorrer toda la caja de parámetros bajo las hipótesis allí indicadas. Ahora restringimos la búsqueda a las parejas archivadas. De ellas conocemos tres datos adicionales por margen: el número de parejas compatibles, una cota para su máxima distancia nodal y un ejemplo admisible.
+\clearpage\section{Comparing the quadratic forms}\label{formas12}
+The bound $0.778\,e_W$ in the preceding section applies throughout the parameter box under the stated assumptions. We now restrict the search to archived pairs. For each tolerance the archive supplies the count of compatible pairs, a bound on their largest nodal distance and an admissible example.
 
-Sea $u=\theta_A-\theta_B$ en ms. La activación común y el término constante de 280 ms se cancelan al restar las recuperaciones. Queda $x=Fu$. En el archivo \path{cotas.json}, las matrices cuadradas de orden cuatro se llaman \texttt{N} y \texttt{B}. Aquí las distinguimos de la matriz rectangular $B=FS^{-1}$ de la sección 18.3 mediante la tipografía.
+Let $u=\theta_A-\theta_B$ in ms. The common activation time and the constant 280 ms cancel on subtraction, leaving $x=Fu$. The file \path{cotas.json} calls the two four-by-four matrices \texttt{N} and \texttt{B}. We distinguish them typographically from the rectangular matrix $B=FS^{-1}$ in Section 18.3.
 \[
  \mathsf N=F^\top\operatorname{diag}(m)F,\qquad
  \mathsf B=F^\top M_{\rm vol}F,\qquad
  (M_{\rm vol})_{ij}=\frac{1}{|\Omega|}\int_\Omega N_iN_j\,dV .
 \]
-$\Omega$ es el volumen ventricular. Los $N_i$ son las funciones de forma lineales por tetraedro. La matriz $\mathsf N$ coincide con $M$ de la sección 18.3. Al sustituir $Fu$ en las dos definiciones de distancia obtenemos
+Here $\Omega$ is the ventricular volume and the $N_i$ are piecewise linear shape functions. Matrix $\mathsf N$ is the matrix $M$ of Section 18.3. Substituting $Fu$ in the two distance definitions gives
 \[
  d_R^2=u^\top\mathsf N u,\qquad H^2=u^\top\mathsf B u.
 \]
-\subsection*{Una dirección de cada vez}
-Para $u=10\,e_j$ ms, con $e_j$ el vector unidad del eje $j$, cada distancia es diez veces la raíz de la entrada diagonal correspondiente. Son pruebas de las formas cuadráticas, sin imponer compatibilidad eléctrica.
+\subsection*{One direction at a time}
+For $u=10\,e_j$ ms, where $e_j$ is the unit vector along axis $j$, each distance is ten times the square root of the corresponding diagonal entry. These tests of the quadratic forms impose no electrical constraint.
 \begin{center}\small\begin{tabular}{lrr}\toprule
-Eje & $d_R$ (ms)& $H$ (ms)\\\midrule
-Transmural&$2{,}95988$&$2{,}47636$\\
-Apicobasal&$2{,}12391$&$2{,}11778$\\
-Ventrículo derecho menos izquierdo&$4{,}26914$&$4{,}08629$\\
-Posterior menos anterior&$2{,}32370$&$2{,}31574$\\\bottomrule
+Axis & $d_R$ (ms)& $H$ (ms)\\\midrule
+Transmural&$2.95988$&$2.47636$\\
+Apicobasal&$2.12391$&$2.11778$\\
+Right to left&$4.26914$&$4.08629$\\
+Posterior to anterior&$2.32370$&$2.31574$\\\bottomrule
 \end{tabular}\end{center}
-\reviewnote{Al combinar dos ejes aparece el término cruzado $2u_i u_j\mathsf B_{ij}$. La comparación de las diagonales por sí sola no prueba una desigualdad en todas las direcciones.}
+\reviewnote{Combining two axes introduces the cross term $2u_i u_j\mathsf B_{ij}$. Comparing diagonal entries alone cannot establish an inequality in every direction.}
 
-\clearpage\subsection*{Certificado de positividad}
-Para controlar las cuatro direcciones y sus combinaciones buscamos $q$ tal que $H\le qd_R$. Al elevar al cuadrado y restar, la pregunta se reduce al signo de una forma cuadrática:
+\clearpage\subsection*{A certificate of positive definiteness}
+To control all four directions and their combinations, seek $q$ such that $H\le qd_R$. Squaring and subtracting reduces the question to the sign of a quadratic form.
 \[
  u^\top K_q u=q^2d_R^2-H^2,\qquad
  K_q=q^2\mathsf N-\mathsf B .
 \]
-El criterio de Sylvester exige que los determinantes de las primeras $k$ filas y columnas de esta matriz simétrica sean positivos para $k=1,\ldots,4$. En la eliminación simétrica, cada pivote es el cociente de dos menores sucesivos, con $\Delta_0=1$. Si todos son positivos, la factorización $K_q=L_0\Lambda L_0^\top$ expresa la forma como suma de cuadrados con coeficientes positivos.
+Sylvester's criterion for this symmetric matrix tests the determinants of the first $k$ rows and columns for $k=1,\ldots,4$. In symmetric elimination each pivot is the ratio of successive leading minors, starting with $\Delta_0=1$. Positive pivots give a factorization $K_q=L_0\Lambda L_0^\top$ in which the quadratic form is a sum of squares with positive coefficients.
 
 \begin{center}\begin{tabular}{cr}\toprule
-$k$ & $\Delta_k$ para $q=0{,}99753204$\\\midrule
-1&$2{,}58534\times10^{-2}$\\
-2&$8{,}24295\times10^{-7}$\\
-3&$1{,}18472\times10^{-8}$\\
-4&$6{,}66690\times10^{-18}$\\\bottomrule
+$k$ & $\Delta_k$ for $q=0.99753204$\\\midrule
+1&$2.58534\times10^{-2}$\\
+2&$8.24295\times10^{-7}$\\
+3&$1.18472\times10^{-8}$\\
+4&$6.66690\times10^{-18}$\\\bottomrule
 \end{tabular}\end{center}
-El último valor es tan pequeño que redondear las entradas antes de calcular el determinante puede alterar el signo. Si $\mathsf N=N_0/n$, $\mathsf B=B_0/b$ y $q=r/s$, con denominadores positivos, basta estudiar la matriz entera
+The last value is so small that rounding matrix entries before computing the determinant can alter its sign. Write $\mathsf N=N_0/n$, $\mathsf B=B_0/b$ and $q=r/s$ with positive denominators. It suffices to test the integer matrix
 \[
  s^2nb\,K_q=r^2 b N_0-s^2 n B_0 .
 \]
-Cada menor de orden $k$ se multiplica por $(s^2nb)^k>0$. Así se comprueban los signos con enteros y se redondean solo los valores expuestos en la tabla. Para $u\ne0$ la desigualdad es estricta. Si $u=0$, ambas distancias se anulan.
+Each minor of order $k$ is multiplied by $(s^2nb)^k>0$. Integer arithmetic therefore settles the signs. Only the displayed values are rounded. The inequality is strict for $u\ne0$. At $u=0$ both distances vanish.
 
-Para $\epsilon=50\,\mu$V, el máximo nodal de Q, redondeado hacia arriba a ocho decimales, da
+At $\epsilon=50\,\mu$V round the archived nodal maximum for Q upward to eight decimal places. Then
 \[
- M(50)\le q\,10{,}20211337\ \mathrm{ms}\le10{,}17694\ \mathrm{ms}.
+ M(50)\le q\,10.20211337\ \mathrm{ms}\le10.17694\ \mathrm{ms}.
 \]
-\reviewnote{El certificado compara distancias. El máximo nodal procede de la búsqueda archivada. El producto aún supera 10 ms y exige aprovechar información de las señales.}
+\reviewnote{Multiplying the archived nodal maximum by $q$ still gives an upper bound above 10 ms. A tighter bound requires information from the signals.}
 
-\clearpage\section{Cota mediante las medias de las señales}
-Una derivación puede presentar dos lóbulos de signos opuestos. Su media puede ser pequeña aun con una discrepancia RMS grande. Para descartar una pareja aprovechamos que la RMS nunca es menor que el valor absoluto de la media.
+\clearpage\section{A bound from signal means}
+A lead may show two lobes of opposite sign. Its mean can be small even when the RMS discrepancy is large. To rule out a pair, we use the fact that the RMS is at least the absolute value of the mean.
 
-Para las $n=161$ muestras de diferencia eléctrica de una derivación, llamemos $\bar y$ a la media aritmética. Al desarrollar el cuadrado y usar $\sum_k(y_k-\bar y)=0$, resulta
+For the $n=161$ samples of the electrical difference in one lead, let $\bar y$ be the arithmetic mean. Expanding the square and using $\sum_k(y_k-\bar y)=0$ yields
 \[
  d_{\ell,W}^2
  =\frac1n\sum_k(y_k-\bar y)^2+\bar y^2
  \quad\Longrightarrow\quad |\bar y|\le d_{\ell,W}.
 \]
-Restar primero la media de cada señal eliminaría precisamente el término que necesitamos. La regla de I11-A compara señales sin centrar. El cálculo de la media continua aprovecha además la forma prescrita del descenso.
+I11-A compares uncentered signals. Subtracting each signal's mean would remove the term used in this bound. Its prescribed falling phase also lets us calculate the continuous mean directly.
 
-\subsection*{Área de un descenso trasladado}
-Sea $f(t-r)$ una rampa normalizada que pasa de uno a cero. Si el intervalo $[a,b]$ contiene la transición completa para todos los desplazamientos considerados,
+\subsection*{Area under a shifted falling phase}
+Let $f(t-r)$ be a normalized ramp that falls from one to zero. If $[a,b]$ contains the complete transition for every shift considered, then
 \[
  J(r)=\int_a^b f(t-r)\,dt,\qquad
  J'(r)=f(a-r)-f(b-r)=1 .
 \]
-Por tanto $J(r_A)-J(r_B)=r_A-r_B$. En cada nodo el ascenso es común. La traslación de la rampa de 60 ms coincide con la diferencia de recuperación. Para pasar a las doce derivaciones usamos la transferencia a los diez contactos $T_c$ y la matriz de derivaciones $L$.
+Hence $J(r_A)-J(r_B)=r_A-r_B$. At each node the upstroke is common to both signals. The shift of the 60 ms ramp equals the difference in recovery times. To obtain twelve leads we use the transfer to ten contacts $T_c$ and the lead matrix $L$.
 \[
  \mu=Cu,\qquad C=\frac{100\,000}{322}\,LT_c F .
 \]
-La amplitud de 100 mV equivale a $100\,000\,\mu$V. Al dividir el área por 322 ms obtenemos la media en $\mu$V. La matriz $C$ tiene doce filas y cuatro columnas. Su entrada $C_{\ell j}$ expresa el cambio de la media de la derivación $\ell$ por milisegundo del coeficiente $j$.
-\reviewnote{La identidad requiere descensos de forma común y activación fija. Las curvas celulares ORd del capítulo 14 no satisfacen en general esa hipótesis.}
+The 100 mV amplitude is $100\,000\,\mu$V. Dividing the area by 322 ms gives the mean in $\mu$V. The matrix $C$ has twelve rows and four columns. Entry $C_{\ell j}$ gives the change in the mean of lead $\ell$ per millisecond of coefficient $j$.
+\reviewnote{The identity requires a common falling waveform and fixed activation. The ORd cell profiles in Chapter 14 do not in general meet this assumption.}
 
-\clearpage\subsection*{Intervalo de integración de las 161 muestras}
-Entre la primera y la última muestra hay 160 pasos de 2 ms. Para usar la regla del punto medio asignamos a cada muestra una celda de 2 ms centrada en ella. La primera comienza en 179 ms y la última termina en 501 ms.
+\clearpage\subsection*{Integration interval for the 161 samples}
+The first and last samples are 160 steps of 2 ms apart. For midpoint quadrature each sample represents a 2 ms cell centered on its time. The first cell starts at 179 ms and the last ends at 501 ms.
 \begin{center}
 \begin{tikzpicture}[x=1.2cm,y=1cm,font=\small]
 \foreach \x/\a/\b in {0/179/180,2/181/182,6/497/498,8/499/500}{
@@ -87,62 +87,62 @@ Entre la primera y la última muestra hay 160 pasos de 2 ms. Para usar la regla 
 \draw[<->] (0,-.62)--node[fill=white] {$161\times2=322$ ms}(10,-.62);
 \end{tikzpicture}
 \end{center}
-El tramo central se ha abreviado. La extensión de la integración no añade muestras al ECG. La RMS se sigue calculando de 180 a 500 ms. Solo cambia el intervalo que representa la media de puntos medios.
+The diagram omits the middle cells. The wider interval represents the midpoint average. The RMS calculation still uses only the samples from 180 to 500 ms.
 
-Para una rampa de coseno truncada, la derivada es continua y su constante de Lipschitz está acotada por $K=\pi^2/(2\cdot60^2)$ en ms$^{-2}$. En torno al punto medio $t_0$, integrar la desigualdad para la derivada da
+For a truncated cosine ramp the derivative is continuous with Lipschitz constant bounded by $K=\pi^2/(2\cdot60^2)$ in ms$^{-2}$. Integrating the derivative bound about the midpoint $t_0$ gives
 \[
  |f(t_0+s)-f(t_0)-sf'(t_0)|\le Ks^2/2 .
 \]
-El término lineal se anula al integrar de $-h/2$ a $h/2$. Queda un error de área por celda de a lo sumo $Kh^3/24$. Sumamos $n$ celdas, dividimos por $nh$ y contamos las dos rampas que restamos. Con $h=2$ ms y la máxima suma absoluta por fila de $LT_c$ inferior a $0{,}087$,
+The linear term integrates to zero from $-h/2$ to $h/2$. The remaining area error per cell is at most $Kh^3/24$. Sum over $n$ cells, divide by $nh$ and allow for both ramps in the difference. With $h=2$ ms and the maximum absolute row sum of $LT_c$ below $0.087$,
 \[
  \Vert \bar y-\mu\Vert _\infty
- \le 100\,000\cdot0{,}087\cdot\frac{2Kh^2}{24}
- <3{,}976\,\mu\mathrm V<5\,\mu\mathrm V .
+ \le 100\,000\cdot0.087\cdot\frac{2Kh^2}{24}
+ <3.976\,\mu\mathrm V<5\,\mu\mathrm V .
 \]
-El filtro utiliza $5\,\mu$V de forma conservadora. Para cada pareja compatible, la desigualdad triangular obliga a que $\Vert Cu\Vert _\infty\le\epsilon+5\,\mu$V.
-\reviewnote{A $50\,\mu$V la media continua se compara con $55\,\mu$V. La RMS eléctrica de cada derivación sigue limitada a $50\,\mu$V.}
+The screen conservatively allows $5\,\mu$V. For every compatible pair the triangle inequality therefore requires $\Vert Cu\Vert _\infty\le\epsilon+5\,\mu$V.
+\reviewnote{At $50\,\mu$V the continuous mean is compared with $55\,\mu$V. The electrical RMS limit for each lead remains $50\,\mu$V.}
 
-\clearpage\section{Exclusión de parejas incompatibles}
-Sea $d^+_\epsilon$ el máximo nodal archivado, redondeado hacia arriba. Suponemos que cubre todas las parejas compatibles del diseño. Combinamos las dos condiciones necesarias en un solo conjunto, expresando las medias en $\mu$V:
+\clearpage\section{Excluding incompatible pairs}
+Let $d^+_\epsilon$ be the archived nodal maximum rounded upward. We assume it covers every compatible pair in the design. Combine the two necessary conditions into a single set, expressing means in $\mu$V.
 \[
  \mathcal S_\epsilon=\{p\in\mathcal P:
  u_p^\top\mathsf N u_p\le(d^+_\epsilon)^2,\quad
  \Vert Cu_p\Vert _\infty\le\epsilon+5\}.
 \]
-La primera desigualdad procede del archivo eléctrico. La segunda se deduce de la forma temporal del pulso. Por inclusión, el máximo de $H$ en este conjunto acota el máximo compatible. Combinamos esa cota con el certificado de la sección 18.6.
+The first inequality comes from the electrical archive. The second follows from the pulse waveform. Since every compatible pair belongs to this set, its largest $H$ is an upper bound on the compatible maximum. Combine this bound with the certificate in Section 18.6.
 \[
  M(\epsilon)\le\min\left\{q d^+_\epsilon,\
  \sqrt{\max_{p\in\mathcal S_\epsilon}u_p^\top\mathsf B u_p}\right\}.
 \]
 \begin{center}\small\begin{tabular}{rrrrr}\toprule
-$\epsilon$ ($\mu$V)&$d^+_\epsilon$ (ms)&Primer filtro&Ambos filtros&Compatibles\\\midrule
-25&$5{,}18658$&$3\,073$&975&35\\
-50&$10{,}20212$&$21\,096$&$7\,425$&450\\
-75&$16{,}42727$&$43\,793$&$19\,222$&$1\,759$\\\bottomrule
+$\epsilon$ ($\mu$V)&$d^+_\epsilon$ (ms)&First screen&Both screens&Compatible\\\midrule
+25&$5.18658$&$3\,073$&975&35\\
+50&$10.20212$&$21\,096$&$7\,425$&450\\
+75&$16.42727$&$43\,793$&$19\,222$&$1\,759$\\\bottomrule
 \end{tabular}\end{center}
-\subsection*{Las 44 parejas que podrían cambiar la conclusión}
-A $50\,\mu$V, entre las $21\,096$ parejas que pasan el primer filtro, solo 44 tienen $H\ge10$ ms. Calculamos el mayor valor absoluto de las doce medias continuas en cada una. El menor de esos 44 máximos es $70{,}06949\,\mu$V, por encima de $55\,\mu$V. Todas quedan excluidas.
+\subsection*{The 44 pairs that could change the conclusion}
+At $50\,\mu$V, only 44 of the $21\,096$ pairs passing the first screen have $H\ge10$ ms. For each of these pairs, take the largest absolute value among the twelve continuous means. The smallest of the 44 maxima is $70.06949\,\mu$V, above $55\,\mu$V. All 44 are excluded.
 
-Si se conservan todas las parejas que pasan ambos filtros, el mayor $H$ es $9{,}422832061\ldots$ ms. Redondeamos hacia arriba a $9{,}42284$ ms. El par Q fija el otro extremo al redondear hacia abajo su distancia integral. Así se obtiene el intervalo de la sección 17.6.
-\reviewnote{Los $7\,425$ candidatos incluyen, bajo los supuestos indicados, las 450 parejas compatibles. Superar los dos filtros no garantiza el cumplimiento en cada derivación.}
+Among all pairs passing both screens, the largest $H$ is $9.422832061\ldots$ ms. Round upward to $9.42284$ ms. Rounding the integral distance of Q downward sets the other endpoint. This gives the interval in Section 17.6.
+\reviewnote{Under the stated assumptions the $7\,425$ candidates include the 450 compatible pairs. Passing both screens does not guarantee agreement in every lead.}
 
-\clearpage\subsection*{Reproducción con aritmética entera}
-La distinción entre candidato y pareja compatible se puede comprobar sin almacenar una sola curva de ECG. El archivo \path{anexo/cotas.json} describe las 337 configuraciones y 19 parejas adicionales. Al elegir dos filas distintas sin atender al orden se obtienen
+\clearpage\subsection*{Reproduction with integer arithmetic}
+The archived data let us compare the number of candidate pairs with the number classified as compatible without storing any ECG traces. The file \path{anexo/cotas.json} describes 337 configurations and 19 additional pairs. Choosing two distinct rows without regard to order gives
 \[
  \binom{337}{2}+19=56\,616+19=56\,635 .
 \]
-Las 19 parejas se leen tal como están. Cruzar sus extremos con las otras configuraciones ampliaría el estudio y dejaría sin justificar los máximos nodales utilizados en el primer filtro.
+Use the 19 pairs as supplied. Pairing their endpoints with the other configurations would expand the design beyond the set covered by the archived nodal maxima in the first screen.
 
-Para entender la comprobación, escribamos $u=w/t$ con $w$ entero y $t>0$. Representemos el límite nodal como $a/c$ con $c>0$ y usemos $\mathsf N=N_0/n$. Multiplicar por los denominadores conduce a
+To follow the check, let $u=w/t$ with integer vector $w$ and $t>0$. Write the nodal cap as $a/c$ with $c>0$ and use $\mathsf N=N_0/n$. Clearing denominators gives
 \[
  u^\top\mathsf N u\le (a/c)^2
  \quad\Longleftrightarrow\quad
  c^2w^\top N_0w\le a^2nt^2 .
 \]
-Con $C=C_0/d$ y $d>0$, basta comparar $\lvert(C_0w)_\ell\rvert$ con $(\epsilon+5)dt$ en cada fila. Si una sola fila excede el segundo término, se descarta la pareja. Se ordenan los cuadrados de $H$ y se extrae la raíz al final.
+With $C=C_0/d$ and $d>0$, compare $\lvert(C_0w)_\ell\rvert$ with $(\epsilon+5)dt$ in each row. Reject the pair if any row exceeds the latter quantity. Compare squared values of $H$ and take a square root only at the end.
 
-\subsection*{Qué verifica el cálculo}
-El programa \path{anexo/cotas12.py} comprueba los cuatro signos del certificado, cuenta las parejas retenidas y reconstruye los extremos para diez márgenes. En el de $50\,\mu$V, confundir el techo inicial de $10{,}17694$ ms con el refinado de $9{,}42284$ ms cambiaría la respuesta a la pregunta de exclusión.
+\subsection*{What the calculation verifies}
+The program \path{anexo/cotas12.py} checks the four signs in the certificate, counts retained pairs and reconstructs the endpoints for ten tolerances. At $50\,\mu$V, the initial upper bound of $10.17694$ ms leaves open the possibility of reaching 10 ms. The refined bound of $9.42284$ ms rules it out.
 
-El cálculo acepta como datos los máximos nodales y los errores eléctricos archivados. Para auditar de nuevo la clasificación original se necesitarían las RMS eléctricas de cada pareja o los datos para reconstruirlas.
-\reviewnote{Una nueva anatomía, una activación distinta o una familia más amplia de pulsos exige revisar las matrices y las hipótesis de la demostración.}
+The calculation takes archived nodal maxima and electrical errors as inputs. An independent audit of the original classification would require lead RMS values for every pair or the data needed to reconstruct them.
+\reviewnote{A different anatomy, activation sequence or pulse family requires a fresh check of the matrices and the assumptions behind the proof.}

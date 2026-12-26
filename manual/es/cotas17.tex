@@ -1,23 +1,23 @@
-\clearpage\section{Máxima distancia integral compatible}\label{integral12}
-A $50\,\mu$V, Q separa dos respuestas posibles a una misma pregunta. Si se muestrea la diferencia de recuperación en los vértices y se ponderan sus cuadrados, la distancia es $10{,}20211$ ms. Si se interpola primero la diferencia y se integra su cuadrado en el volumen, resulta $8{,}93757$ ms. ¿Podría otra de las 450 parejas eléctricamente compatibles alcanzar 10 ms con la segunda regla?
+\clearpage\section{Maximum compatible integral distance}\label{integral12}
+For Q at $50\,\mu$V, the choice of spatial measure determines whether the distance reaches 10 ms. Sampling the recovery difference at the vertices and weighting the squared values gives $10.20211$ ms. Interpolating the difference first and integrating its square over the volume gives $8.93757$ ms. Could another of the 450 electrically compatible pairs reach 10 ms under the second rule?
 
-Sea $\mathcal P$ el conjunto de las $56\,635$ parejas del diseño de cuatro ejes sobre KCL 01. Para una pareja $p$, escribimos $H(p)=d_{\rm lin}(p)$ y $e_W(p)$ para su máxima RMS eléctrica. Usamos el mismo margen en cada derivación. Definimos, cuando hay al menos una pareja admisible,
+Let $\mathcal P$ contain the $56\,635$ pairs in the four-axis design on KCL 01. For a pair $p$, write $H(p)=d_{\rm lin}(p)$ for its integral distance and $e_W(p)$ for its largest electrical RMS. Each lead has the same tolerance. Whenever at least one pair is admissible, define
 \[
  \mathcal P_\epsilon=\{p\in\mathcal P:e_W(p)\le\epsilon\},
  \qquad M(\epsilon)=\max_{p\in\mathcal P_\epsilon}H(p).
 \]
-La maximización de la sección 17.3 seleccionaba la pareja por $d_R$. Al cambiar la función que maximizamos no hay por qué conservar el orden. Para verlo, imaginemos dos campos con distancias nodales de 10 y 9 ms. Si al integrar se reducen un 15 y un 2\,\%, respectivamente, las distancias pasan a $8{,}50$ y $8{,}82$ ms. El segundo campo pasa al primer lugar.
+Section 17.3 maximizes $d_R$ at a fixed electrical tolerance. Here we maximize $H$ instead. Changing the objective may change the ordering. Consider two hypothetical fields with nodal distances of 10 and 9 ms. If integration reduces these distances by 15 and 2\,\%, respectively, the new values are $8.50$ and $8.82$ ms. The second field now ranks first.
 
-\subsection*{Una cota en cada sentido}
-Una pareja admisible $p_0$ demuestra que $M(\epsilon)\ge H(p_0)$. Para obtener una cota superior basta construir un conjunto $\mathcal S_\epsilon$ que contenga todas las parejas compatibles, aunque admita otras. Entonces
+\subsection*{Lower and upper bounds}
+An admissible pair $p_0$ establishes $M(\epsilon)\ge H(p_0)$. For an upper bound it suffices to construct a set $\mathcal S_\epsilon$ containing every compatible pair, even if it includes others. Then
 \[
  H(p_0)\ \le\ M(\epsilon)\ \le\ \max_{p\in\mathcal S_\epsilon}H(p).
 \]
-El capítulo 18 construye ese conjunto a partir de las matrices archivadas. Para Q, la desigualdad de la izquierda utiliza la compatibilidad observada en las doce derivaciones. La de la derecha exige justificar por qué el filtro conserva toda pareja compatible.
-\reviewnote{Una sola pareja puede demostrar que se alcanza un umbral. Para excluirlo hay que controlar todas las parejas admisibles.}
+Chapter 18 constructs this set from archived matrices. For Q, the left inequality uses the recorded agreement in all twelve leads. The upper bound is valid only if the screening rule retains every compatible pair.
+\reviewnote{One pair can establish that a threshold is attainable. Ruling it out requires a bound covering every admissible pair.}
 
-\clearpage\subsection*{Diez márgenes eléctricos en la misma malla}
-Al aumentar $\epsilon$ se conservan todas las parejas ya admitidas. La inclusión $\mathcal P_{\epsilon_1}\subseteq\mathcal P_{\epsilon_2}$ para $\epsilon_1\le\epsilon_2$ demuestra que $M$ nunca disminuye donde está definida. Las barras representan intervalos que contienen el máximo a cada margen estudiado.
+\clearpage\subsection*{Ten electrical tolerances on the same mesh}
+Increasing $\epsilon$ retains every previously admissible pair. For $\epsilon_1\le\epsilon_2$, the inclusion $\mathcal P_{\epsilon_1}\subseteq\mathcal P_{\epsilon_2}$ proves that $M$ cannot decrease wherever it is defined. The bars enclose the maximum at each tolerance studied.
 \begin{center}
 \begin{tikzpicture}[x=.49cm,y=.49cm,font=\small]
 \foreach \x in {0,5,10,15,20}{\draw[black!15] (\x,0)--(\x,10.6);\node[below] at (\x,0) {\x};}
@@ -31,45 +31,45 @@ Al aumentar $\epsilon$ se conservan todas las parejas ya admitidas. La inclusió
 \fill[black] (\a,\y) circle (1.45pt);}
 \end{tikzpicture}
 \end{center}
-{\small El punto marca el extremo inferior y $n$ cuenta las parejas compatibles del archivo. La línea discontinua fija el objetivo de 10 ms. En las dos primeras filas la anchura del intervalo es inferior al grosor del punto.\par}
+{\small Dots mark lower bounds. The count $n$ is the number of compatible pairs in the archive. The dashed line marks 10 ms. The first two intervals are narrower than the dots.\par}
 \begin{center}\small\begin{tabular}{rrrr}\toprule
-$\epsilon$ ($\mu$V)&$n$&Cota inferior (ms)&Cota superior (ms)\\\midrule
-25&35&$4{,}48317$&$4{,}71978$\\
-50&450&$8{,}93756$&$9{,}42284$\\
-75&$1\,759$&$14{,}15010$&$15{,}20712$\\\bottomrule
+$\epsilon$ ($\mu$V)&$n$&Lower bound (ms)&Upper bound (ms)\\\midrule
+25&35&$4.48317$&$4.71978$\\
+50&450&$8.93756$&$9.42284$\\
+75&$1\,759$&$14.15010$&$15.20712$\\\bottomrule
 \end{tabular}\end{center}
-A $50\,\mu$V, incluso el extremo superior queda $0{,}57716$ ms por debajo del objetivo. A $75\,\mu$V ya lo supera el ejemplo conocido. La precisión de cinco decimales permite comprobar la dirección del redondeo. La incertidumbre fisiológica no se ha estimado con estos datos.
-\reviewnote{Las cotas dependen de la clasificación eléctrica archivada. Cada fila describe un conjunto finito, sin muestreo de pacientes ni intervalos de confianza.}
+At $50\,\mu$V, even the upper bound falls $0.57716$ ms short of the target. At $75\,\mu$V, a single pair already exceeds the target. We round lower bounds down and upper bounds up to five decimal places. These data do not quantify physiological uncertainty.
+\reviewnote{The bounds rely on the archived electrical classification. Each row describes a finite set. No patients were sampled to estimate a confidence interval.}
 
-\clearpage\section{Margen eléctrico mínimo}
-Podemos invertir la pregunta. Fijemos una separación integral de al menos 10 ms y busquemos la pareja que exige la menor tolerancia por derivación. Si $\mathcal A=\{p\in\mathcal P:H(p)\ge10\,\mathrm{ms}\}$, escribimos
+\clearpage\section{Minimum electrical tolerance}
+Now fix the integral separation at a minimum of 10 ms and find the smallest lead tolerance that admits a pair. With $\mathcal A=\{p\in\mathcal P:H(p)\ge10\,\mathrm{ms}\}$, write
 \[
  E^*=\min_{p\in\mathcal A} e_W(p).
 \]
-El ejemplo de $75\,\mu$V prueba que $\mathcal A$ contiene al menos una pareja. Como el conjunto es finito, alguna pareja alcanza el mínimo. Para márgenes con $\mathcal P_\epsilon$ no vacío se cumple
+The example at $75\,\mu$V proves that $\mathcal A$ contains at least one pair. Since the set is finite, some pair attains the minimum. Whenever $\mathcal P_\epsilon$ is nonempty,
 \[
  M(\epsilon)\ge10\,\mathrm{ms}
  \quad\Longleftrightarrow\quad E^*\le\epsilon .
 \]
-En ambos sentidos basta exhibir la misma pareja, con $H\ge10$ ms y $e_W\le\epsilon$. Si $E^*$ fuera exactamente $50\,\mu$V, la pareja minimizadora obligaría a que $M(50)$ alcanzase 10 ms. Esto contradice la cota anterior. Por eso el extremo inferior del intervalo es abierto.
+The same pair proves either implication if $H\ge10$ ms and $e_W\le\epsilon$. If $E^*$ were exactly $50\,\mu$V, the minimizing pair would force $M(50)$ to reach 10 ms. This contradicts the preceding bound, so the lower endpoint is open.
 
-\subsection*{Un ejemplo con objetivo nodal de 15 ms}
-La pareja guardada en \texttt{inverse\_15ms} se eligió con un objetivo nodal. Recuperamos sus coeficientes, formamos $u=\theta_A-\theta_B$ y calculamos su RMS integral. Los valores que siguen están redondeados para la lectura.
+\subsection*{An example with a 15 ms nodal target}
+The pair stored in \texttt{inverse\_15ms} was selected using a nodal target. Retrieve its coefficients, form $u=\theta_A-\theta_B$ and evaluate the integral RMS. The following values are rounded for display.
 \[
- u\simeq(-29{,}968,\ 18{,}842,\ 46{,}153,\ 42{,}603)^\top\ \mathrm{ms}.
+ u\simeq(-29.968,\ 18.842,\ 46.153,\ 42.603)^\top\ \mathrm{ms}.
 \]
 \begin{center}\begin{tabular}{rrr}\toprule
 $d_R$ (ms)&$H$ (ms)&$e_W$ ($\mu$V)\\\midrule
-$15{,}05485$&$13{,}06342$&$63{,}2336081$\\\bottomrule
+$15.05485$&$13.06342$&$63.2336081$\\\bottomrule
 \end{tabular}\end{center}
-La diferencia de dos coeficientes de $[-25,25]$ puede llegar a 50 ms en valor absoluto. La pareja pertenece a $\mathcal A$. Su error eléctrico, redondeado hacia arriba, completa el intervalo
+Two coefficients in $[-25,25]$ may differ by as much as 50 ms. The pair belongs to $\mathcal A$. Rounding its electrical error upward gives the upper endpoint of
 \[
- \boxed{50<E^*\le63{,}23361\ \mu\mathrm V}.
+ \boxed{50<E^*\le63.23361\ \mu\mathrm V}.
 \]
-\reviewnote{Una pareja con $H\ge10$ ms y un error de $59\,\mu$V estrecharía el intervalo sin contradecir ninguna de estas dos cotas.}
+\reviewnote{A pair with $H\ge10$ ms and an error of $59\,\mu$V would narrow the interval without contradicting either bound.}
 
-\clearpage\subsection*{Una restricción adicional en la derivación III}
-Mantengamos la pareja anterior y fijemos ahora $\epsilon=60\,\mu$V. Tomemos primero I, II y V1--V6. El peor canal es V5 y la máxima RMS es $57{,}05\,\mu$V. Al incluir las cuatro derivaciones calculadas, III pasa a determinar el resultado.
+\clearpage\subsection*{An additional constraint in lead III}
+Keep the same pair and set $\epsilon=60\,\mu$V. Start with I, II and V1--V6. Lead V5 has the largest RMS at $57.05\,\mu$V. When the four derived limb leads are included, lead III determines the outcome.
 \begin{center}
 \begin{tikzpicture}[x=.139cm,y=1cm,font=\small]
 \foreach \x in {0,20,40,60}{\draw[black!18] (\x,0)--(\x,2.4);\node[below] at (\x,0) {\x};}
@@ -77,18 +77,18 @@ Mantengamos la pareja anterior y fijemos ahora $\epsilon=60\,\mu$V. Tomemos prim
 \draw[kk,line width=6pt] (0,1.8)--(57.05,1.8);
 \draw[gk,line width=6pt] (0,.65)--(63.23361,.65);
 \node[left] at (0,1.8) {V5};\node[left] at (0,.65) {III};
-\node[right] at (64,1.8) {$57{,}05$};
-\node[right] at (64,.65) {$63{,}23$};
+\node[right] at (64,1.8) {$57.05$};
+\node[right] at (64,.65) {$63.23$};
 \node at (32,-.7) {RMS ($\mu$V)};
 \end{tikzpicture}
 \end{center}
-El saldo eléctrico $\epsilon-e_W$ pasa de $+2{,}95$ a $-3{,}23\,\mu$V. La diferencia entre mapas sigue siendo $13{,}06342$ ms en la medida integral. La única modificación es el conjunto de desigualdades que debe satisfacer la pareja.
+The electrical margin $\epsilon-e_W$ changes from $+2.95$ to $-3.23\,\mu$V. The integral separation remains $13.06342$ ms. Only the set of inequalities imposed on the pair has changed.
 
-Sean $r_I$ y $r_{II}$ los vectores de diferencias entre predicciones y $\langle x,y\rangle_W$ la media de sus productos muestra a muestra. La identidad de Einthoven implica
+Let $r_I$ and $r_{II}$ denote the prediction differences in leads I and II. Write $\langle x,y\rangle_W$ for the mean of the products of corresponding samples in $W$. Einthoven's relation implies
 \[
  d_{III,W}^2=d_{II,W}^2+d_{I,W}^2-2\langle r_I,r_{II}\rangle_W.
 \]
-El producto cruzado explica por qué comprobar dos magnitudes por separado no acota su diferencia por el mismo límite. Con $d_{I,W},d_{II,W}\le\epsilon$, la desigualdad triangular garantiza únicamente $d_{III,W}\le2\epsilon$.
+The cross term explains how the RMS difference in III can exceed the limit even when I and II both meet it. With $d_{I,W},d_{II,W}\le\epsilon$, the triangle inequality guarantees only $d_{III,W}\le2\epsilon$.
 
-En el capítulo 3 añadíamos términos a una suma ponderada. Aquí intersecamos conjuntos de parejas. La exclusión de este ejemplo con doce canales deja sin decidir si \emph{otra} pareja satisface ambos criterios a $60\,\mu$V.
-\reviewnote{La selección de canales afecta al ejemplo mostrado. Las cotas del estudio se refieren siempre al conjunto original de doce derivaciones.}
+Chapter 3 adds terms to a weighted sum. Here a pair must meet each lead constraint. Although this pair fails the twelve-lead test, \emph{another} pair might meet both criteria at $60\,\mu$V.
+\reviewnote{Lead selection affects the displayed example. The study bounds always refer to the original set of twelve leads.}

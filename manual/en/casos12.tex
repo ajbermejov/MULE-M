@@ -22,7 +22,7 @@ In Problems 35--42, $D=d_R$ and $H=d_{\rm lin}$ denote the nodal and integral di
 \source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md\#en}{Methods for MULE-M 1.2.0}. The thresholds in these problems are exploratory.}
 \casepage{31}{T wave}{Peak selection in a biphasic wave}{15}
 \objection{Can the sign of a time difference change while both traces stay fixed?}
-In aVF, vary the outer third and keep Epi elsewhere. Find the extrema between 180 and 560 ms. The table gives voltages in $\mu$V and times in ms. Calculate M minus Endo under three peak selection rules.
+Assign Endo and then M to the outer third, keeping Epi elsewhere. In aVF, find the extrema between 180 and 560 ms. The table gives voltages in $\mu$V and times in ms. Calculate M minus Endo under three peak selection rules.
 \begin{center}\begin{tabular}{lrrrr}\toprule
 Profile & Minimum & Time & Maximum & Time\\\midrule
 Endo & $-56.90233$ &264& $42.13174$ &340\\
@@ -37,11 +37,11 @@ The largest absolute value occurs at the minimum for Endo and at the maximum for
 \end{aligned}
 \]
 \reply{The minimum occurs earlier in M and the maximum later. The 82 ms interval separates lobes of opposite polarity. None of the three differences directly measures action potential duration.}
-\source{Module 01, aVF, Epi background. In polarity modes, a missing, ambiguous or boundary extremum precludes the corresponding difference.}
+\source{Cell profiles and ECG, aVF, Epi background. In polarity modes, a missing, ambiguous or boundary extremum precludes the corresponding difference.}
 
 \casepage{32}{T wave}{Width of a negative deflection}{15}
 \objection{Where is the halfway level for a peak of $-225.20924\uv$?}
-In V6 with Endo in both ventricles, the minimum occurs at 354 ms. Calculate the width at half amplitude relative to $0\uv$. Use the nearest interval containing a crossing on either side of the minimum.
+In V6 with Endo in both ventricles, the minimum occurs at 354 ms. Calculate the width at half amplitude relative to $0\uv$. On each side of the minimum, use the nearest pair of samples that bracket the half-amplitude level.
 \begin{center}\begin{tabular}{lrrrr}\toprule
 $t$ (ms)&268&270&374&376\\
 $V$ ($\mu$V)&$-111.41277$&$-115.78104$&$-124.64383$&$-104.23225$\\\bottomrule
@@ -62,7 +62,7 @@ On the falling limb both numerator and denominator are negative. The first cross
 \fill (354,-225.21) circle (1.3pt); \node[below=2pt] at (354,-225.21) {$-225.21\uv$};
 \end{tikzpicture}\end{center}
 \reply{Fractional milliseconds describe the linear interpolant. A missing crossing leaves the width undefined. Assigning zero would distort the mean width.}
-\source{Module 01, V6, uniform Endo. Voltages are rounded for display. This width does not delineate T-wave onset and end.}
+\source{Cell profiles and ECG, V6, uniform Endo. Voltages are rounded for display. This width does not delineate T-wave onset and end.}
 
 \casepage{33}{T wave}{Area of a signal that changes sign}{15}
 \objection{Is the trapezoidal rule exact when applied to absolute sample values?}
@@ -73,7 +73,7 @@ Let $h=2$ ms. The zero crossing occurs at $320+ha/(a+b)\simeq321.650$ ms. The ba
 A=\frac h2(b-a)\simeq-5.856,\qquad
 A_{\rm abs}=\frac h2\frac{a^2+b^2}{a+b}\simeq6.407.
 \]
-The trapezoid formed from the magnitudes gives $h(a+b)/2\simeq9.006$. The excess $hab/(a+b)$ arises because the line joining the magnitudes lies above the actual zero of the interpolant.
+The trapezoid formed from the magnitudes gives $h(a+b)/2\simeq9.006$. The excess is $hab/(a+b)$ because the line joining the magnitudes remains positive where the interpolated voltage crosses zero.
 \proofhead{Checking the full window}
 Between 180 and 560 ms there are 191 samples and 190 segments. Summing over the segments gives $A\simeq-3745.38$ and $A_{\rm abs}\simeq6845.64$ in the same units.
 \begin{center}\begin{tikzpicture}[x=4.4cm,y=.24cm,font=\footnotesize]
@@ -87,11 +87,11 @@ Between 180 and 560 ms there are 191 samples and 190 segments. Summing over the 
 \node[below] at (2,0) {322};
 \end{tikzpicture}\end{center}
 \reply{The negative area exceeds the positive area in magnitude. Both contribute to the absolute area.}
-\source{Module 01, aVF. The integration window stays fixed when the cursors move.}
+\source{Cell profiles and ECG, aVF. The integration window stays fixed when the cursors move.}
 
 \casepage{34}{T wave}{Cursor and profile differences}{15,~20}
 \objection{Two peaks differ by less than $1\uv$. Can the traces differ by more than $50\uv$ at the same instant?}
-Use V1 with uniform assignment. Place A at the Endo peak and B at the M peak. Compute three voltage contrasts and state which index stays fixed in each subtraction.
+Use V1 with uniform assignment. Place A at the Endo peak and B at the M peak. Compare the voltages across rows, down columns, and along the diagonal joining the peaks. Which comparisons hold time or profile fixed?
 \begin{center}\begin{tabular}{lrr}\toprule
 $\mu$V&A (344 ms)&B (478 ms)\\\midrule
 Endo&51.90103&0.05961\\
@@ -105,7 +105,7 @@ Both indices change along the diagonal joining the peaks. This gives
 V_{\rm M}(B)-V_{\rm Endo}(A)=52.09989-51.90103=0.19886\uv.
 \]
 \reply{Nearly equal peak amplitudes are compatible with a difference exceeding $50\uv$ at B. The diagonal contrast loses information about timing.}
-\source{Module 01, V1. Calculations use the displayed values. A and B here denote cursors.}
+\source{Cell profiles and ECG, V1. Calculations use the displayed values. A and B here denote cursors.}
 
 \casepage{35}{Quadrature}{Contribution of one tetrahedron}{16,~19}
 \objection{Does the same element stand out in the integral and quadrature error maps?}
@@ -120,7 +120,7 @@ Write $s=\sum_jx_j$ and $r=\sum_jx_j^2$. Problem 29 gives the contribution $h$ t
 \[
  h=p(s^2+r)/20,\qquad g=pr/4-h=p(4r-s^2)/20.
 \]
-Using the unrounded samples, element 3642 gives $s\simeq-97.030$ and $r\simeq2541.73$. In 1651, $s\simeq-3.794$ and $r\simeq1139.72$. Using full precision gives, in ms$^2$,
+For element 3642, the unrounded samples give $s\simeq-97.030$ and $r\simeq2541.73$. In 1651, $s\simeq-3.794$ and $r\simeq1139.72$. The resulting contributions, in ms$^2$, are
 \[
  (h,g)_{3642}\simeq(0.09807,0.00617),\quad (h,g)_{1651}\simeq(0.00940,0.03702).
 \]
@@ -134,7 +134,7 @@ Each tetrahedron distributes its weight $p$ equally among its vertices. Let $m_i
  D_v^2=\sum_i m_i^v x_i^2,\qquad D^2=\sum_i m_i x_i^2.
 \]
 \proofhead{Error budget}
-In a double precision reconstruction of Q, $\sum_i\lvert m_i-m_i^v\rvert<10^{-12}$ and $\max_i\lvert x_i\rvert<36$ ms. Use these conservative bounds and compare the result with the quadrature gap.
+In a double-precision reconstruction of Q, $\sum_i\lvert m_i-m_i^v\rvert<10^{-12}$ and $\max_i\lvert x_i\rvert<36$ ms. Use these conservative bounds and compare the result with the quadrature gap.
 \[
  \lvert D^2-D_v^2\rvert\leq \max_i x_i^2\sum_i\lvert m_i-m_i^v\rvert
  <1.296\times10^{-9}\,\mathrm{ms}^2.
@@ -157,19 +157,19 @@ $k$ & $\det Z_{1:k,1:k}$\\\midrule
 3&$1.18472\times10^{-8}$\\
 4&$6.66690\times10^{-18}$\\\bottomrule
 \end{tabular}\end{center}
-All four signs are positive. Since $Z$ is symmetric, Sylvester's criterion gives positive definiteness. Hence
+All four leading principal minors are positive. Since $Z$ is symmetric, Sylvester's criterion implies that $Z$ is positive definite. Hence
 \[
  q^2D^2-H^2=u^\top Zu>0\quad(u\ne0).
 \]
-For $u=0$ both distances vanish. Taking square roots preserves the inequality since both distances are non-negative.
+For $u=0$ both distances vanish. Taking square roots preserves the inequality since both distances are nonnegative.
 \reply{The fourth determinant is small. Certify its sign using integer numerators, denominators and $q=99753204/10^8$. Rounding the matrices first can change the conclusion.}
 \source{I11-A, \path{cotas.json}, fields \texttt{N}, \texttt{B} and \texttt{q}. The inequality uses the four-axis basis and archived masses.}
 
 \casepage{38}{I11-A}{Time integration error in the mean}{18}
 \objection{Why does the formula divide by 322 ms when the first and last samples are 320 ms apart?}
-The 161 samples from 180 to 500 ms are midpoints of cells of width $h=2$ ms. The first cell spans 179 to 181 ms and the last spans 499 to 501 ms. The length covered is $161h=322$ ms.
+The 161 samples from 180 to 500 ms are midpoints of cells of width $h=2$ ms. The first cell spans 179 to 181 ms and the last spans 499 to 501 ms. Together the cells span $161h=322$ ms.
 \proofhead{A bound for two ramps}
-The derivative of the normalised ramp is Lipschitz with constant $K=\pi^2/(2\cdot60^2)$ ms$^{-2}$. At distance $s$ from the centre, the deviation from the tangent is bounded by $Ks^2/2$. The linear term integrates to zero by symmetry. For one cell,
+The derivative of the normalized ramp is Lipschitz with constant $K=\pi^2/(2\cdot60^2)$ ms$^{-2}$. At distance $s$ from the center, the deviation from the tangent is bounded by $Ks^2/2$. The linear term integrates to zero by symmetry. For one cell,
 \[
  \int_{-h/2}^{h/2}\frac{Ks^2}{2}\,ds=\frac{Kh^3}{24}.
 \]
@@ -183,7 +183,7 @@ For a difference of two ramps, multiply by two and by 161. Divide by $161h$ to f
 
 \casepage{39}{I11-A}{Excluding the 44 candidate pairs}{18}
 \objection{What information rules out a pair without reconstructing the twelve signals?}
-Consider the $50\uv$ tolerance. The archived nodal maximum, rounded upwards, implies $D\le10.20212$ ms for every compatible pair. Of the $56\,635$ pairs, $21\,096$ pass this test and only 44 of those have $H\ge10$ ms.
+Consider the $50\uv$ tolerance. The archived nodal maximum, rounded upward, implies $D\le10.20212$ ms for every compatible pair. Of the $56\,635$ pairs, $21\,096$ pass this test and only 44 of those have $H\ge10$ ms.
 \proofhead{A lower bound on RMS using the mean}
 Let $y_j$ be the voltage difference in one lead. For the continuous mean $\mu_\ell$ calculated with row $\ell$ of $C$, Problem 38 gives $\lvert\bar y-\mu_\ell\rvert<5\uv$. By Cauchy--Schwarz,
 \[
@@ -191,39 +191,39 @@ Let $y_j$ be the voltage difference in one lead. For the continuous mean $\mu_\e
  \ge \lvert\bar y\rvert\ge\lvert\mu_\ell\rvert-\lvert\bar y-\mu_\ell\rvert.
 \]
 Among the 44 pairs, the smallest value of $\Vert Cu\Vert_\infty$ is approximately $70.06949\uv$. Each pair has at least one lead with an RMS exceeding $65\uv$. The limiting lead may differ from one pair to another.
-\reply{All 44 pairs fail the electrical test. The remaining pairs are excluded by the archived nodal limit or fall short of 10 ms in integral RMS. Centring the differences before computing RMS would invalidate the argument.}
+\reply{All 44 pairs fail the electrical test. The remaining pairs are excluded by the archived nodal limit or fall short of 10 ms in integral RMS. Centering the differences before computing RMS would invalidate the argument.}
 \source{I11-A. Form all unordered pairs of distinct rows from the 337 grid entries. Add the 19 extra pairs without combining their endpoints with other maps.}
 
 \casepage{40}{I11-A}{An upper bound on the integral maximum}{17,~18}
-\objection{If 450 pairs are compatible, why maximise over 7425?}
+\objection{If 450 pairs are compatible, why maximize over 7425?}
 Let $\mathcal P_{50}$ contain all pairs meeting the $50\uv$ tolerance in every lead. The filter from Problem 39 gives a second set,
 \[
 \mathcal S_{50}=\{p:D(p)\le10.20212\ \mathrm{ms},\
 \Vert Cu(p)\Vert_\infty\le55\uv\}.
 \]
-\proofhead{Necessary and sufficient conditions}
+\proofhead{Why the filter can retain incompatible pairs}
 The archived nodal maximum and the mean inequality imply $\mathcal P_{50}\subseteq\mathcal S_{50}$. A voltage difference can oscillate around zero yet have a large RMS. The mean filter can therefore retain incompatible pairs.
-Evaluating $u^\top Bu$ over the 7425 retained pairs and taking the square root of the maximum gives approximately $9.42283206139$ ms. Q belongs to $\mathcal P_{50}$ and provides $8.9375674$ ms. By inclusion,
+Evaluating $u^\top Bu$ over the 7425 retained pairs and taking the square root of the maximum gives approximately $9.42283206139$ ms. Pair Q belongs to $\mathcal P_{50}$ and has $H(Q)\simeq8.9375674$ ms. The set inclusion gives
 \[
  H(Q)\le\max_{\mathcal P_{50}}H\le\max_{\mathcal S_{50}}H.
 \]
-Rounding outwards gives $8.93756\le M(50)\le9.42284$ in ms. The shortfall from 10 ms is at least $0.57716$ ms.
-\reply{To establish that the maximum over $\mathcal S_{50}$ is attained in $\mathcal P_{50}$, one would still need to verify electrical compatibility for a maximiser of $H$ in $\mathcal S_{50}$.}
+Rounding outward gives $8.93756\le M(50)\le9.42284$ in ms. The shortfall from 10 ms is at least $0.57716$ ms.
+\reply{To show that the two maxima are equal, check whether at least one pair that maximizes $H$ in $\mathcal S_{50}$ also passes the electrical test.}
 \source{File \path{cotas.json}. The count of 450 comes from the archived electrical classification. Filtering reproduces the count of 7425.}
 
 \casepage{41}{I11-A}{Minimum tolerance for reaching 10 ms}{17}
 \objection{Does finding one admissible pair establish the smallest possible tolerance?}
 In the finite four-axis set, define $E^*$ as the smallest maximum electrical discrepancy among pairs with $H\ge10$ ms. Bound $E^*$ using Problem 40 and the archived inverse example.
 \proofhead{Existence of a minimum}
-The inverse example has $D\simeq15.05485$ ms and $H\simeq13.06342$ ms. Lead III is limiting, with $e_W\simeq63.2336081\uv$. The set over which we minimise is finite and contains at least this pair. One of its members attains the minimum.
+The inverse example has $D\simeq15.05485$ ms and $H\simeq13.06342$ ms. Lead III is limiting, with $e_W\simeq63.2336081\uv$. The set over which we minimize is finite and contains at least this pair. One of its members attains the minimum.
 If $E^*\le50\uv$, that pair would be compatible at $50\uv$ and have $H\ge10$ ms. This contradicts the upper bound in Problem 40. The minimum cannot exceed the value attained by the inverse example. Hence
 \[
  \boxed{50\uv<E^*\le63.23361\uv}.
 \]
 \proofhead{An intermediate tolerance}
-The example pair fails at $60\uv$. Would every pair fail? The bounds above allow a minimum of either $59\uv$ or $61\uv$. Both are hypothetical values.
+The example pair fails at $60\uv$. Would every pair fail? The bounds admit values on either side of $60\uv$, including the hypothetical minima $59\uv$ and $61\uv$.
 \reply{These two arguments leave compatibility at $60\uv$ unresolved. Answering the question requires another witness or a tighter bound.}
-\source{I11-A, \texttt{inverse\_15ms}. The original 15 ms target was nodal. The integral distance is evaluated afterwards.}
+\source{I11-A, \texttt{inverse\_15ms}. The original 15 ms target was nodal. The integral distance is evaluated afterward.}
 
 \casepage{42}{I11-A}{Compatibility with eight and twelve leads}{17,~20}
 \objection{What changes when twelve constraints are imposed on eight independent signals?}
@@ -258,7 +258,7 @@ $\epsilon$&$A$&$S$&Lower bound (ms)&Upper bound (ms)\\\midrule
 150&12\,834&46\,850&17.29839&19.80335\\\bottomrule
 \end{tabular}\end{center}
 \proofhead{Reading the endpoints}
-The last two columns bound the same maximum. In the first seven rows the upper bound is below 10 ms. In the last three the lower bound alone establishes that 10 ms can be reached. The interval width measures the gap between the bounds. This is not a confidence interval.
+In each row, the last two columns bound the maximum integral distance at that tolerance. The upper bound rules out 10 ms in the first seven rows. In the last three, the lower bound establishes that at least one pair exceeds 10 ms. The widths reflect the tightness of the bounds and have no statistical confidence level.
 \proofhead{Reproducing the calculation from the \texttt{manual/} directory}
 {\small\texttt{python3 anexo/cotas12.py anexo/cotas.json}\par}
 Compare the results with column $S$ and both bounds. Column $A$ comes from the electrical archive. The check assumes its nodal maxima and the compatibility of the pairs used to establish lower bounds.
