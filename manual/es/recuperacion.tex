@@ -564,11 +564,11 @@ At $\sigma=20\,\mu$V the square root of the expected squared noise difference is
 
 \nuevoDiecinueve
 
-\chapter{Practical work with MULE-M 1.8.1}\label{rec:20}
+\chapter{Practical work with MULE-M 1.8.2}\label{rec:20}
 
 \section{Action potential and T-wave peak in V1}
 
-Open \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell}{Cells and ECG}. Offline, open \path{index.html} in the 1.8.1 package. In \emph{Cardiac cell}, select \emph{Cell profiles and 12-lead ECG}. Use the verification scripts in \path{manual/anexo/} from that package. The 1.2.0 ZIP does not include them.
+Open \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&mode=cell}{Cells and ECG}. Offline, open \path{index.html} in the 1.8.2 package. In \emph{Cardiac cell}, select \emph{Cell profiles and 12-lead ECG}. Use the verification scripts in \path{manual/anexo/} from that package. The 1.2.0 ZIP does not include them.
 
 \textbf{1. Set up the experiment.} Select both ventricles, a common scale and all three profiles. Before reading the table, rank the curves by APD$_{90}$. In ascending order you should obtain Epi, Endo and M. Check whether the T-wave extremum follows the same time order in V1.
 
@@ -599,7 +599,7 @@ Raise the margin to $50\,\mu$V without changing the gradients. For Q the number 
 
 \clearpage\section{Independent verification of exported data}
 
-Export Q at $50\,\mu$V. The comparator accepts JSON files from releases 1.1.0 through 1.8.1. Object keys may appear in any order. Keep samples and leads in their original order. From \path{manual/}, use Python 3.9 or later and replace \path{Q.json} with your filename.
+Export Q at $50\,\mu$V. The comparator accepts JSON files from releases 1.1.0 through 1.8.2. Object keys may appear in any order. Keep samples and leads in their original order. From \path{manual/}, use Python 3.9 or later and replace \path{Q.json} with your filename.
 
 \begin{center}\small\texttt{python3 anexo/comprobar11.py Q.json}\end{center}
 

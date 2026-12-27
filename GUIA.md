@@ -1,9 +1,10 @@
-# MULE-M 1.8.1
+# MULE-M 1.8.2
 
 The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
 [Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
 
+<a id="mule-m-181"></a>
 <a id="mule-m-180"></a>
 <a id="mule-m-160"></a>
 <a id="mule-m-152"></a>
@@ -72,7 +73,9 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Published archives
 
-[Download MULE-M 1.8.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+[Download MULE-M 1.8.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+
+[MULE-M 1.8.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1)
 
 [MULE-M 1.8.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0)
 
@@ -112,7 +115,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Books and exercises](manual/README.en.md) &nbsp; [Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip)
 
-Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.8.1 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
+Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.8.2 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 <a id="es"></a>
 <a id="en"></a>

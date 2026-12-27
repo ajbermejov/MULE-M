@@ -1,5 +1,6 @@
-# MULE-M 1.8.1 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.8.2 / Direction of the bipolar integral in coupled ORd tissue
 
+<a id="mule-m-181--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-180--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-152--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 <a id="mule-m-151--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>

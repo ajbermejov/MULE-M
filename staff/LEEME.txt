@@ -1,4 +1,4 @@
-MULE-M 1.8.1    Local STAFF III viewer
+MULE-M 1.8.2    Local STAFF III viewer
 
 The public ZIP includes an empty viewer. Open ../fisiopatologia.html
 to practice without a file. METODO.md describes selection, counts and
