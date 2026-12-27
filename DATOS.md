@@ -1,5 +1,6 @@
-# Data and privacy in MULE-M 1.8.0
+# Data and privacy in MULE-M 1.8.1
 
+<a id="datos-y-privacidad-en-mule-m-180"></a>
 <a id="datos-y-privacidad-en-mule-m-170"></a>
 
 <a id="datos-y-privacidad-en-mule-m-160"></a>
@@ -10,6 +11,8 @@
 <a id="datos-y-privacidad-en-mule-m-141"></a>
 
 <a id="datos-y-privacidad-en-mule-m-140"></a>
+<a id="data-and-privacy-in-mule-m-180"></a>
+<a id="data-and-privacy-in-mule-m-170"></a>
 <a id="data-and-privacy-in-mule-m-160"></a>
 <a id="data-and-privacy-in-mule-m-152"></a>
 <a id="data-and-privacy-in-mule-m-151"></a>

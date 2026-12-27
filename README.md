@@ -1,11 +1,14 @@
-# MULE-M 1.8.0
+# MULE-M 1.8.1
 
-US English edition. [Download MULE-M 1.8.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip). Extract the ZIP and open `index.html`. The [file manifest](SHA256SUMS.txt) covers the extracted files.
+US English edition. [Download MULE-M 1.8.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip). Extract the ZIP and open `index.html`. The [file manifest](SHA256SUMS.txt) covers the extracted files.
+
+In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment.
 
 [Interactive home](laboratorio.html#torax) · [Documentation](index.html#anatomy)
 
 [Brugada pattern](brugada.html) · [Ventricular tachycardia](tv.html) · [Methods and licenses](PILOTOS.md)
 
+<a id="mule-m-180"></a>
 <a id="mule-m-160"></a>
 <a id="mule-m-152"></a>
 <a id="mule-m-151"></a>
@@ -46,7 +49,7 @@ Independent Researcher
 3. [Plateau changes at fixed APD90](svg-replay.html?lambda=1&act=fwd&H=0&control=plateau). Check the sign of Gx with activation, peak and APD90 fixed.
 4. [44 beats of the O’Hara–Rudy model](ord.html). Compare [beat 44 of the baseline run paced from −X](ord.html?pole=minus&case=B&beat=44) with the first beat. Four precomputed runs show adaptation without confirming ionic periodicity.
 
-**Transient ischemia in 1.8.0**  “Method” displays the equations and measurement windows. Back and Forward preserve the trace settings. In the [teaching lab](fisiopatologia.html) you can reverse the vector and compare ST changes in twelve synthetic leads offline. The [local STAFF III viewer](staff/index.html) opens without data and accepts only the verified private pilot file. The public ZIP excludes STAFF III recordings and the importer. [Selection and measurement](staff/METODO.md). [Twelve-lead example in MULE-M 1.8.0](mule/portada.png).
+**Transient ischemia in 1.8.1**  “Method” displays the equations and measurement windows. Back and Forward preserve the trace settings. In the [teaching lab](fisiopatologia.html) you can reverse the vector and compare ST changes in twelve synthetic leads offline. The [local STAFF III viewer](staff/index.html) opens without data and accepts only the verified private pilot file. The public ZIP excludes STAFF III recordings and the importer. [Selection and measurement](staff/METODO.md). [Twelve-lead example in MULE-M 1.8.1](mule/portada.png).
 
 **O’Hara–Rudy beat comparison**  Reloading the page while dragging the slider restores the last beat displayed, even on a slow connection.
 
@@ -62,7 +65,7 @@ Each pair compares intervention I with baseline B for the same pacing site and b
 
 [Reproducibility supplement (1.3.1, 740 MB)](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.3.1/MULE-M-1.3.1-Reproducibilidad.zip.sha256)
 
-Version 1.8.0 retains the data and methods from 1.3.1. The viewer works without the supplement.
+Version 1.8.1 retains the data and methods from 1.3.1. The viewer works without the supplement.
 
 ## Application and downloads
 
@@ -81,6 +84,8 @@ Extract the ZIP and open `index.html`.
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
 ### Published releases
+
+**[MULE-M 1.8.1 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1)
 
 **[MULE-M 1.8.0 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0)
 
@@ -122,7 +127,7 @@ Use the checksum next to each download to verify that release. The automatically
 
 [Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.8.0 package for Chapter 20 and Problems 31–54.
+Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.8.1 package for Chapter 20 and Problems 31–54.
 
 ![Module 09 at 319 ms. Action potentials, ventricular depolarization and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -151,7 +156,7 @@ Use the original ZIP to reproduce the cited software. It contains the earlier tu
 
 ## Books and worked problems
 
-Edition 1.8.0 with 26 chapters. [Exercise guide](guia.html#reading-en)
+Edition 1.8.1 with 26 chapters. [Exercise guide](guia.html#reading-en)
 
 **Computational Electrocardiography**
 

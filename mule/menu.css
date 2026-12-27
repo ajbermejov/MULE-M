@@ -24,6 +24,15 @@ details a{display:flex;align-items:baseline;color:#223e57;text-decoration:none;p
 details a b{font-size:12px;font-weight:500;color:#556e84;font-variant-numeric:tabular-nums}
 summary:hover,details a:hover{background:#eef4f9;color:#004890}
 details a[aria-current]{background:#e5f1fc;border-left-color:#0052a0;color:#004890;font-weight:600}
+.cell-heading{display:flex;align-items:stretch}
+.cell-heading a{flex:1}
+.cell-heading.current a{color:#004890;font-weight:600}
+.cell-disclosure{background:none;border:0;width:38px;display:grid;place-items:center}
+.cell-disclosure:hover{background:#eef4f9}
+.cell-disclosure:before{content:"";width:6px;height:6px;border:solid #516780;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.cell-disclosure[aria-expanded=true]:before{transform:rotate(135deg)}
+#cell-views{margin:0 0 3px 37px;border-left:1px solid #becdda}
+#cell-views a{margin-left:-2px;padding:7px 8px 7px 17px;font-size:13px;text-wrap:balance}
 footer{padding:16px 15px;font-size:12px;color:#475f74}
 .rail:has(nav[hidden]){width:44px;background:white}
 .rail:has(nav[hidden]) .launch{width:43px;overflow:hidden;padding-left:13px;font-size:0}

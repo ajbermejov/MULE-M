@@ -72,7 +72,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.8.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.8.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style></head>
 <body><main id="lab"></main>
@@ -9175,8 +9175,8 @@ function bindArchive(){
 }
 function openArchive(){
  const heading='APD10 in sphere B';
- document.title=heading+' | MULE-M 1.8.0';
- $('lab').innerHTML=`<header><div class="group"><a href="index.html"><b>MULE-M</b></a><span class="brand">1.8.0</span></div></header>
+ document.title=heading+' | MULE-M 1.8.1';
+ $('lab').innerHTML=`<header><div class="group"><a href="index.html"><b>MULE-M</b></a><span class="brand">1.8.1</span></div></header>
  <h1>${heading}</h1>
  <p class="lead">${'These results are archived. APD10 and APD90 measure the time from activation until voltage falls to 90% and 10% of the local peak, respectively. Compare the probe with the site of the largest APD10 decrease.'}</p>
  <article class="box block" id="archive"><h2>${'Pacing from −X and +X at H = 0 and 3 mV'}</h2><div id="archiveContent"></div></article>
@@ -9209,7 +9209,7 @@ function init(){
  <div class="box block"><details id="additional"><summary>${'Distance and waveform tests in sphere B'}</summary><div id="trials"></div></details></div>
  <div class="box block"><details id="methods"><summary>${'Methods, equations and limitations'}</summary><div id="method"></div></details>
  <div class="export buttons"><button id="trace" disabled>${'Traces'} CSV</button><button id="vox" disabled>${'Cell data'} CSV</button><button id="scan">${'All reference runs'} CSV</button><button id="reset">${'Reset'}</button></div><p class="sm" id="checks"></p></div>
- <footer class="sm">${'MULE-M 1.8.0. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
+ <footer class="sm">${'MULE-M 1.8.1. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
  $('copy').onclick=async()=>{
   const url=new URL(link()),local=url.protocol==='file:',v=local?'svg-replay.html'+url.search+url.hash:url.href;
   try{
@@ -9244,7 +9244,7 @@ function save(kind,header,rows){
    rows=rows.map(row=>[...row,idx/20,H,dir===1?'negative':'positive',1,.1,3,60]);
  }
  const prefix=kind==='reference'?'sweep':(dir===1?'from_negX':'from_posX')+'_lambda'+(idx/20).toFixed(2)+'_H'+H.toFixed(1);
- download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.8.0_'+prefix+'_'+kind+'.csv')
+ download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.8.1_'+prefix+'_'+kind+'.csv')
 }
 function download(csv,name){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -9487,7 +9487,7 @@ else{
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.8.0',pilot=version==='1.8.0';
+const version='1.8.1',pilot=version==='1.8.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -9504,7 +9504,7 @@ function element(type,txt,parent){
  if(parent)parent.append(e);
  return e;
 }
-const css=element('style',"*{box-sizing:border-box}\n:host{all:initial;display:block;font:14px/1.35 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:#142a40;color-scheme:light}\n[hidden]{display:none!important}\n.rail{position:fixed;left:0;top:0;width:var(--mm-width,248px);height:100vh;height:100dvh;background:white;z-index:1501;border-right:1px solid #becdda;display:flex;flex-direction:column}\nbutton,summary,a{cursor:pointer;touch-action:manipulation}\nbutton:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ae4709;outline-offset:-3px}\n.launch{background:#102a43;color:#fff;border:0;text-align:left;font:600 14px/1.25 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:0 17px;min-height:51px;flex-shrink:0;white-space:pre}\n.launch:hover{background:#134a70}\nnav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:14px}\n.signature{border-bottom:1px solid #d5dfe6;margin:0 15px;padding:13px 0 11px;color:#294660}\n.signature a{font-size:20px;letter-spacing:-.4px;color:#102a43;text-decoration:none;font-weight:650}\n.signature a:hover{text-decoration:underline}\n.signature div{font-weight:500;font-size:13px;line-height:1.45;margin:5px 0}\n.signature small,.signature span{font-size:12px;color:#456076}\n.signature span{padding-left:9px;font-variant-numeric:tabular-nums}\np{font-size:12px;letter-spacing:.045em;font-weight:650;text-transform:uppercase;color:#006454;margin:17px 15px 6px}\nsummary{list-style:none;font-weight:540;display:flex;align-items:center;padding:9px 12px 9px 14px;gap:6px;min-height:36px}\nsummary::-webkit-details-marker{display:none}\nsummary:before{content:\"\";width:6px;height:6px;transform:rotate(45deg);border:solid #516780;border-width:1.5px 1.5px 0 0;margin-right:4px;flex:none}\ndetails[open] summary:before{transform:rotate(135deg)}\nsummary small{font-size:12px;font-weight:400;margin-left:auto;white-space:nowrap;color:#52687b}\ndetails{border-bottom:1px solid #e3eaf0}\ndetails a{display:flex;align-items:baseline;color:#223e57;text-decoration:none;padding:7px 10px 7px 28px;border-left:3px solid transparent;gap:10px;font-size:13.5px}\ndetails a b{font-size:12px;font-weight:500;color:#556e84;font-variant-numeric:tabular-nums}\nsummary:hover,details a:hover{background:#eef4f9;color:#004890}\ndetails a[aria-current]{background:#e5f1fc;border-left-color:#0052a0;color:#004890;font-weight:600}\nfooter{padding:16px 15px;font-size:12px;color:#475f74}\n.rail:has(nav[hidden]){width:44px;background:white}\n.rail:has(nav[hidden]) .launch{width:43px;overflow:hidden;padding-left:13px;font-size:0}\n.rail:has(nav[hidden]) .launch:before{content:'\u2630';font-size:18px}\n.shade{position:fixed;inset:0;background:#0b1c3166;border:0;z-index:1500}\n@media(max-width:1239px){.rail{width:min(288px,87vw);box-shadow:4px 0 16px #081e3329}\n.rail:has(nav[hidden]){height:36px;width:100%;border:0;box-shadow:none}\n.rail:has(nav[hidden]) .launch{font-size:13px;min-height:36px;width:100%;background:#063b63}\n.rail:has(nav[hidden]) .launch:before{display:none}\ndetails a{min-height:38px;align-items:center}}\n@media print{.rail,.shade{display:none}}\n",root);
+const css=element('style',"*{box-sizing:border-box}\n:host{all:initial;display:block;font:14px/1.35 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:#142a40;color-scheme:light}\n[hidden]{display:none!important}\n.rail{position:fixed;left:0;top:0;width:var(--mm-width,248px);height:100vh;height:100dvh;background:white;z-index:1501;border-right:1px solid #becdda;display:flex;flex-direction:column}\nbutton,summary,a{cursor:pointer;touch-action:manipulation}\nbutton:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ae4709;outline-offset:-3px}\n.launch{background:#102a43;color:#fff;border:0;text-align:left;font:600 14px/1.25 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:0 17px;min-height:51px;flex-shrink:0;white-space:pre}\n.launch:hover{background:#134a70}\nnav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:14px}\n.signature{border-bottom:1px solid #d5dfe6;margin:0 15px;padding:13px 0 11px;color:#294660}\n.signature a{font-size:20px;letter-spacing:-.4px;color:#102a43;text-decoration:none;font-weight:650}\n.signature a:hover{text-decoration:underline}\n.signature div{font-weight:500;font-size:13px;line-height:1.45;margin:5px 0}\n.signature small,.signature span{font-size:12px;color:#456076}\n.signature span{padding-left:9px;font-variant-numeric:tabular-nums}\np{font-size:12px;letter-spacing:.045em;font-weight:650;text-transform:uppercase;color:#006454;margin:17px 15px 6px}\nsummary{list-style:none;font-weight:540;display:flex;align-items:center;padding:9px 12px 9px 14px;gap:6px;min-height:36px}\nsummary::-webkit-details-marker{display:none}\nsummary:before{content:\"\";width:6px;height:6px;transform:rotate(45deg);border:solid #516780;border-width:1.5px 1.5px 0 0;margin-right:4px;flex:none}\ndetails[open] summary:before{transform:rotate(135deg)}\nsummary small{font-size:12px;font-weight:400;margin-left:auto;white-space:nowrap;color:#52687b}\ndetails{border-bottom:1px solid #e3eaf0}\ndetails a{display:flex;align-items:baseline;color:#223e57;text-decoration:none;padding:7px 10px 7px 28px;border-left:3px solid transparent;gap:10px;font-size:13.5px}\ndetails a b{font-size:12px;font-weight:500;color:#556e84;font-variant-numeric:tabular-nums}\nsummary:hover,details a:hover{background:#eef4f9;color:#004890}\ndetails a[aria-current]{background:#e5f1fc;border-left-color:#0052a0;color:#004890;font-weight:600}\n.cell-heading{display:flex;align-items:stretch}\n.cell-heading a{flex:1}\n.cell-heading.current a{color:#004890;font-weight:600}\n.cell-disclosure{background:none;border:0;width:38px;display:grid;place-items:center}\n.cell-disclosure:hover{background:#eef4f9}\n.cell-disclosure:before{content:\"\";width:6px;height:6px;border:solid #516780;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}\n.cell-disclosure[aria-expanded=true]:before{transform:rotate(135deg)}\n#cell-views{margin:0 0 3px 37px;border-left:1px solid #becdda}\n#cell-views a{margin-left:-2px;padding:7px 8px 7px 17px;font-size:13px;text-wrap:balance}\nfooter{padding:16px 15px;font-size:12px;color:#475f74}\n.rail:has(nav[hidden]){width:44px;background:white}\n.rail:has(nav[hidden]) .launch{width:43px;overflow:hidden;padding-left:13px;font-size:0}\n.rail:has(nav[hidden]) .launch:before{content:'\u2630';font-size:18px}\n.shade{position:fixed;inset:0;background:#0b1c3166;border:0;z-index:1500}\n@media(max-width:1239px){.rail{width:min(288px,87vw);box-shadow:4px 0 16px #081e3329}\n.rail:has(nav[hidden]){height:36px;width:100%;border:0;box-shadow:none}\n.rail:has(nav[hidden]) .launch{font-size:13px;min-height:36px;width:100%;background:#063b63}\n.rail:has(nav[hidden]) .launch:before{display:none}\ndetails a{min-height:38px;align-items:center}}\n@media print{.rail,.shade{display:none}}\n",root);
 const bar=element('div','',root);bar.className='rail';
 const launch=element('button','',bar);launch.type='button';launch.className='launch';launch.setAttribute('aria-controls','mmnav');
 const nav=element('nav','',bar);nav.id='mmnav';
@@ -9515,6 +9515,24 @@ const groupNames=["Foundations", "Heart and torso", "Fitting and assessment", "S
 let expanded,folded=false;
 try{folded=sessionStorage.getItem('mule-narrow')==='1'}catch{}
 
+function showCellViews(show){
+ const button=nav.querySelector('.cell-disclosure');
+ const views=nav.querySelector('#cell-views');
+ button.setAttribute('aria-expanded',String(show));
+ views.hidden=!show;
+}
+function syncCellViews(){
+ const heading=nav.querySelector('.cell-heading.current');
+ if(!heading)return;
+ heading.closest('details').open=true;
+ showCellViews(true);
+ const view=location.hash==='#celula-profiles'?'profiles':'isolated';
+ for(const link of nav.querySelectorAll('#cell-views a')){
+  if(link.dataset.cellView===view)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
+ revealCurrent();
+}
 function openMenu(open){
  const opening=open&&!expanded;
  expanded=open;
@@ -9527,6 +9545,7 @@ function openMenu(open){
  if(opening){
   const group=nav.querySelector('[aria-current]')?.closest('details');
   if(group&&!group.open)group.open=true;
+  if(nav.querySelector('.cell-heading.current'))showCellViews(true);
   revealCurrent();
  }
  if(!mobile.matches){folded=!open;try{sessionStorage.setItem('mule-narrow',folded?'1':'0')}catch{}}
@@ -9551,23 +9570,33 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();dismiss();return;
  }
  if(!mobile.matches||e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
- const items=[launch,...nav.querySelectorAll('summary,a[href]')].filter(el=>el.getClientRects().length&&(!el.checkVisibility||el.checkVisibility()));
+ const items=[launch,...nav.querySelectorAll('summary,a[href],button')].filter(el=>el.getClientRects().length&&(!el.checkVisibility||el.checkVisibility()));
  const at=items.indexOf(root.activeElement);
  if(!items.length)return;
  e.preventDefault();
  const next=at<0?0:(at+(e.shiftKey?-1:1)+items.length)%items.length;
  items[next].focus();
 },true);
-nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)openMenu(false)});
+nav.addEventListener('click',e=>{
+ const link=e.target.closest('a');
+ if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(mobile.matches)dismiss();
+ if(lab&&link.dataset.cellView)showCellViews(true);
+});
 mobile.addEventListener('change',()=>openMenu(!mobile.matches&&!folded));
 function populate(){
  const query=new URLSearchParams(location.search);
  const lng='en', lang='?lang='+lng, hash=location.hash;
+ if(lab&&(hash==='#celula'||hash==='#celula-profiles')&&nav.querySelector('.cell-heading.current')){
+  syncCellViews();
+  return;
+ }
  node.lang=lng;
  nav.setAttribute('aria-label','Laboratory and resources');
  shade.setAttribute('aria-label','Close');
  const previous=nav.scrollTop;
  const wasOpen=new Set([...nav.querySelectorAll('details[open]')].map(d=>d.id));
+ const focusedId=root.activeElement?.id;
  nav.replaceChildren();
  const mast=element('div','',nav);mast.className='signature';
  const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';
@@ -9589,11 +9618,37 @@ function populate(){
   return link;
  }
  element('p','Modules',nav);
- const pos=lab?Math.max(0,numbers.indexOf(hash.slice(1))):-1;
+ const pos=lab?Math.max(0,numbers.indexOf(hash==='#celula-profiles'?'celula':hash.slice(1))):-1;
  [0,6,10,16].forEach((lo,k)=>{
   const hi=[6,10,16,20][k],fmt=i=>String(i).padStart(2,'0');
   const sec=section('g'+k,groupNames[k],fmt(lo+1)+'–'+fmt(hi),home&&hash==='#modules');
-  for(let i=lo;i<hi;i++)item(sec,(lab?'':'laboratorio.html'+lang)+'#'+numbers[i],names[i],i===pos,fmt(i+1));
+  if(lo===0){
+   const heading=element('div','',sec);
+   heading.className='cell-heading'+(pos===0?' current':'');
+   const url=lab?'':'laboratorio.html'+lang;
+   const parent=item(heading,url+'#celula',names[0],false,'01');
+   parent.id='cell-heading-link';
+   parent.dataset.cellView='isolated';
+   const button=element('button','',heading);
+   button.id='cell-disclosure';
+   button.className='cell-disclosure';
+   button.type='button';
+   button.setAttribute('aria-label','Cardiac cell views');
+   button.setAttribute('aria-controls','cell-views');
+   const views=element('div','',sec);
+   views.id='cell-views';
+   views.setAttribute('role','group');
+   views.setAttribute('aria-labelledby',parent.id);
+   for(const [view,label] of [['isolated','Isolated action potential'],['profiles','Cell profiles and 12-lead ECG']]){
+    const link=item(views,url+(view==='profiles'?'#celula-profiles':'#celula'),label);
+    link.id='cell-link-'+view;
+    link.dataset.cellView=view;
+   }
+   button.onclick=()=>showCellViews(views.hidden);
+   showCellViews(pos===0);
+   if(pos===0)syncCellViews();
+  }
+  for(let i=Math.max(1,lo);i<hi;i++)item(sec,(lab?'':'laboratorio.html'+lang)+'#'+numbers[i],names[i],i===pos,fmt(i+1));
  });
  element('p','Laboratories',nav);
  const vg=section('vg','Ventricular gradient');
@@ -9628,6 +9683,7 @@ function populate(){
  element('footer','Teaching and research. No clinical use.',nav);
  openMenu(hash==='#modules'&&home?true:(expanded??(!mobile.matches&&!folded)));
  nav.scrollTop=previous;
+ if(focusedId)root.getElementById(focusedId)?.focus({preventScroll:true});
  revealCurrent();
 }
 function mount(){

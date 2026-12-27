@@ -24,7 +24,7 @@ One sampling interval lasts $1000/100=10$ ms. Moving by this interval in either 
 \[385-310=+75\uv,\qquad 285-310=-25\uv.\]
 The range is $385-285=100\uv$. The endpoints are two samples apart. For adjacent choices in this table the largest absolute difference is $75\uv$.
 \reply{The range describes a sensitivity check. Estimating interobserver variability would require independent readings.}
-\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.8.0. Brugada pattern.} V1, first diagram at 100 Hz.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.8.1. Brugada pattern.} V1, first diagram at 100 Hz.}
 \casepage{56}{Brugada pattern}{Voltage reference and slope}{25}
 \objection{If the reference level increases by $40\uv$, does the ST secant slope change?}
 Keep J at 260 ms and retain the same three V1 samples. Subtracting the new reference reduces all amplitudes by the same amount.
@@ -37,7 +37,7 @@ $+40$&270&170&80\\\bottomrule
 \[\frac{120-310}{80}=\frac{80-270}{80}=-2.375\;\mu\mathrm{V/ms}.\]
 The display rounds the result to two decimal places. For a constant reference $c$, the numerator reduces to $(A_8-c)-(A_0-c)=A_8-A_0$. A drift of $16\uv$ between the endpoints would bias the slope by $16/80=0.2\;\mu\mathrm{V/ms}$.
 \reply{A constant reference shift preserves the slope. Moving J also changes the samples that define the secant.}
-\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.8.0. Brugada pattern.} Hypothetical reference shift.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.8.1. Brugada pattern.} Hypothetical reference shift.}
 \casepage{57}{Brugada pattern}{Two labels for one recording}{25}
 \objection{What fraction of recordings with no abnormal baseline pattern have a recorded diagnosis?}
 Chapter 25 lists 7 recordings with a prominent type I pattern and 27 with an abnormal pattern of unspecified subtype. All 34 have a recorded diagnosis. Another 128 have a diagnosis without an abnormal baseline pattern, and 201 have neither label.
@@ -46,7 +46,7 @@ Of the 363 recordings, $7+27=34$ have an abnormal baseline pattern. This leaves 
 \[\frac{128}{128+201}\times100\simeq38.91\%.\]
 Conditioning on diagnosis changes the question. Among the $34+128=162$ recordings with a diagnosis, the proportion with no abnormal baseline pattern is $128/162\simeq79.01\%$.
 \reply{Both figures describe the HUCA sample. These labels alone cannot establish the diagnostic accuracy of a new interpretation or how prevalent the pattern is in the population.}
-\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.8.0. Brugada pattern.} Counts adapted from Costa Cortez \& Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\source{\href{https://ajbermejov.github.io/MULE-M/brugada.html?lang=en}{MULE-M 1.8.1. Brugada pattern.} Counts adapted from Costa Cortez \& Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
 \casepage{58}{Ventricular tachycardia}{Timing resolution of two markers}{26}
 \objection{How much does moving one marker change the interval?}
 Consider example indices $A=1000$ and $B=1079$ at 500 Hz. The interval depends on the index difference. Including both endpoints gives 80 samples but only 79 gaps.
@@ -55,7 +55,7 @@ Consider example indices $A=1000$ and $B=1079$ at 500 Hz. The interval depends o
 Move A one sample later and keep B fixed. The 78 remaining gaps span 156 ms. Now move B one sample later too. The interval returns to 158 ms. At 977 Hz in the Leipzig recording, the same 79 gaps would span a different duration.
 \[\frac{79\,000}{977}\simeq80.86\ \mathrm{ms}.\]
 \reply{To measure QRS duration in a surface lead, identify the onset and end of the QRS complex in the same beat. In an intracardiac electrogram, report the local interval selected.}
-\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.8.0. Ventricular tachycardia.} Illustrative indices.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.8.1. Ventricular tachycardia.} Illustrative indices.}
 \casepage{59}{Ventricular tachycardia}{Twelve markers and eleven cycles}{26}
 \objection{Can mean cycle length be obtained by dividing the first-to-last marker span by twelve?}
 In the teaching diagram the shaded region spans 3360 ms. The first and last markers are 3080 ms apart. Twelve time points delimit eleven complete intervals.
@@ -65,7 +65,7 @@ Dividing 3080 by twelve would give $256.7$ ms. Here $3360/12$ equals 280 ms beca
 \proofhead{Two unequal cycles}
 A 240 ms cycle followed by a 320 ms cycle also gives a mean cycle length of 280 ms. The mean instantaneous rate is $(250+187.5)/2=218.75$ beats per minute.
 \reply{When reporting rate, state whether the calculation inverts mean cycle length or averages the rates of individual cycles.}
-\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.8.0. Ventricular tachycardia.} Teaching diagram at 500 Hz.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.8.1. Ventricular tachycardia.} Teaching diagram at 500 Hz.}
 \casepage{60}{Ventricular tachycardia}{The weight of episode five}{26}
 \objection{How much does episode five contribute to the mean interval in the Leipzig recording?}
 Let $n_k$ be the number of markers in episode $k$. The eight counts are 114, 7, 19, 4, 708, 13, 6, and 12. Gaps between the end of one episode and the start of the next are excluded.
@@ -76,4 +76,4 @@ Let $m_k$ denote the mean cycle length of episode $k$. With equal weight per int
 \frac{1}{8}\sum_{k=1}^8m_k.\]
 A hypothetical 10 ms increase in $m_5$, holding the other means constant, would raise the first result by $8.08$ ms and the second by $1.25$ ms.
 \reply{The first mean describes a randomly selected interval and the second a randomly selected episode. All eight episodes come from a single recording, so they cannot provide eight independent patient observations.}
-\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.8.0. Ventricular tachycardia.} Klehs et al., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025. \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}.}
+\source{\href{https://ajbermejov.github.io/MULE-M/tv.html?lang=en}{MULE-M 1.8.1. Ventricular tachycardia.} Klehs et al., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025. \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}.}

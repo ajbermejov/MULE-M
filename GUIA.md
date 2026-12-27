@@ -1,9 +1,10 @@
-# MULE-M 1.8.0
+# MULE-M 1.8.1
 
 The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
 [Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
 
+<a id="mule-m-180"></a>
 <a id="mule-m-160"></a>
 <a id="mule-m-152"></a>
 <a id="mule-m-151"></a>
@@ -53,6 +54,8 @@ If you reload the page while dragging the beat slider, the comparison restores t
 
 ## Cells and ECG
 
+In **Cardiac cell** (Module 01), choose [Isolated action potential](laboratorio.html#celula) to change model parameters and export the trace as CSV. Choose [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare ventricular profiles and export the signals as JSON. Switching tabs preserves the settings of each experiment. The comparison uses precomputed O’Hara–Rudy profiles independently of the isolated cell models.
+
 [Bounds and sensitivity](investigacion.html) · [Methods](SENSIBILIDAD.md)
 
 [Cells and ECG](I11.md#en) · [Identifiability](I11.md)
@@ -69,7 +72,9 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Published archives
 
-[Download MULE-M 1.8.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.0/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+[Download MULE-M 1.8.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.1/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+
+[MULE-M 1.8.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0)
 
 [Bilingual ZIP 1.7.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)
 
@@ -107,7 +112,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Books and exercises](manual/README.en.md) &nbsp; [Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip)
 
-Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.8.0 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
+Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.8.1 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 <a id="es"></a>
 <a id="en"></a>

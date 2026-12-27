@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.8.0',pilot=version==='1.8.0';
+const version='1.8.1',pilot=version==='1.8.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -29,6 +29,24 @@ const groupNames=["Foundations", "Heart and torso", "Fitting and assessment", "S
 let expanded,folded=false;
 try{folded=sessionStorage.getItem('mule-narrow')==='1'}catch{}
 
+function showCellViews(show){
+ const button=nav.querySelector('.cell-disclosure');
+ const views=nav.querySelector('#cell-views');
+ button.setAttribute('aria-expanded',String(show));
+ views.hidden=!show;
+}
+function syncCellViews(){
+ const heading=nav.querySelector('.cell-heading.current');
+ if(!heading)return;
+ heading.closest('details').open=true;
+ showCellViews(true);
+ const view=location.hash==='#celula-profiles'?'profiles':'isolated';
+ for(const link of nav.querySelectorAll('#cell-views a')){
+  if(link.dataset.cellView===view)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
+ revealCurrent();
+}
 function openMenu(open){
  const opening=open&&!expanded;
  expanded=open;
@@ -41,6 +59,7 @@ function openMenu(open){
  if(opening){
   const group=nav.querySelector('[aria-current]')?.closest('details');
   if(group&&!group.open)group.open=true;
+  if(nav.querySelector('.cell-heading.current'))showCellViews(true);
   revealCurrent();
  }
  if(!mobile.matches){folded=!open;try{sessionStorage.setItem('mule-narrow',folded?'1':'0')}catch{}}
@@ -65,23 +84,33 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();dismiss();return;
  }
  if(!mobile.matches||e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
- const items=[launch,...nav.querySelectorAll('summary,a[href]')].filter(el=>el.getClientRects().length&&(!el.checkVisibility||el.checkVisibility()));
+ const items=[launch,...nav.querySelectorAll('summary,a[href],button')].filter(el=>el.getClientRects().length&&(!el.checkVisibility||el.checkVisibility()));
  const at=items.indexOf(root.activeElement);
  if(!items.length)return;
  e.preventDefault();
  const next=at<0?0:(at+(e.shiftKey?-1:1)+items.length)%items.length;
  items[next].focus();
 },true);
-nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)openMenu(false)});
+nav.addEventListener('click',e=>{
+ const link=e.target.closest('a');
+ if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(mobile.matches)dismiss();
+ if(lab&&link.dataset.cellView)showCellViews(true);
+});
 mobile.addEventListener('change',()=>openMenu(!mobile.matches&&!folded));
 function populate(){
  const query=new URLSearchParams(location.search);
  const lng='en', lang='?lang='+lng, hash=location.hash;
+ if(lab&&(hash==='#celula'||hash==='#celula-profiles')&&nav.querySelector('.cell-heading.current')){
+  syncCellViews();
+  return;
+ }
  node.lang=lng;
  nav.setAttribute('aria-label','Laboratory and resources');
  shade.setAttribute('aria-label','Close');
  const previous=nav.scrollTop;
  const wasOpen=new Set([...nav.querySelectorAll('details[open]')].map(d=>d.id));
+ const focusedId=root.activeElement?.id;
  nav.replaceChildren();
  const mast=element('div','',nav);mast.className='signature';
  const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';
@@ -103,11 +132,37 @@ function populate(){
   return link;
  }
  element('p','Modules',nav);
- const pos=lab?Math.max(0,numbers.indexOf(hash.slice(1))):-1;
+ const pos=lab?Math.max(0,numbers.indexOf(hash==='#celula-profiles'?'celula':hash.slice(1))):-1;
  [0,6,10,16].forEach((lo,k)=>{
   const hi=[6,10,16,20][k],fmt=i=>String(i).padStart(2,'0');
   const sec=section('g'+k,groupNames[k],fmt(lo+1)+'–'+fmt(hi),home&&hash==='#modules');
-  for(let i=lo;i<hi;i++)item(sec,(lab?'':'laboratorio.html'+lang)+'#'+numbers[i],names[i],i===pos,fmt(i+1));
+  if(lo===0){
+   const heading=element('div','',sec);
+   heading.className='cell-heading'+(pos===0?' current':'');
+   const url=lab?'':'laboratorio.html'+lang;
+   const parent=item(heading,url+'#celula',names[0],false,'01');
+   parent.id='cell-heading-link';
+   parent.dataset.cellView='isolated';
+   const button=element('button','',heading);
+   button.id='cell-disclosure';
+   button.className='cell-disclosure';
+   button.type='button';
+   button.setAttribute('aria-label','Cardiac cell views');
+   button.setAttribute('aria-controls','cell-views');
+   const views=element('div','',sec);
+   views.id='cell-views';
+   views.setAttribute('role','group');
+   views.setAttribute('aria-labelledby',parent.id);
+   for(const [view,label] of [['isolated','Isolated action potential'],['profiles','Cell profiles and 12-lead ECG']]){
+    const link=item(views,url+(view==='profiles'?'#celula-profiles':'#celula'),label);
+    link.id='cell-link-'+view;
+    link.dataset.cellView=view;
+   }
+   button.onclick=()=>showCellViews(views.hidden);
+   showCellViews(pos===0);
+   if(pos===0)syncCellViews();
+  }
+  for(let i=Math.max(1,lo);i<hi;i++)item(sec,(lab?'':'laboratorio.html'+lang)+'#'+numbers[i],names[i],i===pos,fmt(i+1));
  });
  element('p','Laboratories',nav);
  const vg=section('vg','Ventricular gradient');
@@ -142,6 +197,7 @@ function populate(){
  element('footer','Teaching and research. No clinical use.',nav);
  openMenu(hash==='#modules'&&home?true:(expanded??(!mobile.matches&&!folded)));
  nav.scrollTop=previous;
+ if(focusedId)root.getElementById(focusedId)?.focus({preventScroll:true});
  revealCurrent();
 }
 function mount(){
