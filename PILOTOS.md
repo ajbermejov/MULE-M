@@ -1,5 +1,6 @@
-# MULE-M 1.8.2
+# MULE-M 1.9.0
 
+<a id="mule-m-182"></a>
 <a id="mule-m-181"></a>
 <a id="mule-m-180"></a>
 
@@ -18,6 +19,20 @@ To inspect real signals, download and extract [Brugada-HUCA 2.0.0](https://physi
 In HUCA, switching leads preserves marker times. If J is hard to locate in V1 or V2, identify QRS termination in a limb lead such as II or, if needed, in V6. Return to V1 or V2 and check the isoelectric reference in the same lead and beat as the measurement. See [Figure 4 of the EHRA consensus statement](https://doi.org/10.1093/europace/euaf067). The source uses “prominent” as a qualitative label. The table does not report drug provocation for each recording.
 
 Of 363 records, `basal_pattern` identifies 7 prominent type I tracings (2), 27 abnormal tracings without a subtype (1) and 329 without a pathological baseline pattern (0). The last group includes 128 with and 201 without a recorded diagnosis according to `brugada`. The list numbers indicate order within the local selection. Electrode height, mechanism and risk are not inferred.
+
+#### [Alignment and the J point](brugada.html#alignment)
+
+This separate exercise uses two synthetic recordings at 1,000 Hz. A negative shift means B occurs earlier. The eight ECG leads are sums of Gaussian curves. A ninth synthetic signal, Y, is reserved for measurement. The simulation supplies both QRS onsets. It has no connection to the 100 Hz diagram, the HUCA reader, or local files.
+
+Select **Reset exercise** to start with a shift of −17 ms and an imposed change of 0 µV. Compare the traces with and without alignment. Choose **B only +5 ms** and then **Both +5 ms**. These shortcuts reapply the alignment. The measured difference changes from 0.00 to +46.24 µV and back to 0.00 µV, within 0.01 µV. Moving one window changes the segment of Y that contributes to the mean. Moving both windows together cancels this effect for identical aligned signals. **Zero change** clears the imposed change and the two marker offsets while retaining the time shift and lead settings.
+
+The estimator searches ±12 ms around the onset difference. It compares the first 36 ms of each QRS in both directions using normalized correlations of the smoothed voltage and its centered difference. A quadratic fit refines each interior peak. The median shift across informative leads is applied to B. The endpoints start 82 ms after the onset of A on the aligned time axis. Each marker can move independently by ±5 ms. The two bars show the 30 ms windows. Trapezoidal means use 2 ms steps and linear interpolation. ΔY is the mean in B minus the mean in A. The displayed error is measured minus imposed ΔY.
+
+At the ±5 µV boundary, compare the four examples with alignment on, all eight leads available and both J shifts at 0 ms. At 1,000 Hz, the samples are 1 ms apart. With a shift of −17 ms, imposed changes of +5 and −5 µV give +5.00 and −5.00 µV. Both endpoints are included in the band.
+
+At −16.5 ms, the aligned times fall between samples. Linear interpolation joins adjacent samples with a straight line. On this curved waveform, interpolation adds about 0.067 µV to the difference of the means. Estimating the shift adds about 0.002 µV more. The measured values are +5.07 µV (Positive) and −4.93 µV (In band). The sign follows the measured ΔY. The size and direction of the error depend on the waveform and the measurement window.
+
+A lead needs at least 50 µV peak to peak in both initial segments. At least five leads must vote within 2 ms of the median with correlation score ≥0.80. Other checks include a median score ≥0.85, median absolute deviation ≤1.5 ms, directional disagreement ≤2 ms, onset correction ≤6 ms, and change ≤1.5 ms after omitting any one lead. Shifts at or beyond ±32 ms are rejected. The displayed sign describes the current settings only. Values from −5 through +5 µV fall in an illustrative band. These engineering limits have no diagnostic meaning.
 
 ### [Ventricular tachycardia](tv.html)
 

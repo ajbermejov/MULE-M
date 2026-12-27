@@ -3,9 +3,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
-<link rel="stylesheet" href="piloto.css"><title>Brugada pattern | MULE-M 1.8.2</title><link rel="stylesheet" href="mule/shell.css"></head>
-<body data-kind="br"><header><a id="lab" href="laboratorio.html#torax">MULE-M <small>1.8.2</small></a><span id="area"></span></header>
-<main><div class="top"><div><h1 id="title"></h1><p id="aim"></p></div><div id="badge"></div></div>
+<link rel="stylesheet" href="piloto.css"><title>Brugada pattern | MULE-M 1.9.0</title><link rel="stylesheet" href="mule/shell.css"><link rel="stylesheet" href="j-alignment.css"><script defer src="j-alignment.js"></script></head>
+<body data-kind="br"><header><a id="lab" href="laboratorio.html#torax">MULE-M <small>1.9.0</small></a><span id="area"></span></header>
+<main><div class="top"><div><h1 id="title"></h1><p id="aim"></p><a id="aj-shortcut" href="#alignment">Try the paired timing exercise at 1,000 Hz</a></div><div id="badge"></div></div>
 <div class="tools"><label><span id="which"></span><select autocomplete="off" id="case"></select></label><label><span id="channels"></span><select autocomplete="off" id="lead"></select></label><label><span id="scale"></span><select autocomplete="off" id="zoom"></select></label>
 <button id="start"></button><button id="end"></button><button id="reset"></button></div>
 <div class="body"><section class="trace"><div class="caption"><strong id="source"></strong><span id="sampling"></span></div>
@@ -14,6 +14,67 @@
 <div class="ruler"><label><span id="role"></span><select autocomplete="off" id="marker"></select></label><button id="minus">−</button><input id="move" type="range" autocomplete="off" min="0" step="1"><button type="button" id="recenter" hidden></button><button id="plus">+</button><output id="time" for="move"></output></div>
 <p id="help"></p></section>
 <aside><h2 id="measure"></h2><dl id="values"></dl><p id="warning" role="status" hidden></p><p id="explain"></p><p id="limits"></p></aside></div>
+<details id="alignment">
+  <summary><span>Alignment and the J point</span><small>Synthetic exercise · 1,000 Hz</small></summary>
+  <div class="aj-inside">
+    <p class="aj-question">Can moving a marker create a difference between two identical signals?</p>
+    <p>Start with zero change in Y. Move J in B by 5 ms, then move both markers together. Compare the measured change with the one you set.</p>
+    <noscript>Enable JavaScript to run the synthetic exercise.</noscript>
+    <div class="aj-live" hidden>
+      <div class="aj-presets" role="group" aria-label="Alignment and marker shortcuts">
+        <button type="button" id="aj-align">Show unaligned</button>
+        <button type="button" id="aj-single">B only +5 ms</button>
+        <button type="button" id="aj-both">Both +5 ms</button>
+        <button type="button" id="aj-zero">Zero change</button>
+        <button type="button" id="aj-reset">Reset exercise</button>
+      </div>
+      <div class="aj-stage">
+        <div class="aj-controls" role="group" aria-label="Set the two synthetic recordings">
+          <div><label for="aj-shift">Time shift of B</label><span id="aj-shift-out"></span><input type="range" id="aj-shift" min="-40" max="40" step="0.5" value="-17" autocomplete="off"></div>
+          <div><label for="aj-delta">Imposed ΔY</label><span id="aj-delta-out"></span><input type="range" id="aj-delta" min="-50" max="50" step="5" value="0" autocomplete="off"></div>
+          <div><label for="aj-a">J shift in A</label><span id="aj-a-out"></span><input type="range" id="aj-a" min="-5" max="5" step="1" value="0" autocomplete="off"></div>
+          <div><label for="aj-b">J shift in B</label><span id="aj-b-out"></span><input type="range" id="aj-b" min="-5" max="5" step="1" value="0" autocomplete="off"></div>
+          <div class="aj-quality"><label for="aj-quality">ECG leads in B</label>
+            <select id="aj-quality" autocomplete="off"><option value="todas">All eight available</option><option value="dos">One flat, one inverted</option><option value="cuatro">Four flat</option></select>
+          </div>
+        </div>
+        <div class="aj-display">
+          <div class="aj-readings">
+            <div>Estimated shift<strong id="aj-lag"></strong></div>
+            <div>Lead votes<strong id="aj-votes"></strong></div>
+            <div>Measured ΔY<strong id="aj-measured"></strong></div>
+            <div>Current sign<strong id="aj-sign"></strong></div>
+          </div>
+          <div class="aj-plot">
+            <svg id="aj-graph" role="img" aria-labelledby="aj-graph-title aj-graph-description"></svg>
+            <div class="aj-key"><span>Y in A</span><span>Y in B</span><span>Bars show the 30 ms windows ending at J.</span></div>
+          </div>
+          <p id="aj-feedback" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+      <div class="aj-boundary">
+        <div>
+          <p><b>What happens at ±5 µV?</b> At 1,000 Hz, samples are 1 ms apart. A shift of −17 ms lines up the samples. Both +5.00 and −5.00 µV are in the band.</p>
+          <p>At −16.5 ms, linear interpolation estimates Y between samples using a straight line. Where Y curves, this can shift the mean slightly. Here, +5 µV reads <b>+5.07 µV</b> (Positive) and −5 µV reads <b>−4.93 µV</b> (In band). The sign follows the measured ΔY.</p>
+        </div>
+        <div>
+          <p id="aj-compare">Compare with all eight leads, alignment on and both J shifts at 0 ms.</p>
+          <div class="aj-presets" role="group" aria-labelledby="aj-compare">
+            <button type="button" id="aj-full-plus">+5 µV at −17 ms</button>
+            <button type="button" id="aj-half-plus">+5 µV at −16.5 ms</button>
+            <button type="button" id="aj-full-minus">−5 µV at −17 ms</button>
+            <button type="button" id="aj-half-minus">−5 µV at −16.5 ms</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="aj-method">
+      <p><b>How to read ΔY.</b> Subtract the mean Y in A from the mean Y in B over the last 30 ms up to each marker. A negative time shift means B occurs earlier. The ±5 µV band is a teaching convention. The sign applies only to the current settings.</p>
+      <p><b>What the exercise tests.</b> Eight synthetic ECG leads and two given QRS onsets determine the shift. A separate synthetic Y signal measures the effect. Try a shift of 35 ms or four flat leads to see why the calculation stops.</p>
+      <p>The exercise uses no patient files. It illustrates timing error and cannot establish a Brugada pattern, electrode position, or diagnosis.</p>
+    </div>
+  </div>
+</details>
 <section class="import"><h2 id="local"></h2><p id="how"></p>
 <div class="actions"><button id="open"></button><input type="file" id="input" multiple hidden webkitdirectory><button id="subset"></button><input id="parts" type="file" multiple hidden accept=".txt,.csv,.dat,.hea"><button id="clear" hidden></button><span role="status" id="status"></span></div>
 <p id="privacy"></p><p class="cite"><span id="author"></span> <a href="https://physionet.org/content/brugada-huca/2.0.0/" rel="noopener noreferrer" target="_blank">Brugada-HUCA 2.0.0</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></p></section>

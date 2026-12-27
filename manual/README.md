@@ -16,7 +16,7 @@ Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I
 
 This 1.8.2 edition covers 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
 
-**Offline use.** Extract the whole 1.8.2 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
+**Offline use.** Extract the whole 1.9.0 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
 
 **Predictions to record before opening the worked examples**
 
@@ -210,11 +210,11 @@ Sections A–D of the appendix examine the archived predictions in four suppleme
 
 In the A/B comparator, green requires electrical compatibility in all twelve leads and at least 10 ms under both spatial measures. Q meets two of the three conditions at 50 µV. The indicator stays amber. See the sensitivity table in Chapter 19 for changes in mesh and electrode placement.
 
-When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, or 1.8.2, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
+When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, 1.8.2, or 1.9.0, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
 
-The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, and 1.8.2 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
+The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, 1.8.2, and 1.9.0 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
 
-[MULE-M 1.8.2 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256)), [1.8.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1), [1.8.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0), [original bilingual 1.7.0 release](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[MULE-M 1.9.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256)), [MULE-M 1.8.2 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256)), [1.8.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1), [1.8.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0), [original bilingual 1.7.0 release](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 <a id="datos-y-alcance"></a>
 ## Data and scope
@@ -241,7 +241,7 @@ The problem book includes [problems 1–20](en/problemas.tex), [21–30](en/caso
 
 The manual includes [Chapters 1–13](en/manual.tex), [14–20](en/recuperacion.tex), [21–22](en/gradiente.tex), [23–24](en/isquemia.tex) and [25–26](en/pilotos17.tex). The [appendix](anexo/anexo.tex) includes the [checks for Chapters 25 and 26](anexo/pilotos17.tex).
 
-Use the checkers in package 1.8.2 for its exports. They check numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+Use the checkers bundled with 1.9.0 for its exports. The books retain their published 1.8.2 edition. The checkers verify numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
 
 [ZIP 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256)
 

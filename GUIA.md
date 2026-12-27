@@ -1,9 +1,10 @@
-# MULE-M 1.8.2
+# MULE-M 1.9.0
 
 The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
 [Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
 
+<a id="mule-m-182"></a>
 <a id="mule-m-181"></a>
 <a id="mule-m-180"></a>
 <a id="mule-m-160"></a>
@@ -71,9 +72,13 @@ By default, both “Identifiability” and “Bounds and sensitivity” open wit
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
+[Try the paired timing exercise](brugada.html#alignment) with the synthetic signals in MULE-M 1.9.0.
+
 ### Published archives
 
-[Download MULE-M 1.8.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+[Download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+
+[Download MULE-M 1.8.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256).
 
 [MULE-M 1.8.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1)
 
@@ -197,4 +202,4 @@ Match `selected_trial` in [individual.csv](results/seleccion/individual.csv) to 
 
 ## Ventricular pathophysiology pilots
 
-[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
+[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. The [paired J-point exercise](brugada.html#alignment) generates its own 1,000 Hz signals in the browser and reads no files. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).

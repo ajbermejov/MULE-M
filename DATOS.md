@@ -1,5 +1,6 @@
-# Data and privacy in MULE-M 1.8.2
+# Data and privacy in MULE-M 1.9.0
 
+<a id="datos-y-privacidad-en-mule-m-182"></a>
 <a id="datos-y-privacidad-en-mule-m-181"></a>
 <a id="datos-y-privacidad-en-mule-m-180"></a>
 <a id="datos-y-privacidad-en-mule-m-170"></a>
@@ -12,6 +13,7 @@
 <a id="datos-y-privacidad-en-mule-m-141"></a>
 
 <a id="datos-y-privacidad-en-mule-m-140"></a>
+<a id="data-and-privacy-in-mule-m-182"></a>
 <a id="data-and-privacy-in-mule-m-181"></a>
 <a id="data-and-privacy-in-mule-m-180"></a>
 <a id="data-and-privacy-in-mule-m-170"></a>
@@ -46,4 +48,4 @@ For education and research only. No clinical validation. [Author profile](https:
 
 ## Ventricular pathophysiology pilots
 
-[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
+[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. The [paired J-point exercise](brugada.html#alignment) generates its own 1,000 Hz signals in the browser and reads no files. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).

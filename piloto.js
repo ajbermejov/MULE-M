@@ -50,7 +50,7 @@ function groupName(g){return [
 ][g]}
 function labels(){
  const title=vt?'Ventricular tachycardia':'Brugada pattern';
- document.title=title+' | MULE-M 1.8.2';
+ document.title=title+' | MULE-M 1.9.0';
  put('title',title);
  put('area','Ventricular pathophysiology');
  put('recenter','Return to marker');
@@ -209,11 +209,13 @@ function readout(){
  $('warning').hidden=!warnings.length;
  put('warning',warnings.join(' '));
 }
+let plotWidth=0,plotPending=false;
 function draw(){
  const src=records?(vt?'Leipzig x108':'HUCA '+(number+1)+' / '+records.length):'Diagram';
  put('source',src+' / Measuring '+r.names[lead]);
  const view=$('plot'),width=Math.max(270,Math.round(view.clientWidth));
  const pair=records?(lead===6?7:6):(lead===0?1:0);
+ plotWidth=width;
  view.innerHTML=chart(lead,false,width)+chart(pair,true,width);
  $('seek').max=r.n-span;$('seek').value=left;$('seek').disabled=span===r.n;
  $('seek').setAttribute('aria-valuetext',seconds(left)+' – '+seconds(left+span-1));
@@ -306,5 +308,16 @@ $('clear').onclick=closeRecords;
 window.addEventListener('pagehide',()=>{if(records||busy)closeRecords()});
 wire('open','input');if(!vt)wire('subset','parts');
 labels();choose(0);
-new ResizeObserver(()=>draw()).observe($('plot'));
+// Drawing both traces also changes the height. Defer and coalesce width changes.
+function fitPlot(){
+ const width=$('plot').clientWidth;
+ if(width>0&&Math.max(270,Math.round(width))!==plotWidth)draw();
+}
+function requestPlotFit(){
+ if(plotPending)return;
+ plotPending=true;
+ setTimeout(()=>{plotPending=false;fitPlot()},0);
+}
+new ResizeObserver(requestPlotFit).observe($('plot'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fitPlot()});
 })();

@@ -1,13 +1,16 @@
-# MULE-M 1.8.2
+# MULE-M 1.9.0
 
-US English edition. [Download MULE-M 1.8.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip). Extract the ZIP and open `index.html`. The [file manifest](SHA256SUMS.txt) covers the extracted files.
+US English edition. [Download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). Extract the complete ZIP and open [index.html](index.html). The [file manifest](SHA256SUMS.txt) covers the extracted files.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment.
 
+In [Alignment and the J point](brugada.html#alignment), compare a whole-sample shift with a half-sample shift at ±5 µV. The exercise generates two synthetic recordings at 1,000 Hz and uses no patient files. The books retain their 1.8.2 edition.
+
 [Interactive home](laboratorio.html#torax) · [Documentation](index.html#anatomy)
 
-[Brugada pattern](brugada.html) · [Ventricular tachycardia](tv.html) · [Methods and licenses](PILOTOS.md)
+[Brugada pattern](brugada.html) · [Ventricular tachycardia](tv.html) · [Alignment and the J point](brugada.html#alignment) · [Methods and licenses](PILOTOS.md)
 
+<a id="mule-m-182"></a>
 <a id="mule-m-181"></a>
 <a id="mule-m-180"></a>
 <a id="mule-m-160"></a>
@@ -85,6 +88,8 @@ Extract the ZIP and open `index.html`.
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
 ### Published releases
+
+**[MULE-M 1.9.0 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0)
 
 **[MULE-M 1.8.2 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.2)
 
