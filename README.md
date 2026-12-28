@@ -2,7 +2,7 @@
 
 US English edition. [Download MULE-M 1.9.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256). Extract the entire ZIP and open [index.html](index.html). Check the contents against the [file manifest](https://github.com/ajbermejov/MULE-M/blob/v1.9.1/SHA256SUMS.txt). [Earlier releases](#published-releases) have separate checksums.
 
-In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. To print the T-wave comparison, show the table before printing.
+In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
 In [module 08](laboratorio.html#torax), choose an electrode and select **Reposition**. You can now preview and confirm a skin node with the keyboard. In [Problem 47](ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs), start with beat 44 at −X and the Rest + 50 mV activation marker.
 
@@ -225,7 +225,7 @@ Modules 11–20 default to KCL 01. The historical anatomy and both sets of refer
 
 The [discussion directory](https://mule-m.org/discussions/) lists all six topics. Each link opens the corresponding category on GitHub.
 
-Suggest improvements to the application or guide in [Ideas](https://mule-m.org/discussions/ideas/). To propose a joint project, tell me in [Collaborations](https://mule-m.org/discussions/collaborations/) which module interests you, what you want to study, and how you would assess the result.
+Suggest improvements to the application or guide in [Ideas](https://mule-m.org/discussions/ideas/). For a joint study, post the research question, MULE-M module, and proposed outcome measure in [Collaborations](https://mule-m.org/discussions/collaborations/).
 
 Post only a description in the forum. Please do not share clinical or personal data, code or patches.
 
