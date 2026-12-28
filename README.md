@@ -1,6 +1,6 @@
 # MULE-M 1.9.0
 
-US English edition. [Download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). Extract the complete ZIP and open [index.html](index.html). The [file manifest](SHA256SUMS.txt) covers the extracted files.
+US English edition. [Download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). Extract the complete ZIP and open [index.html](index.html). The [file manifest](https://github.com/ajbermejov/MULE-M/blob/v1.9.0/SHA256SUMS.txt) covers the extracted files.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment.
 
@@ -34,7 +34,7 @@ In [Alignment and the J point](brugada.html#alignment), compare a whole-sample s
 
 [Four ventricular gradient experiments](#ventricular-gradient-in-four-steps)
 
-**Alejandro Jesús Bermejo Valdés**<br>
+**[Alejandro Jesús Bermejo Valdés](https://ajbermejov.github.io/)**<br>
 Independent Researcher
 
 [3D thorax and 12-lead ECG](laboratorio.html#torax)
@@ -85,7 +85,7 @@ Version 1.8.2 retains the data and methods from 1.3.1. The viewer works without 
 
 Extract the ZIP and open `index.html`.
 
-Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
+Check the extracted folder against [SHA256SUMS.txt](https://github.com/ajbermejov/MULE-M/blob/v1.9.0/SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
 ### Published releases
 
@@ -172,7 +172,7 @@ Edition 1.8.2 with 26 chapters. [Exercise guide](guia.html#reading-en)
 
 Alejandro Jesús Bermejo Valdés
 
-Chapter 3 explains why adding four leads can reverse the ranking of two models while their predictions stay fixed. Section 13.5 shows how to reproduce the reversal in MULE-M. Part IV examines the T wave and ventricular recovery. Sections 18.6–18.8 and 20.6 derive and verify the bounds for the finite I11-A set using the archived matrices.
+Chapter 3 explains why [adding four leads can reverse the ranking of two models](https://ajbermejov.github.io/research.html#models) while their predictions stay fixed. Section 13.5 shows how to reproduce the reversal in MULE-M. Part IV examines the T wave and ventricular recovery. Sections 18.6–18.8 and 20.6 derive and verify the bounds for the finite I11-A set using the archived matrices.
 
 | Material | Contents |
 |---|---|
