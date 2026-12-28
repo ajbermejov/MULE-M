@@ -1,5 +1,5 @@
 \clearpage\pdfbookmark[0]{Ventricular recovery}{newcases}\phantomsection\label{recidx}\bigtitle{Ventricular recovery}
-These ten problems accompany Part IV of the manual. The cell examples use the three ORd curves in Cell profiles and 12-lead ECG. Pairs P and Q come from protocol I11-A, which uses a different ventricular source.
+The cell examples in Part IV use the three ORd curves in Cell profiles and 12-lead ECG. Protocol I11-A uses a different ventricular source for pairs P and Q.
 \groupname{Cellular repolarization and the T wave}
 \entry{21}{Duration and repolarization level}
 \entry{22}{Peak amplitude and timing in V1}
@@ -13,13 +13,13 @@ These ten problems accompany Part IV of the manual. The cell examples use the th
 \groupname{Numerical checks}
 \entry{29}{Comparison of two integration rules}
 \entry{30}{Stability of the voltage margin}
-\proofhead{Before calculating}
+\proofhead{Units and measurement windows}
 Report action potential duration in ms, membrane voltage in mV, and projected ECG voltage in $\mu$V. The peak comparator uses 180--560 ms and the map comparator uses 180--500 ms. Keep full precision until the end. Use Chapter 20 and \mbox{\path{anexo/comprobar11.py}} to check the pairs.
 \source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md\#en}{MULE-M 1.2.0, methods}. Profiles from O’Hara et al. (2011). KCL 01 geometry by Qian and Bishop, remeshed for projection (CC BY 4.0).}
 \casepage{21}{Ventricular recovery}{Duration and repolarization level}{14}
-\objection{Does APD$_{90}$ end when the voltage falls to 90\% of its peak value?}
-For Endo, use a resting membrane potential of $-87.967$ mV and an action potential amplitude of $129.225$ mV. Find the threshold and duration if activation and recovery occur at 51.07902 and 353.05063 ms.\par
-\proofhead{A fraction of the excursion}
+\objection{Calculate the membrane potential at 90\% repolarization and the corresponding APD$_{90}$.}
+For Endo, use a resting membrane potential of $-87.967$ mV and an action potential amplitude of $129.225$ mV. Activation occurs at 51.07902 ms and recovery at 353.05063 ms.\par
+\proofhead{Voltage at 90\% repolarization}
 Add the amplitude to the resting potential to obtain the peak voltage. At 90\% repolarization, 10\% of the amplitude remains above the resting potential. Hence\par
 \[
 V_{\max}=41.258\,\mathrm{mV},\quad V_{90}=-87.967+0.1(129.225)=-75.0445\,\mathrm{mV}.
@@ -27,23 +27,23 @@ V_{\max}=41.258\,\mathrm{mV},\quad V_{90}=-87.967+0.1(129.225)=-75.0445\,\mathrm
 \[
 \mathrm{APD}_{90}=353.05063-51.07902=301.97161\,\mathrm{ms}.
 \]
-Adding 5 mV to the trace shifts the recovery threshold by 5 mV too. To preserve duration you must also shift the activation threshold from $-30$ to $-25$ mV. Leaving the absolute threshold fixed may change the time origin.\par
+A 5 mV increase in the entire trace raises the recovery threshold by 5 mV. To preserve duration you must also shift the activation threshold from $-30$ to $-25$ mV. Leaving the absolute threshold fixed may change the time origin.\par
 \reply{APD measures the time between the activation and recovery crossings. Measuring from stimulus onset at 50 ms gives 303.05063 ms and includes the activation latency.}
 \source{Endo profile, first ORd beat, CellML state. See the duration table in Chapter 14.}
 \casepage{22}{Ventricular recovery}{Peak amplitude and timing in V1}{15}
-\objection{What is lost when we compare V1 peak heights alone?}
+\objection{Compare the amplitudes and timing of the Endo and M peaks in V1.}
 \par\includegraphics[width=.95\linewidth]{figures/lead6.pdf}\par
-Endo reaches $51.90\uv$ at 344 ms and M reaches $52.10\uv$ at 478 ms. Calculate the difference in peak amplitudes (M minus Endo) and the number of sampling intervals between the peaks.\par
+Endo reaches $51.90\uv$ at 344 ms and M reaches $52.10\uv$ at 478 ms. Calculate the difference in peak amplitudes (M minus Endo) and the number of 2 ms sampling intervals between the peaks.\par
 \proofhead{Two evaluation times}
 \[
 \Delta V^*=52.10-51.90=0.20\uv,\qquad \Delta k=(478-344)/2=67.
 \]
 The peaks are 134 ms apart. To calculate the RMS difference, subtract the voltages at each common sampling time before squaring. The two peak values alone do not give that sum of squares.\par
-\proofhead{What if polarity changes?} Select “Outer third” (“Outer” on narrow screens). For “Background,” choose Subepicardial (Epi). In aVF, Endo reaches $-56.90\uv$ at 264 ms and M reaches $+114.22\uv$ at 346 ms. Explain $\blacktriangle$ and calculate $\Delta t$.\par
+\proofhead{Peaks of opposite polarity} Select “Outer third” (“Outer” on narrow screens). For “Background,” choose Subepicardial (Epi). In aVF, Endo reaches $-56.90\uv$ at 264 ms and M reaches $+114.22\uv$ at 346 ms. Explain $\blacktriangle$ and calculate $\Delta t$.\par
 \reply{The extrema have opposite signs. The interval of $346-264=82$ ms may span different lobes. M minus Endo gives $+171.13\uv$ using the original samples. Subtracting the rounded readings gives $+171.12\uv$.}\source{Cell profiles and 12-lead ECG, 180--560 ms. The V1 example uses a uniform assignment and aVF a regional one.}
 \casepage{23}{Ventricular recovery}{Later activation and shorter duration}{15}
-\objection{Two regions recover at 340 ms. Which durations are possible?}
-Region one activates at 40 ms. Two proposed times for region two are 65 and 85 ms. Reconstruct the compatible durations and explain what changes if activation is independently known.\par
+\objection{Two regions recover at 340 ms despite different activation times.}
+The first region activates at 40 ms. For the second region, consider activation at either 65 or 85 ms. Calculate each duration and explain how an independent activation measurement constrains the result.\par
 \proofhead{Solving one equation per region}
 \[
 D_i=R_i-a_i,\qquad D_1=300\,\mathrm{ms}.
@@ -54,11 +54,11 @@ In general, for admissible perturbations $h_i$,\par
 (a_i+h_i)+(D_i-h_i)=R_i.
 \]
 These changes leave the recovery time fixed but shift the upstroke. A recording that includes activation could distinguish the two proposed durations. In I11-A fixing $a_i$ removes this freedom by design.\par
-\reply{Knowing $a_i$ and $R_i$ determines $D_i$. Which currents produce that duration remains a separate question.}
+\reply{Knowing $a_i$ and $R_i$ determines $D_i$. The duration alone cannot identify the underlying currents.}
 \source{Constructed two-region example, separate from pairs P and Q.}
 \casepage{24}{Ventricular recovery}{Centering the four gradients}{16}
-\objection{How can four regional changes preserve mean duration?}
-Consider two illustrative nodes with masses 0.75 and 0.25. The columns represent the transmural, apex-to-base, right-to-left, and posterior-to-anterior coordinates, in that order.\par
+\objection{Starting with a uniform duration of 280 ms, calculate the duration at each node and verify the weighted mean.}
+Use Eq.~(16.2) in the manual with nodal masses of 0.75 and 0.25. The columns represent the transmural, apex-to-base, right-to-left, and posterior-to-anterior coordinates, in that order.\par
 \[
 C=\begin{pmatrix}0&1&0&1\\1&0&1&0\end{pmatrix},\qquad \theta=(20,8,-4,0)^\top\,\mathrm{ms}.
 \]
@@ -67,36 +67,36 @@ The vector of means is $(0.25,0.75,0.25,0.75)$. Centering and multiplying gives\
 \[
 F=\begin{pmatrix}-0.25&0.25&-0.25&0.25\\0.75&-0.75&0.75&-0.75\end{pmatrix},\qquad F\theta=\binom{-2}{6}\,\mathrm{ms}.
 \]
-Durations are 278 and 286 ms. The weighted mean is 280 ms. Relative to the uniform configuration the distance is\par
+The two durations, 278 and 286 ms, have a weighted mean of 280 ms. Relative to the uniform configuration the distance is\par
 \[
 d_R=\sqrt{0.75(2^2)+0.25(6^2)}=\sqrt{12}\,\mathrm{ms}.
 \]
 \reply{Here row two is $-3$ times row one. Only one combination of controls can be identified with these two nodes. The archived 2195-node matrix has rank four.}
 \source{Arithmetic example of centering. The binary coordinates are deliberately dependent.}
 \casepage{25}{Ventricular recovery}{Eight signals and twelve constraints}{17}
-\objection{Is checking the eight independent leads sufficient?}
-Assume constant differences in $\mu$V of 20 in I, $-20$ in II and zero in the six chest leads. Apply equation (6) and compare two rules at a $25\uv$ threshold.\par
+\objection{Does agreement in the eight independent leads guarantee agreement in all twelve?}
+The constant differences in $\mu$V are 20 in I, $-20$ in II, and zero in V1--V6. Derive the remaining leads using Eq.~(6) in the manual. Apply the $25\uv$ limit per lead in the eight- and twelve-lead sets and to the pooled RMS across all twelve.\par
 \proofhead{Reconstructing the limb leads}
 \[
 (\mathrm I,\mathrm{II},\mathrm{III},aVR,aVL,aVF)=(20,-20,-40,0,30,-30).
 \]
-With constant differences, lead RMS equals the corresponding absolute value. III, aVL and aVF exceed the limit. Even so, pooled RMS is\par
+For a constant difference, the RMS equals its magnitude. Leads III, aVL, and aVF exceed the limit. The pooled RMS is\par
 \[
 \sqrt{(400+400+1600+0+900+900)/12}=\sqrt{350}\uv\simeq18.71\uv.
 \]
 Both the eight-lead check and the twelve-lead pooled RMS would pass. The maximum across all twelve leads is $40\uv$, so the pair fails the per-lead test. Each derived limb lead adds a constraint on a linear combination of I and II.\par
-\reply{In the four-axis design, moving from twelve constraints to eight admits 20 more pairs. The relative increase is $20/35=57.14\%$ after rounding.}
+\reply{In the four-axis design, omitting the four derived limb lead constraints admits 20 additional pairs. The relative increase is $20/35=57.14\%$ after rounding.}
 \source{Synthetic constant-signal example. The final counts come from the I11-A search.}
 \casepage{26}{Ventricular recovery}{Acceptance criteria for pairs P and Q}{17,~20}
-\objection{Why do P and Q respond differently to a change in margin?}
+\objection{Compare pairs P and Q at electrical tolerances of 25 and 50 microvolts.}
 \par\includegraphics[width=.95\linewidth]{figures/leads.pdf}\par
-\proofhead{Separate the inequalities}
+\proofhead{Electrical and spatial criteria}
 For P, $e_W=24.47775\uv<25\uv$ and $d_R=5.18658$ ms $<10$ ms. For Q, $e_W=49.62385\uv>25\uv$ and $d_R=10.20211$ ms $>10$ ms. Values are rounded for display.\par
 At $50\uv$, P still falls short of the spatial threshold. Q exceeds 10 ms under nodal quadrature, but its integrated RMS is 8.938 ms (Problem 29). Why does the panel for Q stay amber even though all twelve leads meet the limit?\par
 \reply{The panel turns green only if the pair meets the electrical limit and both distances reach 10 ms. Q meets the electrical limit and reaches only the nodal threshold. The smallest integer margin giving that outcome is $50\uv$, since $49<49.62385<50$.}
 \source{A/B comparator, KCL 01. V5 limits both pairs. Decisions use unrounded values.}
 \casepage{27}{Ventricular recovery}{Interpretation of the smallest singular value}{18}
-\objection{If the smallest singular value is $20.91\uv$, can a nonzero parameter change leave the linearized prediction unchanged?}
+\objection{Can a nonzero perturbation of the four normalized parameters leave the linearized ECG unchanged?}
 At the origin the largest and smallest singular values are 152.67 and $20.91\uv$. For a normalized perturbation of length 0.1, bound the joint RMS predicted by the linearization.\par
 \proofhead{Change of basis}
 Write $h=\sum_j c_jv_j$ with $\sum_j c_j^2=0.01$. The left singular vectors are orthonormal. Hence\par
@@ -105,11 +105,11 @@ Write $h=\sum_j c_jv_j$ with $\sum_j c_j^2=0.01$. The left singular vectors are 
 0.1\sigma_4\le\Vert Jh\Vert _2\le 0.1\sigma_1.
 \]
 The endpoints occur at $h=0.1v_4$ and $h=0.1v_1$ and are approximately $2.091$ and $15.267\uv$, respectively. Each right singular vector can combine several gradients. The condition number is $\sigma_1/\sigma_4\simeq7.30$.\par
-A small joint RMS does not give the same per-lead limit. If eight channels enter the mean square equally and only one carries error, that channel reaches $\sqrt8$ times the joint RMS.\par
+A single lead can exceed the joint RMS. If eight channels enter the mean square equally and only one carries error, that channel reaches $\sqrt8$ times the joint RMS.\par
 \reply{This inequality is exact for $Jh$. A finite ECG change also requires control of the nonlinear remainder.}
 \source{Scaled Jacobian for eight signals and 161 samples. Singular values are indexed in descending order.}
 \casepage{28}{Ventricular recovery}{The global bound constant}{18}
-\objection{How can we verify the 0.778 bound without rounding a favorable estimate?}
+\objection{Derive the bound of 0.778 using conservative estimates for each norm.}
 Let $h=\theta_A-\theta_B$, $M=F^\top\operatorname{diag}(m)F$ and $\Vert h\Vert _M=d_R$. The Chapter 18 area vector satisfies $b=100G(I+E)Fh$. Rounding $S^{-1}T$ to fourteen decimal places gives $U$. Write $P=UG$.\par
 \proofhead{Isolate the distance terms}
 \[
@@ -126,13 +126,13 @@ With $\Vert E\Vert _2<0.000916$ and $\Vert b\Vert _\infty\le2\sqrt{89\cdot161}\,
 \[
 d_R\le\frac{2\sqrt{89\cdot161}(0.003205)}{1-10^{-8}-100(0.002355)(0.000916)(58.77)}e_W\le0.778e_W.
 \]
-\reply{At $10\uv$ a 10 ms distance is excluded. At $25\uv$ the bound allows up to 19.45 ms without guaranteeing attainment.}
+\reply{At $10\uv$, the bound excludes a distance of 10 ms. At $25\uv$, it permits distances up to 19.45 ms but leaves the attainable maximum unknown.}
 \source{I11-A mathematical appendix. This exercise takes the certified bounds as inputs. Matrix verification requires the archived operator.}
 \casepage{29}{Ventricular recovery}{Comparison of two integration rules}{19}
-\objection{Can a decision change with all nodal values fixed?}
-Take a unit-volume tetrahedron with recovery differences $(12,-12,12,-12)$ ms. Compute both Chapter 19 RMS values and compare them with 10 ms.\par
+\objection{Test whether the choice of quadrature rule changes the decision for fixed nodal values.}
+Take a unit-volume tetrahedron with recovery differences $(12,-12,12,-12)$ ms. Compute both RMS values using Eq.~(19.1) in the manual and compare them with 10 ms.\par
 \proofhead{Averaging squares or integrating the squared interpolant}
-The four values sum to zero. Their squares sum to 576. Each vertex receives one quarter under nodal quadrature. The linear field also involves cross-products.\par
+The four nodal values sum to zero and their squares sum to 576. Nodal quadrature assigns one quarter of the volume to each vertex. Integrating the squared linear interpolant also accounts for products of values at different vertices.\par
 \[
 d_{\rm nod}=\sqrt{576/4}=12\,\mathrm{ms},\qquad
 d_{\rm lin}=\sqrt{576/20}\simeq5.37\,\mathrm{ms}.
@@ -142,15 +142,15 @@ Export Q at $50\uv$. The field \texttt{criteriaMet} is true and \texttt{integral
 \reply{With geometric weights, the rules agree for a constant field on each tetrahedron. Integrating the squared linear field never increases the distance. For archived I11-A masses, see Problems 36 and 37.}
 \source{Constructed example and subsequent Q check. After volume normalization, the integrated quantity has units of time squared before taking the root.}
 \casepage{30}{Ventricular recovery}{Stability of the voltage margin}{19,~20}
-\objection{How much may Q change while retaining compatibility at $50\uv$?}
+\objection{Find a sufficient bound on changes in the two predictions for Q to remain electrically compatible at $50\uv$.}
 On the primary mesh, $e_W\simeq 49.62384871\uv$. Suppose each prediction changes by at most $\eta$ RMS in every lead over the same window.\par
-\proofhead{A sufficient guarantee}
+\proofhead{A bound on the change in each lead}
 The reverse triangle inequality bounds each distance change by $2\eta$. The absolute difference between two maxima cannot exceed the largest individual change. Thus\par
 \[
 e'_W\le e_W+2\eta,\qquad
 \eta\le 0.18807\uv < \frac{50\uv-e_W}{2}.
 \]
 The cutoff is approximately $0.188075646\uv$. Truncating it to five decimal places keeps the bound conservative. The inequality guarantees compatibility at $\eta=0.18\uv$ and is inconclusive at $\eta=0.20\uv$. Identical changes to both predictions cancel even when larger than this value.\par
-Compare two rows for Q in the Chapter 19 table. Moving the chest targets by 10 mm leaves $d_R$ at 10.20 ms and raises $e_W$ to $61.65\uv$. On the 6 mm mesh the values are 10.18 ms and $48.65\uv$. Which case meets both the 10 ms nodal threshold and the $50\uv$ electrical limit?\par
+Compare two rows for Q in the Chapter 19 table. Moving the precordial electrode targets by 10 mm leaves $d_R$ at 10.20 ms and raises $e_W$ to $61.65\uv$. On the 6 mm mesh the values are 10.18 ms and $48.65\uv$. Which case meets both the 10 ms nodal threshold and the $50\uv$ electrical limit?\par
 \reply{Both cases meet the nodal threshold. Only the 6 mm mesh also meets the electrical limit. The bound applies only to voltage, so a new mesh requires a fresh check of $d_R$.}
 \source{Electrode check, I11-A. Use the full exported value for decisions near equality.}

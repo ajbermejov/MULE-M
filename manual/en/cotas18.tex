@@ -1,5 +1,5 @@
 \clearpage\section{Comparing the quadratic forms}\label{formas12}
-The bound $0.778\,e_W$ in the preceding section applies throughout the parameter box under the stated assumptions. We now restrict the search to archived pairs. For each tolerance the archive supplies the count of compatible pairs, a bound on their largest nodal distance and an admissible example.
+The bound $0.778\,e_W$ in the preceding section applies throughout the parameter box under the stated assumptions. For the finite search, the archive gives the number of compatible pairs at each tolerance, an upper bound on their nodal distance, and an admissible example.
 
 Let $u=\theta_A-\theta_B$ in ms. The common activation time and the constant 280 ms cancel on subtraction, leaving $x=Fu$. The file \path{cotas.json} calls the two four-by-four matrices \texttt{N} and \texttt{B}. We distinguish them typographically from the rectangular matrix $B=FS^{-1}$ in Section 18.3.
 \[
@@ -11,7 +11,7 @@ Here $\Omega$ is the ventricular volume and the $N_i$ are piecewise linear shape
 \[
  d_R^2=u^\top\mathsf N u,\qquad H^2=u^\top\mathsf B u.
 \]
-\subsection*{One direction at a time}
+\subsection*{Distances along the four coordinate axes}
 For $u=10\,e_j$ ms, where $e_j$ is the unit vector along axis $j$, each distance is ten times the square root of the corresponding diagonal entry. These tests of the quadratic forms impose no electrical constraint.
 \begin{center}\small\begin{tabular}{lrr}\toprule
 Axis & $d_R$ (ms)& $H$ (ms)\\\midrule
@@ -23,7 +23,7 @@ Posterior to anterior&$2.32370$&$2.31574$\\\bottomrule
 \reviewnote{Combining two axes introduces the cross term $2u_i u_j\mathsf B_{ij}$. Comparing diagonal entries alone cannot establish an inequality in every direction.}
 
 \clearpage\subsection*{A certificate of positive definiteness}
-To control all four directions and their combinations, seek $q$ such that $H\le qd_R$. Squaring and subtracting reduces the question to the sign of a quadratic form.
+To control all four directions and their combinations, seek $q$ such that $H\le qd_R$. After squaring and subtracting, the bound depends on the sign of a quadratic form.
 \[
  u^\top K_q u=q^2d_R^2-H^2,\qquad
  K_q=q^2\mathsf N-\mathsf B .
@@ -47,10 +47,10 @@ At $\epsilon=50\,\mu$V round the archived nodal maximum for Q upward to eight de
 \[
  M(50)\le q\,10.20211337\ \mathrm{ms}\le10.17694\ \mathrm{ms}.
 \]
-\reviewnote{Multiplying the archived nodal maximum by $q$ still gives an upper bound above 10 ms. A tighter bound requires information from the signals.}
+\reviewnote{The product of $q$ and the archived nodal maximum exceeds 10 ms. The next step uses the lead signals to tighten the bound.}
 
 \clearpage\section{A bound from signal means}
-A lead may show two lobes of opposite sign. Its mean can be small even when the RMS discrepancy is large. To rule out a pair, we use the fact that the RMS is at least the absolute value of the mean.
+Lobes of opposite sign can give a small mean voltage difference even when the RMS difference is large. The absolute mean nevertheless supplies a lower bound on the RMS that can exclude a pair.
 
 For the $n=161$ samples of the electrical difference in one lead, let $\bar y$ be the arithmetic mean. Expanding the square and using $\sum_k(y_k-\bar y)=0$ yields
 \[
@@ -120,14 +120,14 @@ $\epsilon$ ($\mu$V)&$d^+_\epsilon$ (ms)&First screen&Both screens&Compatible\\\m
 50&$10.20212$&$21\,096$&$7\,425$&450\\
 75&$16.42727$&$43\,793$&$19\,222$&$1\,759$\\\bottomrule
 \end{tabular}\end{center}
-\subsection*{The 44 pairs that could change the conclusion}
+\subsection*{Screening the 44 pairs that meet the 10 ms target}
 At $50\,\mu$V, only 44 of the $21\,096$ pairs passing the first screen have $H\ge10$ ms. For each of these pairs, take the largest absolute value among the twelve continuous means. The smallest of the 44 maxima is $70.06949\,\mu$V, above $55\,\mu$V. All 44 are excluded.
 
 Among all pairs passing both screens, the largest $H$ is $9.422832061\ldots$ ms. Round upward to $9.42284$ ms. Rounding the integral distance of Q downward sets the other endpoint. This gives the interval in Section 17.6.
 \reviewnote{Under the stated assumptions the $7\,425$ candidates include the 450 compatible pairs. Passing both screens does not guarantee agreement in every lead.}
 
 \clearpage\subsection*{Reproduction with integer arithmetic}
-The archived data let us compare the number of candidate pairs with the number classified as compatible without storing any ECG traces. The file \path{anexo/cotas.json} describes 337 configurations and 19 additional pairs. Choosing two distinct rows without regard to order gives
+The archive contains enough data to compare candidate and compatible pair counts without storing ECG traces. The file \path{anexo/cotas.json} describes 337 configurations and 19 additional pairs. Choosing two distinct rows without regard to order gives
 \[
  \binom{337}{2}+19=56\,616+19=56\,635 .
 \]
@@ -141,8 +141,8 @@ To follow the check, let $u=w/t$ with integer vector $w$ and $t>0$. Write the no
 \]
 With $C=C_0/d$ and $d>0$, compare $\lvert(C_0w)_\ell\rvert$ with $(\epsilon+5)dt$ in each row. Reject the pair if any row exceeds the latter quantity. Compare squared values of $H$ and take a square root only at the end.
 
-\subsection*{What the calculation verifies}
-The program \path{anexo/cotas12.py} checks the four signs in the certificate, counts retained pairs and reconstructs the endpoints for ten tolerances. At $50\,\mu$V, the initial upper bound of $10.17694$ ms leaves open the possibility of reaching 10 ms. The refined bound of $9.42284$ ms rules it out.
+\subsection*{Scope of the integer verification}
+The program \path{anexo/cotas12.py} checks the four signs in the certificate, counts retained pairs and reconstructs the endpoints for ten tolerances. At $50\,\mu$V, the initial upper bound of $10.17694$ ms exceeds the 10 ms target. The refined bound of $9.42284$ ms excludes that target for every compatible pair in the archive.
 
 The calculation takes archived nodal maxima and electrical errors as inputs. An independent audit of the original classification would require lead RMS values for every pair or the data needed to reconstruct them.
 \reviewnote{A different anatomy, activation sequence or pulse family requires a fresh check of the matrices and the assumptions behind the proof.}

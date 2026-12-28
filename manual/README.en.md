@@ -42,7 +42,7 @@ Links use PDF page numbers, including the cover and contents. Each problem inclu
 | [10. Timing, gain and residual patterns](en/manual.pdf#page=56) | [11](en/problemas.pdf#page=15), [15](en/problemas.pdf#page=19), [20](en/problemas.pdf#page=24) |
 | [11. Uncertainty in the reference ECG](en/manual.pdf#page=61) | [11](en/problemas.pdf#page=15), [16](en/problemas.pdf#page=20) |
 | [12. Uncertainty in the weights and the ECG](en/manual.pdf#page=65) | [12](en/problemas.pdf#page=16), [19](en/problemas.pdf#page=23) |
-| [13. Reproducing the results and limits of inference](en/manual.pdf#page=70) | [04](en/problemas.pdf#page=8), [08](en/problemas.pdf#page=12), [17](en/problemas.pdf#page=21), [18](en/problemas.pdf#page=22) |
+| [13. Reproducibility and limits of inference](en/manual.pdf#page=70) | [04](en/problemas.pdf#page=8), [08](en/problemas.pdf#page=12), [17](en/problemas.pdf#page=21), [18](en/problemas.pdf#page=22) |
 | [14. Ventricular electrophysiology and the ORd model](en/manual.pdf#page=75) | [21](en/problemas.pdf#page=29) |
 | [15. Cellular heterogeneity and T-wave morphology](en/manual.pdf#page=80) | [22](en/problemas.pdf#page=30), [23](en/problemas.pdf#page=31), [31](en/problemas.pdf#page=40), [32](en/problemas.pdf#page=41), [33](en/problemas.pdf#page=42), [34](en/problemas.pdf#page=43) |
 | [16. Spatial distribution of recovery](en/manual.pdf#page=90) | [24](en/problemas.pdf#page=32), [35](en/problemas.pdf#page=44) |

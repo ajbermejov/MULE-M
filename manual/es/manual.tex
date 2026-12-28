@@ -59,13 +59,13 @@
 \endgroup
 \end{titlepage}
 \chapter*{Two predictions of the same beat}
-\noindent In lead V6 of record 00057, the recorded peak reaches $1\,568\,\mu\mathrm V$. On the cover, the orange trace reaches 1\,443 and the teal trace 912. Had I used peak height to choose a model, I would have picked the orange trace. Yet over the full 560\,ms beat the teal trace gives the smaller error. The difference is clearest as the voltage falls just after the peak.
+\noindent In lead V6 of record 00057, the recorded peak reaches $1\,568\,\mu\mathrm V$. On the cover, the orange trace reaches 1\,443 and the teal trace 912. Had I used peak height to choose a model, I would have picked the orange trace. Over the full 560\,ms beat, the teal trace gives the smaller error. The difference is clearest as the voltage falls just after the peak.
 
-I found a second reversal when I compared five recordings in MULE-M. One model gave the lower pooled error with leads I, II and the six chest leads. The other ranked first when I added III, aVR, aVL and aVF. I kept each model’s predictions fixed across the two comparisons. Why did the choice of leads alone change the ranking?
+I found a second reversal when I compared five recordings in MULE-M. KCL 01 had the lower pooled error for I, II, and the six precordial leads. The Gerach-based model had the lower error when I included III, aVR, aVL, and aVF. I kept each model’s predictions fixed across the two comparisons. Why did the choice of leads alone change the ranking?
 
-Chapters 1--4 develop the methods and findings of my study \emph{Lead weighting and rank reversal in a forward ECG comparison}. Equations (1)--(13) retain the numbering of the article. Chapters 5--12 return to the recordings to examine timing, amplitude and uncertainty in the observation. Chapter 13 shows how to check the result with the application or a spreadsheet.
+Chapters 1--4 develop the methods and findings of my study \emph{Lead weighting and rank reversal in a forward ECG comparison}. Equations (1)--(13) retain the numbering of the article. In Chapters 5--12, I use the same recordings to study timing, amplitude, and uncertainty in the reference ECG. Chapter 13 shows how to check the result with the application or a spreadsheet.
 
-Chapters 14--20 examine ventricular recovery. Protocol I11-A holds activation fixed. Section 17.6 asks how far recovery maps can differ while meeting all twelve electrical limits.
+In Chapters 14--20, I examine ventricular recovery. With activation fixed under protocol I11-A, how much can two recovery maps differ while meeting all twelve electrical limits? Section 17.6 gives the bounds.
 
 In \hyperref[part:vg]{Part V}, Chapters 21 and 22 compare the integral of a bipolar lead with action potential duration and shape. Chapters 23 and 24 examine how the choice of baseline affects ST measurements in synthetic traces and in the STAFF III pilot study.
 
@@ -81,7 +81,7 @@ Chapter~\ref{ch:group} traces the sign change as lead weights vary. The comparis
 
 \medskip\noindent\textrm{\hyperref[atlas:index]{Waveform atlas} \qquad \hyperref[exam]{Review questions} \qquad \hyperref[finder]{Equation finder}}\par
 
-\smallskip{\noindent\small The cover shows lead V6 of record 00057, with the assessment median and the selected KK and GK predictions. The horizontal span is 560\,ms. The three curves share one amplitude scale. The black trace is the recorded median, the teal trace KK and the orange trace GK.\par}
+\smallskip{\noindent\small The cover shows 560\,ms of lead V6 in record 00057. The recorded median beat for the assessment segment (black) and the selected predictions KK (teal) and GK (orange) share the same voltage scale.\par}
 \begingroup\small\setlength{\parskip}{0pt}\linespread{0.965}\selectfont\tableofcontents\endgroup
 \mainmatter
 \part{Cardiac models and comparison criteria}
@@ -89,7 +89,7 @@ Chapter~\ref{ch:group} traces the sign change as lead weights vary. The comparis
 \chapter{The forward problem in electrocardiography}
 \label{ch:phys}
 
-I compared the two models in MULE-M (\emph{Multiscale Laboratory for Electrocardiology – Modeling}) using the same five ECGs in two successive calculations. I first included leads I, II and the six chest leads. I then added the other four limb leads without recalculating the potentials.
+I used MULE-M (\emph{Multiscale Laboratory for Electrocardiology – Modeling}) to compare KCL 01 (K) and the Gerach-based model (G) on five ECGs. I scored the same predictions twice, first using I, II, and the six precordial leads, then including the other four limb leads.
 
 \begin{center}
 \begin{tabular}{lrrr}
@@ -102,15 +102,15 @@ All twelve & 207.808 & 205.945 & $+1.864$\\
 \end{tabular}
 \end{center}
 
-Entries are pooled root mean square errors (RMSEs) in $\mu\mathrm V$ and their differences, computed before rounding. Both errors fall because the four extra channels have smaller mean squared errors than the original eight and the denominator grows with the channel count. The larger reduction for G reverses the order of the models. Neither the polarity of a wave nor the direction of cardiac activation has changed.
+Entries are pooled root mean square errors (RMSEs) in $\mu\mathrm V$ and their differences, computed before rounding. For each model, the mean squared error across the four additional leads is lower than the mean across the original eight. Including all twelve leads therefore reduces both pooled RMSEs. The larger reduction for G reverses the ranking.
 
-I held the waveforms fixed to isolate the effect of the error measure on the ranking. Altering the anatomy during fitting or refining the mesh could also have changed the prediction.
+Holding the waveforms fixed isolates the effect of lead selection. Wave polarity and the direction of activation remain unchanged. Altering the anatomy during fitting or refining the mesh could change the predicted signals.
 
 \section{The twelve leads and their reference potentials}
 
-Let $A$, $B$ and $C$ denote right arm, left arm and left leg potentials. Lead I records $B-A$ and lead II records $C-A$. Each chest lead subtracts the Wilson central terminal potential $(A+B+C)/3$ from its own contact potential. The right leg electrode does not enter these equations. Adding the same voltage to all nine measuring contacts leaves every lead unchanged. Eight independent coordinates therefore suffice in the ideal case. Changing $A$ alone by $\delta$ shifts I and II by $-\delta$ and each chest lead by $-\delta/3$. The reference thus spreads the effect of a placement error.
+Let $A$, $B$ and $C$ denote right arm, left arm and left leg potentials. Lead I records $B-A$ and lead II records $C-A$. Each precordial lead measures its electrode potential relative to the Wilson central terminal, $(A+B+C)/3$. The right leg electrode does not enter these equations. Adding the same voltage to all nine measuring contacts leaves every lead unchanged. Eight independent coordinates therefore suffice in the ideal case. Changing $A$ alone by $\delta$ shifts I and II by $-\delta$ and each precordial lead by $-\delta/3$. An error at a single electrode can thus affect several leads.
 
-Consider a single sample with the same chest lead errors for all predictions. Define error as predicted minus measured voltage. This numerical example uses $\mu\mathrm V$ for voltage and $\mu\mathrm V^2$ for the sum of squares over the six limb leads.
+Consider a single sample with the same precordial lead errors for all predictions. Define error as predicted minus measured voltage. This numerical example uses $\mu\mathrm V$ for voltage and $\mu\mathrm V^2$ for the sum of squares over the six limb leads.
 
 \begin{center}
 \begin{tabular}{lrrrrrrr}
@@ -188,7 +188,7 @@ Torso sites stand in for limb contacts. Normalized interpolation weights combine
  =Hu,\qquad H=\begin{pmatrix}-1&1\\-1/2&-1/2\\1&-1/2\\-1/2&1\end{pmatrix}.
  \tag{6}\label{paper:6}
 \end{equation}
-For an ideal error vector $e$ in I and II, giving each derived lead weight $w$ produces the limb contribution $e^\top(I_2+wH^\top H)e$. Multiplication gives diagonal entries $5/2$ and off-diagonal entries $-7/4$ in $H^\top H$. Its eigenvalues along $(1,1)$ and $(1,-1)$ are $3/4$ and $17/4$. At $w=1$ the full multipliers are 1.75 and 5.25. We can now reproduce the opening example directly, since $200(1.75)=350$ and $128(5.25)=672$.
+For an ideal error vector $e$ in I and II, giving each derived lead weight $w$ produces the limb contribution $e^\top(I_2+wH^\top H)e$. Multiplication gives diagonal entries $5/2$ and off-diagonal entries $-7/4$ in $H^\top H$. Its eigenvalues along $(1,1)$ and $(1,-1)$ are $3/4$ and $17/4$. At $w=1$ the full multipliers are 1.75 and 5.25. These factors reproduce the opening example, since $200(1.75)=350$ and $128(5.25)=672$.
 
 \section{Model configuration and selection}
 
@@ -249,22 +249,22 @@ Atrioventricular delay (ms) & $[40,120]$ &65&95&95\\
 \section{Scale of the objective function}
 For example, the insertion shift contributes $(15/50)^2=0.09$ to the sum before averaging. Each model had 20 evaluations on all twelve leads, counting the start as trial zero. In the supplement's \texttt{seleccion/population.csv}, K trial 14 has $E=0.206418$ mV, $E_0=0.220573$ mV, $\bar r=0.362950$ and mean squared normalized displacement 0.181444. Full precision gives $J=0.786488$. The first observed minimum for G occurred at trial 15 with $J=0.817874$. These dimensionless costs describe selection on fold 9. The opening comparison uses errors in microvolts on fold 10. Changing the lead weights or omitting an evaluation record leaves both selections intact.
 
-Try calculating the terms in (7) separately. For K they are approximately
+For K, the three terms in (7) are approximately
 \[
   0.55(0.206418/0.220573)^2\simeq 0.482,\,
   0.45(1-0.362950)\simeq 0.287,\,
   0.10(0.181444)\simeq 0.018.
 \]
-Use the unrounded terms to recover the reported cost. Converting both RMSEs to microvolts leaves the ratio unchanged. Converting just the numerator would multiply the first contribution by a million. The opening table reports differences in microvolts. Could a $2\,\mu\mathrm V$ change in a prediction reverse the sign of either difference?
+Use the unrounded terms to recover the reported cost. Converting both RMSEs to microvolts leaves the ratio unchanged. Converting just the numerator would multiply the first contribution by a million. If one model's prediction changes by at most $2\,\mu\mathrm V$ in the pooled RMS norm for each lead set and the other stays fixed, which ranking could reverse?
 
-For K, the selected surface-to-volume ratio and inward time constant both lie at their lower bounds. The table gives the search ranges and selected values but cannot show how the objective would behave outside those ranges. Chapter~\ref{ch:atlas} returns to this distinction with a worked example.
+For K, the selected surface-to-volume ratio and inward time constant both lie at their lower bounds. The trials give no information about the objective beyond those bounds. Chapter~\ref{ch:atlas} examines the effects of the search design on parameter estimates.
 
-The next chapter uses two mesh refinement experiments to assess the numerical accuracy of the waveforms. To reproduce the score directly, turn to Chapter~\ref{ch:group}.
+Chapter 2 examines the sensitivity of the waveforms to mesh refinement in two experiments. Chapter~\ref{ch:group} gives the calculation for each lead set.
 
 \chapter{Effect of mesh refinement on the ECG}
 \label{ch:mesh}
 
-A change in electrode voltage after mesh refinement has two possible explanations. Excitation may have reached a different region of the heart at that instant. The refined torso may also transmit the same cardiac activity differently to the skin. Both effects enter the coupled calculation.
+Mesh refinement can change electrode voltages in two ways. At a given instant, excitation may have reached a different region of the heart. The refined torso model may also transmit the same cardiac activity differently to the skin. The coupled calculation includes both effects.
 
 \section{Contributions of the source and transfer operator}
 
@@ -315,7 +315,7 @@ Prescribed, alternative & U1 to U2 &4.92&4.53&5.413&3.515\\
 \end{tabular}
 \end{center}
 
-The first six rows correspond to the two panels of the paper's Figure 2. The source tables are \texttt{espacial/convergencia.csv} and \texttt{uniforme/campo.csv}. The increase from 15.52\% to 30.08\% for G breaks monotonicity. A single increase is insufficient evidence of divergence. The laboratory criterion requires two consecutive changes strictly below 2\%. Even the 1.98\% result for G follows a change of 2.66\%.
+The first six rows correspond to the two panels of the paper's Figure 2. The source tables are \texttt{espacial/convergencia.csv} and \texttt{uniforme/campo.csv}. The increase from 15.52\% to 30.08\% for G breaks monotonicity. A single increase is insufficient evidence of divergence. The laboratory criterion requires two consecutive changes strictly below 2\%. For G, the 1.98\% change follows a 2.66\% change and therefore fails this criterion.
 
 \subsection{Variations in the prescribed source}
 
@@ -342,15 +342,15 @@ L2 & Application &\multicolumn{6}{c}{40.125 at every level}\\
 \end{tabular}
 \end{center}
 
-From 40 to 800 ms the nominal step of $1/64$ ms requires 48,640 active steps. With the selected L2 parameters the step of $1/128$ ms requires 97,280. Only the first 16 of these appear in the application snapshot. For the nominal U2 and U3 traces the common active interval in that snapshot ends at 62 ms. Peak absolute differences there reach 4.072 and $5.645\,\mu\mathrm V$ for K and G, both in V1. Initial ventricular activation on U1 occurs at 183.003 and 169.205 ms, respectively. The common early segment misses ventricular depolarization and repolarization. No partial trajectory contributes to the whole-beat comparison.
+The active interval (40--800 ms) spans 48,640 steps of $1/64$ ms at the nominal settings and 97,280 steps of $1/128$ ms at the selected L2 settings. The L2 snapshot in the application covers only the first 16 steps. For the nominal U2 and U3 traces the common active interval in that snapshot ends at 62 ms. Peak absolute differences there reach 4.072 and $5.645\,\mu\mathrm V$ for K and G, both in V1. Initial ventricular activation on U1 occurs at 183.003 and 169.205 ms, respectively. The common early segment misses ventricular depolarization and repolarization. No partial trajectory contributes to the whole-beat comparison.
 
 \section{Scope of numerical verification}
 
-The L2 archive records 294 coupled trajectories for K and 259 for G. For non-zero loads the largest relative field residual $\|KU-b\|_2/\|b\|_2$ was below $9.02\times10^{-10}$. This tests satisfaction of the discrete field equation. The maximum scaled absolute row-sum bound for diffusion was 0.99841. Eliminating the grounded field subtracts a positive semidefinite term from $K_i$, so checking the bound on $1000\Delta t M^{-1}K_i/(\beta C_m)$ against one tests stability along the negative real axis for diffusion alone. The bound leaves nonlinear activation error unquantified. The \texttt{dt} rows in \path{espacial/convergencia.csv} compare two steps on the same mesh relative to the norm of the smaller-step beat. One pair cannot establish the temporal order of convergence.
+The L2 archive records 294 coupled trajectories for K and 259 for G. For nonzero loads the largest relative field residual $\|KU-b\|_2/\|b\|_2$ was below $9.02\times10^{-10}$. This residual measures how closely the solution satisfies the discrete field equation. The maximum scaled absolute row-sum bound for diffusion was 0.99841. Eliminating the grounded field subtracts a positive semidefinite term from $K_i$, so checking the bound on $1000\Delta t M^{-1}K_i/(\beta C_m)$ against one tests stability along the negative real axis for diffusion alone. The bound leaves nonlinear activation error unquantified. The \texttt{dt} rows in \path{espacial/convergencia.csv} compare two steps on the same mesh relative to the norm of the smaller-step beat. One pair cannot establish the temporal order of convergence.
 
 The local uniform protocol also requires 801 samples per lead, activation of at least 95\% in each of the atrial and ventricular regions, a maximum relative residual at most $10^{-9}$, a diffusion bound below one and two successive changes below 2\% per anatomy. The complete series shown here fail the last condition. The incomplete series cannot yet supply the comparison.
 
-All 260 file digests matched the repeat manifest. This checks file integrity. Independent verification would require common benchmark inputs and a separate implementation \cite{niederer}. For the ranking question, the 30.08\% change in a nominal, unaligned beat cannot serve as an uncertainty interval around the $1.864\,\mu\mathrm V$ difference between fitted scores. To test persistence of that sign, one would need complete predictions at the selected settings on comparable meshes, scored against the same observations with the same alignment and lead weights.
+All 260 file digests matched the repeat manifest, confirming file integrity. Independent verification would require common benchmark inputs and a separate implementation \cite{niederer}. The 30.08\% change in a nominal, unaligned beat cannot serve as an uncertainty interval around the $1.864\,\mu\mathrm V$ difference between fitted scores. Testing whether the sign persists requires complete predictions at the selected settings on comparable meshes, scored against the same observations with the same alignment and lead weights.
 
 \chapter{Lead weighting and rank reversal}\label{ch:group}
 In \path{seleccion/errores.csv} each person contributes twelve rows, sixty in all. Hide III, aVR, aVL and aVF and compute the pooled RMSE on the remaining forty rows. K has the smaller error. Restore the twenty hidden rows and G has the smaller error. Electrode positions and activation times have stayed fixed.
@@ -358,7 +358,7 @@ In \path{seleccion/errores.csv} each person contributes twelve rows, sixty in al
 \section{Linear dependence among limb leads}
 Recall cases A and C in Chapter~\ref{ch:phys}. C has the smaller squared error in I and II, 128 against 200. Across the six limb leads it has the larger one, 672 against 350. In case C the two errors have opposite signs, so the error in III reaches $-16\,\mu\mathrm V$. With the four additional leads given unit weight, the energy along the sum direction is multiplied by $1+3/4$, and along the difference direction by $1+17/4$. The measurement space has the same dimension, yet the two directions now carry different weights in the loss.
 
-Now consider an actual recorded beat. In the sampled signals across the ten recordings the maximum absolute defect in $\mathrm{II}-\mathrm{I}-\mathrm{III}$ was $1\,\mu\mathrm V$. In the full-record median beats before centering, the record maxima ranged from 33 to $80\,\mu\mathrm V$. Taking a median separately in each channel need not preserve a sum. For example, take three simultaneous pairs $(0,0),(1,0),(0,1)$. Both component medians are zero and the median of their sums is one. The study retains the measured leads as stored. Reconstructing them from I and II would answer a different question.
+Across the ten recordings, the maximum absolute deviation from Einthoven's law, measured as the magnitude of $\mathrm{II}-\mathrm{I}-\mathrm{III}$, was $1\,\mu\mathrm V$. Before centering, the corresponding maxima in the leadwise median beats ranged from 33 to $80\,\mu\mathrm V$. Taking a median separately in each channel need not preserve a sum. For example, take three simultaneous pairs $(0,0),(1,0),(0,1)$. Both component medians are zero and the median of their sums is one. The analysis uses the recorded limb leads because reconstructing them from I and II would impose the identity exactly.
 
 \section{Calculation of the tie weight}
 For $n$ participants, write $q_{sr\ell}$ for the channel RMSE in microvolts for model $s$, record $r$ and lead $\ell$. Each value already contains a mean over 281 time samples. Set $A_s$ equal to the sum of $q^2$ for I, II and V1--V6 and $B_s$ to the sum for the four remaining limb leads. The full sample contributes 40 terms to $A$ and 20 to $B$.
@@ -374,7 +374,7 @@ K&2,227,214.555324&363,839.009036\\
 G&2,272,401.160971&272,389.769862\\\bottomrule
 \end{tabular}
 \end{center}
-Equality of two non-negative roots is equivalent to equality of their squares. The common denominator cancels. Rearrange $A_K+wB_K=A_G+wB_G$ to obtain
+Equality of two nonnegative roots is equivalent to equality of their squares. The common denominator cancels. Rearrange $A_K+wB_K=A_G+wB_G$ to obtain
 \begin{equation}
  w_*=\frac{A_G-A_K}{B_K-B_G} \simeq\frac{45\,186.605647}{91\,449.239174}
  \simeq 0.49411680245 .\tag{9}\label{paper:9}
@@ -383,11 +383,11 @@ The line $-45\,186.605647+91\,449.239174w$ is the numerator of the difference of
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.98\linewidth]{figures/cross.pdf}
-\caption{Rescoring the selected group predictions. The solid line uses all records. Removing 00203 moves the crossing toward zero. Removing 00079 leaves the long-dashed curve below zero throughout. Source: the 60 paired channel errors in the numerical supplement.}\label{fig:cross}
+\caption{Pooled RMSE difference for the selected group predictions, calculated from the 60 paired channel errors in the numerical supplement. The solid curve includes all five recordings. Omitting 00203 shifts the crossing toward zero. With 00079 omitted, the long-dashed curve remains below zero.}\label{fig:cross}
 \end{figure}
 
 \section{Influence of individual participants}
-Under \emph{Research}, open \emph{RMSE sensitivity}. Move the common weight from zero to one. The endpoints are $-2.382$ and $+1.864\,\mu\mathrm V$. The slider value 0.494 approximates the weight at which the models tie. Select 00079 for omission, leaving four people. The upper endpoint is now negative. To reproduce the change, remove all twelve rows for the participant before computing either sum.
+Under \emph{Research}, open \emph{RMSE sensitivity}. Move the common weight from zero to one. The endpoints are $-2.382$ and $+1.864\,\mu\mathrm V$. The slider value 0.494 approximates the weight at which the models tie. Select 00079 under \emph{Omit one record}. The difference at unit weight is negative for the four remaining participants. To reproduce the change, remove all twelve rows for the participant before computing either sum.
 \begin{center}\small
 \begin{tabular}{lrrrr}\toprule
 Omitted&$\Delta(0)$&$\Delta(1)$&$w_*$&Independent radius (\%)\\\midrule
@@ -414,7 +414,7 @@ For $w_\ell=1+\delta_\ell$, $|\delta_\ell|\le\varepsilon<1$, the numerator becom
 \end{equation}
 If $L_h=0$, the models tie for every choice of weights. If $S_h=0$ the starting point is a tie. A ratio of one precludes a tie with strictly positive weights. Otherwise, the ranking is stable below the critical radius and can reverse above it. At 5\% the smallest signed numerator in the full sample is still positive. At 10\% one can make it negative. The 5\% guarantee fails in three rows of the reduced sample table.
 
-After omitting 00201 the common path never crosses, yet a change of about 0.36\% per lead can reach a tie. This is possible because the common path prevents eight weights from moving and forces four to move together. The independent box allows a direction that the slider cannot follow.
+After omitting 00201 the common path never crosses, yet a change of about 0.36\% per lead can reach a tie. The slider varies four weights together and keeps eight fixed. Allowing all twelve weights to vary independently makes this tie possible.
 
 \section{Comparison of error measures}
 \begin{center}\small
@@ -428,16 +428,16 @@ Selected, I, II and V1--V6 &235.97&238.35&251.40\\\bottomrule
 \end{center}
 All entries are RMSE in microvolts. The gain-only control reached the lower bound of 0.10 for both models. Judge each row against its own reference. The reference itself changes when leads change.
 
-Pairing the six chest leads with every possible pair of limb leads gives fifteen sets of eight. K has the lower RMSE in twelve sets. G has the lower RMSE with I and III, I and aVL, or III and aVL. Differences span $-6.74$ (II and aVF) to $+3.03\,\mu\mathrm V$ (I and aVL). Across the 60 record--lead pairs, mean absolute error favors K (129.06 versus $135.13\,\mu\mathrm V$), whereas mean correlation favors G (0.255 versus 0.306). Correlation can remain one after doubling a non-constant trace. RMSE penalizes that gain error and gives large excursions quadratic influence. All fifteen pairs reuse the same records. Testing selection on eight leads would require repeating the search under that criterion.
+Pairing the six precordial leads with every possible pair of limb leads gives fifteen sets of eight. K has the lower RMSE in twelve sets. G has the lower RMSE with I and III, I and aVL, or III and aVL. Differences span $-6.74$ (II and aVF) to $+3.03\,\mu\mathrm V$ (I and aVL). Across the 60 record--lead pairs, mean absolute error favors K (129.06 versus $135.13\,\mu\mathrm V$), whereas mean correlation favors G (0.255 versus 0.306). Doubling a nonconstant trace preserves its correlation of one with the original. RMSE penalizes that gain error and gives large excursions quadratic influence. All fifteen pairs reuse the same records. Testing selection on eight leads would require repeating the search under that criterion.
 
-Even where the same twelve channels are used, averaging five participant RMSE differences gives $+2.93\,\mu\mathrm V$, compared with $+1.864\,\mu\mathrm V$ after pooling the squares. For two people with errors 0 and 10 the corresponding mean of roots is 5 and the pooled root is $\sqrt{50}$. This distinction matters in the next experiment, where each person has four fitted predictions.
+Even where the same twelve channels are used, averaging five participant RMSE differences gives $+2.93\,\mu\mathrm V$, compared with $+1.864\,\mu\mathrm V$ after pooling the squares. For two people with errors 0 and 10 the corresponding mean of roots is 5 and the pooled root is $\sqrt{50}$. In the next experiment, each participant contributes four fitted predictions.
 
 \chapter{Effect of synthetic images on individual fitting}\label{ch:images}
 
 For record 00057, K has the lower error by $2.89\,\mu\mathrm V$ with G images and by $27.40\,\mu\mathrm V$ with K images. K ranks first with either image source, but its advantage changes by nearly $25\,\mu\mathrm V$. This change is the \emph{interaction}.
 
 \section{Four fits per recording}
-Personalization studies may combine ECGs and anatomical information \cite{camps}. In this experiment each template supplied synthetic images of a torso and a heart envelope, representing computed tomography and magnetic resonance imaging respectively. The contours came from rasterized templates. The intensities were illustrative. Neither set of contours measures the participant's anatomy. Changing the geometry may affect both propagation in the heart and the paths taken by currents through the torso. This experiment examines their combined effect.
+Personalization studies may combine ECGs and anatomical information \cite{camps}. In this experiment each template supplied synthetic images of a torso and a heart envelope, representing computed tomography and magnetic resonance imaging respectively. The contours came from rasterized templates, with image intensities assigned for illustration. Neither template measures the participant's anatomy. Changing the geometry may affect both propagation in the heart and the paths taken by currents through the torso. This experiment examines their combined effect.
 
 The first letter of each pair denotes the solver and the second denotes the image source.
 \begin{center}
@@ -449,7 +449,7 @@ G solver & GK & GG\\\bottomrule
 \end{center}
 To compare solvers, subtract within a column. Moving diagonally from KK to GG changes both solver and image source.
 
-Start again from the ten seconds of each fold 10 recording. Detect beats separately in the first seven seconds for fitting and the remaining three seconds for assessment. This split avoids using an assessment beat in fitting. Both segments come from the same person. The group fit used all ten seconds.
+For each 10-second recording in fold 10, detect beats separately in the first seven seconds (fitting) and the final three seconds (assessment). The segments share a participant but no beats. The group fit used all ten seconds.
 
 In 38 of the 300 evaluations on mesh L2 a simulated fiducial fell between 172 and 178\,ms. To recover the preceding 180\,ms the study extended the simulation backward by 2 to 8\,ms at unstimulated equilibrium. It required zero voltage in all leads during the first 40\,ms and checked the fiducial after shifting the origin. Five of the twenty selected fits needed this treatment. Measured signals were never extended.
 
@@ -464,7 +464,7 @@ The joint search added six geometric controls to the eight electrical controls. 
  +0.12\left(\frac{d}{10\,\mathrm{mm}}\right)^2+
  \frac{0.08}{14}\sum_{j=1}^{14} z_j^2 .\tag{12}\label{paper:12}
 \end{equation}
-Measure the torso diameter along two axes at nine relative heights and average the 18 squared discrepancies. Repeat for the heart. Take the mean of these two results, including the squared center separation as a third term when the structures share coordinates. The square root gives $d$. Dividing by 10\,mm makes the ratio dimensionless. The divisor 14 in the last term counts the controls. The search also evaluated fourteen proposals in addition to the starting point.
+Measure the torso diameter along two axes at nine relative heights and average the 18 squared discrepancies. Repeat for the heart. Take the mean of these two results, including the squared center separation as a third term when the structures share coordinates. The square root gives $d$. Dividing by 10\,mm makes the ratio dimensionless. The divisor 14 in the penalty counts the eight electrical and six geometric controls.
 
 In GG for 00057, candidate 12 reduced the cost from 1.080900 to 0.814155. The latter is the sum of 0.560144 for squared relative error, 0.216586 for correlation, 0.008854 for geometry and 0.028571 for the step penalty. The training RMSE was 189.766 and the assessment RMSE was $189.186\,\mu\mathrm V$. The training objective determined which candidate was selected.
 
@@ -484,9 +484,9 @@ Record& KK&GK&KG&GG&KG$-$GG&KK$-$GK\\\midrule
 \end{center}
 The mean of the penultimate column is $d_G$ and the mean of the last is $d_K$. The interaction is $d_K-d_G$. The two contrasts have opposite signs for records 00079, 00129 and 00201. For 00057, both contrasts are negative. Subtracting the first from the second gives $-24.509\,\mu\mathrm V$. The published contrasts use unrounded errors.
 
-Try to recover the first line from the supplement. Collect the twelve selected channel errors for 00057 and KK in millivolts. Squaring, averaging and taking the square root gives about $0.191619$ mV. Multiply by 1,000 to obtain the first entry. With all five rows, the mean of the KK column is $204.171\,\mu\mathrm V$. Pooling all sixty squared channel errors before taking the square root gives more weight to records with large errors. The order of these operations can change the ranking.
+For KK in record 00057, the root mean square of the twelve selected channel errors is about $0.191619$ mV. Multiply by 1,000 to express the result in microvolts. With all five rows, the mean of the KK column is $204.171\,\mu\mathrm V$. Pooling all sixty squared channel errors before taking the square root gives more weight to records with large errors. The order of these operations can change the ranking.
 
-Now compare the initial and selected configurations. Both columns give mean RMSE in microvolts on the same three-second assessment segments.
+The initial and selected configurations were evaluated on the same three-second assessment segments. The table reports mean RMSE in microvolts.
 \begin{center}
 \begin{tabular}{lrrr}\toprule
 Condition&Initial&Selected&Reduction ($\mu\mathrm V$)\\\midrule
@@ -496,7 +496,7 @@ KG&203.040&200.484&2.557\\
 GG&215.378&195.967&19.411\\\bottomrule
 \end{tabular}
 \end{center}
-GG improves more than KG, which explains the sign change for G images. The starting points already reflect the image source. The interaction goes from about $-16.44$ to $-23.64\,\mu\mathrm V$. Attributing the entire final difference to parameter search would miss the first $16.44\,\mu\mathrm V$. To measure the change during fitting, subtract the initial interaction from the final one for each participant and average those differences.
+With G images, joint fitting reduced RMSE more for GG than for KG, reversing their ranking. The mean solver--image interaction was already $-16.44\,\mu\mathrm V$ before joint fitting and reached $-23.64\,\mu\mathrm V$ afterward. The mean of the five paired changes was $-7.20\,\mu\mathrm V$.
 
 \section{Weight assigned to each image source}
 Assign a fraction $p$ of the total weight to the contrast for K images and the rest to the contrast for G images. The weighted mean is $(1-p)d_G+p d_K$. For $d_G\ne d_K$, the tie occurs at
@@ -521,17 +521,17 @@ The eight-lead row rescores the same selected fits on I, II and V1--V6. With eig
 \section{Enumerating the resamples}
 Number the rows from one to five. A resample such as $(1,1,2,4,5)$ counts 00057 twice and leaves out 00129. Keep all four fits for each participant together. Sampling five rows with replacement gives $5^5=3,125$ ordered samples. For each tuple calculate the mean contrasts and their difference. Sort each list independently and take entries 79 and 3,047, counting from one. The 2.5th and 97.5th percentiles are $[-1.85,11.89]$ for $d_G$, $[-24.22,-14.07]$ for $d_K$ and $[-26.52,-21.32]\,\mu\mathrm V$ for the interaction.
 
-As a check, repeat the row for 00057 five times. Its mean interaction must equal that row's interaction. In fact all five interactions are negative, so every resampled mean interaction must be negative too. The calculation conditions on the observed fits. It cannot tell us the distribution of fits in new participants. When resampling the threshold, distinguish interior crossings, endpoint ties and resamples with no tie. If both contrasts have the same strict sign, no mixture ties.
+As a check, repeat the row for 00057 five times. Its mean interaction must equal that row's interaction. All five interactions are negative, so every resampled mean is negative. The resampling holds the fitted predictions fixed and cannot estimate the distribution of fits in new participants. When resampling the threshold, distinguish interior crossings, endpoint ties and resamples with no tie. If both contrasts have the same strict sign, no mixture ties.
 
 To reconstruct the L2 tables, use the channel errors in \path{seleccion/individual.csv}, convert millivolts to microvolts and compare each cell with \path{uniforme/contrastes.csv}. The latter also gives the other protocols. The rescoring exercise uses \path{seleccion/candidates.csv}.
 
 \part{Analysis of predictions and errors}
 
 \chapter{Parameter identifiability and ECG fitting}\label{ch:atlas}
-The two selected models have the same atrioventricular delay. How much does that agreement tell us about impulse conduction? The answer depends on which other parameter combinations were tried. This chapter and those that follow extend the analyses in the article.
+Both selected models have the same atrioventricular delay. To interpret this agreement, we need to know which combinations of conductivity and delay were tested. The analyses in this and subsequent chapters extend those in the article.
 
 \section{Conductivity and delay in the search design}
-Both selected group fits have a programmed delay of 95\,ms. In \emph{each} set of twenty trials the only observed combinations of torso conductivity and atrioventricular delay are $(0.20,65)$ three times and $(0.34,95)$ seventeen times, in S/m and ms respectively. In those units
+The selected delay is 95\,ms. In \emph{each} set of twenty trials, the only combinations of torso conductivity and atrioventricular delay are $(0.20,65)$ three times and $(0.34,95)$ seventeen times, in S/m and ms respectively. In those units
 \[
   \frac{\sigma_T-0.20}{0.14}=\frac{\Delta_{\rm AV}-65}{30}=t,\qquad t\in\{0,1\}.
 \]
@@ -552,9 +552,9 @@ $\beta$ ($\mathrm m^{-1}$)&$\tau_{\rm close}=115$\,ms&$\tau_{\rm close}=145$\,ms
 9,000&217.202 (11)&211.757 (19)\\\bottomrule
 \end{tabular}
 \end{center}
-From trial 7, move down and then right. The first step costs $4.860\,\mu\mathrm V$ and the second recovers $5.444\,\mu\mathrm V$ using unrounded errors. Trial 19 finishes only $0.584\,\mu\mathrm V$ below trial 7. Meanwhile mean correlation rises from 0.24965 to 0.28746. At an instant with the fields fixed, the change in $\beta$ would multiply the diffusion factor in (5) by two thirds. The fields evolve during the beat, and similar RMSEs can mask differences in waveform shape.
+At $\tau_{\rm close}=115$\,ms, increasing $\beta$ from 6,000 to $9{,}000\,\mathrm m^{-1}$ raised RMSE by $4.860\,\mu\mathrm V$. Increasing $\tau_{\rm close}$ to 145\,ms at this $\beta$ lowered RMSE by $5.444\,\mu\mathrm V$. With unrounded errors, the net reduction between trials 7 and 19 was $0.584\,\mu\mathrm V$. Mean correlation rose from 0.24965 to 0.28746. At fixed fields, the change in $\beta$ multiplies the diffusion factor in (5) by two thirds. As the fields evolve, similar RMSEs can mask differences in waveform shape.
 
-In K the selected $\beta$ and $\tau_{\rm in}$ meet their lower bounds. A future study could examine a profile $P_j(a)=\min_{\theta:\theta_j=a}J(\theta)$ from several starts, reporting both the data term and the penalty. A narrow minimum may depend on the penalty. A profile of this heuristic cost has no automatic confidence level. The programmed delay itself measures time between model events and cannot be read as a measured PR interval.
+In K the selected $\beta$ and $\tau_{\rm in}$ meet their lower bounds. To assess sensitivity to those bounds, estimate the profile $P_j(a)=\min_{\theta:\theta_j=a}J(\theta)$ from several starting points. Report the data term and penalty separately because the penalty can narrow the minimum. The profile alone gives no confidence level. The programmed delay measures the time between model events and cannot be interpreted as a PR interval.
 
 \section{Amplitude and timing in V6}
 The atlas uses individual assessment medians. These signals do not reconstruct the group crossing in Chapter~\ref{ch:group}. For 00057 the assessment anchors were 7,610, 8,504 and 9,430\,ms. Zero on the horizontal axis is the alignment fiducial. Zero on the vertical axis is the mean of a channel over the window. A clinical isoelectric reference would require a separate definition.
@@ -563,17 +563,17 @@ For a descriptive partition, take the first 50 samples as early ($-180$ to $-82$
 
 In V6 the measured peak is $1,568\,\mu\mathrm V$ at $+2$\,ms. GK reaches 1,443 at zero and KK reaches 912 at $+6$\,ms. At $+10$\,ms the observation is still 586, against 141 for GK and 372 for KK. The central RMSEs are 237.8 for GK and 189.7 for KK. In the late region they are 151.0 and 126.1. Over the full window, the RMSE for this lead is 146.96 for KK and $177.84\,\mu\mathrm V$ for GK. Peak amplitude alone would have favored GK.
 
-Follow the same record across the chest. In V2 the observed maximum of $+686\,\mu\mathrm V$ at $-20$\,ms precedes a trough of $-1,700\,\mu\mathrm V$ at $+10$\,ms. The central excursion spans $2,386\,\mu\mathrm V$, compared with 363 for KK and 338 for GK. Subtracting a constant cannot fix this discrepancy. At $+10$ ms the GK residual is $+1,723.2\,\mu\mathrm V$. That one sample accounts for 10.15\% of the squared error for GK in V2.
+In V2 of the same recording, the observed maximum of $+686\,\mu\mathrm V$ at $-20$\,ms precedes a trough of $-1,700\,\mu\mathrm V$ at $+10$\,ms. The central excursion spans $2,386\,\mu\mathrm V$, compared with 363 for KK and 338 for GK. Subtracting a constant cannot fix this discrepancy. At $+10$ ms the GK residual is $+1,723.2\,\mu\mathrm V$. That one sample accounts for 10.15\% of the squared error for GK in V2.
 
 In II the observation at $-152$\,ms is $-4\,\mu\mathrm V$. Relative to the local mean near $-130\,\mu\mathrm V$ from $-80$ to $-60$\,ms, the prominence is positive. It could include atrial activity. The central peak reaches 1,120 at $+2$\,ms, versus 553 at $-4$ for KK and 427 at $-20$ for GK. At $+290$\,ms the observed broad elevation reaches 231 while KK and GK give $-19$ and $-26\,\mu\mathrm V$. The sign after centering alone does not establish T-wave inversion. The local mean used above falls within QRS*. Chapter 9 measures the dominant lobe relative to a different baseline, a local median.
 
 \par Record 00079 shows why two similar scores may call for different changes. In V6, GK has the smaller central RMSE (198.9 versus 241.1 for KK) but the larger late RMSE (211.8 versus 184.3). Over the whole beat, KK gives 196.180 and GK gives $199.431\,\mu\mathrm V$. The late region accounts for 56.17\% of GK's sum of squares. A long region can contribute more even when its error per sample is moderate.
 
 \section{Atlas of the five assessment records}\label{atlas:index}
-Each pair of plates shows the same observation, first with K images and then with G images. In the second plate the caption gives two lead-level contrasts. Each uses all 281 samples in that lead. Inspect the positive and negative excursions, the two flanks of the dominant complex and the parts of the beat where both models miss the same feature. Each small panel has the same voltage scale. The horizontal guides mark $-1$, 0 and $+1$\,mV and the vertical guide marks time zero. All 281 samples are plotted. The measured median is shared by the four conditions of each participant.
+Each pair of plates shows the same recorded median beat and four predictions. Plate A uses K images and plate B uses G images. The caption for plate B reports two lead-specific RMSE differences, each calculated over all 281 samples. Compare the positive and negative excursions and the slopes on either side of the dominant peak. Look for features that both models miss. All panels show the full 281 samples on a common voltage scale. The horizontal guides mark $-1$, 0, and $+1$\,mV. The vertical guide marks time zero.
 
 \subsection*{A reading exercise in V6}
-Follow V6 across the ten plates. Each A plate holds the K image source fixed and each B plate holds the G image source fixed. The table gives the RMSE in microvolts for V6 alone. Select a plate number to inspect the corresponding traces.
+The table gives the RMSE in microvolts for V6 in all ten plates. Within each plate, the two solvers use the same image source. Select a plate number to inspect the traces.
 \begin{center}\small
 \begin{tabular}{lccrrrr}\toprule
 &\multicolumn{2}{c}{Plates}&\multicolumn{2}{c}{K images}&\multicolumn{2}{c}{G images}\\
@@ -585,7 +585,7 @@ Record&K&G&KK&GK&KG&GG\\\midrule
 00203 & \hyperref[plate:5A]{5A} & \hyperref[plate:5B]{5B} & 204.09 & 253.19 & 208.90 & 239.35\\
 \bottomrule\end{tabular}
 \end{center}
-For which record does the preferred solver in V6 change when the image source changes? Subtract within each pair of columns before looking at the plates.
+In which record does the solver with the lower V6 error depend on the image source? Subtract the RMSEs within each pair of columns before inspecting the traces.
 
 \smallskip\noindent\emph{Check.} For 00129, GK has about $14\,\mu\mathrm V$ less error than KK, and KG has about $47\,\mu\mathrm V$ less than GG. Pooling all twelve leads reverses both V6 rankings (Chapter~\ref{ch:images}).
 
@@ -599,29 +599,29 @@ For which record does the preferred solver in V6 change when the image source ch
 \phantomsection\label{plate:1B}\noindent{\large\rmfamily\color{sea}Plate 1B\qquad Record 00057\qquad G images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00057G.pdf}
-\par\smallskip\noindent\small Compare aVL with V6. The channel RMSE difference KG minus GG is $+54.53\,\mu\mathrm V$ in aVL and $-48.12\,\mu\mathrm V$ in V6. Find a part of V6 where the recorded trace lies between the two predictions.\normalsize
+\par\smallskip\noindent\small The RMSE difference (KG $-$ GG) was $+54.53\,\mu\mathrm V$ in aVL and $-48.12\,\mu\mathrm V$ in V6. Find a part of V6 where the recorded trace lies between the two predictions.\normalsize
 \clearpage
 \phantomsection\label{plate:2A}\noindent{\large\rmfamily\color{sea}Plate 2A\qquad Record 00079\qquad K images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00079.pdf}
-\par\smallskip\noindent\small Read I and II before inspecting III. Which errors would subtracting the two signals amplify?\normalsize
+\par\smallskip\noindent\small Inspect leads I and II. Which errors would increase in magnitude when you subtract I from II? Check your prediction against lead III.\normalsize
 
 \clearpage
 \phantomsection\label{plate:2B}\noindent{\large\rmfamily\color{sea}Plate 2B\qquad Record 00079\qquad G images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00079G.pdf}
-\par\smallskip\noindent\small Compare V4 with V6. The channel RMSE difference KG minus GG is $+27.86\,\mu\mathrm V$ in V4 and $-49.92\,\mu\mathrm V$ in V6. Locate the rising and falling limbs of the dominant V4 deflection relative to its peak.\normalsize
+\par\smallskip\noindent\small The RMSE difference (KG $-$ GG) was $+27.86\,\mu\mathrm V$ in V4 and $-49.92\,\mu\mathrm V$ in V6. Locate the rising and falling limbs of the dominant V4 deflection relative to its peak.\normalsize
 \clearpage
 \phantomsection\label{plate:3A}\noindent{\large\rmfamily\color{sea}Plate 3A\qquad Record 00129\qquad K images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00129.pdf}
-\par\smallskip\noindent\small Trace the progression from V1 to V6. Mark the first lead in which the positive excursion exceeds the negative excursion in magnitude for each trace.\normalsize
+\par\smallskip\noindent\small Trace the progression from V1 to V6. For each trace, mark the first lead in which the positive excursion exceeds the negative excursion in magnitude.\normalsize
 
 \clearpage
 \phantomsection\label{plate:3B}\noindent{\large\rmfamily\color{sea}Plate 3B\qquad Record 00129\qquad G images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00129G.pdf}
-\par\smallskip\noindent\small Compare aVL with V6. The channel RMSE difference KG minus GG is $+55.72\,\mu\mathrm V$ in aVL and $-46.59\,\mu\mathrm V$ in V6. Return to plate 3A. Which of the two models now has the smaller V6 error?\normalsize
+\par\smallskip\noindent\small The RMSE difference (KG $-$ GG) was $+55.72\,\mu\mathrm V$ in aVL and $-46.59\,\mu\mathrm V$ in V6. Which solver has the lower V6 error in plate 3A?\normalsize
 \clearpage
 \phantomsection\label{plate:4A}\noindent{\large\rmfamily\color{sea}Plate 4A\qquad Record 00201\qquad K images}\par
 \medskip
@@ -632,32 +632,32 @@ For which record does the preferred solver in V6 change when the image source ch
 \phantomsection\label{plate:4B}\noindent{\large\rmfamily\color{sea}Plate 4B\qquad Record 00201\qquad G images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00201G.pdf}
-\par\smallskip\noindent\small Compare V4 with V6. The channel RMSE difference KG minus GG is $+67.38\,\mu\mathrm V$ in V4 and $-60.06\,\mu\mathrm V$ in V6. Compare the time of the deepest trough in V2 with that of the largest excursion in V4.\normalsize
+\par\smallskip\noindent\small The RMSE difference (KG $-$ GG) was $+67.38\,\mu\mathrm V$ in V4 and $-60.06\,\mu\mathrm V$ in V6. How does the timing of the deepest trough in V2 compare with that of the largest excursion in V4?\normalsize
 \clearpage
 \phantomsection\label{plate:5A}\noindent{\large\rmfamily\color{sea}Plate 5A\qquad Record 00203\qquad K images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00203.pdf}
-\par\smallskip\noindent\small Choose a channel in which a shift could bring two peaks together. Check the effect such a shift would have on peaks in the other leads.\normalsize
+\par\smallskip\noindent\small Choose a lead in which a time shift would align two peaks. How would the same shift affect peak alignment in the other leads?\normalsize
 
 \clearpage
 \phantomsection\label{plate:5B}\noindent{\large\rmfamily\color{sea}Plate 5B\qquad Record 00203\qquad G images}\par
 \medskip
 \noindent\includegraphics[width=\linewidth]{figures/00203G.pdf}
-\par\smallskip\noindent\small Compare V1 with V6. The channel RMSE difference KG minus GG is $+14.72\,\mu\mathrm V$ in V1 and $-30.44\,\mu\mathrm V$ in V6. Where in the traces for V1 and V6 do both predictions miss the same feature after the central complex?\normalsize
+\par\smallskip\noindent\small The RMSE difference (KG $-$ GG) was $+14.72\,\mu\mathrm V$ in V1 and $-30.44\,\mu\mathrm V$ in V6. Which features of V1 and V6 after the central complex do both predictions miss?\normalsize
 
 \begingroup\linespread{0.98}\selectfont\setlength{\parskip}{1pt}
 \chapter{Temporal and spatiotemporal ECG weighting}
 \label{ch:weights}
-For the five participants assessed with synthetic G images, give every
-sample from $-80$ to $+100$ ms a weight of $0.60$. Give every other
-sample unit weight and retain all twelve leads. The mean of the five
+For the five participants assessed with synthetic G images, assign
+a weight of $0.60$ to samples from $-80$ to $+100$ ms and unit weight to all other
+samples in all twelve leads. The mean of the five
 RMSE differences favors GG by $0.331\,\mu\mathrm V$. Pooling the squared errors before taking the square roots favors KG by $1.085\,\mu\mathrm V$ for the same beats.
 
 Chapters 6--8 examine the twenty selected individual L2
-predictions retrospectively. The comparisons in these chapters use the archived test
-waveforms with their original alignment, centering and gain. Each
+predictions retrospectively. We retain the archived test
+waveforms with their original alignment, centering, and gain. Each
 participant contributes four residual arrays of $12\times281$ entries.
-The first letter identifies the solver, the second the image source.
+The first letter identifies the solver and the second the image source.
 For a fixed image source, subtract the G solver's score from the K
 solver's score. A positive contrast favors G. We use $d_K$ and $d_G$
 for the mean of the five contrasts with K and G images respectively,
@@ -690,7 +690,7 @@ that information.
 
 For each participant and prediction let $M_j$ be the sum of squared
 residuals in band $j$ divided by $12n_j$, where
-$(n_1,n_2,n_3)=(50,91,140)$. For non-negative sample weights
+$(n_1,n_2,n_3)=(50,91,140)$. For nonnegative sample weights
 $(a,c,u)$, at least one positive, the score is
 \[
  R=\sqrt{M\cdot x},\qquad
@@ -724,7 +724,7 @@ be reached by downweighting a single band. To check uniqueness, vary
 its effective share $p$. Each root takes the form
 $f(p)=\sqrt{A+(B-A)p}$, with $A$ the mean square outside that band
 and $B$ the mean square within it. Its derivative $(B-A)/(2f)$ is
-non-increasing. On each of 32 equal intervals, subtracting the largest
+nonincreasing. On each of 32 equal intervals, subtracting the largest
 GG derivative from the smallest KG derivative bounds the contrast
 derivative from below after averaging. Reversing the endpoint choices
 bounds it from above. The bounds establish a fixed sign along each path.
@@ -746,7 +746,7 @@ subsets do not form independent replicates.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/aggregation.pdf}
-\caption{Two ways to summarize the same five pairs with G images. Between the crossings, taking the square root before or after pooling reverses the ranking. Each point uses all twelve leads with unit weights outside the central band.}
+\caption{Model ranking under two aggregation rules for the same five pairs with G images. Between the two crossings, the pooled RMSE and the mean individual RMSE favor different models. All twelve leads have unit weight outside the central band.}
 \end{figure}
 \section{Joint weighting of time and leads}
 Let $w$ multiply III, aVR, aVL and aVF, and let $c$ multiply central
@@ -841,15 +841,15 @@ Record & Own central tie & Mean tie if omitted & Diagonal tie if omitted\\
 \bottomrule
 \end{tabular}
 \end{center}
-Central ties here use all leads at unit weight. Omitting 00201 puts the
-spatial crossing at $w=0.493996$ with $c=1$. Its proximity to the
-population crossing of 0.494117 is coincidental. The underlying fits,
-participants and aggregation differ.
+The central tie calculation gives all leads unit weight. Omitting 00201 puts the
+spatial crossing at $w=0.493996$ with $c=1$. The similarity to the
+group crossing of 0.494117 is coincidental. The fitted models,
+participant sets, and aggregation rules differ.
 
 \clearpage\endgroup
 \chapter{Smoothness constraints on the weights}
 \section{Sample and lead weights}
-Only one sampling interval separates $+2$ and $+4$ ms. We first allow those two samples in V4 to carry independent weights, then restrict how quickly the weights can change. All five participants and both models share the same $3\,372$ weights.
+The samples at $+2$ and $+4$ ms in V4 are one sampling interval apart. We first vary their weights independently, then limit the change between consecutive samples. The same $3\,372$ weights apply to both models and all five participants.
 
 Write $X_{rj},Y_{rj}$ for the squared residuals in position $j$ for
 solvers K and G. Set
@@ -885,11 +885,11 @@ Lead and time &3\,372&49.4800&8.1063\\
 \bottomrule
 \end{tabular}
 \end{center}
-These pooled margins follow by summing $h_j$ within each shared unit
+Calculate the pooled margins by summing $h_j$ within each shared unit
 before taking absolute values. Splitting a group cannot decrease the
 sum of magnitudes. The 36-control and 281-control schemes are not nested,
-which explains why counting controls alone can mislead. The original
-$8.94\%$ used different, population-level predictions.
+so the number of controls alone cannot predict the margin. The original
+$8.94\%$ was calculated for the group predictions.
 
 \section{Bounds on the mean individual error}
 At unit weights the derivative of the individual-mean contrast is
@@ -942,13 +942,13 @@ At 40 ms and $\varepsilon=0.12$ the largest step is 0.012. The bound limits succ
 because averaging $2m$ controls equals averaging $m$ paired means
 $(z_i+z_{i+m})/2$.
 
-Let $A$ now map spatial controls to leads, with non-negative rows
+Let $A$ now map spatial controls to leads, with nonnegative rows
 summing to one. The identity leaves leads independent. A common limb
 control gives all six limb leads the same profile. For neighboring
-chest leads, the interior rule averages three controls with coefficients
+precordial leads, the interior rule averages three controls with coefficients
 $(1,2,1)/4$. At V1 and V6 give the endpoint weight $3/4$ and its
 neighbor $1/4$. The largest adjacent weight difference is then
-$\varepsilon$. This uses the order of the chest contacts without
+$\varepsilon$. This uses the order of the precordial electrodes without
 assuming equal anatomical spacing.
 
 The limb voltages obey algebraic relations in the ideal construction.
@@ -990,7 +990,7 @@ G, 80 &9.5630&12.74--12.75&11.7868&15.86--15.87\\
 \end{tabular}
 \end{center}
 All entries are percentages. For G images at 40 ms, sharing limb weights
-alone gives a pooled margin of $9.6741\%$, and smoothing chest leads
+alone gives a pooled margin of $9.6741\%$, and smoothing precordial leads
 alone gives $10.4983\%$. The two together preserve the individual-mean
 ordering at $15\%$. As a check on the temporal rule, partition the
 signal into disjoint blocks of length $m$ and shift the block origin
@@ -1004,11 +1004,11 @@ To see whether errors in V3 and V4 tend to occur together, keep the twelve simul
  C=\frac1{n-1}\sum_i(e_i-\bar e)(e_i-\bar e)^\top,\qquad
  C v_j=\lambda_j v_j .
 \]
-The covariance between V3 and V4 is $92\,671.755\,\mu\mathrm V^2$. Their standard
-deviations are 317.430 and $314.693\,\mu\mathrm V$. Their correlation is
+The covariance between the V3 and V4 residuals is $92\,671.755\,\mu\mathrm V^2$. Their standard
+deviations are 317.430 and $314.693\,\mu\mathrm V$, and their correlation is
 0.9277. After standardization the sum and difference directions have
-variances $1+0.9277$ and $1-0.9277$ for unit-length axes. Equal-sized
-errors can therefore be quite different relative to the observed spread.
+variances $1+0.9277$ and $1-0.9277$ for unit-length axes. Errors of equal magnitude
+therefore represent different fractions of the spread along these axes.
 
 Along a unit direction $\sum_j c_jv_j$, variance is
 $\sum_j\lambda_j c_j^2\leq\lambda_1$. The first principal direction
@@ -1081,8 +1081,8 @@ $2\sum_{i<j}W_{ij}e_ie_j$. With diagonal entries one and off-diagonal
 entries $1/2$, the two vectors $(100,100)$ and $(100,-100)$ have the
 same conventional RMSE but weighted scores of $122.47$ and
 $70.71\,\mu\mathrm V$ after dividing the quadratic form by the trace and taking the square root.
-A valid non-negative quadratic form requires $W\succeq0$. For two
-channels this means non-negative diagonal entries and a non-negative
+A valid nonnegative quadratic form requires $W\succeq0$. For two
+channels this means nonnegative diagonal entries and a nonnegative
 determinant.
 
 Use one common $W=I+\Delta$ and bound its symmetric perturbation by
@@ -1168,11 +1168,11 @@ The common trace denominator cancels in sign comparisons. The earlier
 sum-of-roots bounds therefore apply in ten dimensions, with trace
 products replacing dot products and nuclear norms bounding the linear
 terms. With $Z_0$ rounded to ten decimal places and $\eta=10^{-10}$, the principal-minor test gives $(1-\eta)Z_0^\top Z_0\prec A^\top A\prec(1+\eta)Z_0^\top Z_0$. To exclude a tie we enlarge the test radius by $2\eta$.
-At $5\%$ with G images the pooled extremal direction gives
-$-1.098504\,\mu\mathrm V$ pooled and $+0.011107\,\mu\mathrm V$ on
-average. The lower bound of $5.005\%$ rules out a reversal of the mean ranking in any admissible direction at this radius. The extremal matrix was constructed
-with knowledge of both residuals. Its value lies in quantifying how
-much the choice of score can matter, even when the beats remain fixed.
+With G images, a $5\%$ perturbation in the extremal direction reverses the pooled ranking.
+The pooled contrast is $-1.098504\,\mu\mathrm V$, whereas the mean individual contrast is $+0.011107\,\mu\mathrm V$.
+The lower bound of $5.005\%$ rules out reversal of the mean ranking in any admissible direction at this radius.
+The extremal matrix depends on both residuals,
+so this calculation quantifies sensitivity for the fixed set of beats.
 
 \chapter{Decomposition of ECG error}
 \label{ch:waveform}
@@ -1237,8 +1237,8 @@ A symmetric alternative follows by expanding the same square:
 \]
 The first term measures the discrepancy in RMS magnitude. The second
 combines polarity, timing and shape. For a zero trace the cross-term
-is evaluated directly from the inner product. The two decompositions
-answer different questions.
+is evaluated directly from the inner product. The projection depends on the choice of reference trace.
+The symmetric decomposition uses the RMS amplitude difference between the traces.
 
 \begin{center}\small
 \begin{tabular}{lrrrrr}
@@ -1413,11 +1413,11 @@ the central result, combine smoothing lengths of 3, 5 and 7 samples,
 threshold multipliers of 0.8, 1 and 1.2, and ten-sample baselines
 starting at $-110$, $-100$ and $-90$ ms. The mean central contribution
 ranges from $+9.609$ to $+10.110\,\mu\mathrm V$. It remains positive
-in every person under all 27 settings tested on the same five beats. The sign can remain stable with missing boundaries. The window edge can stand in for a missing boundary when scoring errors. Measuring duration requires both crossings.
+in every person under all 27 settings tested on the same five beats. For scoring, a window edge can replace a missing boundary. A duration estimate requires both crossings.
 
 \chapter{Timing, gain and residual patterns}
 \label{ch:timing}
-Two complexes can peak at the same time yet differ on both slopes. We shift the prediction and recalculate the error to see how much of it a time shift can remove. We choose the shift on the assessment beat itself, so the improvement on that beat may overstate what we could expect on the next one.
+Two complexes can peak at the same time yet differ on both slopes. To estimate the contribution of timing, we shift the predicted waveform and recalculate the error. Choosing the shift on the assessment beat itself may overstate the improvement on a subsequent beat.
 
 \section{A common time shift for all twelve leads}
 
@@ -1507,7 +1507,7 @@ between participants.
 
 Stack the twelve leads of one window, retaining the archived centering.
 For $N=12n$, set $X=x^\top x/N$, $B=x^\top z(q)/N$ and
-$Z=z(q)^\top z(q)/N$. Multiplying the prediction by a non-negative
+$Z=z(q)^\top z(q)/N$. Multiplying the prediction by a nonnegative
 gain $g$ gives
 \[
  E(g,q)=X-2gB+g^2Z,\quad
@@ -1557,7 +1557,7 @@ score but erases the deflection and makes its timing indeterminate. At zero gain
 \subsection{Sign reversal of the mean contrast}
 
 Combine the three window MSEs with weights $50/281$, $91/281$ and
-$140/281$. Take each person's square root before averaging. The last
+$140/281$. Take the square root of each participant's weighted MSE before averaging. The last
 three columns below instead divide each summed allocation by the
 summed original MSE for the condition.
 \begin{center}\small
@@ -1585,8 +1585,8 @@ at each window edge. The grid establishes no continuous crossing time.
 
 Across all twenty cases the mean initial MSE of $43767.76\,\mu\mathrm
 V^2$ splits into 2595.37 for gain, 2529.44 for timing and 38642.95
-remaining. The remaining 88.29\% includes every discrepancy the two
-chosen transformations cannot remove. Its size alone cannot identify
+remaining. The two adjustments leave 88.29\% of the original MSE unexplained.
+This fraction alone cannot establish
 a physiological cause.
 
 \section{Structure of the residual error}
@@ -1598,7 +1598,7 @@ value decomposition gives
  H=\sum_j \sigma_j u_jv_j^\top,\qquad
  p_j=\sigma_j^2/\|H\|_F^2,\qquad F_k=\sum_{j=1}^k p_j .
 \]
-The spatial vectors $u_j$ diagonalize $HH^\top$. Each non-zero
+The spatial vectors $u_j$ diagonalize $HH^\top$. Each nonzero
 singular value gives a temporal vector $v_j=H^\top u_j/\sigma_j$.
 Reversing both signs leaves their product unchanged. Closely spaced
 singular values can make individual directions unstable.
@@ -1691,10 +1691,10 @@ $g=0$. Summing over windows gives
 The mean squared cosine is 81.74\%. A multiple of the observation can explain much of the residual because $H=Y-X$ contains $-X$. Subtracting the two residuals cancels $X$ and isolates the difference between predictions.
 
 \chapter{Uncertainty in the reference ECG}\label{ch:noise}
-Two predictions differ by $82.85\,\mu\mathrm V$ RMS, yet their pooled errors against the observed ECG differ by only $0.019\,\mu\mathrm V$. In a plane, a point near the perpendicular bisector of a long line segment is nearly equidistant from its endpoints. In an ECG, each sample supplies a coordinate. How far would we have to move the observation to make the two distances equal?
+With K images and retrospective gain and timing adjustment, the two predictions differ by $82.85\,\mu\mathrm V$ RMS. Their pooled errors relative to the observed ECGs differ by only $0.019\,\mu\mathrm V$. A point near the perpendicular bisector of a line segment is nearly equidistant from its endpoints. With each ECG sample as a coordinate, how far must the observation move for the predictions to tie?
 
 \section{Common and differential residual components}
-Use the same observed matrix $X$ for both predictions, with the same image source. Freeze the predictions, including any retrospective gain and shift corrections (AT). Define
+Compare both predictions with the same observed matrix $X$ for a fixed image source. Hold the predictions and any retrospective gain and time shift corrections (AT) fixed. Define
 \[
  C=\tfrac12(Y_K+Y_G)-X,\qquad D=\tfrac12(Y_K-Y_G).
 \]
@@ -1721,7 +1721,7 @@ The same argument applies to a singular expansion $D=\sum_j D_j$ with modes in d
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/modes.pdf}
-\caption{AT with K images. Sum the squared singular values across people for the left panel. Average the signed contributions across people for the right panel. The first three modes already account for 90.16\% of the energy, yet the partial contrast still favors K.}
+\caption{Cumulative energy and contrast after gain and timing adjustment with K images. The left panel sums squared singular values across participants. The right panel averages signed contributions. The first three modes account for 90.16\% of the energy, yet their cumulative contrast favors K.}
 \end{figure}
 \section{Minimum perturbation required for a tie}
 Change the reference to $X+E$. The midpoint residual is now $C-E$. The tie condition $\langle E,D\rangle=J$ defines a hyperplane when $D\ne0$. By Cauchy--Schwarz, $|J|\le\|E\|\,\|D\|$ at every tie. Equality gives a specific perturbation and a distance,
@@ -1743,10 +1743,10 @@ Pooled&41.527&7.023&0.04667&10.552\\\bottomrule
 \end{center}
 Every entry is in microvolts RMS. The pooled AT K distance is smaller than every individual distance because signed contributions cancel before taking the absolute value.
 
-If admissible changes lie in a linear subspace with orthogonal projector $P$, replace the normal by $PD$. If $PD=0$, the squared-error difference stays fixed. The RMSE gap may change in magnitude but cannot change sign. For ideal limb relations with free chest leads the synthetic difference satisfies $PD=D$ to numerical precision. Restriction to limb leads alone raises the pooled selected G distance to 10.704, and restriction to chest leads alone raises it to $9.307\,\mu\mathrm V$. Return to independent changes at each entry, without limb constraints. The minimum peak is $|J|/\mathrm{mean}(|D|)$, attained by following the sign of $JD$. In 00057 with G images this gives $10.038\,\mu\mathrm V$, compared with a peak of 36.751 for the minimum-RMS solution. The peak-optimal pattern can change abruptly.
+If admissible changes lie in a linear subspace with orthogonal projector $P$, replace the normal by $PD$. If $PD=0$, the squared-error difference stays fixed. The RMSE gap may change in magnitude but cannot change sign. For ideal limb relations with free precordial leads the synthetic difference satisfies $PD=D$ to numerical precision. Restriction to limb leads alone raises the pooled selected G distance to 10.704, and restriction to precordial leads alone raises it to $9.307\,\mu\mathrm V$. Return to independent changes at each entry, without limb constraints. The minimum peak is $|J|/\mathrm{mean}(|D|)$, attained by following the sign of $JD$. In 00057 with G images this gives $10.038\,\mu\mathrm V$, compared with a peak of 36.751 for the minimum-RMS solution. The peak-optimal pattern can change abruptly.
 
 \section{Mean of the five individual errors}
-Order the models so that their mean contrast $f_0$ is positive. Write $a_i,b_i$ for their residuals and $\alpha_i,\beta_i$ for their non-zero RMS norms. Put $G_i=a_i/\alpha_i-b_i/\beta_i$, $L=\|G\|$ over all five people and $\beta=\min_i\beta_i$. Projection bounds the first norm from below. The tangent to the square root at $\beta_i^2$ bounds the second from above:
+Order the models so that their mean contrast $f_0$ is positive. Write $a_i,b_i$ for their residuals and $\alpha_i,\beta_i$ for their nonzero RMS norms. Put $G_i=a_i/\alpha_i-b_i/\beta_i$, $L=\|G\|$ over all five people and $\beta=\min_i\beta_i$. Projection bounds the first norm from below. The tangent to the square root at $\beta_i^2$ bounds the second from above:
 \begin{align*}
  \|a_i-E_i\|&\ge\alpha_i-\langle a_i/\alpha_i,E_i\rangle,\\
  \|b_i-E_i\|&\le\beta_i-\langle b_i/\beta_i,E_i\rangle+
@@ -1783,7 +1783,7 @@ For a given $w$ the bisector has normal $WD$. The product $u_\ell E_i$ couples t
 \[
  g(w,\varepsilon)=sJ(w)-\varepsilon\|WD\|.
 \]
-It is linear minus a non-negative multiple of a norm, hence concave in the weights. Every interior point is a convex combination of vertices. Its value is at least the weighted mean of their values, hence at least their minimum. Requiring $g>0$ at all vertices gives the entire guaranteed region. For non-zero $D$ its boundary in the ECG direction is
+The linear term minus a nonnegative multiple of a norm is concave in the weights. Each interior point is a convex combination of vertices. By concavity, $g$ at that point is at least the weighted mean of its vertex values and thus at least their minimum. Requiring $g>0$ at all vertices gives the entire guaranteed region. For nonzero $D$ its boundary in the ECG direction is
 \[
  m(\rho)=\max\left(0,\min_{v\in\{-1,1\}^{12}}
  \frac{sJ(\mathbf1+\rho v)}{\|W(\mathbf1+\rho v)D\|}\right).
@@ -1830,14 +1830,14 @@ For a mean of five roots one can still bound the change due to the ECG at fixed 
 To guarantee a sign over the entire box one must additionally control the unperturbed mean for every allowed weight vector.
 
 \section{Modeling the probability of reversal}
-A worst-case direction exploits knowledge of both predictions. To estimate a probability we must also specify how changes arise. Take a centered jointly Gaussian perturbation of the processed median, independent of weights, with covariance $\Sigma$. For fixed weights its projection is a scalar normal variable. Summing all pairwise covariance terms gives
+Both predictions determine the worst-case direction. A reversal probability also requires a perturbation distribution. Take a centered jointly Gaussian perturbation of the processed median, independent of weights, with covariance $\Sigma$. For fixed weights its projection is a scalar normal variable. Summing all pairwise covariance terms gives
 \[
  \tau^2=\frac{(WD)^\top\Sigma(WD)}{N^2},\qquad
  \Pr(\text{reversal}\mid w)=\Phi\left(-\frac{sJ(w)}{\tau}\right).
 \]
 Here $\Phi$ is the standard normal distribution function. Both $\tau$ and $J(w)$ have units of squared microvolts. When $\tau=0$ compare signs directly and count ties separately. For unit weights and independent entries with variance $\sigma^2$ the formula reduces to $\Phi(-\sqrt{N}m(0)/\sigma)$.
 
-Compare three hypothetical covariance structures with equal mean marginal variance. Write $\Sigma=\sigma^2(I_5\otimes S\otimes R)$, taking participants to be independent. Start with identity matrices for leads and time. Next use $R_{tu}=0.9^{|t-u|}$ for sample indices $t,u$. At 20\,ms the correlation is $0.9^{10}\simeq0.349$. Finally give I and II variance $8\sigma^2/7$ and correlation $1/2$, deriving the other limb leads by (6). Keep the chest leads independent of one another and of limb leads. Each bipolar variance is $8\sigma^2/7$, each augmented variance $6\sigma^2/7$. Thus $S$ has trace twelve and rank eight. The temporal factor is unchanged.
+Compare three hypothetical covariance structures with equal mean marginal variance. Write $\Sigma=\sigma^2(I_5\otimes S\otimes R)$, taking participants to be independent. Start with identity matrices for leads and time. Next use $R_{tu}=0.9^{|t-u|}$ for sample indices $t,u$. At 20\,ms the correlation is $0.9^{10}\simeq0.349$. Finally give I and II variance $8\sigma^2/7$ and correlation $1/2$, deriving the other limb leads by (6). Keep the precordial leads independent of one another and of limb leads. Each bipolar variance is $8\sigma^2/7$, each augmented variance $6\sigma^2/7$. Thus $S$ has trace twelve and rank eight. The temporal factor is unchanged.
 
 \begin{center}\small
 \begin{tabular}{lrrr}\toprule
@@ -1847,21 +1847,21 @@ Temporal correlation&9.32478&0.207&41.788\%\\
 Temporal and limb dependence&11.27259&0.171&43.192\%\\\bottomrule
 \end{tabular}
 \end{center}
-Here $\sigma=10\,\mu\mathrm V$ and $J=1.933178\,\mu\mathrm V^2$. Correlated changes reinforce one another where the differential trace keeps its sign. Rapid sign changes can produce cancellation. These examples quantify dependence on a covariance assumption. The residual covariance includes model error, so substituting it as instrument noise would need additional evidence.
+Here $J=1.933178\,\mu\mathrm V^2$. At $\sigma=10\,\mu\mathrm V$, the probability of rank reversal was 27.227\% for independent Gaussian errors and 43.192\% for Gaussian errors with temporal and limb-lead correlations. Correlated errors reinforce one another where the differential trace retains its sign and can cancel at rapid sign changes. Residual covariance includes model error and cannot by itself quantify instrument noise.
 
-Suppose independently for each lead that the two endpoints $1\pm\rho$ are equally probable. Average the conditional probabilities over the 4,096 vertices. At $\rho=0.001$ in AT K, 34 vertices reverse the ranking without noise (0.83008\%). Under the third noise law with $\sigma=10\,\mu\mathrm V$, the mixture gives 43.21089\%. The two separate percentages cannot be added. In selected G at $\rho=0.20$, the corresponding probabilities are 0.09766\% and 0.16978\%. A continuous uniform distribution would require integrating over the interior. Concavity lets us check the stability guarantee at the vertices alone. Assigning probabilities to those vertices is a separate modeling choice.
+Assign each lead a weight of $1\pm\rho$ independently, with equal probability for each sign. Average the conditional probabilities over all 4,096 vertices. At $\rho=0.001$ in AT K, 34 vertices reverse the ranking without noise (0.83008\%). Under the third noise law with $\sigma=10\,\mu\mathrm V$, the mixture gives 43.21089\%. The two separate percentages cannot be added. In selected G at $\rho=0.20$, the corresponding probabilities are 0.09766\% and 0.16978\%. A continuous uniform distribution would require integrating over the interior. Concavity justifies testing stability at the vertices. Their probabilities depend on the assumed distribution.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/noise.pdf}
-\caption{AT, K images, pooled score. Reversal probabilities in percent under temporal and limb dependence. The columns show selected values of the endpoint deviation at unequal numerical intervals. Each cell averages 4,096 conditional probabilities. At zero noise we count strict reversals.}
+\caption{Probability of rank reversal (\%) for the pooled score after gain and timing adjustment with K images and temporal and limb-lead correlations. Columns correspond to unevenly spaced endpoint deviations. Each cell averages 4,096 conditional probabilities. At zero noise, only strict reversals count.}
 \end{figure}
 These probabilities are conditional on five pairs of predictions for a fixed image source, a single pooled root and hypothetical perturbations. Repeated recordings processed in the same way would be needed to estimate actual bias and covariance. An investigator who downweights noisy leads would also have to model dependence between weights and observations. Even if the expected perturbation is zero, its time average in a single channel can be nonzero.
 
 \part{Reproducibility and verification}
 
-\chapter{Reproducing the results and limits of inference}\label{ch:check}
+\chapter{Reproducibility and limits of inference}\label{ch:check}
 \section{Verification with a spreadsheet}
-The article's supplement contains fourteen CSV files. For the first exercise import \path{seleccion/errores.csv} with the record column as text. This preserves the leading zeros in record identifiers. Use \texttt{kcl01\_uV} and \texttt{gerach\_uV}. The baseline columns describe a different configuration. Add a column for the set of four leads in (8) and two columns for squared errors. Group by the indicator, sum and compare with Chapter~\ref{ch:group}. Then group by lead, subtract G's sum from K's and add the absolute values \emph{after} subtraction. Reversing the order of these operations changes (11).
+The article's supplement contains fourteen CSV files. Import \path{seleccion/errores.csv} with the record column formatted as text to preserve the leading zeros. Use \texttt{kcl01\_uV} and \texttt{gerach\_uV}. The baseline columns describe a different configuration. Add an indicator for the four leads in (8) and one squared-error column per model. Sum each column by indicator value and compare the totals with Chapter~\ref{ch:group}. Then group by lead, subtract G's sum from K's, and sum the absolute values \emph{after} subtraction. Reversing the order of these operations changes (11).
 
 Compare the endpoints with \path{seleccion/robustness.csv}. Repeat the sums after omitting 00079. The root, 1.1566, lies beyond the slider range of zero to one. Check each of the fifteen pairs against \path{seleccion/pairs.csv}. For mean absolute error in \path{seleccion/metrics.csv}, convert mV to microvolts by multiplying by 1,000. For Pearson coefficients average the stored values directly.
 
@@ -1870,35 +1870,35 @@ For the individual experiment, match the selected trial in \path{seleccion/indiv
 These steps reconstruct scores from stored outputs. Neither the RMSE nor the correlation for a channel tells us when the predicted and observed waveforms diverged. The atlas and retrospective waveform analyses use twenty additional local assessment files. Full trajectories, search histories and training cross-products cannot be recovered from the fourteen tables. Interactive environments such as ECGSIM and openCARP illustrate other ways to examine sources and run electrophysiology experiments \cite{ecgsim,opencarp}. The MULE-M scoring application uses archived errors for the slider.
 
 \section{A bound on changes in the ranking}
-At each endpoint use only active leads. The bounds depend on the weight, $\eta_s=\eta_s(w)$ and $B=B(w)$. Suppose an alternative solver changes each prediction by at most $\eta_s$ in the same weighted RMS norm, on the same samples. Apply the triangle inequality to both residuals in turn. The reverse triangle inequality gives
+At each endpoint use only active leads. The bounds depend on the weight, $\eta_s=\eta_s(w)$ and $B=B(w)$. Suppose an alternative solver changes each prediction by at most $\eta_s$ in the same weighted RMS norm, on the same samples. Applying the reverse triangle inequality to each residual gives
 \[
  |R'_s-R_s|\le\|Y'_s-Y_s\|\le\eta_s,\qquad
  |\Delta'-\Delta|\le B=\eta_K+\eta_G.
 \]
 The interval $[\Delta-B,\Delta+B]$ excludes zero if $B<|\Delta|$. At equality the bound allows a tie. If $B>|\Delta|$, the bound alone cannot settle the ranking. For the full set a common bound below approximately $1.863538\,\mu\mathrm V$ at each endpoint would preserve both signs. With equal allowances that means less than about $0.931769\,\mu\mathrm V$ per solver. Decisions close to the boundary require unrounded inputs. Continuity would then guarantee a crossing, though its position could move. At the original tie the sign margin vanishes.
 
-The change between successive meshes measures how their two solutions differ. Bounding the error relative to a continuum solution requires further analysis. The earlier unaligned whole-beat percentages use different signals and a different time grid. Multiplying them by the fitted RMSE cannot supply $\eta_s$.
+A difference between successive meshes does not bound the error relative to the continuum solution. The earlier unaligned whole-beat comparisons used different signals and a different time grid. Multiplying those percentages by the fitted RMSE cannot give $\eta_s$.
 
 \section{Criteria for a replication study}
-Before examining any evaluation recordings, specify the population, recruitment target, precision sought, exclusions, reference potentials, alignment rule, search budget and mesh checks. Use separate groups of participants for development and evaluation. Freeze the predictions before applying the two lead sets. Use a pooled RMSE and predeclare the directional criterion $\Delta(0)<0$ and $\Delta(1)>0$. A tie at either end fails this criterion. A reversal in the opposite direction would be informative and would also fail it.
+Before examining the evaluation ECGs, specify the population, sample size, target precision, exclusions, reference potentials, alignment rule, search budget, and mesh checks. Recruit separate development and evaluation groups. Score the same predictions on both lead sets. Prespecify the pooled RMSE criterion $\Delta(0)<0$ and $\Delta(1)>0$. Report ties and reversals in the opposite direction separately.
 
-For the image experiment, preserve the paired design and state whether the primary target is the interaction or a particular contrast. Repeat the numerical comparison with complete beats on compatible meshes and report the change in each fitted prediction alongside its ranking. Distinguish the proportion of individuals with a reversal from the frequency of pooled reversals across cohorts of a prespecified size. The present five observations establish an example and its dependence on the scoring rule.
+For the paired image comparison, specify whether the primary outcome is the interaction or a particular contrast. Repeat the analysis with complete beats on compatible meshes. Report changes in fitted predictions and model rankings. Estimate the proportion of individuals with a reversal separately from the frequency of pooled reversals across cohorts of a prespecified size.
 
 \section{Review questions}\label{exam}
 \paragraph{1. Why use all twelve leads if eight suffice algebraically?}
-The twelve-lead loss represents a familiar reporting choice. Four derived channels increase the penalty on some frontal directions. The choice of loss and the clinical decision to record a lead serve different purposes.
+With unit weights, the four derived limb leads multiply the sum of squared errors in I and II by 1.75 for equal errors and by 5.25 for errors of equal magnitude and opposite sign.
 
 \paragraph{2. Why I and II?}
-They form a convenient basis. With the six chest leads retained, only three pairs favor G (I and III, I and aVL, III and aVL). Across all fifteen pairs the contrast ranges from $-6.74$ to $+3.03\,\mu\mathrm V$.
+They form a convenient basis. With the six precordial leads retained, only three pairs favor G (I and III, I and aVL, III and aVL). Across all fifteen pairs the contrast ranges from $-6.74$ to $+3.03\,\mu\mathrm V$.
 
 \paragraph{3. Is fold 10 an independent test?}
-It contains different people from fold 9 but had already been examined. In the individual fits the assessment segment comes from the same participant as the fitting segment. Neither design supplies prospective confirmation.
+Folds 9 and 10 were disjoint, but we had already examined fold 10. Each individual fit used two segments from one participant. Neither design provides prospective confirmation.
 
 \paragraph{4. What does the zero predictor reveal?}
 A centered zero trace can have a lower RMSE than a poorly scaled waveform. In the twelve-lead comparison, its RMSE is lower than that of either gain-only control but higher than that of either selected model. Inspect the residuals before attributing the improvement to activation timing.
 
 \paragraph{5. How can the metrics disagree?}
-Multiply a non-constant waveform by two. Its Pearson correlation with the original stays at one while its RMSE becomes the RMS amplitude of the original. A large local error has greater relative influence under squared loss than under absolute loss.
+Multiply a nonconstant waveform by two. Its Pearson correlation with the original stays at one while its RMSE becomes the RMS amplitude of the original. A large local error has greater relative influence under squared loss than under absolute loss.
 
 \paragraph{6. Have we identified the participant's physiological parameters?}
 The reported parameters minimize a criterion among evaluated candidates. The paired conductivity and delay choices in Chapter~\ref{ch:atlas} prevent a separate estimate of those effects from this design.
@@ -1913,7 +1913,7 @@ Five participants supply all 3,125 ordered resamples. These show how repeating r
 The images came from templates. Changing their source can change several operators and the selected parameters. No participant-specific anatomical ground truth enters this comparison.
 
 \paragraph{10. Does the small linear residual establish convergence?}
-It verifies agreement with a discrete field equation at the stated tolerance. Compare this with the last coupled changes of 21.48\% and 30.08\%. The two tests ask different questions.
+The residual indicates how closely the numerical solution satisfies the discrete field equation at the stated tolerance. With the last coupled mesh refinement, the simulated ECG changed by 21.48\% for K and 30.08\% for G.
 
 \paragraph{11. What does 43.19\% mean?}
 It is the probability that K overtakes G under the assumed noise model. The comparison pools squared errors after AT with K images, unit lead weights and Gaussian noise of scale $10\,\mu\mathrm V$ with temporal and limb-lead correlations.
@@ -1925,7 +1925,7 @@ If the archived sums failed to reproduce the signs, the numerical example would 
 \subsection*{Surface potentials and prediction error}
 Open \path{index.html} in the extracted package. The original exercise uses \href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0}. Module 09 shows the same beat at several scales. At 319\,ms, during ventricular depolarization, lead II reads $-0.384$\,mV. Check the millivolts per division before comparing heights across panels. Module 08 shows the potential distribution on the torso surface.
 
-In the menu, select \emph{Research}, then \emph{RMSE sensitivity}. Find \emph{When do the models tie?} The slider sets the weight of III, aVR, aVL and aVF. To see why the order changes near $w=0.5$, use (8) to calculate the two middle rows of the table. Round only after subtracting.
+Under \emph{Research}, select \emph{RMSE sensitivity}. The slider under \emph{When do the models tie?} controls the weight assigned to squared errors in III, aVR, aVL, and aVF. To see why the order changes near $w=0.5$, use (8) to calculate the two middle rows of the table. Round only after subtracting.
 \begin{center}\small
 \begin{tabular}{rrrr}\toprule
 $w$&$R_K$ ($\mu$V)&$R_G$ ($\mu$V)&$\Delta$ ($\mu$V)\\\midrule
@@ -1935,14 +1935,14 @@ $w$&$R_K$ ($\mu$V)&$R_G$ ($\mu$V)&$\Delta$ ($\mu$V)\\\midrule
 1 &207.8081&205.9446&$+1.8635$\\\bottomrule
 \end{tabular}
 \end{center}
-Rounding the errors to one decimal place before subtracting gives an apparent tie in each middle row. Figure~\ref{fig:cross} shows what rounding conceals. The numerator of the squared-error difference is a straight line that crosses zero at $w_*$. The RMSE difference itself follows a curve.
+Rounding the errors to one decimal place before subtracting gives an apparent tie in each middle row. The numerator of the squared-error difference is linear in the weight. The RMSE difference in Figure~\ref{fig:cross} follows a curve. Both cross zero at $w_*$.
 
 \subsection*{Effects of record and image source}
-In module 12 omit 00079. With all twelve leads, K now has the smaller error. The root in (9) lies above one. Restore 00079 and omit 00201. Compare the last two columns of the table in Chapter~\ref{ch:group}. The tie weight is $1.0231$ and the independent-weight margin is $0.36\%$.
+For the module 12 predictions, select 00079 under \emph{Omit one record}. K now has the lower twelve-lead RMSE. The root in (9) lies above one. Restore 00079 and omit 00201. Compare the last two columns of the table in Chapter~\ref{ch:group}. The tie weight is $1.0231$ and the independent-weight margin is $0.36\%$.
 
-Finally, open module 16. For 00057 compare KG with GG and then KK with GK. Each pair shares an image source. Explain why the contrast can change in size even though K retains the smaller error. This comparison uses individual fits.
+Open module 16. For record 00057, compare KG with GG and KK with GK. Each pair uses the same image source. Why does the size of the contrast between individual fits depend on the image source even though K has the smaller error in both comparisons?
 
-Here we compared each prediction with an observed ECG. In \hyperref[rec:17]{Chapter 17} we compare two predictions. How far apart can myocardial recovery times be when the signals look similar in all twelve leads? Use the two pairs in \hyperref[rec:20]{Chapter 20} to measure the differences.
+The comparisons above use the recorded ECG as the reference. In \hyperref[rec:17]{Chapter 17}, the reference is another prediction. Use the two pairs in \hyperref[rec:20]{Chapter 20} to measure how much myocardial recovery times can differ when the signals are similar in all twelve leads.
 
 \input{ondas12}
 \input{practicas12}
@@ -1957,9 +1957,9 @@ Here we compared each prediction with an observed ECG. In \hyperref[rec:17]{Chap
 \chapter{Notation and data sources}
 \section*{Interpretation of the three thresholds}
 \begin{description}[leftmargin=2em]
-\item[0.4941168] The weight on each of four limb leads when the two group scores tie. The other eight weights stay at one.
-\item[8.94268\%] The smallest percentage by which each of the twelve weights may vary independently above or below one to allow a tie in the same sample.
-\item[19.10597\%] The weight assigned to the K-image contrast when the weighted mean of the two individual-fit contrasts is zero. The fits remain fixed.
+\item[0.4941168] The common weight on III, aVR, aVL, and aVF at which the two group scores tie. Each of the other eight leads has unit weight.
+\item[8.94268\%] The smallest symmetric percentage bound about one that permits a tie in the same sample when the twelve lead weights vary independently.
+\item[19.10597\%] The weight assigned to the K-image contrast that makes the weighted mean of the two individual-fit contrasts zero, with all fits held fixed.
 \end{description}
 \section*{Index of equations}\phantomsection\label{finder}
 \begin{center}\small
@@ -1976,23 +1976,23 @@ Article&Subject in this book&Preprint page&MBEC page\\\midrule
 \end{center}
 \section*{Notation conventions}
 \begin{description}[leftmargin=1em]
-\item[RMSE] Root mean square error, in the original voltage units. Pooling squared errors gives records with large errors more influence than averaging the individual RMSEs.
-\item[MAE] Mean absolute error. Each extra microvolt of absolute error adds the same amount to its numerator.
+\item[RMSE] Root mean square error, in the original voltage units. Records with large errors contribute more to the pooled RMSE than to the mean of individual RMSEs.
+\item[MAE] Mean absolute error. Each additional microvolt of absolute error contributes equally to the sum before averaging.
 \item[Residual] Prediction minus observation. A positive residual can occur when both signals are negative.
-\item[AT] In the original study, AT denotes a retrospective regional adjustment of amplitude and timing based on the assessment waveform itself. In the later chapters on tissue activation, AT denotes activation time.
-\item[Energy] A sum or mean of squared entries as specified in the calculation. It measures a squared signal norm, with no conversion to joules.
-\item[Reference] Distinguish the electrical reference for lead formation, the observed signal used for scoring and the zero predictor used to normalize a training loss.
+\item[AT] In the original study, AT denotes retrospective adjustment of amplitude and timing in each window of the assessment waveform. In the chapters on tissue activation, AT denotes activation time.
+\item[Energy] A sum or mean of squared entries as specified in the calculation. For a voltage trace, the units are squared volts. No conversion to joules is implied.
+\item[Reference] Depending on context, the electrical reference for lead formation, the observed signal used for scoring, or the zero predictor used to normalize the training loss.
 \item[Local symbols] $K$ identifies a model or the global field matrix. $E$ denotes error in the training costs and a perturbation in Chapter~\ref{ch:noise}. There $D$ is a half-difference, $J$ an inner product, and $\Delta$ the scalar score contrast. A single millivolt equals a thousand microvolts. Squaring introduces a factor of a million.
 \end{description}
 
 \section*{Study provenance and scope}
-Alejandro Jesús Bermejo Valdés developed MULE-M and is the author of the underlying study. The study received no external funding. The author discloses his role as the developer of MULE-M and declares no other relevant financial or non-financial interests. The study used existing de-identified recordings and computational models, with no recruitment or contact. The author reports that he did not request a new ethics review or seek additional informed consent for the secondary analysis. Approval PTB-2020-1 concerned the public release of PTB-XL data.
+Alejandro Jesús Bermejo Valdés, the author of the underlying study, discloses his role as the developer of MULE-M and declares no other relevant financial or nonfinancial interests. The study received no external funding and used existing de-identified recordings and computational models. No participants were recruited or contacted. The author reports that he did not request a new ethics review or seek additional informed consent for the secondary analysis. Approval PTB-2020-1 concerned the public release of PTB-XL data.
 
 The data sources are PTB-XL 1.0.3 \cite{ptbdata}, KCL case 01 \cite{kcl}, the Gerach heart \cite{gerach} and BodyParts3D \cite{body}. The study lists CC BY 4.0 for PTB-XL and KCL, CC BY-NC 4.0 for the Gerach geometry and CC BY 4.0 for BodyParts3D, copyright The Database Center for Life Science. The waveform plates show processed assessment medians and model predictions. The article states that the author can provide the engine source code on reasonable request, subject to third-party licenses.
 
-\section*{Software and data}\href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0} includes the application, user guide and result tables. The \path{results/} directory preserves the paths used in the supplement. Repeating the sample-level analyses in Chapters 5--12 also requires the assessment waveforms. The published figures show the traces in detail, but readers cannot reconstruct every sample from them.
+\section*{Software and data}\href{https://github.com/ajbermejov/MULE-M/tree/v1.0.0}{MULE-M 1.0} includes the application, user guide and result tables. The \path{results/} directory preserves the paths used in the supplement. Repeating the sample-level analyses in Chapters 5--12 also requires the assessment waveforms. The published figures lack the numerical precision needed to reconstruct every sample.
 
-In Part IV, $d_R$ measures the separation between two maps in ms, and $e_W$ is the largest RMS difference across leads in $\mu$V. \hyperref[rec:20]{Chapter 20} explains how to check both values in exports from MULE-M 1.9.1. Problems 21--42 in the problem book accompany this part.
+In Part IV, $d_R$ measures the separation between two maps in ms, and $e_W$ is the largest RMS difference across leads in $\mu$V. \hyperref[rec:20]{Chapter 20} explains how to check both values in exports from MULE-M 1.9.1. Problems 21--42 in the workbook accompany Part IV.
 
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{Bibliography}\bibliographystyle{plain}
 \bibliography{refs}

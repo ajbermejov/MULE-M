@@ -1,9 +1,9 @@
 \newcommand{\nuevoDieciseis}{%
 \clearpage\section{Ventricular field with four coefficients}
 
-Consider maps A and B of pair Q. Each node activates at the same time in both experiments. What determines the difference in recovery time at that node?
+In pair Q, maps A and B share the same activation time at each node. Only the four duration gradients can contribute to the difference in recovery time.
 
-Write the times as vectors in ms. Activation $a$ and the reference duration of 280 ms cancel on subtraction. In the sections that follow, $u$ denotes the difference between the map parameters.
+Express times as vectors in ms. The activation vector $a$ and the reference duration of 280 ms cancel on subtraction. Here and below, $u$ denotes the difference between the map parameters.
 \[
  R_s=a+280\,\mathbf 1+F\theta_s,\quad
  x=R_A-R_B=Fu,\quad u=\theta_A-\theta_B .
@@ -40,7 +40,7 @@ The first equality holds up to rounding. To check the ordering of the other two 
 \]
 At 931 nodes, A recovers later than B. These nodes account for less than half the vertices yet carry $51.22\,\%$ of the nodal mass. The proportions differ because the elements adjoining each vertex occupy unequal volumes. Neither proportion gives the exact volume in which $x$ is positive. The field can change sign inside a tetrahedron.
 
-As a check, assign weight $1/2195$ to every node. The signed mean drops to $-1.95863$ ms and the RMS rises to $10.62822$ ms. The times are unchanged. The change comes from the measure used to summarize them.
+As a check, assign weight $1/2195$ to every node. The signed mean drops to $-1.95863$ ms and the RMS rises to $10.62822$ ms. Only the nodal weights have changed. The recovery times are identical in both calculations.
 
 \reviewnote{Different activations would add $a_A-a_B$. Cancellation of the mean in this example relies on common activation and centering.}
 }
@@ -51,7 +51,7 @@ As a check, assign weight $1/2195$ to every node. The signed mean drops to $-1.9
 The figure shows a section of Q at $z=-12$ mm in mesh coordinates. The shared scale in A and B reveals regions of late recovery common to both maps. To locate differences, subtract the times at corresponding points.
 
 \begin{figure}[h!]\centering\includegraphics[width=.90\linewidth]{figures/malla12Q.pdf}
-\caption{Section through 512 KCL 01 tetrahedra for Q. The first three panels show the interpolant at the mean position of each section polygon's vertices. The last panel shows 1000 times the contribution of the full tetrahedron to the excess under nodal quadrature, in ms$^2$.}
+\caption{Section through 512 KCL 01 tetrahedra for Q. The first three panels give the interpolated values at the mean coordinates of each polygon's vertices. The last panel shows 1000 times the contribution of the full tetrahedron to the excess under nodal quadrature, in ms$^2$.}
 \end{figure}
 
 A band of high local excess appears near the center of the section, where nodal differences vary rapidly and may cancel during interpolation. Where those differences have the same sign and vary little, the integral can be large even when the quadrature excess is small.
@@ -181,7 +181,7 @@ Eight without V5&36.11505&48.39856&V3\\\bottomrule
 
 The four additional leads have a pooled RMS of $32.19934\,\mu$V. Adding them lowers the pooled RMS for the set and leaves the maximum unchanged. Adding leads can never lower the maximum.
 
-Now select the $60\,\mu$V example with a nodal target of 15 ms. Over eight leads the maximum is $57.05\,\mu$V in V5. Over twelve it reaches $63.23\,\mu$V in III. The same pair goes from compatible to incompatible. It supplies an upper bound for $E^*$ even if another pair might require a smaller margin.
+Select the $60\,\mu$V example with a nodal target of 15 ms. The largest RMS difference is $57.05\,\mu$V in V5 for eight leads and $63.23\,\mu$V in III for twelve. The pair fails the twelve-lead test but provides an upper bound for $E^*$. Another pair might require a smaller margin.
 
 \reviewnote{The checkboxes affect results for the displayed pair. The bounds for the set retain all twelve leads. The inverse example does not determine $M(60)$.}
 

@@ -1,14 +1,14 @@
 \clearpage
 \pdfbookmark[0]{Checks for Chapters 25 and 26}{pen}\titulo{Checks for Chapters 25 and 26}
-Problems 55--60 require no patient files. Compare the SHA-256 digest of the MULE-M 1.9.1 ZIP with the checksum supplied for that archive. Extract the full package. In the main folder, open \texttt{brugada.html} and \texttt{tv.html} offline.
-\tema{Checking V1 in the Brugada diagram}
-In \texttt{brugada.html}, set the reference to 160 ms and J to 260 ms on the first diagram. Check for 310, 210 and 120 $\mu$V at J, J $+40$ and J $+80$ ms. Move J one sample earlier than 260 ms and then one sample later than 260 ms. The amplitudes at J should be 385 and 285 $\mu$V, respectively.
-For HUCA, select the folder containing \texttt{SHA256SUMS.txt}, \texttt{metadata.csv}, and the \texttt{files} subfolder. Include the header and signal files for each recording. The viewer reads the full metadata table even for a subset. Distinguish the baseline ECG category from the recorded diagnosis.
-\tema{Checking intervals during ventricular tachycardia}
-The 500 Hz diagram in \texttt{tv.html} has 12 markers. Check the 11 cycles of 280 ms and the initial A--B interval of 158 ms. Establish which markers belong to the beat of interest. When panning, check which episode remains selected.
-For the Leipzig recording, select \texttt{x108.hea}, \texttt{x108.dat} and \texttt{x108.atr} together. At 977 Hz the eight episodes contain $883-8=875$ within-episode intervals. Episode five contributes 707. To reproduce a measurement, record the channel, sampling rate, and positions of markers A and B.
+Problems 55--60 use teaching diagrams and require no patient files. Before extracting the MULE-M 1.9.1 ZIP, compare its SHA-256 digest with the checksum supplied for that archive. Extract the full archive and open \texttt{brugada.html} and \texttt{tv.html} offline in the main directory.
+\tema{V1 amplitude and J-point placement in the Brugada diagram}
+In the first diagram in \texttt{brugada.html}, set the reference marker to 160 ms and the J marker to 260 ms. The V1 amplitudes at J, J $+40$ ms, and J $+80$ ms should be 310, 210, and 120 $\mu$V, respectively. At 100 Hz, one sample spans 10 ms. With the reference fixed, moving J to 250 ms gives 385 $\mu$V at J. Moving it to 270 ms gives 285 $\mu$V.
+\par For HUCA recordings, select the folder containing \texttt{SHA256SUMS.txt}, \texttt{metadata.csv}, and the \texttt{files} subfolder. Include the header and signal files for each recording. The viewer reads the full metadata table even when only a subset of recordings is selected. Report the baseline ECG category separately from the recorded diagnosis.
+\tema{Cycle length and marker intervals during ventricular tachycardia}
+The 12 markers in the 500 Hz diagram in \texttt{tv.html} delimit 11 cycles of 280 ms each. The initial A--B interval is 158 ms. Identify the markers for the beat of interest and confirm which episode remains selected after panning.
+\par To inspect the Leipzig recording, select \texttt{x108.hea}, \texttt{x108.dat}, and \texttt{x108.atr} together. At 977 Hz, the eight episodes in this recording contain $883-8=875$ within-episode intervals. Episode 5 contributes 707. Report the channel, sampling rate, and positions of markers A and B for each measurement.
 \tema{Local use and provenance}
-Obtain original signals separately. The viewer checks files before displaying recordings. Close recordings before screen sharing. Use the diagrams for demonstrations. These teaching measurements have not been validated for diagnosis.
+The original signals are available separately. The viewer verifies the files before displaying the recordings. Close all recordings before sharing your screen and use the diagrams for demonstrations. These teaching measurements have not been validated for diagnosis.
 \vfill\hrule\smallskip
 {\small Costa Cortez \& Garcia Iglesias, \href{https://doi.org/10.13026/9gvk-m592}{Brugada-HUCA 2.0.0}, PhysioNet, 2026. \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.\par
 Klehs et al., \href{https://doi.org/10.13026/7a4j-vn37}{Leipzig Heart Center ECG-Database 1.0.0}, PhysioNet, 2025. \href{https://opendatacommons.org/licenses/by/1-0/}{ODC-By 1.0}.\par}

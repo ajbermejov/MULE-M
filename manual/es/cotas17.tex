@@ -6,7 +6,7 @@ Let $\mathcal P$ contain the $56\,635$ pairs in the four-axis design on KCL 01. 
  \mathcal P_\epsilon=\{p\in\mathcal P:e_W(p)\le\epsilon\},
  \qquad M(\epsilon)=\max_{p\in\mathcal P_\epsilon}H(p).
 \]
-Section 17.3 maximizes $d_R$ at a fixed electrical tolerance. Here we maximize $H$ instead. Changing the objective may change the ordering. Consider two hypothetical fields with nodal distances of 10 and 9 ms. If integration reduces these distances by 15 and 2\,\%, respectively, the new values are $8.50$ and $8.82$ ms. The second field now ranks first.
+Section 17.3 maximizes $d_R$ at a fixed electrical tolerance. Maximizing $H$ at the same tolerance can reverse the ranking. Consider two hypothetical fields with nodal distances of 10 and 9 ms. If integration reduces these distances by 15 and 2\,\%, respectively, the new values are $8.50$ and $8.82$ ms. The second field now ranks first.
 
 \subsection*{Lower and upper bounds}
 An admissible pair $p_0$ establishes $M(\epsilon)\ge H(p_0)$. For an upper bound it suffices to construct a set $\mathcal S_\epsilon$ containing every compatible pair, even if it includes others. Then
@@ -39,7 +39,7 @@ $\epsilon$ ($\mu$V)&$n$&Lower bound (ms)&Upper bound (ms)\\\midrule
 75&$1\,759$&$14.15010$&$15.20712$\\\bottomrule
 \end{tabular}\end{center}
 At $50\,\mu$V, even the upper bound falls $0.57716$ ms short of the target. At $75\,\mu$V, a single pair already exceeds the target. We round lower bounds down and upper bounds up to five decimal places. These data do not quantify physiological uncertainty.
-\reviewnote{The bounds rely on the archived electrical classification. Each row describes a finite set. No patients were sampled to estimate a confidence interval.}
+\reviewnote{Each row bounds a finite set of pairs using the archived electrical classification. The bounds are deterministic and have no interpretation as patient-level confidence intervals.}
 
 \clearpage\section{Minimum electrical tolerance}
 Now fix the integral separation at a minimum of 10 ms and find the smallest lead tolerance that admits a pair. With $\mathcal A=\{p\in\mathcal P:H(p)\ge10\,\mathrm{ms}\}$, write
@@ -82,7 +82,7 @@ Keep the same pair and set $\epsilon=60\,\mu$V. Start with I, II and V1--V6. Lea
 \node at (32,-.7) {RMS ($\mu$V)};
 \end{tikzpicture}
 \end{center}
-The electrical margin $\epsilon-e_W$ changes from $+2.95$ to $-3.23\,\mu$V. The integral separation remains $13.06342$ ms. Only the set of inequalities imposed on the pair has changed.
+The electrical margin $\epsilon-e_W$ changes from $+2.95$ to $-3.23\,\mu$V. The integral separation remains $13.06342$ ms. The two tests differ only in which leads must satisfy the limit.
 
 Let $r_I$ and $r_{II}$ denote the prediction differences in leads I and II. Write $\langle x,y\rangle_W$ for the mean of the products of corresponding samples in $W$. Einthoven's relation implies
 \[
@@ -90,5 +90,5 @@ Let $r_I$ and $r_{II}$ denote the prediction differences in leads I and II. Writ
 \]
 The cross term explains how the RMS difference in III can exceed the limit even when I and II both meet it. With $d_{I,W},d_{II,W}\le\epsilon$, the triangle inequality guarantees only $d_{III,W}\le2\epsilon$.
 
-Chapter 3 adds terms to a weighted sum. Here a pair must meet each lead constraint. Although this pair fails the twelve-lead test, \emph{another} pair might meet both criteria at $60\,\mu$V.
+Each additional lead imposes a separate limit on the pair. In Chapter 3, additional leads contribute to a weighted sum. Although this pair fails the twelve-lead test, \emph{another} pair might meet both criteria at $60\,\mu$V.
 \reviewnote{Lead selection affects the displayed example. The study bounds always refer to the original set of twelve leads.}

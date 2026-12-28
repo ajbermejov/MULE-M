@@ -7,11 +7,11 @@
 
 In V1, the T wave peaks 134 ms later for M than for Endo, yet the peak voltages differ by only $0.20\,\mu$V. To interpret these differences in timing and amplitude, we first distinguish the membrane potential from the signal recorded on the torso.
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/ord.pdf}\caption{First beat of three O'Hara--Rudy (ORd) profiles. Dots mark recovery of 90\% of each waveform's amplitude. The clock starts before stimulation.}\label{fig:ord}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/ord.pdf}\caption{First action potential for each O'Hara--Rudy (ORd) profile. Dots mark 90\% repolarization. Time zero precedes the stimulus.}\label{fig:ord}\end{figure}
 
 The traces come from the human ventricular model of O'Hara and colleagues \cite{ord}. In the reference implementation a $-80\,\mu\mathrm A/\mu\mathrm F$ pulse starts at 50 ms and lasts 0.5 ms. Temperature stays at 310 K. External sodium, potassium and calcium concentrations are 140, 5.4 and 1.8 mM.
 
-Endo, M and Epi denote subendocardial, midmyocardial and subepicardial profiles. We can assign any of them to the same site. The properties of a cell and its location in the geometry are separate choices.
+Endo, M, and Epi denote subendocardial, midmyocardial, and subepicardial profiles, respectively. Any of the three profiles can be assigned to a given ventricular site.
 
 \reviewnote{This study uses synthetic sources retained in MULE-M 1.2.0. Equations (1)--(13) still refer to the original study of K and G.}
 
@@ -58,7 +58,7 @@ Epi&185.56&216.53&260.89\\
 
 All durations are in milliseconds. To interpolate between successive samples bracketing a level, use the fraction $(V_p-V_k)/(V_{k+1}-V_k)$ of the interval. We integrate in 0.02 ms steps and store a sample every 0.1 ms. The extra digits reflect interpolation between samples.
 
-The detector requires a resting voltage below $-30$ mV, exactly one upward crossing of $-30$ mV and a non-negative peak. It takes the last downward crossing of the recovery level after the peak if the final voltage is at or below that level. Otherwise the duration is undefined.
+The detector requires a resting voltage below $-30$ mV, exactly one upward crossing of $-30$ mV, and a nonnegative peak. It takes the last downward crossing of the recovery level after the peak if the final voltage is at or below that level. Otherwise the duration is undefined.
 
 \reviewnote{For M minus Epi, $432.905442-260.888275\simeq172.017$ ms. Problem 21 reconstructs the Endo APD$_{90}$.}
 
@@ -86,7 +86,7 @@ Use the currents and calcium panel to compare responses to successive stimuli. T
 
 \section{Alignment of cellular and ventricular activation}
 
-An isolated cell has a membrane potential. To obtain V1 we need a distribution of potentials and a recording geometry. In the comparator the same profile can reach different nodes at different times.
+Calculating V1 requires the spatial distribution of membrane potentials and the recording geometry. In the comparator, the same cellular waveform can reach different nodes at different times.
 
 \begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/lead6.pdf}\caption{V1 with each profile assigned to both ventricles. Dots mark the largest absolute excursions. The peak amplitudes for M and Endo are nearly identical in this lead.}\label{fig:lead6}\end{figure}
 
@@ -112,13 +112,13 @@ Consider two regions activated at 40 and 65 ms. If the first action potential la
 
 In the last row, the region activated later recovers first. The recovery sequence depends on both propagation and local duration. Compensation between these two times has been studied in human ventricular wall preparations \cite{boukens}.
 
-To see what a lead might record, reduce the problem to two regions with opposite weights $h$ and $-h$. If $u_1,u_2$ denote regional voltages, the projection is
+Consider two regions with opposite lead weights $h$ and $-h$. If $u_1,u_2$ denote the regional voltages, the lead records
 
 \[
 y(t)=h[u_1(t)-u_2(t)].
 \]
 
-Identical simultaneous profiles cancel in this example. Equalizing $R_1$ and $R_2$ only aligns one landmark. Different falling slopes can still produce a signal at other times. Nor does zero recorded voltage imply that both regions are at rest.
+Identical simultaneous profiles cancel in this example. Matching recovery times $R_1$ and $R_2$ aligns a single landmark. Differences in repolarization slope can produce a voltage at other times. A zero reading alone cannot establish that both regions are at rest.
 
 \reviewnote{Problem 23 reverses the calculation. Given a recovery difference, find two explanations consistent with it.}
 
@@ -140,9 +140,9 @@ M minus Endo gives $-6.03\,\mu$V and $+134$ ms. The sign of the voltage differen
 
 \begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/peaks.pdf}\caption{M minus Endo for homogeneous ventricular assignments. The right axis starts at 128 ms to reveal variation in the delays.}\label{fig:peaks}\end{figure}
 
-In V1, Endo reaches $51.90\,\mu$V at 344 ms and M reaches $52.10\,\mu$V at 478 ms. The height difference is small. Between those peaks one signal can already be falling while the other is still rising.
+In V1, Endo peaks at $51.90\,\mu$V at 344 ms and M at $52.10\,\mu$V at 478 ms. Despite the similar peak voltages, one waveform may already be falling while the other is still rising.
 
-Time shifts range from 130 to 136 ms. The cellular APD$_{90}$ difference is about 130.93 ms. Each channel combines many nodes and the detector works on a 2 ms grid. There is no reason for all twelve shifts to equal the cellular difference.
+Peak delays range from 130 to 136 ms across leads, compared with a cellular APD$_{90}$ difference of about 130.93 ms. Each lead combines signals from many nodes, and the detector samples at 2 ms intervals.
 
 In V5 the values displayed in the application give $-129.33-(-125.73)=-3.60\,\mu$V. The program subtracts before rounding and reports $-3.59\,\mu$V.
 
@@ -150,7 +150,7 @@ In V5 the values displayed in the application give $-129.33-(-125.73)=-3.60\,\mu
 
 \clearpage\section{Cell phenotype and location in the ventricular wall}
 
-All three profiles share the geometry and activation of both ventricles. We can replace a profile throughout the ventricles or only in a region $S$. In the latter case the effect depends on its volume and on the transfer coefficients $G_{\ell i}$ for each lead.
+The geometry and activation sequence are identical for all three profiles. A profile can replace the original one in both ventricles or in a region $S$. The regional effect depends on its volume and the transfer coefficients $G_{\ell i}$ for each lead.
 
  \begin{equation}\Delta Y_\ell(t)=\sum_{i\in S}G_{\ell i}\big[V_i^{\rm new}(t)-V_i^{\rm base}(t)\big].\end{equation}
 
@@ -194,7 +194,7 @@ Free values satisfy a discrete harmonic equation on the edge graph. With $\mathc
 
 Suppose a node has just two neighbors, with values zero and one at distances of 2 and 4 mm, respectively. Then $c_i=(1/16)/(1/4+1/16)=0.2$. The closer neighbor has four times the weight. Solving the equations simultaneously links each free value to the entire network.
 
-The primary mesh had 1301 inner and 325 outer reference nodes. The 95th percentile of the absolute jump across an edge was 0.614. A jump that large spans more than half the coordinate range. Discretization limits the regional detail we can interpret.
+The primary mesh had 1301 inner and 325 outer reference nodes. The 95th percentile of the absolute jump across an edge was 0.614. A jump of this size across a single edge exceeds half the coordinate range, limiting the spatial detail that can be resolved.
 
 In the septum, the nearest endocardial surface may belong to either ventricle. The wall coordinate there does not measure the distance to the epicardium directly.
 
@@ -218,7 +218,7 @@ For two regions of masses 0.75 and 0.25, a coordinate taking values zero and one
 
 With activation held fixed, the two configurations have the same mean recovery time. Earlier recovery in one region offsets later recovery elsewhere in the mean. Both shifts contribute their squares to the RMS distance.
 
-\reviewnote{A new mesh may change both weights and fields. Chapter 19 examines what happens when the same coefficients are transferred.}
+\reviewnote{A new mesh may change both weights and fields. Chapter 19 compares meshes using the same coefficients.}
 
 \clearpage\section{Activation and prescribed pulse shape}
 
@@ -286,11 +286,11 @@ The four-dimensional design combines $3^4=81$ grid configurations with 256 scram
 337\cdot336/2+19=56\,635.
 \]
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/front.pdf}\caption{Each point marks the largest compatible distance found at a given margin. A missing point means that no pair qualified. Lines connect the sampled points for visual reference only.}\label{fig:front}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/front.pdf}\caption{Largest nodal RMS distance among the pairs that met each electrical margin. Missing points indicate that no pair qualified. Lines connect the sampled values for visual reference only.}\label{fig:front}\end{figure}
 
 At 25 $\mu$V, 35 four-axis pairs were compatible. Twenty-three came from the initial design and twelve from refinement. At 5 and 10 $\mu$V the search also explored smaller separations than originally planned. Sampling targets the boundary and many pairs share a configuration.
 
-\reviewnote{The ratio of 35 to 56\,635 gives the fraction of archived pairs that qualified. It cannot estimate how often this occurs in patients.}
+\reviewnote{The ratio of 35 to 56\,635 describes the archived search. It cannot estimate the frequency of compatible pairs in patients.}
 
 \clearpage\section{Electrical compatibility boundary}
 
@@ -334,13 +334,13 @@ For Q, the difference at the specified location is 35.89 ms, the weighted median
 
 \clearpage\section{Constraints imposed by derived leads}
 
-\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/leads.pdf}\caption{Lead RMS for P and Q. The horizontal line marks 25 $\mu$V. In Q only I, aVR and V6 fall within the margin.}\label{fig:leads}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/leads.pdf}\caption{RMS voltage difference between maps A and B by lead for pairs P and Q. For Q, only I, aVR, and V6 meet the 25 $\mu$V limit (horizontal line).}\label{fig:leads}\end{figure}
 
-Imagine constant discrepancies of $+20\,\mu$V in I and $-20\,\mu$V in II. Both meet the margin. The discrepancy in III is $-40\,\mu$V because III equals II minus I. Its RMS exceeds the limit although the third signal is computed exactly from the first two.
+Suppose the voltage differences are constant at $+20\,\mu$V in I and $-20\,\mu$V in II. Both meet the margin. Because III equals II minus I, its difference is $-40\,\mu$V. The RMS difference in III therefore exceeds the limit.
 
-Applying the limits to just eight leads (I, II, and V1--V6) admits 55 pairs. Imposing all twelve constraints leaves 35. Removing only V5 from the twelve admits 15 additional pairs. Removing III alone admits five more.
+Of the 55 pairs that meet the limits in I, II, and V1--V6, 35 also meet all four additional constraints. Omitting V5 alone from the twelve leads admits 15 more pairs. Omitting III alone admits five more.
 
-Chapter 3 varies a weighted sum. Here, each lead adds a constraint, and a pair must meet all the constraints simultaneously. Under ideal lead relations, moving from the eight base leads to twelve preserves rank eight. Removing V5 from the twelve reduces the rank to seven. Removing III alone preserves rank eight.
+Chapter 3 examines a weighted sum. Here each pair must satisfy the limit in every selected lead. Under ideal lead relations the eight base leads and the full set of twelve both have rank eight. Removing V5 reduces the rank to seven. Removing III alone preserves rank eight.
 
 \reviewnote{Omission counts do not add. A pair may violate two constraints and remain excluded when just one is removed.}
 
@@ -351,7 +351,7 @@ Chapter 3 varies a weighted sum. Here, each lead adds a constraint, and a pair m
 
 \section{Jacobian of the eight independent leads}
 
-Chapter 5 showed an exact dependence between two columns of the fitting design. Here we can perturb each of the four amplitudes separately and measure changes in model output. The result depends on how those changes are scaled.
+Chapter 5 identified an exact dependence between two columns of the fitting design. In the recovery model, we perturb each of the four amplitudes separately. The resulting sensitivities depend on the scaling of the perturbations and the output.
 
 Stack I, II and V1--V6 into a vector $y$ with $8\cdot161=1288$ entries. For axis $j$ take a central difference with $h$ in ms. The scaled column is
 
@@ -401,13 +401,13 @@ First change parameter coordinates. Let $M=F^\top\operatorname{diag}(m)F$ and ch
 
 \begin{equation}v=S(\theta_A-\theta_B),\qquad B=FS^{-1},\qquad \Delta R=Bv.\end{equation}
 
-Now $\Vert v\Vert _2^2=\Delta R^\top\operatorname{diag}(m)\Delta R=d_R^2$. This equality expresses the spatial problem in four numbers. Here $B$ is a matrix, while subscript B still denotes the second configuration.
+Now $\Vert v\Vert _2^2=\Delta R^\top\operatorname{diag}(m)\Delta R=d_R^2$. The four components of the transformed vector determine the nodal RMS distance. Here $B$ denotes a matrix and subscript B the second configuration.
 
 With 2 ms sampling the normalized area of a fall with recovery time $r$ takes the form
 
 \begin{equation}s(r)=2\sum_{t\in W}\left[1-g\left((t-r)/60+\alpha\right)\right].\end{equation}
 
-The common upstroke cancels when configurations are subtracted. If the slope of $s$ were exactly one, each node's area difference would equal its recovery difference. Sampling introduces a small deviation we can bound without choosing a particular pair.
+The common upstroke cancels when configurations are subtracted. If the slope of $s$ were exactly one, each node's area difference would equal its recovery difference. The sampling error admits a bound that applies to all pairs.
 
 \reviewnote{The argument uses signed areas of eight leads. Integrating absolute values before projection would destroy the required linearity.}
 
@@ -458,7 +458,7 @@ Problem 28 shows how to check the bound conservatively using the archived decima
 50&38.90&No\\
 \bottomrule\end{tabular}\end{center}
 
-Exact signal agreement implies $d_R=0$. Since $F$ has full column rank, the parameters must then agree. At 25 $\mu$V, the upper bound of 19.45 ms permits both the observed maximum of 5.19 ms and the target of 10 ms.
+Exact signal agreement implies $d_R=0$. Since $F$ has full column rank, the parameters must then agree. At 25 $\mu$V, the upper bound of 19.45 ms exceeds the observed maximum of 5.19 ms and does not exclude the 10 ms target.
 
 \reviewnote{This post-search bound requires fixed transfer, pulse shape, activation and sampling. It does not cover noise, solver error or new anatomies.}
 
@@ -468,7 +468,7 @@ Exact signal agreement implies $d_R=0$. Since $F$ has full column rank, the para
 
 \section{Direct and reciprocal solutions}
 
-Before interpreting P and Q, check cases with known answers. Copying A into B must give zero for both distances. The intracellular stiffness matrix maps a uniform voltage offset to zero because the finite element basis functions sum to one.
+To verify the distance calculations before evaluating P and Q, copy A into B. Both distances must be zero. The intracellular stiffness matrix maps a uniform voltage offset to zero because the finite element basis functions sum to one.
 
 \[
 \sum_j(K_i)_{kj}=\int_{\Omega_V}\nabla N_k^\top\sigma_i\nabla\left(\sum_j N_j\right)\,dx=0.
@@ -591,9 +591,9 @@ In \href{https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en}{Ide
 
 \begin{figure}[h!]\centering\includegraphics[width=\linewidth]{figures/waveP.pdf}\caption{Pair P in V5, the lead with the largest RMS difference. The absolute residual exceeds 25 $\mu$V at some time points even though its RMS meets the limit.}\label{fig:waveP}\end{figure}
 
-Set “Margin per lead” to $25\,\mu$V. Select P, the pair with the largest nodal distance compatible with this margin. Keep the margin at $25\,\mu$V and select Q, the pair with the smallest electrical discrepancy among those at least 10 ms apart in nodal RMS. Rotate the maps together and compare V5 with V6.
+Set “Margin per lead” to $25\,\mu$V. Select P, the archived pair with the largest nodal RMS distance among those meeting this limit in all twelve leads. At $25\,\mu$V, select Q. Among archived pairs at least 10 ms apart in nodal RMS, Q has the smallest electrical discrepancy. Rotate the maps together and compare V5 with V6.
 
-Raise the margin to $50\,\mu$V without changing the gradients. For Q the number of compatible leads rises from three to twelve. The panel stays amber. Initially only the nodal threshold was reached. Now the full nodal criterion is met, but integral RMS remains below 10 ms.
+Raise the margin to $50\,\mu$V without changing the gradients. For Q, all twelve leads now qualify, compared with three at the lower margin. The panel remains amber because the nodal RMS distance meets the 10 ms threshold but the integral RMS distance falls below it.
 
 \reviewnote{Green means that the pair meets the electrical limit and both spatial RMS values reach at least 10 ms. Amber means that one or two of the three conditions hold. Check both decisions and the lead count.}
 

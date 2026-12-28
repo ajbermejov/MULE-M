@@ -1,9 +1,9 @@
 \newcommand{\nuevoCatorce}{%
 \clearpage\section{Cellular duration and surface peak timing}
 
-In the first beat of the ORd model, APD$_{90}$ is about $130.93$ ms longer for M than for Endo. Where might this interval appear on the ECG? If the two profiles activate at the same time at a node, the difference between their local times of 90\% recovery equals the difference in duration. The electrode also records contributions from other nodes.
+On the first simulated ORd beat, APD$_{90}$ is about $130.93$ ms longer for M than for Endo. If the two profiles activate at the same time at a node, the difference between their local times of 90\% recovery equals the difference in duration. The voltage at a surface electrode also depends on the contributions of other nodes.
 
-To compare the two time scales, assign Endo to both ventricles and repeat the measurement with M. Keep activation fixed. For each lead $\ell$, record the time at which the absolute voltage is greatest between 180 and 560 ms. Write $t^*_{\ell,p}$ for that time in profile $p$. We can now measure how far the peak separation departs from the cellular difference.
+To compare the two time scales, assign Endo to both ventricles and repeat the measurement with M. Keep activation fixed. For each lead $\ell$, record the time at which the absolute voltage is greatest between 180 and 560 ms. Write $t^*_{\ell,p}$ for that time in profile $p$. The following residual compares the peak delay in each lead with the cellular duration difference.
 \[
  r_\ell=(t^*_{\ell,\mathrm M}-t^*_{\ell,\mathrm{Endo}})
  -(\mathrm{APD}_{90,\mathrm M}-\mathrm{APD}_{90,\mathrm{Endo}}).
@@ -30,7 +30,7 @@ If each M trace were a time-shifted copy of its Endo counterpart, an isolated ex
 Under Research, open Cell profiles (standalone). Select both ventricles and keep Endo and M visible. Open V1 and choose \emph{Measure $\Delta$}. Set A to 344 ms and B to 478 ms. Each cursor intersects both traces at a common time.
 
 \begin{figure}[h!]\centering\input{figures/onda12-cursores.tex}
-\caption{V1 at fixed activation. Cursor A passes through the Endo peak and B through the M peak. The cursor positions were chosen after locating the peaks.}\end{figure}
+\caption{Lead V1 with activation fixed. After identifying both peaks, we placed cursor A at the Endo peak and cursor B at the M peak.}\end{figure}
 
 \begin{center}\small\begin{tabular}{lrrr}\toprule
 Profile & $V(A)$ & $V(B)$ & $V(B)-V(A)$\\\midrule
@@ -38,7 +38,7 @@ Endo & $51.90$ & $0.06$ & $-51.84$\\
 M & $13.38$ & $52.10$ & $+38.72$\\\bottomrule
 \end{tabular}\end{center}
 
-Voltages are in $\mu$V relative to zero. Reading along a row shows how much one profile changes between the cursors. Reading down either voltage column compares the profiles at one time. At A, M minus Endo gives $-38.52\,\mu$V. At B it gives $+52.04\,\mu$V.
+Voltages are in $\mu$V relative to zero. Each row gives the voltage change between the two cursor positions for one profile. Each voltage column compares the profiles at the same instant. At A, M minus Endo gives $-38.52\,\mu$V. At B it gives $+52.04\,\mu$V.
 
 Comparing peaks uses the diagonal of the table. The difference $V_{\rm M}(B)-V_{\rm Endo}(A)$ is only $+0.20\,\mu$V. Two traces can agree closely in peak height yet differ by almost the entire peak height when compared at the same instant.
 
@@ -60,7 +60,7 @@ Positive maximum&340&346&$+6$&$+72.09$\\
 Negative minimum&264&260&$-4$&$+27.50$\\\bottomrule
 \end{tabular}\end{center}
 
-All differences are M minus Endo, calculated before rounding. Switching from the first criterion to the second leaves the M peak at 346 ms. The Endo peak moves from 264 to 340 ms. The 76 ms removed from the contrast are precisely the separation between two extrema of the Endo trace itself.
+All differences are M minus Endo, calculated before rounding. Switching from the first criterion to the second leaves the M peak at 346 ms. The Endo peak moves from 264 to 340 ms. The 76 ms reduction in the time difference equals the interval between the two Endo extrema.
 
 The M trough is shallower and occurs earlier. This explains the positive $\Delta V$ and negative $\Delta t$ in the last row. Matching polarity helps compare lobes, although their spatial origins may differ.
 
