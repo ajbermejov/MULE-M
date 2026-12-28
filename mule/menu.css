@@ -5,7 +5,7 @@
 button,summary,a{cursor:pointer;touch-action:manipulation}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ae4709;outline-offset:-3px}
 .launch{background:#102a43;color:#fff;border:0;text-align:left;font:600 14px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 17px;min-height:51px;flex-shrink:0;white-space:pre}
-.launch:hover{background:#134a70}
+.launch:hover{background:#134a70}.launch:focus-visible{outline-color:#ff935e}@media(forced-colors:active){.launch:focus-visible{outline-color:Highlight}}
 nav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:14px}
 .signature{border-bottom:1px solid #d5dfe6;margin:0 15px;padding:13px 0 11px;color:#294660}
 .signature a{font-size:20px;letter-spacing:-.4px;color:#102a43;text-decoration:none;font-weight:650}

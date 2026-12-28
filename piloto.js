@@ -50,7 +50,7 @@ function groupName(g){return [
 ][g]}
 function labels(){
  const title=vt?'Ventricular tachycardia':'Brugada pattern';
- document.title=title+' | MULE-M 1.9.0';
+ document.title=title+' | MULE-M 1.9.1';
  put('title',title);
  put('area','Ventricular pathophysiology');
  put('recenter','Return to marker');
@@ -107,7 +107,7 @@ function selectLabels(){
  put('sampling',r.fs+' Hz / '+fmt(1000/r.fs,r.fs===977?3:0)+' ms per sample');
  
  put('explain',vt&&lead>=12?'The interval you mark on an intracardiac electrogram is a local measurement. Use a surface lead to measure QRS duration.':vt?'To find the mean cycle length, divide the time from the first to the last beat marker by the number of intervals. Divide 60,000 by the mean cycle length in ms to obtain the rate in bpm.':'Within one beat, mark an isoelectric reference, the J point, and a point on the T wave. The ST slope is the voltage change from J to J + 80 ms divided by 80 ms. J − 10 ms and J + 10 ms show voltages relative to the reference one sample before and after J.');
- put('limits',vt?(records?'All eight episodes come from one recording. The beat markers come from the original annotations. Changing channels clears A and B. Waveform shape alone cannot establish a reentrant circuit.':'Boundaries and markers are illustrative. II equals −0.68 × V1. The traces are not independent and do not model tissue propagation.'):(records?'HUCA supplied the baseline classification. Baseline pattern and clinical diagnosis are separate variables. Place the markers manually.':'In this diagram V2 equals 1.26 × V1. The traces are not independent. They cannot establish an electrophysiological mechanism or a diagnosis of Brugada syndrome.'));
+ put('limits',vt?(records?'All eight episodes come from one recording. The beat markers come from the original annotations. Changing channels clears A and B. Waveform shape alone cannot establish a reentrant circuit.':'Boundaries and markers are illustrative. In this diagram, the voltage in lead II is −0.68 times the voltage in V1. The traces are not independent and do not model tissue propagation.'):(records?'HUCA supplied the baseline classification. Baseline pattern and clinical diagnosis are separate variables. Place the markers manually.':'In this diagram V2 equals 1.26 × V1. The traces are not independent. They cannot establish an electrophysiological mechanism or a diagnosis of Brugada syndrome.'));
  status();
 }
 function choose(index){

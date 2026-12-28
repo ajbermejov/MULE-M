@@ -3,8 +3,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
-<link rel="stylesheet" href="piloto.css"><title>Brugada pattern | MULE-M 1.9.0</title><link rel="stylesheet" href="mule/shell.css"><link rel="stylesheet" href="j-alignment.css"><script defer src="j-alignment.js"></script></head>
-<body data-kind="br"><header><a id="lab" href="laboratorio.html#torax">MULE-M <small>1.9.0</small></a><span id="area"></span></header>
+<link rel="stylesheet" href="piloto.css"><title>Brugada pattern | MULE-M 1.9.1</title><link rel="stylesheet" href="mule/shell.css"><link rel="stylesheet" href="j-alignment.css"><script defer src="j-alignment.js"></script></head>
+<body data-kind="br"><header><a id="lab" href="laboratorio.html#torax">MULE-M <small>1.9.1</small></a><span id="area"></span></header>
 <main><div class="top"><div><h1 id="title"></h1><p id="aim"></p><a id="aj-shortcut" href="#alignment">Try the paired timing exercise at 1,000 Hz</a></div><div id="badge"></div></div>
 <div class="tools"><label><span id="which"></span><select autocomplete="off" id="case"></select></label><label><span id="channels"></span><select autocomplete="off" id="lead"></select></label><label><span id="scale"></span><select autocomplete="off" id="zoom"></select></label>
 <button id="start"></button><button id="end"></button><button id="reset"></button></div>
@@ -17,17 +17,18 @@
 <details id="alignment">
   <summary><span>Alignment and the J point</span><small>Synthetic exercise · 1,000 Hz</small></summary>
   <div class="aj-inside">
-    <p class="aj-question">Can moving a marker create a difference between two identical signals?</p>
-    <p>Start with zero change in Y. Move J in B by 5 ms, then move both markers together. Compare the measured change with the one you set.</p>
+    <p class="aj-question">Can moving one J marker change measured ΔY when imposed ΔY is zero?</p>
+    <p>Select “Reset exercise,” then “B only +5 ms.” Compare measured ΔY with imposed ΔY. Now select “Both +5 ms.” A moves to +5 ms and B stays at +5 ms. Both shortcuts turn alignment on.</p>
     <noscript>Enable JavaScript to run the synthetic exercise.</noscript>
     <div class="aj-live" hidden>
       <div class="aj-presets" role="group" aria-label="Alignment and marker shortcuts">
-        <button type="button" id="aj-align">Show unaligned</button>
+        <button type="button" id="aj-reset">Reset exercise</button>
         <button type="button" id="aj-single">B only +5 ms</button>
         <button type="button" id="aj-both">Both +5 ms</button>
-        <button type="button" id="aj-zero">Zero change</button>
-        <button type="button" id="aj-reset">Reset exercise</button>
+        <button type="button" id="aj-zero" aria-describedby="aj-zero-note">Zero imposed ΔY and J shifts</button>
+        <button type="button" id="aj-align">Show unaligned</button>
       </div>
+      <p class="aj-compact" aria-hidden="true">Measured ΔY <strong id="aj-preview"></strong></p>
       <div class="aj-stage">
         <div class="aj-controls" role="group" aria-label="Set the two synthetic recordings">
           <div><label for="aj-shift">Time shift of B</label><span id="aj-shift-out"></span><input type="range" id="aj-shift" min="-40" max="40" step="0.5" value="-17" autocomplete="off"></div>
@@ -43,7 +44,7 @@
             <div>Estimated shift<strong id="aj-lag"></strong></div>
             <div>Lead votes<strong id="aj-votes"></strong></div>
             <div>Measured ΔY<strong id="aj-measured"></strong></div>
-            <div>Current sign<strong id="aj-sign"></strong></div>
+            <div>ΔY status<strong id="aj-sign"></strong></div>
           </div>
           <div class="aj-plot">
             <svg id="aj-graph" role="img" aria-labelledby="aj-graph-title aj-graph-description"></svg>
@@ -69,7 +70,7 @@
       </div>
     </div>
     <div class="aj-method">
-      <p><b>How to read ΔY.</b> Subtract the mean Y in A from the mean Y in B over the last 30 ms up to each marker. A negative time shift means B occurs earlier. The ±5 µV band is a teaching convention. The sign applies only to the current settings.</p>
+      <p><b>How to read ΔY.</b> Subtract the mean Y in A from the mean Y in B over the last 30 ms up to each marker. A negative time shift means B occurs earlier. The ±5 µV band is a teaching convention. The sign applies only to the current settings. <span id="aj-zero-note">Zeroing imposed ΔY and both J shifts turns alignment on and keeps the time shift and lead settings. Measured ΔY can still differ from zero.</span></p>
       <p><b>What the exercise tests.</b> Eight synthetic ECG leads and two given QRS onsets determine the shift. A separate synthetic Y signal measures the effect. Try a shift of 35 ms or four flat leads to see why the calculation stops.</p>
       <p>The exercise uses no patient files. It illustrates timing error and cannot establish a Brugada pattern, electrode position, or diagnosis.</p>
     </div>

@@ -64,9 +64,9 @@ const Alineacion=(()=>{
   }
   function media(a,j){
     const h=Math.floor(j);
-    if(h<30||h+1>=a.length)throw Error("Falta margen de medida");
+    if(h<30||h+1>=a.length)throw Error("Insufficient data around the measurement window.");
     const f=j-h,v=seq(16).map(i=>a[h-30+2*i]*(1-f)+a[h-29+2*i]*f);
-    if(!v.every(Number.isFinite))throw Error("Muestras inválidas");
+    if(!v.every(Number.isFinite))throw Error("Invalid samples.");
     return (suma(v)-(v[0]+v[15])/2)/15;
   }
   return {medir,media};
@@ -171,8 +171,13 @@ function update(){
   write('votes',(f.votos||0)+' / 8');
   if(!f.valido){
     write('measured','Withheld');write('sign','Indeterminate');
-    const cause=f.razon.includes('limite')?'The estimated shift must be strictly between −32 and +32 ms.':'At least five informative leads must agree. Restore more leads in B.';
-    write('feedback','Measurement withheld. '+cause+' The graph shows the original timing.');
+    const reasons=f.razon.split('+'),causes=[];
+    if(reasons.includes('limite'))causes.push('The estimated shift must be strictly between −32 and +32 ms.');
+    if(reasons.includes('canales')||reasons.includes('votos')){
+      causes.push('At least five informative leads must agree. Restore more leads in B.');
+    }
+    if(!causes.length)causes.push('The signals do not meet the alignment criteria.');
+    write('feedback','Measurement withheld. '+causes.join(' ')+' The graph shows the original timing.');
     panel.dataset.state='check';
   }else{
     const value=Alineacion.media(q.b,95+jb+applied)-Alineacion.media(q.a,95+ja);
@@ -183,6 +188,7 @@ function update(){
       'Both windows use the same timing adjustment.':'The windows sample different parts of the waveform.';
     write('feedback',(activa?'Aligned. ':'Unaligned. ')+'Measured ΔY is '+signed(value)+'. Error relative to the imposed change is '+signed(value-delta)+'. '+note);
   }
+  write('preview',control('measured').textContent);
   graph();
 }
 function markers(a,b){

@@ -1,9 +1,10 @@
-# MULE-M 1.9.0
+# MULE-M 1.9.1
 
 The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
 [Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
 
+<a id="mule-m-190"></a>
 <a id="mule-m-182"></a>
 <a id="mule-m-181"></a>
 <a id="mule-m-180"></a>
@@ -46,6 +47,8 @@ Gx is the signed integral of a simulated bipolar signal along the X axis. A posi
 
 [I − B differences](ord.html#pairs)  Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.
 
+[Open Problem 47](ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs) at −X, beat 44, with “Rest + 50 mV.” Use “Copy comparison link” to share the displayed selection. The general link can restore a saved preference.
+
 The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.
 
 If you reload the page while dragging the beat slider, the comparison restores the last beat displayed, even on a slow connection. To restore the last beat, pacing site and activation marker, open the comparison from the navigation menu or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
@@ -56,13 +59,13 @@ If you reload the page while dragging the beat slider, the comparison restores t
 
 ## Cells and ECG
 
-In **Cardiac cell** (Module 01), choose [Isolated action potential](laboratorio.html#celula) to change model parameters and export the trace as CSV. Choose [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare ventricular profiles and export the signals as JSON. Switching tabs preserves the settings of each experiment. The comparison uses precomputed O’Hara–Rudy profiles independently of the isolated cell models.
+In **Cardiac cell** (Module 01), choose [Isolated action potential](laboratorio.html#celula) to change model parameters. “Export CSV” saves the current trace only. A pinned reference remains on screen. Choose [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare ventricular profiles and export the signals as JSON. Switching tabs preserves the settings of each experiment. The comparison uses precomputed O’Hara–Rudy profiles independently of the isolated cell models.
 
 [Bounds and sensitivity](investigacion.html) · [Methods](SENSIBILIDAD.md)
 
 [Cells and ECG](I11.md#en) · [Identifiability](I11.md)
 
-The ▲ symbol marks peaks of opposite polarity. In the overview, Δt compares the times of the largest peaks by absolute voltage. In “Measure Δ”, B − A gives the difference between cursors. The peak table compares profiles in the order shown. Use the peak criterion menu to select the largest absolute voltage, positive maximum, or negative minimum. In the A/B comparator, Q reaches 10.20 ms with nodal RMS and 8.94 ms with linear interpolation and integration. Only the first measure exceeds 10 ms.
+Use a common scale to compare amplitudes. The lead readouts follow the cursor. The overview selects peaks by absolute voltage over 180–560 ms and subtracts signed voltages. Δt may compare different lobes. The ▲ symbol marks peaks of opposite polarity. In the overview, Δt compares the times of the largest peaks by absolute voltage. In “Measure Δ”, B − A gives the difference between cursors. The peak table compares profiles in the order shown. Use the peak criterion menu to select the largest absolute voltage, positive maximum, or negative minimum. In the A/B comparator, Q reaches 10.20 ms with nodal RMS and 8.94 ms with linear interpolation and integration. Only the first measure exceeds 10 ms.
 
 <a id="inicio"></a>
 
@@ -72,11 +75,11 @@ By default, both “Identifiability” and “Bounds and sensitivity” open wit
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
-[Try the paired timing exercise](brugada.html#alignment) with the synthetic signals in MULE-M 1.9.0.
+[Try the paired timing exercise](brugada.html#alignment) with the synthetic signals sampled at 1,000 Hz. Choose “Reset exercise,” “B only +5 ms,” then “Both +5 ms.” Only A moves in the last step. Compare measured ΔY with imposed ΔY. The separate 100 Hz diagram uses 10 ms steps.
 
 ### Published archives
 
-[Download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. The links below point to the original releases. Each published checksum applies only to its own ZIP.
+[Download MULE-M 1.9.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. For the previous edition, [download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). The links below point to the original releases. Each published checksum applies only to its own ZIP.
 
 [Download MULE-M 1.8.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256).
 
@@ -120,7 +123,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Books and exercises](manual/README.en.md) &nbsp; [Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [ZIP 1.2.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip)
 
-Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. Package 1.8.2 includes the application and Chapter 20 tools. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
+Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot study. The current package includes the application and Chapter 20 tools. Use the checkers bundled with the version that produced each export. The original 1.2.0 ZIP retains the 1.1.1 tutorial and lacks those tools.
 
 <a id="es"></a>
 <a id="en"></a>
@@ -148,7 +151,9 @@ Use the keyboard or mouse to move the weight from 0 to 1. For each model, sum th
 
 ## 08
 
-**Thorax.** In [module 08](laboratorio.html#torax), choose “KCL 01,” “PhysioNet,” or “Numerical verification.”
+**Thorax.** In [module 08](laboratorio.html#torax), open “Interactive model.” Select “Skin,” then select lead II and move the ECG cursor. Watch the skin potential map at the same instant. Distinguish the voltage at the cursor from the peak-to-peak voltage over the entire beat. The other tabs cover the KCL 01 finite element model, four PhysioNet cases, and numerical verification.
+
+To move an electrode with the keyboard, select it and choose “Reposition.” Enter a number in “Skin node” or select a neighbor from “Adjacent nodes.” Select “Preview” to check the location and potential. Select “Place LL” for the left leg electrode, or the corresponding button for another electrode. Press Escape to cancel.
 
 ## 09
 

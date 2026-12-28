@@ -1,5 +1,6 @@
-# MULE-M 1.9.0 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.9.1 / Direction of the bipolar integral in coupled ORd tissue
 
+<a id="mule-m-190--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-182--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-181--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-180--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
@@ -76,7 +77,7 @@ The viewer and CSV files use the same archived runs as 1.3.0 with two additional
 
 The 88-pair comparison remembers the beat, pacing site and activation marker you choose. Opening the comparison without a specified selection restores your last choice if the browser allows storage for that address. The website and the local copy keep separate preferences. “Reset” clears the saved selection and returns the comparison to −X, beat 44 and Rest + 50 mV.
 
-Use “Copy link” in the header to document a comparison. The `pairPole`, `pairBeat` and `pairMarker` parameters determine the selection when you open the link. Your saved preference remains unchanged until you adjust a comparison control. Offline, open the copied path from the folder containing `ord.html`.
+Use “Copy comparison link” beside the paired controls to share the selected comparison. In the three-run experiment, use “Copy GKr link” to share that view. The `pairPole`, `pairBeat` and `pairMarker` parameters determine the selection when you open the link. Your saved preference remains unchanged until you adjust a comparison control. Offline, open the copied path from the folder containing `ord.html`.
 
 Case links accept `pairPole` (minus or plus), `pairBeat` (integers from 1 to 44) and `pairMarker` (threshold or slope). The first occurrence of a repeated parameter takes precedence. The panel flags invalid or repeated fields and reports the selection in use. Open the comparison from the navigation menu or guide to retrieve the last saved preference.
 

@@ -85,7 +85,7 @@ Resting voltage change (mV)&$0.000882$&$0.1$&Yes\\\bottomrule
 
 \casepage{47}{O’Hara--Rudy}{Decomposing the change in 88 pairs}{22}
 \objection{How can the integral increase as the duration contrast decreases?}
-Match B and I by pacing site and cycle. Two sites and 44 cycles give 88 pairs. For beat 44 paced from $-X$, calculate I minus B using the threshold of resting voltage plus 50 mV. Here $\Delta$ is the mean APD90 in the $-X$ hemisphere minus the mean in the $+X$ hemisphere, reversing the convention in Problem 44.
+Match B and I by pacing site and cycle. Two sites and 44 cycles give 88 pairs. For \href{https://ajbermejov.github.io/MULE-M/ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold\#pairs}{beat 44 paced from $-X$}, calculate I minus B using the threshold of resting voltage plus 50~mV. Here $\Delta$ is the mean APD90 in the $-X$ hemisphere minus the mean in the $+X$ hemisphere, reversing the convention in Problem 44.
 \begin{center}\begin{tabular}{lrrr}\toprule
 &Mean APD90 $-X$ (ms)&Mean APD90 $+X$ (ms)&$G_x$ ($\mathrm{mV\,ms}$)\\\midrule
 B&252.15936&245.26948&10.96349\\
@@ -103,7 +103,7 @@ Write each ring's area as $A=DPF$, with duration $D$, amplitude $P$ and normaliz
 \]
 In this pair, the contributions of amplitude and shape more than offset the negative duration contribution. Since $F$ depends on $D$ and $P$, the decomposition cannot establish independent causal effects.
 \reply{The integral $G_x$ increases in all 88 pairs and the mean duration contrast falls in 87. The first beat from $-X$ is the exception on this mesh. The change in contrast for that beat switches sign with mesh refinement.}
-\source{\path{ord-beats.csv} and \path{ord-pairs.csv}. To repeat the count compare \texttt{dG} and \texttt{ddAPD} with zero. For the sum use \texttt{thresholdD}, \texttt{thresholdP} and \texttt{thresholdF}. In \path{ord-checks.csv}, compare threshold \texttt{dmean} for I-1 minus B-1 on meshes u and v.}
+\source{Check the means in \path{ord-beats.csv}. In \path{ord-pairs.csv}, count rows with \texttt{dG} $>0$ and rows with \texttt{ddAPD} $<0$ separately. For the sum, use \texttt{thresholdD}, \texttt{thresholdP}, and \texttt{thresholdF}. In \path{ord-checks.csv}, filter for \texttt{metric = APD90}. For each run (u and v), subtract \texttt{dmean} for \texttt{B-1} from \texttt{dmean} for \texttt{I-1}.}
 
 \casepage{48}{O’Hara--Rudy}{GKr gradient and mesh refinement}{22}
 \objection{At which pacing site do the shorter mean duration and the pole opposite the stimulus predict different directions for the integral?}

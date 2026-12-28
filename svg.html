@@ -69,7 +69,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.9.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.9.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <main>
@@ -545,7 +545,7 @@ function init(q){
  txt('reverse','Reverse X pacing');txt('stop','Stop');
  txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
  txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
- txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.9.0, Alejandro Jesús Bermejo Valdés.');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.9.1, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -610,7 +610,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.9.0',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.9.1',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -632,7 +632,7 @@ openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.9.0',pilot=version==='1.9.0';
+const version='1.9.1',pilot=version==='1.9.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -649,7 +649,7 @@ function element(type,txt,parent){
  if(parent)parent.append(e);
  return e;
 }
-const css=element('style',"*{box-sizing:border-box}\n:host{all:initial;display:block;font:14px/1.35 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:#142a40;color-scheme:light}\n[hidden]{display:none!important}\n.rail{position:fixed;left:0;top:0;width:var(--mm-width,248px);height:100vh;height:100dvh;background:white;z-index:1501;border-right:1px solid #becdda;display:flex;flex-direction:column}\nbutton,summary,a{cursor:pointer;touch-action:manipulation}\nbutton:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ae4709;outline-offset:-3px}\n.launch{background:#102a43;color:#fff;border:0;text-align:left;font:600 14px/1.25 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:0 17px;min-height:51px;flex-shrink:0;white-space:pre}\n.launch:hover{background:#134a70}\nnav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:14px}\n.signature{border-bottom:1px solid #d5dfe6;margin:0 15px;padding:13px 0 11px;color:#294660}\n.signature a{font-size:20px;letter-spacing:-.4px;color:#102a43;text-decoration:none;font-weight:650}\n.signature a:hover{text-decoration:underline}\n.signature div{font-weight:500;font-size:13px;line-height:1.45;margin:5px 0}\n.signature small,.signature span{font-size:12px;color:#456076}\n.signature span{padding-left:9px;font-variant-numeric:tabular-nums}\np{font-size:12px;letter-spacing:.045em;font-weight:650;text-transform:uppercase;color:#006454;margin:17px 15px 6px}\nsummary{list-style:none;font-weight:540;display:flex;align-items:center;padding:9px 12px 9px 14px;gap:6px;min-height:36px}\nsummary::-webkit-details-marker{display:none}\nsummary:before{content:\"\";width:6px;height:6px;transform:rotate(45deg);border:solid #516780;border-width:1.5px 1.5px 0 0;margin-right:4px;flex:none}\ndetails[open] summary:before{transform:rotate(135deg)}\nsummary small{font-size:12px;font-weight:400;margin-left:auto;white-space:nowrap;color:#52687b}\ndetails{border-bottom:1px solid #e3eaf0}\ndetails a{display:flex;align-items:baseline;color:#223e57;text-decoration:none;padding:7px 10px 7px 28px;border-left:3px solid transparent;gap:10px;font-size:13.5px}\ndetails a b{font-size:12px;font-weight:500;color:#556e84;font-variant-numeric:tabular-nums}\nsummary:hover,details a:hover{background:#eef4f9;color:#004890}\ndetails a[aria-current]{background:#e5f1fc;border-left-color:#0052a0;color:#004890;font-weight:600}\n.cell-heading{display:flex;align-items:stretch}\n.cell-heading a{flex:1}\n.cell-heading.current a{color:#004890;font-weight:600}\n.cell-disclosure{background:none;border:0;width:38px;display:grid;place-items:center}\n.cell-disclosure:hover{background:#eef4f9}\n.cell-disclosure:before{content:\"\";width:6px;height:6px;border:solid #516780;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}\n.cell-disclosure[aria-expanded=true]:before{transform:rotate(135deg)}\n#cell-views{margin:0 0 3px 37px;border-left:1px solid #becdda}\n#cell-views a{margin-left:-2px;padding:7px 8px 7px 17px;font-size:13px;text-wrap:balance}\nfooter{padding:16px 15px;font-size:12px;color:#475f74}\n.rail:has(nav[hidden]){width:44px;background:white}\n.rail:has(nav[hidden]) .launch{width:43px;overflow:hidden;padding-left:13px;font-size:0}\n.rail:has(nav[hidden]) .launch:before{content:'\u2630';font-size:18px}\n.shade{position:fixed;inset:0;background:#0b1c3166;border:0;z-index:1500}\n@media(max-width:1239px){.rail{width:min(288px,87vw);box-shadow:4px 0 16px #081e3329}\n.rail:has(nav[hidden]){height:36px;width:100%;border:0;box-shadow:none}\n.rail:has(nav[hidden]) .launch{font-size:13px;min-height:36px;width:100%;background:#063b63}\n.rail:has(nav[hidden]) .launch:before{display:none}\ndetails a{min-height:38px;align-items:center}}\n@media print{.rail,.shade{display:none}}\n",root);
+const css=element('style',"*{box-sizing:border-box}\n:host{all:initial;display:block;font:14px/1.35 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:#142a40;color-scheme:light}\n[hidden]{display:none!important}\n.rail{position:fixed;left:0;top:0;width:var(--mm-width,248px);height:100vh;height:100dvh;background:white;z-index:1501;border-right:1px solid #becdda;display:flex;flex-direction:column}\nbutton,summary,a{cursor:pointer;touch-action:manipulation}\nbutton:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ae4709;outline-offset:-3px}\n.launch{background:#102a43;color:#fff;border:0;text-align:left;font:600 14px/1.25 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:0 17px;min-height:51px;flex-shrink:0;white-space:pre}\n.launch:hover{background:#134a70}.launch:focus-visible{outline-color:#ff935e}@media(forced-colors:active){.launch:focus-visible{outline-color:Highlight}}\nnav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:14px}\n.signature{border-bottom:1px solid #d5dfe6;margin:0 15px;padding:13px 0 11px;color:#294660}\n.signature a{font-size:20px;letter-spacing:-.4px;color:#102a43;text-decoration:none;font-weight:650}\n.signature a:hover{text-decoration:underline}\n.signature div{font-weight:500;font-size:13px;line-height:1.45;margin:5px 0}\n.signature small,.signature span{font-size:12px;color:#456076}\n.signature span{padding-left:9px;font-variant-numeric:tabular-nums}\np{font-size:12px;letter-spacing:.045em;font-weight:650;text-transform:uppercase;color:#006454;margin:17px 15px 6px}\nsummary{list-style:none;font-weight:540;display:flex;align-items:center;padding:9px 12px 9px 14px;gap:6px;min-height:36px}\nsummary::-webkit-details-marker{display:none}\nsummary:before{content:\"\";width:6px;height:6px;transform:rotate(45deg);border:solid #516780;border-width:1.5px 1.5px 0 0;margin-right:4px;flex:none}\ndetails[open] summary:before{transform:rotate(135deg)}\nsummary small{font-size:12px;font-weight:400;margin-left:auto;white-space:nowrap;color:#52687b}\ndetails{border-bottom:1px solid #e3eaf0}\ndetails a{display:flex;align-items:baseline;color:#223e57;text-decoration:none;padding:7px 10px 7px 28px;border-left:3px solid transparent;gap:10px;font-size:13.5px}\ndetails a b{font-size:12px;font-weight:500;color:#556e84;font-variant-numeric:tabular-nums}\nsummary:hover,details a:hover{background:#eef4f9;color:#004890}\ndetails a[aria-current]{background:#e5f1fc;border-left-color:#0052a0;color:#004890;font-weight:600}\n.cell-heading{display:flex;align-items:stretch}\n.cell-heading a{flex:1}\n.cell-heading.current a{color:#004890;font-weight:600}\n.cell-disclosure{background:none;border:0;width:38px;display:grid;place-items:center}\n.cell-disclosure:hover{background:#eef4f9}\n.cell-disclosure:before{content:\"\";width:6px;height:6px;border:solid #516780;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}\n.cell-disclosure[aria-expanded=true]:before{transform:rotate(135deg)}\n#cell-views{margin:0 0 3px 37px;border-left:1px solid #becdda}\n#cell-views a{margin-left:-2px;padding:7px 8px 7px 17px;font-size:13px;text-wrap:balance}\nfooter{padding:16px 15px;font-size:12px;color:#475f74}\n.rail:has(nav[hidden]){width:44px;background:white}\n.rail:has(nav[hidden]) .launch{width:43px;overflow:hidden;padding-left:13px;font-size:0}\n.rail:has(nav[hidden]) .launch:before{content:'\u2630';font-size:18px}\n.shade{position:fixed;inset:0;background:#0b1c3166;border:0;z-index:1500}\n@media(max-width:1239px){.rail{width:min(288px,87vw);box-shadow:4px 0 16px #081e3329}\n.rail:has(nav[hidden]){height:36px;width:100%;border:0;box-shadow:none}\n.rail:has(nav[hidden]) .launch{font-size:13px;min-height:36px;width:100%;background:#063b63}\n.rail:has(nav[hidden]) .launch:before{display:none}\ndetails a{min-height:38px;align-items:center}}\n@media print{.rail,.shade{display:none}}\n",root);
 const bar=element('div','',root);bar.className='rail';
 const launch=element('button','',bar);launch.type='button';launch.className='launch';launch.setAttribute('aria-controls','mmnav');
 const nav=element('nav','',bar);nav.id='mmnav';
@@ -744,7 +744,7 @@ function populate(){
  const focusedId=root.activeElement?.id;
  nav.replaceChildren();
  const mast=element('div','',nav);mast.className='signature';
- const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';
+ const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';brand.title='Open module 08';brand.setAttribute('aria-label','MULE-M interactive laboratory, module 08');
  element('span',version,mast);
  element('div','Multiscale Laboratory for Electrocardiology – Modeling',mast).lang='en';
  element('small','Alejandro Bermejo',mast);
@@ -813,7 +813,7 @@ function populate(){
  }
  const res=section('research','Research');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
- item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles and ECG',file==='identificabilidad.html'&&query.get('mode')==='cell');
+ item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);

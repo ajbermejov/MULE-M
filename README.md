@@ -1,15 +1,18 @@
-# MULE-M 1.9.0
+# MULE-M 1.9.1
 
-US English edition. [Download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). Extract the complete ZIP and open [index.html](index.html). The [file manifest](https://github.com/ajbermejov/MULE-M/blob/v1.9.0/SHA256SUMS.txt) covers the extracted files.
+US English edition. [Download MULE-M 1.9.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256). Extract the entire ZIP and open [index.html](index.html). Check the contents against the [file manifest](https://github.com/ajbermejov/MULE-M/blob/v1.9.1/SHA256SUMS.txt). [Earlier releases](#published-releases) have separate checksums.
 
-In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment.
+In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. To print the T-wave comparison, show the table before printing.
 
-In [Alignment and the J point](brugada.html#alignment), compare a whole-sample shift with a half-sample shift at ±5 µV. The exercise generates two synthetic recordings at 1,000 Hz and uses no patient files. The books retain their 1.8.2 edition.
+In [module 08](laboratorio.html#torax), choose an electrode and select **Reposition**. You can now preview and confirm a skin node with the keyboard. In [Problem 47](ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs), start with beat 44 at −X and the Rest + 50 mV activation marker.
+
+In [Alignment and the J point](brugada.html#alignment), compare a whole-sample shift with a half-sample shift at ±5 µV. The exercise generates two synthetic recordings at 1,000 Hz and uses no patient files. The 1.9.1 book and workbook include revised figure legends and exercise instructions.
 
 [Interactive home](laboratorio.html#torax) · [Documentation](index.html#anatomy)
 
 [Brugada pattern](brugada.html) · [Ventricular tachycardia](tv.html) · [Alignment and the J point](brugada.html#alignment) · [Methods and licenses](PILOTOS.md)
 
+<a id="mule-m-190"></a>
 <a id="mule-m-182"></a>
 <a id="mule-m-181"></a>
 <a id="mule-m-180"></a>
@@ -85,9 +88,11 @@ Version 1.8.2 retains the data and methods from 1.3.1. The viewer works without 
 
 Extract the ZIP and open `index.html`.
 
-Check the extracted folder against [SHA256SUMS.txt](https://github.com/ajbermejov/MULE-M/blob/v1.9.0/SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
+Check the extracted folder against [SHA256SUMS.txt](https://github.com/ajbermejov/MULE-M/blob/v1.9.1/SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
 ### Published releases
+
+**[MULE-M 1.9.1 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.1)
 
 **[MULE-M 1.9.0 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0)
 
@@ -135,7 +140,7 @@ Use the checksum next to each download to verify that release. The automatically
 
 [Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
-Use the original ZIP to reproduce the cited software. It contains the earlier tutorial. Use the 1.8.2 package for Chapter 20 and Problems 31–54.
+Use the original 1.2.0 ZIP to reproduce the cited study. It contains the earlier tutorial. The current 1.9.1 package includes Chapter 20 and Problems 31–54. The 1.9.0 archive contains the 1.8.2 books. Check each exported file with the tools bundled with the application version that produced it.
 
 ![Module 09 at 319 ms. Action potentials, ventricular depolarization and a 12-lead ECG.](mule/ecg-multiescala.png)
 
@@ -164,7 +169,7 @@ Use the original ZIP to reproduce the cited software. It contains the earlier tu
 
 ## Books and worked problems
 
-Edition 1.8.2 with 26 chapters. [Exercise guide](guia.html#reading-en)
+Edition 1.9.1 with 26 chapters and 60 worked problems. [Exercise guide](guia.html#reading-en)
 
 **Computational Electrocardiography**
 
@@ -236,7 +241,7 @@ If you would like to contribute code, please wait for my written approval before
 
 - [Guide and reading list](guia.html#reading-en)
 - [`investigacion.html`](investigacion.html) · Bounds and sensitivity
-- [`identificabilidad.html`](identificabilidad.html) — Identifiability and Cell profiles and ECG
+- [`identificabilidad.html`](identificabilidad.html) — Identifiability and the standalone comparison of cell profiles
 - [`index.html`](index.html) · Interactive home and documentation
 - [`laboratorio.html`](laboratorio.html) · Twenty modules (34.8 MiB in the original release)
 - [ECGDirectProblem.bib](ECGDirectProblem.bib) · Bibliography

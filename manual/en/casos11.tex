@@ -1,5 +1,5 @@
 \clearpage\pdfbookmark[0]{Ventricular recovery}{newcases}\phantomsection\label{recidx}\bigtitle{Ventricular recovery}
-These ten problems accompany Part IV of the manual. The cell examples use the three ORd curves in Cell profiles and ECG. Pairs P and Q come from protocol I11-A, which uses a different ventricular source.
+These ten problems accompany Part IV of the manual. The cell examples use the three ORd curves in Cell profiles and 12-lead ECG. Pairs P and Q come from protocol I11-A, which uses a different ventricular source.
 \groupname{Cellular repolarization and the T wave}
 \entry{21}{Duration and repolarization level}
 \entry{22}{Peak amplitude and timing in V1}
@@ -14,7 +14,7 @@ These ten problems accompany Part IV of the manual. The cell examples use the th
 \entry{29}{Comparison of two integration rules}
 \entry{30}{Stability of the voltage margin}
 \proofhead{Before calculating}
-Report action potential duration in ms, membrane voltage in mV, and projected ECG voltage in $\mu$V. The peak comparator uses 180--560 ms and the map comparator uses 180--500 ms. Keep full precision until the end. Use Chapter 20 and \path{anexo/comprobar11.py} to check the pairs.
+Report action potential duration in ms, membrane voltage in mV, and projected ECG voltage in $\mu$V. The peak comparator uses 180--560 ms and the map comparator uses 180--500 ms. Keep full precision until the end. Use Chapter 20 and \mbox{\path{anexo/comprobar11.py}} to check the pairs.
 \source{\href{https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md\#en}{MULE-M 1.2.0, methods}. Profiles from O’Hara et al. (2011). KCL 01 geometry by Qian and Bishop, remeshed for projection (CC BY 4.0).}
 \casepage{21}{Ventricular recovery}{Duration and repolarization level}{14}
 \objection{Does APD$_{90}$ end when the voltage falls to 90\% of its peak value?}
@@ -40,7 +40,7 @@ Endo reaches $51.90\uv$ at 344 ms and M reaches $52.10\uv$ at 478 ms. Calculate 
 \]
 The peaks are 134 ms apart. To calculate the RMS difference, subtract the voltages at each common sampling time before squaring. The two peak values alone do not give that sum of squares.\par
 \proofhead{What if polarity changes?} Select “Outer third” (“Outer” on narrow screens). For “Background,” choose Subepicardial (Epi). In aVF, Endo reaches $-56.90\uv$ at 264 ms and M reaches $+114.22\uv$ at 346 ms. Explain $\blacktriangle$ and calculate $\Delta t$.\par
-\reply{The extrema have opposite signs. The interval of $346-264=82$ ms may span different lobes. M minus Endo gives $+171.13\uv$ using the original samples. Subtracting the rounded readings gives $+171.12\uv$.}\source{Cell profiles and ECG, 180--560 ms. The V1 example uses a uniform assignment and aVF a regional one.}
+\reply{The extrema have opposite signs. The interval of $346-264=82$ ms may span different lobes. M minus Endo gives $+171.13\uv$ using the original samples. Subtracting the rounded readings gives $+171.12\uv$.}\source{Cell profiles and 12-lead ECG, 180--560 ms. The V1 example uses a uniform assignment and aVF a regional one.}
 \casepage{23}{Ventricular recovery}{Later activation and shorter duration}{15}
 \objection{Two regions recover at 340 ms. Which durations are possible?}
 Region one activates at 40 ms. Two proposed times for region two are 65 and 85 ms. Reconstruct the compatible durations and explain what changes if activation is independently known.\par

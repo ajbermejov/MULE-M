@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.9.0',pilot=version==='1.9.0';
+const version='1.9.1',pilot=version==='1.9.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -113,7 +113,7 @@ function populate(){
  const focusedId=root.activeElement?.id;
  nav.replaceChildren();
  const mast=element('div','',nav);mast.className='signature';
- const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';
+ const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';brand.title='Open module 08';brand.setAttribute('aria-label','MULE-M interactive laboratory, module 08');
  element('span',version,mast);
  element('div','Multiscale Laboratory for Electrocardiology – Modeling',mast).lang='en';
  element('small','Alejandro Bermejo',mast);
@@ -182,7 +182,7 @@ function populate(){
  }
  const res=section('research','Research');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
- item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles and ECG',file==='identificabilidad.html'&&query.get('mode')==='cell');
+ item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);

@@ -14,13 +14,13 @@ Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I
 | 60 worked problems | [Problem book, 72 pages](en/problemas.pdf) |
 | Supplementary analyses and checks | [A–B, page 1](anexo/anexo.pdf#page=1) · [C–D, page 2](anexo/anexo.pdf#page=2) · [E–F, page 3](anexo/anexo.pdf#page=3) · [Brugada and ventricular tachycardia, page 4](anexo/anexo.pdf#page=4) |
 
-This 1.8.2 edition covers 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
+This 1.9.1 edition covers 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
 
-**Offline use.** Extract the whole 1.9.0 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
+**Offline use.** Extract the whole 1.9.1 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
 
 **Predictions to record before opening the worked examples**
 
-1. Assign each of the Endo, M and Epi profiles to both ventricles in turn. Rank them by action potential duration at 90% repolarization. Would you expect the T-wave peaks in V1 to occur in the same order? [Measure in Cells and ECG](../identificabilidad.html?mode=cell) · [Check the result in Chapter 20](en/manual.pdf#page=126).
+1. Assign each of the Endo, M and Epi profiles to both ventricles in turn. Rank them by action potential duration at 90% repolarization. Would you expect the T-wave peaks in V1 to occur in the same order? [Measure in Cell profiles and 12-lead ECG](../laboratorio.html#celula-profiles). [Check the result in Chapter 20](en/manual.pdf#page=126).
 2. In the synthetic ST experiment, set the amplitude to 200 µV, the frontal angle to 0° and the anterior tilt to 30°. Predict the changes during inflation at J in I and V1 if you rotate the frontal angle to 180°. What would happen if you returned to 0° and selected **Reverse vector**? [Measure the changes](../fisiopatologia.html) · [Check problem 51](en/problemas.pdf#page=62).
 3. Keep J at 260 ms in the first Brugada diagram. If the reference level rose by 40 µV, how would the three amplitudes and the secant slope change? [Inspect the original V1 trace](../brugada.html) · [Check problem 56](en/problemas.pdf#page=68).
 
@@ -49,7 +49,7 @@ Links use PDF page numbers, including the cover and contents. Each problem inclu
 | [17. ECG compatibility](en/manual.pdf#page=97) | [25](en/problemas.pdf#page=33), [26](en/problemas.pdf#page=34), [40](en/problemas.pdf#page=49), [41](en/problemas.pdf#page=50), [42](en/problemas.pdf#page=51) |
 | [18. Sensitivity and identifiability](en/manual.pdf#page=106) | [27](en/problemas.pdf#page=35), [28](en/problemas.pdf#page=36), [37](en/problemas.pdf#page=46), [38](en/problemas.pdf#page=47), [39](en/problemas.pdf#page=48), [40](en/problemas.pdf#page=49) |
 | [19. Verification and limits of interpretation](en/manual.pdf#page=117) | [29](en/problemas.pdf#page=37), [30](en/problemas.pdf#page=38), [35](en/problemas.pdf#page=44), [36](en/problemas.pdf#page=45) |
-| [20. Practical work with MULE-M 1.8.2](en/manual.pdf#page=126) | [26](en/problemas.pdf#page=34), [30](en/problemas.pdf#page=38), [34](en/problemas.pdf#page=43), [42](en/problemas.pdf#page=51) |
+| [20. Practical work with MULE-M 1.9.1](en/manual.pdf#page=126) | [26](en/problemas.pdf#page=34), [30](en/problemas.pdf#page=38), [34](en/problemas.pdf#page=43), [42](en/problemas.pdf#page=51) |
 | [21. Ventricular gradient and action potential area](en/manual.pdf#page=135) | [43](en/problemas.pdf#page=54), [44](en/problemas.pdf#page=55), [45](en/problemas.pdf#page=56) |
 | [22. Direction of the integral during adaptation in ORd](en/manual.pdf#page=143) | [46](en/problemas.pdf#page=57), [47](en/problemas.pdf#page=58), [48](en/problemas.pdf#page=59) |
 | [23. ST displacement and its baseline](en/manual.pdf#page=151) | [49](en/problemas.pdf#page=60), [50](en/problemas.pdf#page=61), [51](en/problemas.pdf#page=62) |
@@ -84,9 +84,9 @@ Links use PDF page numbers, including the cover and contents. Each problem inclu
 <a id="working-with-mule-m-170"></a>
 <a id="working-with-mule-m-181"></a>
 <a id="working-with-mule-m-180"></a>
-## Working with MULE-M 1.8.2
+## Working with MULE-M 1.9.1
 
-In Module 01, open [Isolated action potential](../laboratorio.html#celula) for the single-cell models or [Cell profiles and 12-lead ECG](../laboratorio.html#celula-profiles) for Chapter 20. The two tabs retain separate settings. The second tab uses precomputed ventricular profiles. The original comparison remains available under Research.
+In Module 01, open [Isolated action potential](../laboratorio.html#celula) for the single-cell models or [Cell profiles and 12-lead ECG](../laboratorio.html#celula-profiles) for Chapter 20. The two tabs retain separate settings. The second tab uses precomputed ventricular profiles with a separate pacing protocol. To compare profiles without the two tabs, open [Cell profiles (standalone)](../identificabilidad.html?mode=cell) under Research.
 
 | Question | Chapters | Practical work |
 |---|---|---|
@@ -106,6 +106,8 @@ In Module 01, open [Isolated action potential](../laboratorio.html#celula) for t
 | [23. ST displacement](en/manual.pdf#page=151) | [Synthetic traces](../fisiopatologia.html?lang=en#method) | [49–51](en/problemas.pdf#page=60) |
 | [24. STAFF III pilot](en/manual.pdf#page=157) | [Selection, measurements and missing values](../staff/METODO.md) | [52–54](en/problemas.pdf#page=63) |
 
+[Open Problem 47 at −X, beat 44, with Rest + 50 mV](../ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs). Use **Copy comparison link** to share the selected pole, beat, and marker. The general I − B link reopens the selection saved in your browser.
+
 From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [checker](anexo/verificar_gradiente.py) reads three archived ORd tables. [Sections E and F of the appendix](anexo/anexo.pdf#page=3) separate numerical verification from the interpretation of aggregate counts. No private pilot file is required.
 
 <a id="parte-vi-mediciones-en-registros-ventriculares"></a>
@@ -115,6 +117,8 @@ From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [che
 |---|---|---|
 | [25. The J point in the Brugada pattern](en/manual.pdf#page=166) | [Sensitivity to J point placement](../brugada.html?lang=en) | [55–57](en/problemas.pdf#page=67) |
 | [26. Measuring ventricular tachycardia](en/manual.pdf#page=168) | [Episode duration, cycle length and A–B interval](../tv.html?lang=en) | [58–60](en/problemas.pdf#page=70) |
+
+For Problem 55, move J by one sample (10 ms) in the first Brugada diagram at 100 Hz and read V1. In the separate [Alignment and the J point](../brugada.html#alignment) exercise, compare mean Y voltages in two synthetic recordings sampled at 1,000 Hz.
 
 Repeat the [appendix checks](anexo/anexo.pdf#page=4) with the teaching diagrams. [Local file import](../PILOTOS.md) is optional. All eight Leipzig episodes come from a single recording. Obtain original HUCA and Leipzig files separately.
 
@@ -141,7 +145,7 @@ The [version 1.2.0 matrix file](https://github.com/ajbermejov/MULE-M/blob/v1.2.0
 <a id="medidas-de-la-onda-t-y-comparación-ab"></a>
 ### T-wave measurements and the A/B comparison
 
-[Part IV](en/manual.pdf#page=74) covers Chapters 14–20. In [Cells and ECG](../identificabilidad.html?mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](../identificabilidad.html) and examine pairs P and Q. [Problems 21–30](en/problemas.pdf#page=29) follow the index on page 28.
+[Part IV](en/manual.pdf#page=74) covers Chapters 14–20. In [Cell profiles (standalone)](../identificabilidad.html?mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](../identificabilidad.html) and examine pairs P and Q. [Problems 21–30](en/problemas.pdf#page=29) follow the index on page 28.
 
 [Protocol I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#en) uses a prescribed source distinct from the ORd cell profiles. The 56,635 synthetic comparisons in the four-axis design form a separate study from the five PTB-XL records. No pair met both the 10 ms and 25 µV criteria. The result applies only to the pairs examined.
 
@@ -158,7 +162,7 @@ For Q, increasing the margin from 25 to 50 µV raises the number of leads meetin
 
 The script checks the leads against the contacts, verifies parameters and recalculates map metrics from the exported arrays. It calculates both distances from nodal differences, weights and tetrahedra (Chapters 17 and 19). For an ORd signal export it reports extrema, their times and M minus Endo differences. An asterisk marks opposite polarities. Obtain JSON files from the application.
 
-To obtain the M − Endo difference, open **Cell profiles and ECG** under **Research** and keep M and Endo visible. Open a lead, select **Measure Δ** (**Δ** on narrow screens), and save the JSON file. Measurements use the visible profiles. The general signal export retains all three. The script uses the saved criterion, defaulting to absolute mode if no measurement was saved. Override it with `--peak abs`, `--peak pos` or `--peak neg`. It reports width at half height, signed and absolute areas and, when cursors are available, B minus A. Missing measurements remain undefined. Replace T.json with your exported filename.
+To obtain the M − Endo difference, open **Cell profiles (standalone)** under **Research** and keep M and Endo visible. Open a lead, select **Measure Δ** (**Δ** on narrow screens), and save the JSON file. Measurements use the visible profiles. The general signal export retains all three. The script uses the saved criterion, defaulting to absolute mode if no measurement was saved. Override it with `--peak abs`, `--peak pos` or `--peak neg`. It reports width at half height, signed and absolute areas and, when cursors are available, B minus A. Missing measurements remain undefined. Replace T.json with your exported filename.
 
     python3 anexo/comprobar11.py T.json --peak abs
     python3 anexo/comprobar11.py T.json --peak pos
@@ -206,15 +210,15 @@ Sections A–D of the appendix examine the archived predictions in four suppleme
 <a id="reading-the-results-in-version-170"></a>
 <a id="reading-the-results-in-version-181"></a>
 <a id="reading-the-results-in-version-180"></a>
-### Reading the results in version 1.8.2
+### Reading the results in version 1.9.1
 
 In the A/B comparator, green requires electrical compatibility in all twelve leads and at least 10 ms under both spatial measures. Q meets two of the three conditions at 50 µV. The indicator stays amber. See the sensitivity table in Chapter 19 for changes in mesh and electrode placement.
 
-When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, 1.8.2, or 1.9.0, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
+When importing a comparison from 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, 1.8.2, 1.9.0, or 1.9.1, preserve the order of leads and samples. Object keys in the JSON file can appear in any order. Problems 22, 26, 29 and 30 cover polarity, decisions and sensitivity. With the same peak criterion, the triangle and the asterisk indicate valid peaks of opposite signs.
 
-The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, 1.8.2, and 1.9.0 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
+The overview uses the largest absolute voltage. In “Measure Δ” you can select the polarity. In aVF, with the outer third on an Epi background, M minus Endo gives +82 ms by absolute magnitude (asterisk) and +6 ms for the positive peak (no asterisk). Check the criterion printed by the program. For 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.6.1, 1.7.0, 1.8.0, 1.8.1, 1.8.2, 1.9.0, and 1.9.1 study sessions the checker compares all twelve archived RMS values, including hidden leads. It checks numbers and selection without certifying file origin or screen appearance.
 
-[MULE-M 1.9.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256)), [MULE-M 1.8.2 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256)), [1.8.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1), [1.8.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0), [original bilingual 1.7.0 release](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
+[MULE-M 1.9.1 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256)), [MULE-M 1.9.0 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256)), [MULE-M 1.8.2 ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256)), [1.8.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1), [1.8.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0), [original bilingual 1.7.0 release](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip) ([SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.7.0/MULE-M-GitHub-Pages.zip.sha256)) and [cited 1.2.0 application](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0).
 
 <a id="datos-y-alcance"></a>
 ## Data and scope
@@ -241,7 +245,7 @@ The problem book includes [problems 1–20](en/problemas.tex), [21–30](en/caso
 
 The manual includes [Chapters 1–13](en/manual.tex), [14–20](en/recuperacion.tex), [21–22](en/gradiente.tex), [23–24](en/isquemia.tex) and [25–26](en/pilotos17.tex). The [appendix](anexo/anexo.tex) includes the [checks for Chapters 25 and 26](anexo/pilotos17.tex).
 
-Use the checkers bundled with 1.9.0 for its exports. The books retain their published 1.8.2 edition. The checkers verify numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+Use the checkers bundled with the application version that created the export. The 1.9.0 package includes the 1.8.2 books. The 1.9.1 edition keeps their page numbers and updates the figure keys, exercise links, and verification instructions. The checkers verify numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
 
 [ZIP 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256)
 

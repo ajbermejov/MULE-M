@@ -1,5 +1,6 @@
-# MULE-M 1.9.0 (I11-A)
+# MULE-M 1.9.1 (I11-A)
 
+<a id="mule-m-190-i11-a"></a>
 <a id="mule-m-182-i11-a"></a>
 <a id="mule-m-181-i11-a"></a>
 <a id="mule-m-180-i11-a"></a>
@@ -79,13 +80,13 @@ The matrix compares P at 25 µV or Q at 50 µV against seven variants using twel
 
 ### T-wave cursors
 
-Under **Research**, select **Cell profiles and ECG**, open a lead, and select **Measure Δ** (**Δ** on narrow screens). Measurements use visible profiles, a 0 µV reference and a 180–560 ms window at 2 ms intervals. Absolute mode retains the sign of the first sample with the greatest absolute value, including the endpoints. Polarity modes require a unique interior global extremum of the chosen sign. In these two modes only, the detector reports a tie if two or more samples lie within 10⁻⁹ µV of the extremum. It flags and excludes missing peaks, ties, and extrema at the endpoints. Differences requiring such a peak are unavailable.
+Under **Research**, select **Cell profiles (standalone)**, open a lead, and select **Measure Δ** (**Δ** on narrow screens). Measurements use visible profiles, a 0 µV reference and a 180–560 ms window at 2 ms intervals. Absolute mode retains the sign of the first sample with the greatest absolute value, including the endpoints. Polarity modes require a unique interior global extremum of the chosen sign. In these two modes only, the detector reports a tie if two or more samples lie within 10⁻⁹ µV of the extremum. It flags and excludes missing peaks, ties, and extrema at the endpoints. Differences requiring such a peak are unavailable.
 
 Cursors measure B − A. Profile differences follow the table order. In aVF with the outer third and Epi background, M − Endo gives +82 ms and +171.13 µV in absolute mode. These peaks have opposite signs. The surface time difference is distinct from ΔAPD90. Width uses the closest crossings at half the signed peak by linear interpolation. Both crossings must exist. Signed and absolute areas cover the full window, splitting linearly interpolated segments at zero crossings.
 
 ### Files and provenance
 
-SVG and PNG figures reflect the selected view. The map SVG embeds a raster rendering with a vector legend. CSV sections have individual headers and use decimal points. The study exports all element contributions. The `margin_uV` field refers to the scenario. The matrix has its own margin (P at 25 µV or Q at 50 µV), recorded as `reference_margin_uV` in CSV and `sensitivity_margin_uV` in JSON. Each condition reports its time step in `condition_step_ms`. The fields `min_lo_open` in CSV and `minimum_lower_open` in JSON mark the lower endpoint of the interval for E\* as excluded. Restore JSON sessions in the same module. To restore a cell profile comparison, return to **Cell profiles and ECG**, open **Method and files**, and select **Import**. The browser checks profile signals against the archive and recalculates the measurements. Versions 1.1.0 and 1.1.1 remain readable in their respective viewers.
+SVG and PNG figures reflect the selected view. The map SVG embeds a raster rendering with a vector legend. CSV sections have individual headers and use decimal points. The study exports all element contributions. The `margin_uV` field refers to the scenario. The matrix has its own margin (P at 25 µV or Q at 50 µV), recorded as `reference_margin_uV` in CSV and `sensitivity_margin_uV` in JSON. Each condition reports its time step in `condition_step_ms`. The fields `min_lo_open` in CSV and `minimum_lower_open` in JSON mark the lower endpoint of the interval for E\* as excluded. Restore JSON sessions in the same module. To restore a cell profile comparison, return to **Cell profiles (standalone)**, open **Method and files**, and select **Import**. The browser checks profile signals against the archive and recalculates the measurements. Versions 1.1.0 and 1.1.1 remain readable in their respective viewers.
 
 The study uses 1.1.1 summaries and P and Q traces saved in 1.1.0 sessions. Mesh, parameters, recovery and all twelve RMS values were checked against 1.1.1. The original session margin was 25 µV. The current margin is applied to those same stored errors. Other examples have lead RMS values. Processing stays in the browser. The mesh derives from [Whole Torso Computational Models 1.0, case 01](https://doi.org/10.5281/zenodo.7253863) by Shuang Qian and Martin Bishop, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include remeshing, coordinate conversion, ventricular fields and projection to ten contacts. See [KCL](KCL.md) and [third-party notices](mule/AVISOS.md).
 
