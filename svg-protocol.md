@@ -1,4 +1,4 @@
-# MULE-M 1.9.1. Ventricular gradient
+# MULE-M 1.9.2. Ventricular gradient
 
 <a id="mule-m-190-ventricular-gradient"></a>
 <a id="mule-m-182-ventricular-gradient"></a>

@@ -1,4 +1,4 @@
-"""MULE-M 1.9.1. ORd table verification."""
+"""MULE-M 1.9.2. ORd table verification."""
 import csv
 import hashlib
 import math

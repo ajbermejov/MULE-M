@@ -1,9 +1,10 @@
-# MULE-M 1.9.1
+# MULE-M 1.9.2
 
 The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
 [Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
 
+<a id="mule-m-191"></a>
 <a id="mule-m-190"></a>
 <a id="mule-m-182"></a>
 <a id="mule-m-181"></a>
@@ -77,9 +78,13 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 [Try the paired timing exercise](brugada.html#alignment) with the synthetic signals sampled at 1,000 Hz. Choose “Reset exercise,” “B only +5 ms,” then “Both +5 ms.” Only A moves in the last step. Compare measured ΔY with imposed ΔY. The separate 100 Hz diagram uses 10 ms steps.
 
+### Offline use
+
+Extract the complete 1.9.2 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+
 ### Published archives
 
-[Download MULE-M 1.9.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. For the previous edition, [download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). The links below point to the original releases. Each published checksum applies only to its own ZIP.
+[MULE-M 1.9.1 archive (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256). Verify the extracted files against the root manifest. For the previous edition, [download MULE-M 1.9.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256). The links below point to the original releases. Each published checksum applies only to its own ZIP.
 
 [Download MULE-M 1.8.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip) and its [SHA-256 checksum](https://github.com/ajbermejov/MULE-M/releases/download/v1.8.2/MULE-M-GitHub-Pages.zip.sha256).
 
