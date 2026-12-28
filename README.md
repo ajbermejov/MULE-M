@@ -1,5 +1,7 @@
 # MULE-M 1.9.2
 
+**Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
+
 Extract the complete MULE-M 1.9.2 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.

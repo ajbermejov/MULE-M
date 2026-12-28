@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/apd-islands.html">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'">
+<title>APD islands and layers · MULE-M</title>
+<link rel="stylesheet" href="apd-islands/style.css">
+</head>
+<body data-host="app" data-preview="0">
+<a class="skip" href="#experiment" data-es="Saltar al experimento">Skip to experiment</a>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 42 32" width="38" height="32" aria-hidden="true"><path d="M1 17H10L14 12L19 28L24 3L29 21L32 17H41" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round"/></svg>MULE-M</div>
+<span id="domain"></span><nav><a href="identificabilidad.html" data-es="Identificabilidad">Identifiability</a><a href="guia.html#i11-en" data-es="Guía">Guide</a><button id="lang" type="button" lang="es">Español</button></nav>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to compare the archived traces. Activa JavaScript para comparar las señales archivadas.</noscript>
+<section class="heading">
+<div><div class="kicker"><span data-es="REPOLARIZACIÓN VENTRICULAR">VENTRICULAR REPOLARIZATION</span> <b> / </b> KCL 03</div>
+<h1 data-es="Islas y capas de APD prolongada">APD islands and layers</h1>
+<p id="intro"></p></div>
+<div class="idTag"><span class="dot"></span><span data-es="Estudio exploratorio">Exploratory study</span></div>
+</section>
+<section id="experiment" tabindex="-1">
+<div class="settings">
+<label><span data-es="Par de igual volumen">Equal-volume pair</span><select id="pair">
+<option value="6ml" data-es="6 ml · Par principal">6 ml · Main pair</option>
+<option value="1ml" data-es="1 ml · Control original">1 ml · Original control</option>
+<option value="aux" data-es="1 ml · Control conexo">1 ml · Connected control</option>
+</select></label>
+<label><span data-es="Malla">Mesh</span><select id="level"></select></label>
+<fieldset><legend data-es="Ventana de medida">Measurement window</legend>
+<div class="seg"><button id="protocol" data-es="Protocolo · 380 ms">Protocol · 380 ms</button><button id="short" data-es="Recuperación · 145 ms">Recovery · 145 ms</button></div>
+</fieldset>
+<button class="subtle" id="reset" data-es="Restablecer">Reset</button>
+</div>
+<div class="workspace">
+<section class="panel geometry">
+<div class="titleline"><h2 data-es="Distribución de APD">APD distribution</h2><span class="tech unit">APD80</span></div>
+<figure><figcaption><span class="key island" data-es="Isla">Island</span><span class="tech" id="volI"></span></figcaption><svg id="mapI" viewBox="0 0 480 216" role="img"></svg></figure>
+<figure><figcaption><span class="key layer" data-es="Región laminar">Layer region</span><span class="tech" id="volC"></span></figcaption><svg id="mapC" viewBox="0 0 480 216" role="img"></svg></figure>
+<div class="mapnote"><span data-es="Corte local">Local section</span><span data-es="Tejido gris 280 ms · Color 320 ms">Gray 280 ms · Color 320 ms</span></div>
+<p class="compact" id="contact"></p>
+</section>
+<section class="panel signals">
+<div class="titleline"><h2 data-es="Onda T por derivación">T wave by lead</h2>
+<div class="seg"><button id="difference" data-es="Diferencia">Difference</button><button id="overlay" data-es="Superponer">Overlay</button></div></div>
+<div class="chartHead"><span id="legend"></span><label class="lock"><input type="checkbox" id="common" checked><span data-es="Escala común">Common scale</span></label></div>
+<div class="plots">
+<section><div class="plotrow"><h3>V3</h3><span class="reading tech" id="readV3"></span></div><div class="plot" id="plotV3"></div></section>
+<section><div class="plotrow"><h3>aVF</h3><span class="reading tech" id="readaVF"></span></div><div class="plot" id="plotaVF"></div></section>
+</div>
+<label class="cursor"><span data-es="Cursor común">Shared cursor</span><input id="time" type="range" min="180" max="560" step="0.5" value="346.5"><output for="time" class="tech" id="tOut"></output></label>
+</section>
+</div>
+<div class="diagnosis" aria-live="polite" aria-atomic="true">
+<div class="result" id="metricV3"></div><div class="result" id="metricaVF"></div><div class="interp" id="interpretation"></div>
+</div>
+<p class="footnote" id="rule"></p>
+<div class="actions">
+<button class="primary" id="csv" data-es="Descargar señales · CSV">Download signals · CSV</button>
+<button id="share" data-es="Copiar configuración">Copy settings link</button>
+<button id="print" data-es="Imprimir">Print</button><span id="msg" role="status"></span>
+</div>
+<input type="text" id="copyable" readonly hidden aria-label="URL">
+</section>
+<section class="below">
+<details id="convergence"><summary data-es="Convergencia espacial">Spatial convergence</summary>
+<div class="detail"><p id="verdict"></p>
+<div class="tablewrap"><table><caption data-es="Ventana original de 180 a 560 ms · D en µV">Original 180 to 560 ms window · D in µV</caption>
+<thead><tr><th data-es="Nivel">Level</th><th>V3</th><th>Δ V3</th><th>aVF</th><th>Δ aVF</th><th data-es="Criterio">Criterion</th></tr></thead><tbody id="levels"></tbody></table></div>
+<p data-es="Se exige un cambio inferior a 1 µV y al 10 % del valor fino en cada canal, sin cambio de clase. El nivel L6c solo refina el control original. Los porcentajes son cambios absolutos relativos." >Each lead must change by less than 1 µV and 10% of its finer value, without a change of class. L6c only refines the original control. Percentages are absolute relative changes.</p>
+<p id="resolution"></p></div></details>
+<details id="methods"><summary data-es="Método, procedencia y límites">Methods, provenance and limitations</summary>
+<div class="detail" id="methodText"></div></details>
+<details id="task"><summary data-es="Práctica guiada">Guided exercise</summary>
+<div class="detail"><ol>
+<li data-es="Selecciona 6 ml y L5. Predice en qué derivación se separan más las señales y compruébalo con el cursor.">Select 6 ml and L5. Predict which lead separates the traces more clearly, then check with the cursor.</li>
+<li data-es="Cambia la ventana sin modificar el par. ¿Por qué cambia la decisión en V3 aunque el pico sea idéntico?">Change the window without changing the pair. Why does the V3 decision change while its peak stays fixed?</li>
+<li data-es="Contrasta los controles de 1 ml y abre la tabla de convergencia. ¿Por qué falla V3 en el penúltimo salto de cada control? ¿Cómo igualarías el contacto con la frontera ventricular?">Compare the 1 ml controls and open the convergence table. Why does V3 fail on the penultimate step of each control? How would you match contact with the ventricular boundary?</li>
+</ol></div></details>
+</section>
+</main>
+<footer><div class="wrap"><b>MULE-M</b><span data-es="Investigación y docencia. Sin uso clínico.">For research and education. No clinical use.</span><code>KCL 03 · r1</code></div></footer>
+<script defer src="mule/menu.js"></script><script defer src="apd-islands/data.js"></script><script defer src="apd-islands/view.js"></script>
+</body></html>

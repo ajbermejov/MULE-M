@@ -184,6 +184,7 @@ function populate(){
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
  item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
+ item(res,'apd-islands.html'+lang,'APD islands and layers',file==='apd-islands.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);
  anchor(res,'weights','RMSE sensitivity');
