@@ -1,0 +1,48 @@
+[role="tabpanel"][hidden]{display:none!important}
+#kcl-tabs{display:grid;grid-template-columns:repeat(6,1fr);padding:4px;background:#e5ecef;border:1px solid #d5e0e5;border-radius:10px;gap:3px;margin:0 0 18px}
+#kcl-tabs button{border:1px solid transparent;padding:8px 4px;background:transparent;color:#365267}
+#kcl-tabs button:hover{border-color:#9bb2bf}
+#kcl-tabs [aria-selected=true]{background:var(--nav);color:white}
+.kcl-study{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:26px}
+.k-controls,.k-actions,.k-numbers,.k-legend,.k-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.k-controls{align-items:flex-end;gap:14px}
+.k-controls label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0;max-width:100%}
+.k-controls label:first-child{flex:1 1 270px}
+.k-controls select{width:100%;min-width:0;text-overflow:ellipsis}
+.k-controls label:not(:first-child){flex:1 1 148px}
+.k-controls select:focus{border-color:var(--sea)}
+.k-call{padding:14px 18px;background:var(--soft);border-left:4px solid var(--sea);border-radius:0 8px 8px 0}
+.k-call b{font-size:18px;color:#045950}
+.k-call p{margin:4px 0 0;font-size:15px}
+.k-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#kcl-refinement .k-grid,#kcl-contact .k-grid{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
+.k-fig{display:block;width:100%;height:auto;max-height:380px;color:var(--ink);font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
+.k-fig text{fill:currentColor}
+.k-legend{font-size:14px;font-weight:600;margin:15px 0 6px;gap:5px 18px}
+.k-key{gap:6px}
+.k-sea{color:var(--sea)}.k-rust{color:var(--rust)}
+.kcl-study .panel h2{line-height:1.3}
+.k-numbers{margin:10px 0 0;gap:8px 20px;font-variant-numeric:tabular-nums}
+.k-numbers>div{flex:1 0 auto;padding:10px 0;border-top:1px solid var(--line)}
+.k-numbers small{display:block;font-size:13px;color:var(--quiet);font-weight:600}
+.k-numbers strong{font-size:clamp(18px,2vw,24px);letter-spacing:-.4px}
+.k-numbers span{font-size:13px;color:var(--quiet)}
+.kcl-study :is(th,td){padding:6px;font-size:13px}
+.kcl-study tr:has(.k-choose) :is(td,th){padding:3px 6px}
+.kcl-study .k-choose{border:1px solid transparent;color:var(--blue);font-size:13px;min-height:32px;padding:4px 5px;text-align:left;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.kcl-study .k-choose:hover{border-color:#9fbaca}
+.kcl-study .selected .k-choose{color:#005a56;text-decoration:none}
+.kcl-study .tablewrap{margin:10px 0 4px}
+.k-note{font-size:14px;line-height:1.55;color:var(--quiet);margin-top:11px}
+.kcl-study>.k-note,.kcl-study .below{margin:0}
+.kcl-study .detail{padding:0 20px 20px}
+.kcl-study code{display:block;margin-top:12px;overflow-wrap:anywhere}
+.k-eq{margin:14px 0;font-size:20px;color:var(--sea)}
+#k-url{width:100%;padding:12px;border:1px solid var(--line);font-size:15px}
+@media(max-width:1120px){.kcl-study .k-grid,#kcl-refinement .k-grid,#kcl-contact .k-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:920px){#kcl-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.k-controls{gap:9px}.k-controls label:first-child{flex-basis:100%}.k-controls label:not(:first-child){flex-basis:103px}.k-controls select,.k-controls button{padding:7px}.k-actions button{padding:7px 10px}.k-call{padding:11px 13px}.k-call b{font-size:16px}.k-call p{font-size:14px}.kcl-study .panel h2{font-size:17px}.kcl-study :is(th,td){padding:4px}.kcl-study tr:has(.k-choose) :is(td,th){padding:2px 4px}}
+@media(max-width:500px){#kcl-tabs{grid-template-columns:repeat(2,1fr)}#kcl-tabs button{font-size:13px}.k-numbers{gap:4px 10px}}
+@media print{#kcl-tabs,.k-actions,#k-url,.k-controls button,.kcl-study details:not([open]){display:none!important}.kcl-study,.k-grid,#kcl-contact .k-grid,#kcl-refinement .k-grid{display:block}.kcl-study .panel,.k-call{margin:10px 0;break-inside:avoid}.kcl-study .tablewrap{overflow:visible}.kcl-study .k-fig{max-height:245px}.kcl-study select{border:0;appearance:none}.kcl-study .k-choose{min-height:0;color:var(--ink);text-decoration:none}.kcl-study .k-controls{flex-wrap:wrap}.kcl-study h2{font-size:16px}}
+@media screen and (max-width:640px){.k-controls label:not(:first-child){flex-basis:134px}.k-controls button{margin-left:auto}.k-controls select{font-size:13px}}
+@media screen and (max-width:410px){.k-controls label:not(:first-child){flex-basis:142px}.k-controls label:has(#k-src){flex-basis:163px}.k-controls select{padding:7px 4px}}

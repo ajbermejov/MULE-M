@@ -7,6 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'">
 <title>APD islands and layers · MULE-M</title>
 <link rel="stylesheet" href="apd-islands/style.css">
+<link rel="stylesheet" href="apd-islands/study.css">
 </head>
 <body data-host="app" data-preview="0">
 <a class="skip" href="#experiment" data-es="Saltar al experimento">Skip to experiment</a>
@@ -17,11 +18,20 @@
 <main class="wrap">
 <noscript>Enable JavaScript to compare the archived traces. Activa JavaScript para comparar las señales archivadas.</noscript>
 <section class="heading">
-<div><div class="kicker"><span data-es="REPOLARIZACIÓN VENTRICULAR">VENTRICULAR REPOLARIZATION</span> <b> / </b> KCL 03</div>
+<div><div class="kicker"><span data-es="REPOLARIZACIÓN VENTRICULAR">VENTRICULAR REPOLARIZATION</span> <b> / </b> <span id="kcl-origin">KCL 03</span></div>
 <h1 data-es="Islas y capas de APD prolongada">APD islands and layers</h1>
 <p id="intro"></p></div>
 <div class="idTag"><span class="dot"></span><span data-es="Estudio exploratorio">Exploratory study</span></div>
 </section>
+<div id="kcl-tabs" role="tablist" aria-label="APD · KCL">
+<button type="button" id="tab-original" role="tab" aria-selected="true" tabindex="0" aria-controls="kcl-original" data-es="Original">Original</button>
+<button type="button" id="tab-refinement" role="tab" aria-selected="false" tabindex="-1" aria-controls="kcl-refinement" data-es="Refinamiento">Refinement</button>
+<button type="button" id="tab-contact" role="tab" aria-selected="false" tabindex="-1" aria-controls="kcl-contact" data-es="Contacto">Boundary contact</button>
+<button type="button" id="tab-anatomy" role="tab" aria-selected="false" tabindex="-1" aria-controls="kcl-anatomy" data-es="Anatomías">Anatomies</button>
+<button type="button" id="tab-polarity" role="tab" aria-selected="false" tabindex="-1" aria-controls="kcl-polarity" data-es="Área firmada">Signed area</button>
+<button type="button" id="tab-robustness" role="tab" aria-selected="false" tabindex="-1" aria-controls="kcl-robustness" data-es="Robustez">Robustness</button>
+</div>
+<div role="tabpanel" id="kcl-original" aria-labelledby="tab-original">
 <section id="experiment" tabindex="-1">
 <div class="settings">
 <label><span data-es="Par de igual volumen">Equal-volume pair</span><select id="pair">
@@ -79,9 +89,17 @@
 <li data-es="Selecciona 6 ml y L5. Predice en qué derivación se separan más las señales y compruébalo con el cursor.">Select 6 ml and L5. Predict which lead separates the traces more clearly, then check with the cursor.</li>
 <li data-es="Cambia la ventana sin modificar el par. ¿Por qué cambia la decisión en V3 aunque el pico sea idéntico?">Change the window without changing the pair. Why does the V3 decision change while its peak stays fixed?</li>
 <li data-es="Contrasta los controles de 1 ml y abre la tabla de convergencia. ¿Por qué falla V3 en el penúltimo salto de cada control? ¿Cómo igualarías el contacto con la frontera ventricular?">Compare the 1 ml controls and open the convergence table. Why does V3 fail on the penultimate step of each control? How would you match contact with the ventricular boundary?</li>
+<li data-es="Abre Refinamiento para continuar hasta L7 y Contacto para comparar huellas iguales. En Anatomías comprueba si el signo se conserva en otros torsos.">Continue to L7 in Refinement and compare matched footprints in Boundary contact. In Anatomies, check whether the signs persist across torsos.</li>
 </ol></div></details>
 </section>
+</div>
+<section hidden role="tabpanel" class="kcl-study" tabindex="0" id="kcl-refinement" aria-labelledby="tab-refinement"></section>
+<section hidden role="tabpanel" class="kcl-study" tabindex="0" id="kcl-contact" aria-labelledby="tab-contact"></section>
+<section hidden role="tabpanel" class="kcl-study" tabindex="0" id="kcl-anatomy" aria-labelledby="tab-anatomy"></section>
+<section hidden role="tabpanel" class="kcl-study" tabindex="0" id="kcl-polarity" aria-labelledby="tab-polarity"></section>
+<section hidden role="tabpanel" class="kcl-study" tabindex="0" id="kcl-robustness" aria-labelledby="tab-robustness"></section>
 </main>
-<footer><div class="wrap"><b>MULE-M</b><span data-es="Investigación y docencia. Sin uso clínico.">For research and education. No clinical use.</span><code>KCL 03 · r1</code></div></footer>
+<footer><div class="wrap"><b>MULE-M</b><span data-es="Investigación y docencia. Sin uso clínico.">For research and education. No clinical use.</span><code id="edition">KCL 03 · r1</code></div></footer>
 <script defer src="mule/menu.js"></script><script defer src="apd-islands/data.js"></script><script defer src="apd-islands/view.js"></script>
+<script defer src="apd-islands/kcl-r2.js"></script><script defer src="apd-islands/study.js"></script>
 </body></html>
