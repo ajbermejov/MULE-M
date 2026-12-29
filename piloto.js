@@ -50,7 +50,7 @@ function groupName(g){return [
 ][g]}
 function labels(){
  const title=vt?'Ventricular tachycardia':'Brugada pattern';
- document.title=title+' | MULE-M 1.13.0';
+ document.title=title+' | MULE-M 1.14.0';
  put('title',title);
  put('area','Ventricular pathophysiology');
  put('recenter','Return to marker');
@@ -96,8 +96,9 @@ function status(){
 const durations=()=>vt?[1000,3000,6000]:[600,1200,2400];
 function selectLabels(){
  put('aim',vt?(lead>=12?'Mark the A–B interval on the electrogram. Note the beat and interval before switching to a surface lead for comparison.':'Compare onset and termination. Place A and B at the boundaries of a single QRS complex.'):'Compare V1 and V2 and quantify the effect of shifting the J point by one sample.');
- put('badge',records?(vt?'Original PhysioNet recording':'HUCA / '+groupName(r.group)):'Teaching diagram with no patient data');
+ put('badge',records?'Local records open · '+(vt?'Original PhysioNet recording':'HUCA / '+groupName(r.group)):'Teaching diagram with no patient data');
  $('badge').classList.toggle('real',!!records);
+ $('closeLocal').hidden=!records;
  const cases=vt?r.episodes.map((e,j)=>String(j+1)+' / '+r.episodes.length+'   '+e.beats.length+' beats'):
  records?records.map((e,j)=>String(j+1)+' / '+records.length+'   '+groupName(e.group)):['Downsloping ST segment and negative T wave','Reference with a positive T wave'];
  choices('case',cases,number);
@@ -304,7 +305,8 @@ function closeRecords(){seq++;if(controller)controller.abort();controller=null;b
 function syncView(){labels();selectLabels();draw()}
 window.addEventListener('hashchange',syncView);
 window.addEventListener('pageshow',syncView);
-$('clear').onclick=closeRecords;
+$('clear').onclick=()=>{closeRecords();$('open').focus()};
+$('closeLocal').onclick=()=>{closeRecords();$('title').focus()};
 window.addEventListener('pagehide',()=>{if(records||busy)closeRecords()});
 wire('open','input');if(!vt)wire('subset','parts');
 labels();choose(0);

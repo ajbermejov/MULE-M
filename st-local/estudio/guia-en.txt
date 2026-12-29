@@ -1,5 +1,5 @@
 STUDY 130 · ST–T MEASUREMENTS · DATA GUIDE
-MULE-M 1.13.0 and science website 1.8.0
+MULE-M 1.14.0 and science website 1.9.0
 
 Open explorar130.html?lang=en and select case 3. In the exported CSV check that F = X − Y and g = [F(80) − F(40)]/40. X and Y are in µV and all times are in ms. The earliest maximum is used in a tie. The peaks at 212 and 132 refer to elapsed time from each shifted mark. They do not measure absolute cellular recovery time.
 

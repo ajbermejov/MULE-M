@@ -1,6 +1,9 @@
-# MULE-M 1.13.0
+# MULE-M 1.14.0
 
-[Download MULE-M 1.13.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
+<a id="mule-m-1130"></a>
+[Download MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
+
+[Laboratory 1.13.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
 For **Module 12 · Track A V3**, extract the entire ZIP and open [anatomy-speed.html](anatomy-speed.html). The guided practice, free exploration, [worksheet](worksheet.html) and [instructor key](instructor.html) work offline. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -84,7 +87,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-Extract the complete 1.13.0 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+Extract the complete 1.14.0 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 
@@ -193,6 +196,10 @@ Module 12 retains [parameters](results/seleccion/fijos.csv) selected on fold 9. 
 To move the electrode or probe in modules 05 and 07, enter the number of the target node. In module 16, expand the table below the plot to read the values for each ECG.
 
 In module 14, the filename identifies the selected example, as does `demo_image_source` when present. A local mask can change its contours. Before sharing data, check the volume and contour sources for the torso and heart in the CSV fields or OBJ comments. Contour sources distinguish original contours (reference), an imported mask (`local_mask`), intensity thresholding (threshold) and manual tracing (manual). The `edited_` prefix marks subsequent edits. The value `not_used` means the ECG used generic geometry. Protect earlier exports that lack these fields as well.
+
+The “Local data in this tab” panel lists the affected modules. Choose “Close all local data” to restart the laboratory. Confirm only after saving any work you need. The restart discards unsaved results and settings. It leaves original files, downloads, saved preferences and other tabs in place. If the button is unavailable, save any authorized work privately and close each laboratory tab.
+
+To reopen a registry in module 19 or 20, save the PR19 JSON file. An INT20 summary or a CSV export cannot restore the registry. When you have unsaved changes, choose “I verified the saved copy” only after you have checked the latest PR19 file in your private folder. If you cancel the download, the warning stays active. The suggested filenames omit study codes. The files can still contain sensitive information. Save exports only in an approved private folder. Check the saved file for personal information before sharing it. See [Data and privacy](DATOS.md) for the separate viewer controls.
 
 Depending on the view, controls recompute values locally or display stored tables. Documents and CSVs also work offline. Files are processed in the browser. Use de-identified data, protect downloads and avoid sharing identifiable screenshots. Hosting providers may log page requests. External links have separate policies.
 

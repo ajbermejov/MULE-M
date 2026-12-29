@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.13.0',pilot=version==='1.13.0';
+const version='1.14.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -189,10 +189,8 @@ function populate(){
  item(phys,'st.html?lang=en&view=tissue','ST–T tissue and gradients',file==='st.html'&&query.get('view')==='tissue');
  item(phys,'fisiopatologia.html'+lang,'Transient ischemia',file==='fisiopatologia.html');
  item(phys,'staff/index.html'+lang,'Local STAFF III viewer',staff);
- if(pilot){
-  item(phys,'brugada.html'+lang,'Brugada pattern',file==='brugada.html');
-  item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
- }
+ item(phys,'brugada.html'+lang,'Brugada pattern',file==='brugada.html');
+ item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
  const res=section('research','Research');
  res.append(vg,phys);
  const recovery=section('recovery','Repolarization');

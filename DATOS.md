@@ -1,5 +1,6 @@
-# Data and privacy in MULE-M 1.13.0
+# Data and privacy in MULE-M 1.14.0
 
+<a id="data-and-privacy-in-mule-m-1130"></a>
 <a id="datos-y-privacidad-en-mule-m-190"></a>
 <a id="datos-y-privacidad-en-mule-m-182"></a>
 <a id="datos-y-privacidad-en-mule-m-181"></a>
@@ -43,11 +44,18 @@ Signals and geometries can be linked to their sources. A record key or file fing
 
 | Workspace | What remains | How to clear it |
 |---|---|---|
-| STAFF III viewer | A verified pilot file is held in the viewer. | Close the file in the viewer to clear its plots, tables and references. |
-| Module 13 | One locally imported ECG. Opening another replaces it here. | Use “Remove local ECG” here. The other modules can still hold a separate copy. |
-| Modules 15–17 | The three modules share a case and viewing history. | Use “Remove local ECG” in this group. Check module 13 separately. Reload the laboratory to end the in-memory session. |
-| Research series and registries | Individual measurements and site records can remain in memory while switching panels. | Reload or close the laboratory tab. Save an authorized private copy first if needed. |
-| Downloaded files | CSV, JSON and other exports may contain individual signals, parameters or identifiers. | Clear them separately on the device. Closing a viewer leaves originals and exported copies in place. |
+| STAFF III viewer | A verified pilot file is held in the viewer. | Choose “Close file” to clear the plots, tables and references. |
+| Brugada and ventricular tachycardia viewers | Each viewer holds its own local records. | Choose “Close local records” in each viewer to return to its teaching diagram. |
+| Modules 11 and 13 | Each module can hold its own ECG. A fitted profile can remain available after you remove the recording. | Choose “Remove local ECG” in each module. To clear derived profiles, restart the laboratory. |
+| Module 14 | Volumes, masks and earlier contours can remain in memory. | Choose “Close study” for a local volume. Restart the laboratory to clear all working copies. |
+| Modules 15–17 | The three modules share a case and viewing history. | Choose “Close local ECG” for this group. Clear separate recordings in modules 11 and 13. |
+| ECG history in modules 15–19 | The laboratory can retain signal fingerprints to detect repeated use of the same ECG after you close it. | Restarting the laboratory clears this history. Keep your own study log to track prior use across sessions. |
+| Series and registries in modules 17–20 | Individual measurements and site records can remain in memory. | Save authorized work privately, then close all local data or close the tab. |
+| Downloaded files | Exports may contain signals, measurements or identifiers. | Review local data before confirming an export. Keep the saved files private and remove unwanted copies on your device. |
+
+The “Local data in this tab” panel lists the affected modules. Choose “Close all local data” to restart the laboratory. Confirm only after saving any work you need. The restart discards unsaved results and settings. It leaves original files, downloads, saved preferences and other tabs in place. If the button is unavailable, save any authorized work privately and close each laboratory tab.
+
+To reopen a registry in module 19 or 20, save the PR19 JSON file. An INT20 summary or a CSV export cannot restore the registry. When you have unsaved changes, choose “I verified the saved copy” only after you have checked the latest PR19 file in your private folder. If you cancel the download, the warning stays active. The suggested filenames omit study codes. The files can still contain sensitive information.
 
 Changing a panel or closing a plot can leave a case available in another module. Clear each open tab. The menu layout can persist on reload in the same tab. Saved O’Hara–Rudy display preferences can persist across visits until removed in the comparison or cleared in browser settings.
 

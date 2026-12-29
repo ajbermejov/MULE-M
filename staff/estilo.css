@@ -8,7 +8,8 @@ header .wrap{min-height:52px}.brand{font-weight:650;letter-spacing:-.3px;font-si
 .crumb{padding-left:17px;margin-left:10px;border-left:1px solid #72879b;font-size:14px;color:white}
 h1,h2,p{margin:0}h1{font-size:clamp(23px,2.1vw,29px);font-weight:640;letter-spacing:-.02em}h2{font-size:17px;font-weight:625}p{line-height:1.55}
 .intro,.barra,.fila{justify-content:space-between;flex-wrap:wrap}
-.intro{margin:20px 0 8px}#desc,#info,.pie,#delta,#pan,footer{font-size:14px;color:var(--muted)}
+.intro{margin:20px 0 8px}
+#localState:not(:empty){border-left:3px solid;padding-left:10px;color:var(--blue);font-weight:600;margin-top:8px}#desc,#info,.pie,#delta,#pan,footer{font-size:14px;color:var(--muted)}
 #info{margin-bottom:13px}
 button,select{background:white;border:1px solid #aebfc8;border-radius:4px;padding:6px 10px;color:var(--ink);font:inherit;line-height:1.25;cursor:pointer;min-height:34px}
 select{max-width:100%}button:hover,select:hover{border-color:var(--blue);background:#f4f9ff}

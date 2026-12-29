@@ -19,6 +19,7 @@ h2{font-size:18px;font-weight:600;line-height:1.28;margin-bottom:9px}
 #aim{margin-top:3px;color:var(--muted)}
 #badge{font-size:14px;color:var(--green);font-weight:600;border-left:3px solid;padding-left:10px;max-width:24em}
 #badge.real{color:var(--blue)}
+.recordState{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
 .tools{margin:14px 0 17px;border-block:1px solid var(--rule);padding:11px 0 13px;align-items:end}
 label span,#position{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
 #case{min-width:min(220px,70vw);width:min(100%,420px);text-overflow:ellipsis}.tools label{min-width:0;max-width:100%}#which{width:100%}

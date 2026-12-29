@@ -1,10 +1,24 @@
-# MULE-M 1.13.0
+# MULE-M 1.14.0
+
+<a id="mule-m-1130"></a>
+
+[Report a security concern privately](SECURITY.md)
 
 <a id="mule-m-1120"></a>
 <a id="laboratory-1120"></a>
 <a id="mule-m-1121"></a>
 <a id="laboratory-1121"></a>
 <a id="mule-m-1122"></a>
+
+## Laboratory 1.14.0
+
+A panel identifies modules that hold local data. Choose **Close all local data** to restart the laboratory in the current tab. Save any work you need first. The restart clears the in-memory history used to detect repeated ECGs. Files on your device and other tabs remain in place.
+
+Before exporting individual data, review the privacy warning. To reopen a registry in modules 19 and 20, keep the PR19 JSON file. Confirm that you saved the latest copy only after checking it in your private folder. See [Data and privacy](DATOS.md) for the controls in each viewer.
+
+Use the [scientific website](https://mule-m.org/) version 1.9.0 for two-way exchange of new profile sessions. The readers also accept sessions from laboratory 1.13.0 and website 1.8.0.
+
+[Laboratory 1.13.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
 ## Laboratory 1.13.0
 
@@ -27,7 +41,7 @@ Module 08 prepares the initial thorax view while the simulation runs. Opening th
 Open **index.html** after extracting the entire archive. The module directory, simulation data and exercise controls work locally. The Science site links require a connection. To reproduce the V3 example, open [pair Q](identificabilidad.html?lang=en&pair=0&margin=50&view=v3), select 294 ms and compare the two ventricular sections. Omitting the view option retains the original recovery display. The updated views use the same numerical models and historical books.
 
 
-[Download MULE-M 1.13.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
+[Download MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
 
 For **Module 12 · Track A V3**, extract the entire ZIP and open [anatomy-speed.html](anatomy-speed.html). The guided practice, free exploration, [worksheet](worksheet.html) and [instructor key](instructor.html) work offline. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -48,7 +62,7 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.13.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.14.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
