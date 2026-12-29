@@ -1,0 +1,105 @@
+conjunto,grupo,regla,N,coincidencias,posiciones,ascenso,forma,lotes
+inicial,red,A,15249,115,3,0,0,ORd_348 ORd_360 ORd_372
+inicial,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372
+inicial,red,B,15249,2,1,0,0,ORd_348 ORd_360 ORd_372
+inicial,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372
+paso_mitad,red,A,15249,111,3,0,,f_base_348 f_base_360 f_base_372
+paso_mitad,local,A,1057,0,0,0,,f_base_348 f_base_360 f_base_372
+paso_mitad,red,B,15249,2,1,0,,f_base_348 f_base_360 f_base_372
+paso_mitad,local,B,1057,0,0,0,,f_base_348 f_base_360 f_base_372
+nuevas,red,A,15249,406,28,39,,extra_3x84 extra_3x96 extra_3x120
+nuevas,local,A,1057,1158,53,1158,,extra_3x84 extra_3x96 extra_3x120
+nuevas,red,B,15249,11,1,0,,extra_3x84 extra_3x96 extra_3x120
+nuevas,local,B,1057,0,0,0,,extra_3x84 extra_3x96 extra_3x120
+nuevas_mitad,red,A,15249,398,28,40,,extra_h3x84 extra_h3x96 extra_h3x120
+nuevas_mitad,local,A,1057,1114,52,1114,,extra_h3x84 extra_h3x96 extra_h3x120
+nuevas_mitad,red,B,15249,12,1,0,,extra_h3x84 extra_h3x96 extra_h3x120
+nuevas_mitad,local,B,1057,0,0,0,,extra_h3x84 extra_h3x96 extra_h3x120
+seis,red,A,15249,78,3,0,,ORd_348 ORd_360 ORd_372 extra_3x84 extra_3x96 extra_3x120
+seis,local,A,1057,0,0,0,,ORd_348 ORd_360 ORd_372 extra_3x84 extra_3x96 extra_3x120
+seis,red,B,15249,0,0,0,,ORd_348 ORd_360 ORd_372 extra_3x84 extra_3x96 extra_3x120
+seis,local,B,1057,0,0,0,,ORd_348 ORd_360 ORd_372 extra_3x84 extra_3x96 extra_3x120
+seis_ambos_pasos,red,A,15249,78,3,0,,ORd_348 ORd_360 ORd_372 f_base_348 f_base_360 f_base_372 extra_3x84 extra_3x96 extra_3x120 extra_h3x84 extra_h3x96 extra_h3x120
+seis_ambos_pasos,local,A,1057,0,0,0,,ORd_348 ORd_360 ORd_372 f_base_348 f_base_360 f_base_372 extra_3x84 extra_3x96 extra_3x120 extra_h3x84 extra_h3x96 extra_h3x120
+seis_ambos_pasos,red,B,15249,0,0,0,,ORd_348 ORd_360 ORd_372 f_base_348 f_base_360 f_base_372 extra_3x84 extra_3x96 extra_3x120 extra_h3x84 extra_h3x96 extra_h3x120
+seis_ambos_pasos,local,B,1057,0,0,0,,ORd_348 ORd_360 ORd_372 f_base_348 f_base_360 f_base_372 extra_3x84 extra_3x96 extra_3x120 extra_h3x84 extra_h3x96 extra_h3x120
+TP06,red,A,15249,2345,81,0,0,TT_348 TT_360 TT_372
+TP06,local,A,1057,715,31,0,0,TT_348 TT_360 TT_372
+TP06,red,B,15249,94,14,0,0,TT_348 TT_360 TT_372
+TP06,local,B,1057,5,3,0,0,TT_348 TT_360 TT_372
+ambos_modelos,red,A,15249,55,2,0,0,ORd_348 ORd_360 ORd_372 TT_348 TT_360 TT_372
+ambos_modelos,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 TT_348 TT_360 TT_372
+ambos_modelos,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 TT_348 TT_360 TT_372
+ambos_modelos,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 TT_348 TT_360 TT_372
+TP06_sensibilidad,red,A,15249,17,2,0,0,TT_348 TT_360 TT_372 TTl_348 TTl_360 TTl_372 TTs_348 TTs_360 TTs_372 TTt_348 TTt_360 TTt_372
+TP06_sensibilidad,local,A,1057,0,0,0,0,TT_348 TT_360 TT_372 TTl_348 TTl_360 TTl_372 TTs_348 TTs_360 TTs_372 TTt_348 TTt_360 TTt_372
+TP06_sensibilidad,red,B,15249,0,0,0,0,TT_348 TT_360 TT_372 TTl_348 TTl_360 TTl_372 TTs_348 TTs_360 TTs_372 TTt_348 TTt_360 TTt_372
+TP06_sensibilidad,local,B,1057,0,0,0,0,TT_348 TT_360 TT_372 TTl_348 TTl_360 TTl_372 TTs_348 TTs_360 TTs_372 TTt_348 TTt_360 TTt_372
+kr90,red,A,15249,144,5,0,0,kr90_348 l_kr90_360 l_kr90_372
+kr90,local,A,1057,0,0,0,0,kr90_348 l_kr90_360 l_kr90_372
+kr90,red,B,15249,4,1,0,0,kr90_348 l_kr90_360 l_kr90_372
+kr90,local,B,1057,0,0,0,0,kr90_348 l_kr90_360 l_kr90_372
+inicial_y_kr90,red,A,15249,110,3,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372
+inicial_y_kr90,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372
+inicial_y_kr90,red,B,15249,2,1,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372
+inicial_y_kr90,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372
+kr110,red,A,15249,104,3,33,33,kr110_348 l_kr110_360 l_kr110_372
+kr110,local,A,1057,0,0,0,0,kr110_348 l_kr110_360 l_kr110_372
+kr110,red,B,15249,0,0,0,0,kr110_348 l_kr110_360 l_kr110_372
+kr110,local,B,1057,0,0,0,0,kr110_348 l_kr110_360 l_kr110_372
+inicial_y_kr110,red,A,15249,96,3,0,0,ORd_348 ORd_360 ORd_372 kr110_348 l_kr110_360 l_kr110_372
+inicial_y_kr110,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr110_348 l_kr110_360 l_kr110_372
+inicial_y_kr110,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 kr110_348 l_kr110_360 l_kr110_372
+inicial_y_kr110,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr110_348 l_kr110_360 l_kr110_372
+ca90,red,A,15249,167,5,47,47,ca90_348 l_ca90_360 l_ca90_372
+ca90,local,A,1057,0,0,0,0,ca90_348 l_ca90_360 l_ca90_372
+ca90,red,B,15249,0,0,0,0,ca90_348 l_ca90_360 l_ca90_372
+ca90,local,B,1057,0,0,0,0,ca90_348 l_ca90_360 l_ca90_372
+inicial_y_ca90,red,A,15249,87,2,0,0,ORd_348 ORd_360 ORd_372 ca90_348 l_ca90_360 l_ca90_372
+inicial_y_ca90,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 ca90_348 l_ca90_360 l_ca90_372
+inicial_y_ca90,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 ca90_348 l_ca90_360 l_ca90_372
+inicial_y_ca90,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 ca90_348 l_ca90_360 l_ca90_372
+s_ca98,red,A,15249,113,3,0,0,s_ca98_348 l_ca98_360 l_ca98_372
+s_ca98,local,A,1057,0,0,0,0,s_ca98_348 l_ca98_360 l_ca98_372
+s_ca98,red,B,15249,0,0,0,0,s_ca98_348 l_ca98_360 l_ca98_372
+s_ca98,local,B,1057,0,0,0,0,s_ca98_348 l_ca98_360 l_ca98_372
+inicial_y_s_ca98,red,A,15249,111,3,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372
+inicial_y_s_ca98,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372
+inicial_y_s_ca98,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372
+inicial_y_s_ca98,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372
+s_ca102,red,A,15249,102,4,2,2,s_ca102_348 l_ca102_360 l_ca102_372
+s_ca102,local,A,1057,0,0,0,0,s_ca102_348 l_ca102_360 l_ca102_372
+s_ca102,red,B,15249,4,1,0,0,s_ca102_348 l_ca102_360 l_ca102_372
+s_ca102,local,B,1057,0,0,0,0,s_ca102_348 l_ca102_360 l_ca102_372
+inicial_y_s_ca102,red,A,15249,97,3,0,0,ORd_348 ORd_360 ORd_372 s_ca102_348 l_ca102_360 l_ca102_372
+inicial_y_s_ca102,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca102_348 l_ca102_360 l_ca102_372
+inicial_y_s_ca102,red,B,15249,2,1,0,0,ORd_348 ORd_360 ORd_372 s_ca102_348 l_ca102_360 l_ca102_372
+inicial_y_s_ca102,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca102_348 l_ca102_360 l_ca102_372
+TTl,red,A,15249,351,23,33,7,TTl_348 TTl_360 TTl_372
+TTl,local,A,1057,0,0,0,0,TTl_348 TTl_360 TTl_372
+TTl,red,B,15249,6,2,0,0,TTl_348 TTl_360 TTl_372
+TTl,local,B,1057,0,0,0,0,TTl_348 TTl_360 TTl_372
+inicial_y_TTl,red,A,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 TTl_348 TTl_360 TTl_372
+inicial_y_TTl,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 TTl_348 TTl_360 TTl_372
+inicial_y_TTl,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 TTl_348 TTl_360 TTl_372
+inicial_y_TTl,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 TTl_348 TTl_360 TTl_372
+GKr,red,A,15249,91,3,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372
+GKr,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372
+GKr,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372
+GKr,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372
+PCa2,red,A,15249,93,3,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372
+PCa2,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372
+PCa2,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372
+PCa2,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372
+ORd_completos,red,A,15249,69,2,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372 ca90_348 l_ca90_360 l_ca90_372
+ORd_completos,local,A,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372 ca90_348 l_ca90_360 l_ca90_372
+ORd_completos,red,B,15249,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372 ca90_348 l_ca90_360 l_ca90_372
+ORd_completos,local,B,1057,0,0,0,0,ORd_348 ORd_360 ORd_372 kr90_348 l_kr90_360 l_kr90_372 kr110_348 l_kr110_360 l_kr110_372 s_ca98_348 l_ca98_360 l_ca98_372 s_ca102_348 l_ca102_360 l_ca102_372 ca90_348 l_ca90_360 l_ca90_372
+ca110_parcial,red,A,15249,298,19,9,9,l_ca110_360 l_ca110_372
+ca110_parcial,local,A,1057,6,2,6,6,l_ca110_360 l_ca110_372
+ca110_parcial,red,B,15249,9,1,0,0,l_ca110_360 l_ca110_372
+ca110_parcial,local,B,1057,0,0,0,0,l_ca110_360 l_ca110_372
+epi_parcial,red,A,15249,128,9,12,12,l_epi_360 l_epi_372
+epi_parcial,local,A,1057,0,0,0,0,l_epi_360 l_epi_372
+epi_parcial,red,B,15249,5,1,0,0,l_epi_360 l_epi_372
+epi_parcial,local,B,1057,0,0,0,0,l_epi_360 l_epi_372

@@ -1,4 +1,8 @@
-# MULE-M 1.10.0
+# MULE-M 1.11.0
+
+[Study 130](estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
+
+[Estudio 130 en español](estudio130.html?lang=es) · [Cuatro experimentos](explorar130.html?lang=es)
 
 **[Measuring repolarization](explorar.html?lang=en)** · [Español](explorar.html?lang=es)
 
@@ -13,7 +17,7 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.10.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.11.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 

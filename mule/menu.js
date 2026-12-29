@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.10.0',pilot=version==='1.10.0';
+const version='1.11.0',pilot=version==='1.11.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -184,6 +184,7 @@ function populate(){
  }
  const res=section('research','Research');
  item(res,'explorar.html?lang=en','ST–T and Gₓ · Overview');
+ item(res,'explorar130.html?lang=en','Study 130 · Move the probe');
  item(res,'st.html?lang=en','ST–T · Measurement');
  item(res,'st.html?lang=en&view=validation','ST–T · Validation');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');

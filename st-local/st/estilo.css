@@ -37,3 +37,6 @@ svg{display:block;max-width:100%;overflow:visible}.chart{width:100%;height:auto}
 #predictionResult{overflow-wrap:anywhere}
 @media(max-width:500px){.head nav{gap:6px;flex-wrap:wrap}.head nav a{font-size:.87rem}}
 
+
+.bridge130{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:2px solid var(--nav);padding-block:26px 36px;flex-wrap:wrap}.bridge130 h2{margin-block:8px}.bridge130 p{max-width:70ch;color:var(--mid)}.bridge130 a{color:var(--blue)}
+.head nav{gap:clamp(12px,1.8vw,25px)}@media(max-width:1110px){.head{flex-wrap:wrap;padding-top:12px;gap:6px 12px}.head nav{order:5;flex-wrap:wrap;justify-content:space-between;width:100%;gap:3px 12px}.head nav a{min-height:40px;font-size:.94rem}.lng{margin-left:auto}}@media(max-width:620px){.head nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}.head nav a{font-size:.84rem;line-height:1.16;min-height:39px}}@media print{.bridge130{display:none}}

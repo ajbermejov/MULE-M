@@ -72,7 +72,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.10.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.11.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style></head>
 <body><main id="lab"></main>
@@ -9175,8 +9175,8 @@ function bindArchive(){
 }
 function openArchive(){
  const heading='APD10 in sphere B';
- document.title=heading+' | MULE-M 1.10.0';
- $('lab').innerHTML=`<header><div class="group"><a href="index.html"><b>MULE-M</b></a><span class="brand">1.10.0</span></div></header>
+ document.title=heading+' | MULE-M 1.11.0';
+ $('lab').innerHTML=`<header><div class="group"><a href="index.html"><b>MULE-M</b></a><span class="brand">1.11.0</span></div></header>
  <h1>${heading}</h1>
  <p class="lead">${'These results are archived. APD10 and APD90 measure the time from activation until voltage falls to 90% and 10% of the local peak, respectively. Compare the probe with the site of the largest APD10 decrease.'}</p>
  <article class="box block" id="archive"><h2>${'Pacing from −X and +X at H = 0 and 3 mV'}</h2><div id="archiveContent"></div></article>
@@ -9209,7 +9209,7 @@ function init(){
  <div class="box block"><details id="additional"><summary>${'Distance and waveform tests in sphere B'}</summary><div id="trials"></div></details></div>
  <div class="box block"><details id="methods"><summary>${'Methods, equations and limitations'}</summary><div id="method"></div></details>
  <div class="export buttons"><button id="trace" disabled>${'Traces'} CSV</button><button id="vox" disabled>${'Cell data'} CSV</button><button id="scan">${'All reference runs'} CSV</button><button id="reset">${'Reset'}</button></div><p class="sm" id="checks"></p></div>
- <footer class="sm">${'MULE-M 1.10.0. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
+ <footer class="sm">${'MULE-M 1.11.0. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
  $('copy').onclick=async()=>{
   const url=new URL(link()),local=url.protocol==='file:',v=local?'svg-replay.html'+url.search+url.hash:url.href;
   try{
@@ -9244,7 +9244,7 @@ function save(kind,header,rows){
    rows=rows.map(row=>[...row,idx/20,H,dir===1?'negative':'positive',1,.1,3,60]);
  }
  const prefix=kind==='reference'?'sweep':(dir===1?'from_negX':'from_posX')+'_lambda'+(idx/20).toFixed(2)+'_H'+H.toFixed(1);
- download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.10.0_'+prefix+'_'+kind+'.csv')
+ download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.11.0_'+prefix+'_'+kind+'.csv')
 }
 function download(csv,name){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -9487,7 +9487,7 @@ else{
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.10.0',pilot=version==='1.10.0';
+const version='1.11.0',pilot=version==='1.11.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -9670,6 +9670,7 @@ function populate(){
  }
  const res=section('research','Research');
  item(res,'explorar.html?lang=en','ST–T and Gₓ · Overview');
+ item(res,'explorar130.html?lang=en','Study 130 · Move the probe');
  item(res,'st.html?lang=en','ST–T · Measurement');
  item(res,'st.html?lang=en&view=validation','ST–T · Validation');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
