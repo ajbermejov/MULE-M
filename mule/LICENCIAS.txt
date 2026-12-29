@@ -113,5 +113,6 @@ Contains information from STAFF III Database v1.0.0 made available under ODC-By 
 Full notice and references
 staff/datos/AVISO.txt (from the application root)
 mule/datos.bib
-Martínez et al. (2017). https://doi.org/10.22489/CinC.2017.266-133
+Martínez et al. (2017). DOI 10.22489/CinC.2017.266-133
+https://cinc.org/archives/2017/pdf/266-133.pdf
 Pollard et al. (2026). https://doi.org/10.1038/s44360-026-00096-z

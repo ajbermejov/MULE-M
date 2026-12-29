@@ -2,9 +2,9 @@
    MULE-M wordmark in Barlow Condensed ExtraBold © 2017 The Barlow Project Authors.
    SIL Open Font License 1.1, identity/barlow-OFL.txt. */
 :root {
-  --mx-type:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mx-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
-  --mx-identity-type:Montserrat,var(--mx-type);
+  --mx-type:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mx-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --mx-identity-type:var(--mx-type);
 }
 @media screen {
   html body,html:root body :is(main,header,footer) :is(h1,h2,h3,h4,label,button,input,textarea,select,summary,p),html:root body header nav a {
@@ -36,4 +36,75 @@ html body :is(header,.mxEnd,.mxFooter) :is(#home,#brand,#lab,.brand) svg.mxWord 
   html body[data-kind] header #lab {display:inline-flex;align-items:center;gap:7px}
   html body[data-kind] header #lab .mx-emblem {margin:0}
   html body :is(.bar,header) .brand:has(.mxWord){gap:clamp(5px,.6vw,9px)}
+}
+
+/* Preserve local type metrics on narrow screens and on paper. */
+@media screen, print {
+  html:root body :is(main,header,footer) :is(td,th,dd,caption,legend,output,optgroup,option,figcaption) {
+    font-family: var(--mx-type);
+    font-size-adjust: .516;
+    font-variant-numeric: tabular-nums;
+  }
+  html:root body :is(main,header,footer) :is(code,kbd,pre,samp) {
+    font-family: var(--mx-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  html:root body :is(main,header,footer) :is(sub,sup) { font-family: inherit }
+  body :is(button,input,select) { max-inline-size: 100% }
+  body :is(main,footer) :is(p,li,figcaption) { overflow-wrap: anywhere }
+}
+@media print {
+  html:root body, html:root body :is(h1,h2,h3,h4,label,p,summary) {
+    font-family:var(--mx-type);
+    font-size-adjust:.516;
+  }
+  body :is(h1,h2,h3,h4,caption) {break-after:avoid}
+  body :is(tr,figure) {break-inside:avoid}
+  thead {display:table-header-group}
+}
+@media screen and (max-width: 480px) {
+  body :is(main,footer) :is(label,summary,button) {
+    text-wrap:pretty;
+    overflow-wrap:anywhere;
+  }
+}
+
+/* Labels and numerical scales use the same local family as the controls. */
+@media screen {
+  html:root body :is(.equation,.rows,h2) small,
+  html:root body.sheet h2 .number, html:root body .introBox .metric,
+  html:root body.app #stageTitle {
+    font-family: var(--mx-type);
+    font-size-adjust: .516;
+    font-variant-numeric: tabular-nums;
+  }
+  html:root body:is(.site,.app,.sheet) .kicker {
+    font-size: max(.78rem, 12px);
+    letter-spacing: .09em;
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  html:root body.site :is(header,.mxEnd,.mxFooter) .brand .mxName {
+    font-size: clamp(12px, 1.02vw, 15px);
+  }
+  html:root body.site .scenario :is(figcaption,.tag), html:root body.app .curve .tag,
+  html:root body.sheet h2 :is(small,.number) {font-size: max(.8rem, 12px)}
+  html:root body #metrics .metric small {font-size: clamp(12px, .92vw, 14px)}
+}
+@media screen and (max-width: 765px) {
+  html:root body .maps .range {font-size: 12px}
+}
+@media screen and (max-width: 650px) {
+  html:root body :is(#referenceTable,#checkTable) table {font-size: 12px}
+  html:root body :is(#referenceTable,#checkTable) td {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  html:root body :is(#referenceTable,#checkTable) {overflow-x: auto}
+}
+@media screen and (max-width: 390px) {
+  html:root body :is(.probe,#ends,#pick,#pick b) {font-size: 12px}
+  #anatomy .probe {flex-wrap: wrap}
+  #anatomy .probe label {display: flex; align-items: center; gap: .5em}
+  #anatomy #pick {flex-basis: 100%; flex-wrap: wrap}
 }

@@ -1,6 +1,6 @@
 # MULE-M · Reproducible experiments
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.12.2 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.13.0 package for Chapters 20–24.
 
 ## Transient ischemia
 
@@ -84,3 +84,44 @@ Use a fresh directory. Creating `PAUSE` there stops the batch after active segme
 ## Ventricular pathophysiology pilots
 
 [Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
+
+## Module 02 · Probe B at five discretizations
+
+These are fixed examples at D = 0.2 mm²/ms along x and an anisotropy ratio of 3. Each entry is the first upward crossing of 0.5 at probe B in ms, using linear interpolation through 200 ms. Changing the controls leaves this table unchanged.
+
+| Grid (mm) | Step (ms) | Plane wave | Barrier | One focus | Two foci |
+|---:|---:|---:|---:|---:|---:|
+| 0.5 | 0.05 | 86.5253 | 98.1769 | 32.1473 | 36.4837 |
+| 0.5 | 0.025 | 85.8907 | 97.4735 | 31.9217 | 36.2160 |
+| 0.5 | 0.0125 | 85.5728 | 97.1209 | 31.8086 | 36.0817 |
+| 1/6 | 0.0125 | 83.8795 | 94.8266 | 31.2117 | 35.4298 |
+| 1/6 | 0.00625 | 83.7289 | 94.6605 | 31.1582 | 35.3659 |
+
+The base grid has 120 × 80 cells. The refined grid has 360 × 240. Probe, stimulus and obstacle positions are fixed in physical coordinates. Comparing rows at fixed spacing isolates the time step. Comparing the two rows at 0.0125 ms isolates the spatial change. The focal stimulus is sampled at cell centers, so its discrete footprint also depends on the mesh. These changes measure sensitivity. The finest result is not an exact solution.
+
+## Module 02 · Spatial refinement at probe B
+
+How much does the predicted arrival change as the cells get smaller? These fixed examples use the same positions and material parameters as the comparison above. The entries are arrival times in ms. Changing the controls does not change this table.
+
+| Grid (mm) | Plane wave | Barrier | One focus | Two foci |
+|---|---:|---:|---:|---:|
+| 1/2 | 85.2543 | 96.7676 | 31.6954 | 35.9472 |
+| 1/6 | 83.5783 | 94.4943 | 31.1046 | 35.3019 |
+| 1/10 | 83.4463 | 94.3101 | 31.0326 | 35.2245 |
+| 1/14 | 83.4100 | 94.2574 | 31.0170 | 35.2077 |
+| 1/18 | 83.3951 | 94.2350 | 31.0070 | 35.1970 |
+| Observed order | 2.02 | 1.98 | 1.64 | 1.65 |
+
+At each spacing, we estimated the arrival time as twice the Euler result with a 0.0025 ms step minus the result with a 0.005 ms step. This reduces the leading time-step error. Across both probes, the estimates agreed with a separate Heun integration within 0.001 ms.
+
+For spacings h, h/3 and h/9, the observed order is log(|T(h) − T(h/3)| / |T(h/3) − T(h/9)|) / log(3). The two intermediate spacings check the direction of change. Arrival times at both probes decrease on all five grids.
+
+The last row uses the three grids with spacings 1/2, 1/6 and 1/18 mm. At B, reducing the spacing from 1/6 to 1/18 mm changes the barrier result by 0.2593 ms. For the circular stimuli, the number of cells inside each disk depends on spacing. The observed orders apply to these examples. They do not bound the error in other geometries.
+
+### Reproduction settings
+
+The sheet measures 60 × 40 mm. Use a five-point cell-centred stencil with zero normal flux at the boundary and barrier. Along x and y the diffusivities are 0.2 and 0.2/3 mm²/ms. Use the same Mitchell–Schaeffer kinetics as in module 02. Set the initial state to u = 0 and gate = 1. Apply a stimulus of 0.3 per ms from 0 to 2 ms. Interpolate the first upward crossing of u = 0.5 between adjacent samples. Stop after both crossings or at 200 ms.
+
+For planar stimulation use x < 4 mm. In the barrier case exclude cells with 29 < x < 31 mm and y < 26 mm. For one or two foci use disks of radius 3 mm centred at x = 30.25 mm or x = 11.25 and 49.25 mm, respectively. Include cells whose centres lie on the disk boundary. Disk centres and probes lie at y = 20.25 mm. The probe abscissae (A, B) in mm are (16.25, 43.25) for both planar stimuli, (36.75, 46.75) for one focus and (19.75, 30.25) for two. Use 2, 6, 10, 14 and 18 cells per mm.
+
+The independent check used a 0.005 ms Heun step for all five grids and repeated the three grids used for the order estimate at 0.0025 ms. Only the displayed examples were analysed. The interactive computation retains its original grid and time step.

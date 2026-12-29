@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.12.2',pilot=version==='1.12.2';
+const version='1.13.0',pilot=version==='1.13.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -55,7 +55,7 @@ function openMenu(open){
  nav.hidden=!open;shade.hidden=!open||!mobile.matches;
  launch.textContent=open?'Laboratory':'☰  Laboratory';
  launch.title=open?'Hide navigation':'Show navigation';
- launch.setAttribute('aria-label',launch.title);
+ launch.setAttribute('aria-label','Laboratory · '+launch.title);
  if(opening){
   const group=nav.querySelector('[aria-current]')?.closest('details');
   for(let d=group;d;d=d.parentElement?.closest('details'))d.open=true;

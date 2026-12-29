@@ -5,7 +5,7 @@ const grids={48:dec(.25,2)+' mm',60:dec(.20,2)+' mm',72:'1/6 mm'};
 const filters={none:tr('Ninguno','None'),causal:tr('Causal','Causal'),center:tr('Centrado','Centred')};
 const metrics={apd:'APD90',at:tr('Activación','Activation'),slope:tr('Aporte a la pendiente','Slope contribution'),vm:tr('Voltaje de membrana','Membrane voltage')};
 const defaults={pair:'3',probe:'ajustado',grid:'48',view:'measure',time:60,err:0,errY:0,mode:'common',filter:'none',zoom:'all',field:'apd',instant:60};
-let state={...defaults},locked=guided,answer='';
+let state={...defaults},locked=guided,answer=null;
 const opts={mode:{common:tr('Común a X e Y','Common to X and Y'),separate:tr('Independiente','Independent')},pair:{3:'3',4:'4'},grid:grids,probe:probes,view:views,filter:filters,zoom:{all:tr('Completa','Full'),early:'0–120 ms',diff:'X − Y'},field:metrics};
 for(const [k,v] of Object.entries(opts))if(Object.hasOwn(v,args.get(k)))state[k]=args.get(k);
 for(const [k,lo,hi] of [['time',0,120],['err',-4,4],['errY',-4,4],['instant',40,80]]){const v=Number(args.get(k));if(args.has(k)&&Number.isInteger(v)&&v>=lo&&v<=hi)state[k]=v}
@@ -32,13 +32,12 @@ function sync(){
 function wire(...keys){
  for(const k of keys)$(k).addEventListener($(k).type==='range'?'input':'change',e=>{
    state[k]=typeof defaults[k]==='number'?Number(e.target.value):e.target.value;
-   if(!locked&&k!=='time'&&answer){answer='';$('predictionResult')?.remove()}
    if(state.mode==='common')state.errY=state.err;
    sync();update();
  });
 }
 function restart(){
- answer='';state={...defaults,zoom:locked?'early':'all'};view('measure');
+ answer=null;state={...defaults,zoom:locked?'early':'all'};view('measure');
  $('reset').focus({preventScroll:true});
 }
 function challenge(){
@@ -47,18 +46,12 @@ function challenge(){
  <h1>${tr('¿Qué señal alcanza primero su máximo?','Which signal reaches its maximum first?')}</h1>
  <p class="muted">${tr('Par 3 · sonda ajustada · 0,25 mm · sin filtro ni desplazamiento. Solo se muestran los primeros 120 ms desde el J* de cada tejido simulado. Compara los tiempos relativos a esas marcas.','Pair 3 · fitted probe · 0.25 mm · no filter or offset. Only the first 120 ms from each simulated tissue’s J* are shown. Compare times relative to those markers.')}</p>
  <figure>${legend}<div id="signal"></div>${range('time',tr('Lectura','Reading'),0,120)}<figcaption id="reading" aria-live="polite"></figcaption></figure>
- <div class="predict"><label for="prediction">${tr('Predice el orden en la ventana de 0 a 450 ms.','Predict the order in the 0 to 450 ms window.')}</label>
- <select id="prediction" autocomplete="off"><option value="">${tr('Elige una opción','Choose an option')}</option><option>X</option><option>Y</option><option value="same">${tr('A la vez','Same time')}</option></select>
- <button id="reveal" disabled>${tr('Registrar y revelar','Record and reveal')}</button></div>
- <p class="muted">${tr('La elección solo se conserva en esta vista. Investigación contiene las respuestas.','The choice is kept only in this view. Research includes answers.')}</p></section>`;
+ <div id="peakOrder"></div>
+ <p class="muted">${tr('La respuesta se guarda solo en esta página hasta reiniciar. Investigación contiene las soluciones.','Your answer stays on this page until reset. Research includes answers.')}</p></section>`;
  $('reset').onclick=restart;
- $('prediction').value='';
- $('prediction').onchange=()=>{$('reveal').disabled=!$('prediction').value};
- $('reveal').onclick=()=>{
-  const v=$('prediction').value;
-  if(!['X','Y','same'].includes(v))return;
-  answer=v;locked=false;state.zoom='all';view('measure');$('predictionResult').focus();
- };
+ askPeakOrder($('peakOrder'),record=>{
+  answer=record;locked=false;state.zoom='all';view('measure');
+ });
  wire('time');sync();preview();
 }
 function preview(){
@@ -66,18 +59,12 @@ function preview(){
  $('signal').innerHTML=drawChart(z,{compact:compact(),time,b:120,first:true,markers:false,label:tr('Vista inicial de X e Y','Early view of X and Y')});
  $('reading').innerHTML=['X','Y'].map(k=>`<strong class="t${k.toLowerCase()}">${k} · ${dec(z[k][time])} µV</strong>`).join('');
 }
-function outcome(){
- const z=STMeter.measure(STDATA.series['348'].ajustado);
- const x=STMeter.peaks(z.X).max,y=STMeter.peaks(z.Y).max;
- return `<p tabindex="-1" class="note" id="predictionResult">${tr('Predicción inicial para el par 3 ajustado a 0,25 mm','Initial prediction for fitted pair 3 at 0.25 mm')} · <b>${answer==='same'?tr('A la vez','Same time'):answer}</b>. ${tr('Máximos originales desde cada J*','Original maxima from each J*')} · X +${x} ms · Y +${y} ms. ${tr('Un cambio del pico dominante no demuestra un retraso uniforme de la recuperación.','A switch of dominant peak does not establish a uniform delay in recovery.')}</p>`;
-}
 function view(v){
  if(locked)return challenge();
- if(v!=='measure')answer='';
  state.view=v;
  const head=tr('Medición del ST y repolarización','ST measurement and repolarization');
  $('main').innerHTML=`<div class="labtitle"><div class="between"><div><div class="kicker">${badge} · ORd · 2D</div><h1>${head}</h1></div><div class="inline">${link('student',words.student)}<button id="reset">${tr('Reiniciar','Reset')} ↺</button></div></div><p>${tr('Primer latido simulado. J* se define 12 ms después de la última activación de cada tejido. La sonda bipolar no representa V3.','First simulated beat. J* is 12 ms after each tissue’s last activation. The bipolar probe does not represent V3.')}</p></div>
- ${answer?outcome():''}
+ <div id="peakOrder"></div>
  <div class="tabs" role="group" aria-label="${tr('Vistas','Views')}">${Object.entries(views).map(([k,name])=>`<button data-view="${k}" aria-pressed="${v===k}">${name}</button>`).join('')}</div>
  <div id="bodyview"></div><details class="instr"><summary>${tr('Método, datos y límites','Methods, data and limitations')}</summary>
  <p>${tr('La lámina endocárdica de 12 × 8 mm se estimula desde un estado basal común. Cada par tiene dos mapas opuestos de GKr y PCa. Las señales se interpolan cada milisegundo tras restar la media de las primeras 25 muestras originales del ciclo, anteriores a esta ventana. El selector cambia entre trayectorias precalculadas.','The 12 × 8 mm endocardial sheet is stimulated from a common baseline. Each pair uses opposite GKr and PCa maps. Signals are interpolated every millisecond after subtracting the mean of the first 25 original samples of the beat, before this window. The controls select precomputed trajectories.')}</p>
@@ -85,6 +72,7 @@ function view(v){
  <p>${link('evidence',tr('Consultar el protocolo y las pruebas adversas','See protocol and adverse tests'))}</p>${downloads()}</details>`;
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view(b.dataset.view);document.querySelector('[data-view][aria-pressed=true]').focus({preventScroll:true})});
  $('reset').onclick=restart;
+ if(answer)showPeakOrder($('peakOrder'),answer);
  if(v==='measure')measurement();else if(v==='tissue')tissue();else validation();
  sync();update();
 }
@@ -106,7 +94,6 @@ function measurement(){
  </div></div>`;
  wire('pair','probe','grid','filter','time','mode','err','errY');
  for(const [id,x,y] of [['both',1,1],['onlyY',0,1],['zero',0,0]])$(id).onclick=()=>{
-  answer='';$('predictionResult')?.remove();
   Object.assign(state,{mode:x===y?'common':'separate',err:x,errY:y});
   for(const k of ['mode','err','errY'])$(k).value=state[k];
   sync();inspect();
@@ -229,7 +216,7 @@ function validation(){
  <p class="note">${tr('Los dos mapas se ajustaron en C a 0,25 mm. Las sondas ajustadas se buscaron sobre esa misma malla. Las conjuntas emplearon además la de 0,20 mm. La forma positiva es una prueba separada. En C el máximo nominal aparece al inicio de la ventana.','Both maps were fitted at C at 0.25 mm. The fitted probes were searched on this grid. Joint probes also used 0.20 mm. Positive morphology is a separate test. At C the nominal maximum occurs at the start of the window.')}</p>
  <div class="section inline">${cta('evidence',words.evidence)}<a download href="${assets}datos/contrastes.csv">${tr('Tabla de contrastes','Comparison table')} ↓</a></div>`;
  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{
-  const t=b.dataset.load; answer=''; state={...defaults,pair:t[0],grid:t.slice(1),probe:b.dataset.probe};view('measure');
+  const t=b.dataset.load; state={...defaults,pair:t[0],grid:t.slice(1),probe:b.dataset.probe};view('measure');
   window.scrollTo(0,0);$('pair').focus({preventScroll:true});
  });
 }

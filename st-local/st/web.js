@@ -16,17 +16,7 @@ function intro(){
  <div id="preview"></div>
  <div class="mini"><label for="reading">${tr('Lectura','Reading')}</label><input id="reading" min="0" max="120" type="range" value="60" step="1" autocomplete="off"><output for="reading" id="timing"></output></div>
  <div class="between" id="live" aria-live="polite"></div>
- <div class="predict">
-  <label for="prediction"><strong>${tr('¿Cuál alcanza antes su máximo desde su propio J*?','Which reaches its maximum sooner after its own J*?')}</strong></label>
-  <select id="prediction" autocomplete="off">
-   <option value="">${tr('Elige tu predicción','Choose a prediction')}</option>
-   <option value="X">${tr('X primero','X first')}</option>
-   <option value="Y">${tr('Y primero','Y first')}</option>
-   <option value="same">${tr('A la vez','At the same time')}</option>
-  </select>
-  <button id="reveal" type="button" aria-pressed="false" aria-controls="preview predictionResult" autocomplete="off" disabled></button>
- </div>
- <p id="predictionResult" role="status"></p>
+ <div id="peakOrder"></div>
  <figcaption>${tr('J* se sitúa 12 ms después de la última activación de cada tejido. La banda verde cubre el intervalo de +40 a +80 ms. La predicción solo se conserva en esta página.','J* is set 12 ms after each tissue’s last activation. The green band spans +40 to +80 ms. Your prediction stays on this page only.')}</figcaption></figure></div>
  <div class="wrap bridge130"><div><div class="kicker">${tr('Nuevo · Estudio 130','New · Study 130')}</div><h2>${tr('Pon a prueba la medición','Put the measurement to the test')}</h2><p>${tr('Explora otras posiciones y modelos en cuatro experimentos. La sección de investigación incluye las soluciones.','Explore other positions and models in four experiments. The research section contains answers.')}</p></div>${cta('study',tr('Abrir el estudio','Open the study'),'outline')}</div>
  <div class="slab"><div class="wrap paths" id="steps"></div></div>
@@ -35,50 +25,34 @@ function intro(){
  function paths(){
   const lab=full?'&zoom=all':practice;
   const more=(title,query)=>full?link('lab',title,'',query):`<small class="muted">${tr('Disponible al revelar las curvas','Available after you reveal the traces')}</small>`;
-  $('start').innerHTML=home?cta('lab',tr('Abrir el laboratorio 1.12.2','Open laboratory 1.12.2'),'primary',lab)+link('edu',tr('Práctica de 15 min','15-minute lesson')):cta('student',words.student)+link('lab',tr('Abrir Medición','Open Measurement'),'',lab);
+  $('start').innerHTML=home?cta('lab',tr('Abrir el laboratorio 1.13.0','Open laboratory 1.13.0'),'primary',lab)+link('edu',tr('Práctica de 15 min','15-minute lesson')):cta('student',words.student)+link('lab',tr('Abrir Medición','Open Measurement'),'',lab);
   $('steps').innerHTML=(home?[
    ['01 · '+words.lab,tr('Dos señales, tres medidas','Two signals, three measurements'),tr('Compara niveles y pendiente. Desplaza uno o ambos marcadores y prueba los filtros.','Compare levels and slope. Move one or both markers and test the filters.'),link('lab',tr('Medir el ST','Measure ST'),'',lab)],
    ['02 · '+tr('Tejido','Tissue'),tr('Del potencial celular al registro','From cells to the recording'),tr('Sigue el voltaje de membrana y los aportes de cada región a la señal exterior.','Follow membrane voltage and each region’s contribution to the external signal.'),more(tr('Explorar los mapas','Explore maps'),'&view=tissue')],
    ['03 · '+words.evidence,tr('Prueba de refutación','A test of robustness'),tr('Examina qué permanece y qué depende de la resolución. Incluye los resultados del ejercicio.','Examine which features persist as resolution changes. Includes exercise results.'),link('evidence',tr('Examinar la evidencia','Inspect evidence'))]
   ]:[
-   ['01 · 7 min',tr('Predice y observa','Predict and observe'),tr('Compara J*, +40, +60 y +80. Calcula la secante y revela las curvas para comprobar tu predicción.','Compare J*, +40, +60 and +80. Calculate the secant, then reveal both traces to check your prediction.'),link('lab',tr('Abrir Medición','Open Measurement'),'',lab)],
+   ['01 · 7 min',tr('Predice y observa','Predict and observe'),tr('Compara J*, +40, +60 y +80. Calcula la secante, justifica tu predicción y revisa tu explicación al ver ambas curvas.','Compare J*, +40, +60 and +80. Calculate the secant, justify your prediction and revisit your explanation after seeing both traces.'),link('lab',tr('Abrir Medición','Open Measurement'),'',lab)],
    ['02 · 6 min',tr('Cambia una variable','Change one variable'),tr('Desplaza ambos marcadores +1 ms y luego solo el de Y. Reinicia y prueba ambos filtros. Después contrasta Vm y la señal exterior.','Move both markers by +1 ms, then shift Y only. Reset and try both filters. Then compare Vm and the external signal.'),more(tr('Explorar el tejido','Explore tissue'),'&view=tissue&field=vm')],
    ['03 · 2 min',tr('Intenta refutarlo','Try to disprove it'),tr('Conserva la sonda y cambia a 1/6 mm. Decide cuáles de tus observaciones se mantienen.','Keep the probe fixed and change to 1/6 mm. Decide which observations hold.'),more(tr('Probar la malla reservada','Test the held-out grid'),'&grid=72')]
   ]).map(([k,h,p,a])=>`<article><div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p>${a}</article>`).join('');
  }
- const choice=$('prediction'), button=$('reveal'), reading=$('reading');
- const selected=()=>['X','Y','same'].includes(choice.value);
+ const reading=$('reading'), order=$('peakOrder');
  function render(){
   const time=Number(reading.value);
   $('timing').value='+'+time+' ms';
   $('preview').innerHTML=drawChart(z,{compact:matchMedia('(max-width:660px)').matches,first:true,time,b:full?450:120,label:tr('Superposición de X e Y desde J*','X and Y overlaid from J*')});
   $('live').innerHTML=`<span class="tx">X &nbsp;${dec(z.X[time])} µV</span><span class="ty">Y &nbsp;${dec(z.Y[time])} µV</span>`;
  }
- function stage(){
+ function stage(record){
+  full=Boolean(record);
   reading.max=full?'450':'120';
-  choice.disabled=full;
-  button.textContent=full?tr('Reiniciar predicción','Reset prediction'):tr('Registrar y revelar','Record and reveal');
-  button.disabled=!full&&!selected();
-  button.setAttribute('aria-pressed',String(full));
-  if(full){
-   const x=STMeter.peaks(z.X).max,y=STMeter.peaks(z.Y).max;
-   const result=x===y?'same':x<y?'X':'Y';
-   $('predictionResult').textContent=(result===choice.value?tr('Tu predicción coincide.','Your prediction matches.'):tr('Revisa tu predicción.','Revisit your prediction.'))+' '+tr(`Máximos desde el J* de cada tejido, X a +${x} ms e Y a +${y} ms.`,`Maxima relative to each tissue’s J* are at +${x} ms for X and +${y} ms for Y.`);
-  }else{
-   $('predictionResult').textContent='';
-  }
+  if(full)showPeakOrder(order,record,()=>{
+   reading.value='60';stage();$('prediction').focus();
+  });
+  else askPeakOrder(order,stage);
   paths();render();
  }
- choice.value='';
- choice.onchange=()=>{button.disabled=!full&&!selected()};
  reading.oninput=render;
- button.onclick=()=>{
-  if(!full&&!selected())return;
-  full=!full;
-  if(!full){reading.value='60';choice.value=''}
-  stage();
-  if(!full)choice.focus();
- };
  matchMedia('(max-width:660px)').addEventListener('change',render);
  stage();
 }

@@ -1,4 +1,4 @@
-# MULE-M 1.12.2. Ventricular gradient
+# MULE-M 1.13.0. Ventricular gradient
 
 <a id="mule-m-190-ventricular-gradient"></a>
 <a id="mule-m-182-ventricular-gradient"></a>
@@ -106,6 +106,6 @@ The two pulses yield different waveforms with the same lead integral to numerica
 - [O’Hara et al., 2011](https://doi.org/10.1371/journal.pcbi.1002061)
 - [Wilson et al., 1934](https://www.sciencedirect.com/science/article/pii/S0002870334903033)
 - [Global electrical heterogeneity (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5159246/)
-- [Geselowitz, 1983](https://doi.org/10.1109/TBME.1983.325172)
-- [Mitchell & Schaeffer, 2003](https://doi.org/10.1016/S0092-8240(03)00041-7)
+- [Geselowitz, 1983](https://pubmed.ncbi.nlm.nih.gov/6826192/) · DOI 10.1109/TBME.1983.325172
+- [Mitchell & Schaeffer, 2003](https://pubmed.ncbi.nlm.nih.gov/12909250/) · DOI 10.1016/S0092-8240(03)00041-7
 - [Myles et al., 2010](https://pubmed.ncbi.nlm.nih.gov/20889843/)

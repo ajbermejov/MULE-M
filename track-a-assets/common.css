@@ -43,7 +43,7 @@ nav{gap:clamp(16px,2.4vw,36px);font-size:.91rem;font-weight:540}
 .bar .headerAction{padding:7px 14px;border:1px solid #78909c;border-radius:7px;color:#fff}
 .kicker{gap:10px;letter-spacing:.13em;font-weight:700;font-size:.73rem;color:var(--teal);text-transform:uppercase;margin-bottom:19px}
 .kicker::before{content:"";width:25px;height:2px;background:var(--teal)}
-.kicker span{color:#849898}
+.kicker span{color:#51696a}
 .hero,.split{display:grid;grid-template-columns: .94fr 1.06fr;gap:clamp(30px,5vw,82px);align-items:center}
 .hero{padding-block:clamp(54px,5.5vw,83px)}
 .hero>*,.split>*,.top>*,.rows span{min-width:0}

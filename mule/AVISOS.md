@@ -4,15 +4,15 @@ Runtime dependencies in the MULE-M lockfile (`package-lock.json`). License texts
 
 | Package | SPDX | Registry |
 |---|---|---|
-| [commander@8.3.0](https://github.com/tj/commander.js) | MIT | [npm](https://www.npmjs.com/package/commander/v/8.3.0) |
-| [dicom-parser@1.8.21](https://github.com/cornerstonejs/dicomParser) | MIT | [npm](https://www.npmjs.com/package/dicom-parser/v/1.8.21) |
-| [js-tokens@4.0.0](https://github.com/lydell/js-tokens) | MIT | [npm](https://www.npmjs.com/package/js-tokens/v/4.0.0) |
-| [katex@0.16.22](https://github.com/KaTeX/KaTeX) | MIT | [npm](https://www.npmjs.com/package/katex/v/0.16.22) |
-| [loose-envify@1.4.0](https://github.com/zertosh/loose-envify) | MIT | [npm](https://www.npmjs.com/package/loose-envify/v/1.4.0) |
-| [lucide-react@0.468.0](https://github.com/lucide-icons/lucide) | ISC | [npm](https://www.npmjs.com/package/lucide-react/v/0.468.0) |
-| [react@18.3.1](https://github.com/facebook/react) | MIT | [npm](https://www.npmjs.com/package/react/v/18.3.1) |
-| [react-dom@18.3.1](https://github.com/facebook/react) | MIT | [npm](https://www.npmjs.com/package/react-dom/v/18.3.1) |
-| [scheduler@0.23.2](https://github.com/facebook/react) | MIT | [npm](https://www.npmjs.com/package/scheduler/v/0.23.2) |
+| [commander@8.3.0](https://github.com/tj/commander.js) | MIT | [npm](https://www.npmjs.com/package/commander/v/8.3.0) · [Version record](https://registry.npmjs.org/commander/8.3.0) |
+| [dicom-parser@1.8.21](https://github.com/cornerstonejs/dicomParser) | MIT | [npm](https://www.npmjs.com/package/dicom-parser/v/1.8.21) · [Version record](https://registry.npmjs.org/dicom-parser/1.8.21) |
+| [js-tokens@4.0.0](https://github.com/lydell/js-tokens) | MIT | [npm](https://www.npmjs.com/package/js-tokens/v/4.0.0) · [Version record](https://registry.npmjs.org/js-tokens/4.0.0) |
+| [katex@0.16.22](https://github.com/KaTeX/KaTeX) | MIT | [npm](https://www.npmjs.com/package/katex/v/0.16.22) · [Version record](https://registry.npmjs.org/katex/0.16.22) |
+| [loose-envify@1.4.0](https://github.com/zertosh/loose-envify) | MIT | [npm](https://www.npmjs.com/package/loose-envify/v/1.4.0) · [Version record](https://registry.npmjs.org/loose-envify/1.4.0) |
+| [lucide-react@0.468.0](https://github.com/lucide-icons/lucide) | ISC | [npm](https://www.npmjs.com/package/lucide-react/v/0.468.0) · [Version record](https://registry.npmjs.org/lucide-react/0.468.0) |
+| [react@18.3.1](https://github.com/facebook/react) | MIT | [npm](https://www.npmjs.com/package/react/v/18.3.1) · [Version record](https://registry.npmjs.org/react/18.3.1) |
+| [react-dom@18.3.1](https://github.com/facebook/react) | MIT | [npm](https://www.npmjs.com/package/react-dom/v/18.3.1) · [Version record](https://registry.npmjs.org/react-dom/18.3.1) |
+| [scheduler@0.23.2](https://github.com/facebook/react) | MIT | [npm](https://www.npmjs.com/package/scheduler/v/0.23.2) · [Version record](https://registry.npmjs.org/scheduler/0.23.2) |
 
 ## commander@8.3.0
 

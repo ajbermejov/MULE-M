@@ -1,14 +1,22 @@
-# MULE-M 1.12.2
+# MULE-M 1.13.0
 
 <a id="mule-m-1120"></a>
 <a id="laboratory-1120"></a>
 <a id="mule-m-1121"></a>
 <a id="laboratory-1121"></a>
+<a id="mule-m-1122"></a>
+
+## Laboratory 1.13.0
+
+Module 01 now reports the maximum upstroke slope at the integration step as well as at the sampling interval. A late-activation check distinguishes the time of the upstroke from a later peak. In Module 02, compare arrival times at fixed sites across five spatial resolutions. Modules 08–10 support keyboard placement on the full torso. In the J-point exercise, compare the known shift with the estimated shift.
+
+Use laboratory 1.13.0 with the [scientific website](https://mule-m.org/) version 1.8.0 to share measurements in both directions. The readers check session fields and units. See the [session checks](manual/README.en.md) and [local data guide](DATOS.md). Earlier releases may lack a return link or a compatible file format. For a link that omits the comparison view, choose the difference or both curves in the laboratory.
+
 ## Laboratory 1.12.2
 
 Module 08 gives the browser time to handle input between stages of the first thorax projection. The view appears once all layers are ready. The camera, mesh resolution, electrode positions and numerical models are unchanged.
 
-[Previous laboratory release 1.12.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.1)
+[Laboratory release 1.12.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.1)
 
 ### Changes in 1.12.1
 
@@ -19,7 +27,7 @@ Module 08 prepares the initial thorax view while the simulation runs. Opening th
 Open **index.html** after extracting the entire archive. The module directory, simulation data and exercise controls work locally. The Science site links require a connection. To reproduce the V3 example, open [pair Q](identificabilidad.html?lang=en&pair=0&margin=50&view=v3), select 294 ms and compare the two ventricular sections. Omitting the view option retains the original recovery display. The updated views use the same numerical models and historical books.
 
 
-[Download MULE-M 1.12.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2)
+[Download MULE-M 1.13.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
 For **Module 12 · Track A V3**, extract the entire ZIP and open [anatomy-speed.html](anatomy-speed.html). The guided practice, free exploration, [worksheet](worksheet.html) and [instructor key](instructor.html) work offline. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -40,7 +48,7 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.12.2 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.13.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
@@ -137,6 +145,8 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Published releases
 
+**[MULE-M 1.12.2 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2)
+
 **[MULE-M 1.9.1 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.1)
 
 **[MULE-M 1.9.0 for offline use](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0)
@@ -183,7 +193,7 @@ Use the checksum next to each download to verify that release. The automatically
 
 [Release 1.2.1](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.1) &nbsp; [ZIP 1.2.1](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.1/MULE-M-GitHub-Pages.zip.sha256)
 
-[Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
+[Cited release 1.2.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.2.0) &nbsp; [Original ZIP](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.2.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Commit 900443e](https://github.com/ajbermejov/MULE-M/commit/900443ea506165d9c71a80dd203ce00f6eb849cb)
 
 Use the original 1.2.0 ZIP to reproduce the cited study. It contains the earlier tutorial. In the 1.9.2 edition, Chapter 20 covers the laboratory exercises on ventricular recovery. Problems 31–42 give worked examples. The 1.9.0 archive contains the 1.8.2 books. Check each exported file with the tools bundled with the application version that produced it.
 
@@ -262,7 +272,7 @@ Modules 11–20 default to KCL 01. The historical anatomy and both sets of refer
 
 **Access to the simulation engine.** Under [RMSE sensitivity](index.html#weights), you can vary the shared weight of four leads and recalculate the comparison using the [per-lead errors](results/seleccion/errores.csv). This distribution excludes the MULE-M simulation engine source code and the original search archive. The engine source code is available from the corresponding author of the paper upon reasonable request, subject to applicable third-party licensing restrictions.
 
-**Use and permissions.** The [terms of use](LICENSE) reserve rights in the original code and allow browser use, local execution of the Python checkers in the appendix and local compilation of the LaTeX sources for noncommercial study, teaching and research. The heart by Gerach et al. and meshes incorporating it are distributed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D and PTB-XL retain their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licenses. The complete package is intended for noncommercial education and research. [Data credits](mule/LICENCIAS.txt) list sources and adaptations.
+**Use and permissions.** The [terms of use](LICENSE) reserve rights in the original code and allow browser use, local execution of the Python checkers in `manual/anexo` and `manual/checks` and local compilation of the LaTeX sources for noncommercial study, teaching and research. The heart by Gerach et al. and meshes incorporating it are distributed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). KCL, BodyParts3D and PTB-XL retain their [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licenses. The complete package is intended for noncommercial education and research. [Data credits](mule/LICENCIAS.txt) list sources and adaptations.
 
 **Data and results.** Files are processed locally in the browser. Exports can contain sensitive data. Keep individual clinical files out of the repository and issue reports. Lung surfaces are approximate. PTB-XL evaluations reuse public ECGs. Simulated scenarios provide no independent clinical cohorts. No clinical validation for patient care has been established.
 

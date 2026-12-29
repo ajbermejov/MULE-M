@@ -4,7 +4,7 @@
 
 [Full attributions](mule/LICENCIAS.txt) · [Data bibliography and study citations](mule/datos.bib) · [npm inventory](mule/inventario.csv) · [Software and font notices](mule/AVISOS.md) · [Repository metadata](mule/metadata.json)
 
-The [terms of use](LICENSE) reserve rights in the original code and documentation and allow browser use, local execution of the Python checkers in `manual/anexo` and local compilation of the LaTeX sources for noncommercial study, teaching and research. The complete distribution contains noncommercial material. Selecting KCL 01 leaves the Gerach heart, the earlier model and the shared examples installed. Free distribution retains the attributions and restrictions applicable to each item.
+The [terms of use](LICENSE) reserve rights in the original code and documentation and allow browser use, local execution of the Python checkers in `manual/anexo` and `manual/checks` and local compilation of the LaTeX sources for noncommercial study, teaching and research. The complete distribution contains noncommercial material. Selecting KCL 01 leaves the Gerach heart, the earlier model and the shared examples installed. Free distribution retains the attributions and restrictions applicable to each item.
 
 ## Synthetic MRI and CT pairs
 
@@ -37,7 +37,7 @@ BodyParts3D, © The Database Center for Life Science licensed under CC Attributi
 
 | Scope | Components | Terms |
 |---|---|---|
-| Application | Original MULE-M code and documentation | Browser use, local execution of the Python checkers in `manual/anexo` and local compilation of LaTeX sources for noncommercial study, teaching and research. Other reuse of the code requires permission subject to existing rights. Trademarks and scientific attribution are handled separately. |
+| Application | Original MULE-M code and documentation | Browser use, local execution of the Python checkers in `manual/anexo` and `manual/checks` and local compilation of LaTeX sources for noncommercial study, teaching and research. Other reuse of the code requires permission subject to existing rights. Trademarks and scientific attribution are handled separately. |
 | Interface and computation | React and React DOM 18.3.1, scheduler 0.23.2, js-tokens 4.0.0, loose-envify 1.4.0, commander 8.3.0, dicom-parser 1.8.21 and KaTeX 0.16.22 | MIT. The [notices](mule/AVISOS.md) retain texts, repositories and versions for production dependencies in the lockfile. |
 | Icons | Lucide React 0.468.0, incorporating Feather elements | ISC for Lucide and MIT for Feather. Both notices are included. |
 | Fonts | [Computer Modern Unicode 0.7.0](https://ctan.org/pkg/cm-unicode) and KaTeX font families | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/). Font files retain their notices and reserved names. The font license does not require the article using it to adopt OFL. |
@@ -86,7 +86,7 @@ Thomas O’Hara, László Virág, András Varró, Yoram Rudy. [Simulation of the
 
 The odezoo registry identifies this specific CellML file as CC BY 3.0. Its equations, initial states and parameters retain their reuse rights in the ORd JavaScript translation. The adaptation handles the zero-voltage Goldman–Hodgkin–Katz limit, parameterizes pacing and three scale factors, and uses exponential gate integration. The terms of MULE-M's own code do not restrict the license of this material. No endorsement by the original authors or repositories is implied.
 
-The idealized cable uses the [Mitchell and Schaeffer (2003)](https://doi.org/10.1016/S0092-8240(03)00041-7) equations implemented in MULE-M.
+The idealized cable uses the [Mitchell and Schaeffer (2003)](https://pubmed.ncbi.nlm.nih.gov/12909250/) (DOI 10.1016/S0092-8240(03)00041-7) equations implemented in MULE-M.
 
 The [dicom-parser note](mule/AVISOS.md#dicom-parser1821) explains why package 1.8.21 contains the upstream version string 1.8.12.
 
@@ -101,3 +101,18 @@ CSV exports of measured PTB-XL waveforms must travel with the [data credits in s
 ## Distribution and attribution
 
 Adaptations of the Gerach heart model remain subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Hosting or copying the repository does not sublicense third-party material or extend its permitted uses. When sharing a document or figure separately, retain the applicable credits and terms for its components. See the [material licenses](mule/LICENCIAS.txt), [STAFF III notice](staff/datos/AVISO.txt) and [pilot sources](PILOTOS.md).
+
+## Publication records
+
+If a journal page is unavailable, the DOI identifies the paper. The links below open the corresponding Crossref metadata in JSON. They do not provide access to restricted articles.
+
+| Journal | Year | DOI |
+| --- | --- | --- |
+| Europace | 2023 | [10.1093/europace/euad146](https://api.crossref.org/works/10.1093/europace/euad146) |
+| Europace | 2025 | [10.1093/europace/euaf067](https://api.crossref.org/works/10.1093/europace/euaf067) |
+| Nucleic Acids Research | 2009 | [10.1093/nar/gkn613](https://api.crossref.org/works/10.1093/nar/gkn613) |
+| The Journal of Physiology | 2024 | [10.1113/jp285022](https://api.crossref.org/works/10.1113/JP285022) |
+| The Journal of Physiology | 1977 | [10.1113/jphysiol.1977.sp011853](https://api.crossref.org/works/10.1113/jphysiol.1977.sp011853) |
+| Circulation | 2000 | [10.1161/01.cir.101.23.e215](https://api.crossref.org/works/10.1161/01.CIR.101.23.e215) |
+| Mathematics | 2021 | [10.3390/math9111247](https://api.crossref.org/works/10.3390/math9111247) |
+| American Heart Journal | 1934 | [10.1016/s0002-8703(34)90303-3](https://api.crossref.org/works/10.1016/S0002-8703%2834%2990303-3) |

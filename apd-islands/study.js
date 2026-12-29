@@ -88,9 +88,13 @@ function hash(){
  return '#'+state.tab+'?'+new URLSearchParams({s:state.s,n:state.n,lead:state.ch,pair:state.q,src:state.face?'face':'node'});
 }
 function sync(){
- const url=new URL(location.href);url.hash=hash();
- if(/^https?:$/.test(location.protocol)&&location.href!==url.href)history.replaceState(null,'',url);
- const host=$('switchHost');if(host)host.hash=url.hash;
+ const fragment=hash(),host=$('switchHost');
+ if(host)host.hash=fragment;
+ if(location.hash!==fragment&&/^(https?|file):$/.test(location.protocol)){
+  // A local file may change its fragment, but not its query string.
+  try{history.replaceState(history.state,'',fragment||'#')}catch{}
+ }
+ return location.hash===fragment;
 }
 function controls(){
  const {tab,s,n,ch,face}=state,an=cases.includes(s),rob=tab==='robustness';
@@ -223,10 +227,15 @@ function show(focus){
  $('edition').textContent=original?'KCL 03 · r1':'KCL 01–05 · r2';
  $('intro').textContent=original?intro:T('Compare the effect of geometry on two simulated leads. Explore one mesh sequence at a time, or follow the sign of the integrated difference across five anatomies.','Compara el efecto de la geometría en dos derivaciones simuladas. Explora cada secuencia de mallas o sigue el signo de la diferencia integrada en cinco anatomías.');
  document.querySelector('.skip').href=original?'#experiment':'#kcl-'+tab;
- sync();
+ const saved=sync();
  if(!original){
   const panel=$('kcl-'+tab),opened=panel.querySelector('details')?.open;
   panel.innerHTML=controls()+({refinement,contact,anatomy,polarity,robustness})[tab]()+actions()+methods();
+  if(!saved){
+   const warning=document.createElement('p');warning.setAttribute('role','status');
+   warning.textContent=T('The address could not be updated. Use Share settings to keep this selection.','No se pudo actualizar la dirección. Usa Compartir ajustes para conservar esta selección.');
+   $('k-link').parentElement.after(warning);
+  }
   if(opened)panel.querySelector('details').open=true;
   if(focus)panel.querySelector(focus)?.focus({preventScroll:true});
  }
@@ -260,7 +269,8 @@ document.addEventListener('click',e=>{
   case 'k-signals':case 'k-metrics':exportCSV(e.target.id==='k-metrics');break;
   case 'k-link':{
    const url=$('k-url');url.hidden=false;
-   url.value=/^https?:$/.test(location.protocol)?location.href:'?lang='+document.documentElement.lang+hash();
+   const link=new URL(location.href);link.hash=hash();
+   url.value=/^https?:$/.test(link.protocol)?link.href:'?lang='+document.documentElement.lang+link.hash;
    url.focus();url.select();break;
   }
  }
@@ -269,6 +279,8 @@ $('lang').addEventListener('click',()=>{intro=$('intro').textContent;show()});
 document.querySelector('.skip').addEventListener('click',e=>{
  if(state.tab!=='original'){e.preventDefault();$('kcl-'+state.tab).focus()}
 });
-window.addEventListener('hashchange',()=>{fromURL();show()});
+function restore(){fromURL();show()}
+window.addEventListener('hashchange',restore);
+window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 fromURL();show();
 })();

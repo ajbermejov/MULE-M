@@ -1,4 +1,4 @@
-# Data and privacy in MULE-M 1.12.2
+# Data and privacy in MULE-M 1.13.0
 
 <a id="datos-y-privacidad-en-mule-m-190"></a>
 <a id="datos-y-privacidad-en-mule-m-182"></a>
@@ -38,6 +38,20 @@
 | [PhysioNet Challenge 2007](https://physionet.org/content/challenge-2007/1.0.0/) | Module 08 uses four averaged Glasgow beats with 120 recording sites per beat, twelve calculated leads and geometry derived from case 3 to study transfer between surfaces. Personal headers and original scans are excluded. See the [scope of the tables](results/torso/AVISO.txt). |
 
 Signals and geometries can be linked to their sources. A record key or file fingerprint does not guarantee anonymity. Only use files you are authorized to process. The [MULE-M license](LICENSE) and [third-party terms](DERECHOS.md) have different scopes.
+
+## Data held during a session
+
+| Workspace | What remains | How to clear it |
+|---|---|---|
+| STAFF III viewer | A verified pilot file is held in the viewer. | Close the file in the viewer to clear its plots, tables and references. |
+| Module 13 | One locally imported ECG. Opening another replaces it here. | Use “Remove local ECG” here. The other modules can still hold a separate copy. |
+| Modules 15–17 | The three modules share a case and viewing history. | Use “Remove local ECG” in this group. Check module 13 separately. Reload the laboratory to end the in-memory session. |
+| Research series and registries | Individual measurements and site records can remain in memory while switching panels. | Reload or close the laboratory tab. Save an authorized private copy first if needed. |
+| Downloaded files | CSV, JSON and other exports may contain individual signals, parameters or identifiers. | Clear them separately on the device. Closing a viewer leaves originals and exported copies in place. |
+
+Changing a panel or closing a plot can leave a case available in another module. Clear each open tab. The menu layout can persist on reload in the same tab. Saved O’Hara–Rudy display preferences can persist across visits until removed in the comparison or cleared in browser settings.
+
+Use public examples for correspondence. Omit patient information and attachments.
 
 ## Working locally
 

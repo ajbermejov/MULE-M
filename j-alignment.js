@@ -71,23 +71,40 @@ const Alineacion=(()=>{
   }
   return {medir,media};
 })();
-if(typeof module!=="undefined")module.exports=Alineacion;
+
 
 const seq=n=>Array.from({length:n},(_,i)=>i);
 const gauss=(t,m,w)=>Math.exp(-.5*((t-m)/w)**2);
 const canales=t=>seq(8).map(c=>(c%3===0?-1:1)*(450+60*c)*(gauss(t,27+c*.6,7)-.27*gauss(t,12,4)-.48*gauss(t,47+c,10)));
 const eje=t=>360*gauss(t,27,9)-275*gauss(t,56,11)+26*gauss(t,90,10);
-let activa=true;
+
 function simular(d,y,tipo){
   const A=seq(280).map(t=>canales(t-95));
   const B=seq(280).map(t=>canales(t-95-d).map((w,k)=>tipo==="cuatro"&&k<4?0:tipo==="dos"&&k===1?0:tipo==="dos"&&k===4?-w:w));
   const a=seq(280).map(t=>eje(t-95));
-  const b=seq(280).map(t=>{
-    const v=t-95-d;
-    return eje(v)+y*Math.max(0,Math.min(1,(v-38)/6,(96-v)/6));
-  });
-  return {a,b,fit:Alineacion.medir(A,B,95,95+Math.round(d))};
+  const b=seq(280).map(t=>axisB(t-95-d,y));
+  return {A,B,a,b,fit:Alineacion.medir(A,B,95,95+Math.round(d))};
 }
+
+function axisB(v,y){
+  return eje(v)+y*Math.max(0,Math.min(1,(v-38)/6,(96-v)/6));
+}
+// Use identical trapezoidal nodes for the analytic and sampled controls.
+function compareTiming(q,shift,delta,ja,jb){
+  if(!q.fit.valido)return null;
+  const baseline=Alineacion.media(q.a,95+ja);
+  const known=Alineacion.media(q.b,95+jb+shift)-baseline;
+  const estimated=Alineacion.media(q.b,95+jb+q.fit.d)-baseline;
+  const nodes=seq(16).map(i=>axisB(jb-30+2*i,delta));
+  const exact=(nodes.reduce((sum,v)=>sum+v,0)-(nodes[0]+nodes[15])/2)/15-baseline;
+  return {known,estimated,exact,window:exact-delta,interpolation:known-exact,
+          estimation:estimated-known,shiftError:q.fit.d-shift};
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports=Object.freeze({...Alineacion,simular,compareTiming});
+  return;
+}
+let activa=true;
 
 // DOM access stays inside the exercise. Neither viewer supplies its data.
 const panel=document.getElementById('alignment');
@@ -168,6 +185,14 @@ function update(){
   write('align',activa?'Show unaligned':'Apply alignment');
   control('align').disabled=!f.valido;
   write('lag',f.valido?display(f.d)+' ms':'Rejected');
+  const comparison=compareTiming(q,shift,delta,ja,jb);
+  write('diagnostic',comparison?[
+    'Known shift '+display(shift,1)+' ms. Estimated shift '+display(f.d,6)+' ms.',
+    'ΔY at the same J offsets, in µV',
+    'Analytic waveform '+display(comparison.exact,6)+'. Interpolated with known shift '+display(comparison.known,6)+'. With estimated shift '+display(comparison.estimated,6)+'.',
+    'Contributions to the aligned difference from imposed ΔY, in µV',
+    'Window '+display(comparison.window,6)+'. Interpolation '+display(comparison.interpolation,6)+'. Shift estimation '+display(comparison.estimation,6)+'.'
+  ].join(' '):'Comparison withheld. Restore a valid alignment to inspect the two shifts.');
   write('votes',(f.votos||0)+' / 8');
   if(!f.valido){
     write('measured','Withheld');write('sign','Indeterminate');

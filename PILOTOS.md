@@ -1,4 +1,4 @@
-# MULE-M 1.12.2
+# MULE-M 1.13.0
 
 <a id="mule-m-190"></a>
 <a id="mule-m-182"></a>

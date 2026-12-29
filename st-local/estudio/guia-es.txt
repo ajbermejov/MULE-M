@@ -1,5 +1,5 @@
 ESTUDIO 130 · MEDICIONES ST–T · GUÍA DE DATOS
-MULE-M 1.12.2 y web científica 1.7.2
+MULE-M 1.13.0 y web científica 1.8.0
 
 Para repetir una medición, abre explorar130.html. Elige el caso 3. Comprueba en el CSV de ese estado que F = X − Y y que g = [F(80) − F(40)]/40. X e Y están en µV. Los tiempos se expresan en ms. Se usa el primer máximo en caso de empate. Las filas de máximos a 212 y 132 se refieren a los tiempos desde cada marca desplazada. No equivalen al tiempo absoluto de recuperación celular.
 

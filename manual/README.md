@@ -16,7 +16,27 @@ Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I
 
 The 1.9.2 edition includes 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
 
-**Offline use.** Extract the complete 1.9.2 package. Open [the guide](../guia.html#reading-en) and keep `manual/anexo` in place for Chapter 20. The historical 1.2.0 ZIP contains the 1.1.1 tutorial and lacks these checkers.
+**Offline use.** Extract the complete laboratory package. The books and the historical checkers in `manual/anexo` retain edition 1.9.2. Keep the directory structure intact. Open [the guide](../guia.html#reading-en) for Chapter 20. The historical 1.2.0 ZIP contains the earlier 1.1.1 tutorial.
+
+## Checking exported sessions
+
+For noncommercial study, teaching and research, the [laboratory terms](../LICENSE) allow you to run the Python verification scripts in both `manual/anexo` and `manual/checks` locally. This permission includes the technical copies needed to run them and does not authorize redistribution.
+
+Use Python 3.9 or later from the `manual` directory. The current [checkers](checks/comprobar11.py) use the standard library and read the model data directly from `../identificabilidad.html`. Keep your original JSON files unchanged. Replace the sample filenames below with your own paths.
+
+| Export | Command | What the check covers |
+| --- | --- | --- |
+| Identifiability, `I11-A/1` | `python3 checks/comprobar11.py Q.json` | Prescribed recovery, contacts, leads, RMS and threshold decisions |
+| Cell profiles, `I11-ORd-fixed/1` | `python3 checks/comprobar11.py T.json` | Three fixed profiles, all contacts, all leads and late peaks |
+| Bounds and sensitivity, `I11-study/1` | `python3 checks/cotas12.py anexo/cotas.json --session study.json` | Saved settings and archived distances, bounds and lead errors |
+
+The `format` field identifies the data layout. The `producer` and `version` fields identify the application that wrote the file. The current laboratory writes `MULE-M` 1.13.0. The website writes `mule-m-science` 1.8.0 for profile sessions and retains the MULE-M 1.8.2 reference model. Older files use their original protocol, method or study format and version. The [compatibility list](checks/session_format.py) covers laboratory releases through 1.13.0, starting with 1.1.0 for pairs and profiles and 1.2.0 for study sessions. The historical checkers in `anexo` stop at 1.9.2.
+
+The current checkers also read files from the three prerelease versions of these applications. Keep the original program and format identifiers. In the pair protocol, contact voltages in mV are converted to µV before comparison. The stored geometry, units and reference must match exactly. Duplicate JSON members are rejected.
+
+A successful command exits with status 0. Check the exit status even if the script printed a preliminary table. The first two checks recompute ten contact potentials and twelve leads every 2 ms and allow an absolute difference of 10⁻⁷ µV. The profile check reuses the archived cellular traces. The study check uses the archived matrices without repeating the search. These checks cover numerical consistency. They cannot establish provenance, reproduce a complete simulation or establish clinical validity.
+
+To test restoration, import the JSON into the matching laboratory view. The website can also open profile files from 1.8.2, 1.9.0–1.9.2, 1.10.0, 1.11.0–1.11.1 and 1.12.0–1.12.2 and from both current producers. It uses a common scale and offers the full beat or the 180–560 ms interval. Use the laboratory for the spatial section, separate scales or the 20–140 ms interval.
 
 **Predictions to record before opening the worked examples**
 
@@ -132,15 +152,15 @@ In the navigation menu, select **Research**, then **[RMSE sensitivity](../index.
 <a id="recuperación-ventricular-en-mule-m-120"></a>
 ## Ventricular recovery in MULE-M 1.2.0
 
-[Problems 31–42](en/problemas.pdf#page=40) start on page 40 of the workbook PDF. To check the bounds in Chapter 18, use the supplied [matrices](anexo/cotas.json) and [verification script](anexo/cotas12.py). From this directory, with Python 3.9 or later and no additional packages, run
+[Problems 31–42](en/problemas.pdf#page=40) start on page 40 of the workbook PDF. To check the bounds in Chapter 18, use the supplied [matrices](anexo/cotas.json) and [verification script](checks/cotas12.py). From this directory, with Python 3.9 or later and no additional packages, run
 
-    python3 anexo/cotas12.py anexo/cotas.json
+    python3 checks/cotas12.py anexo/cotas.json
 
 At 50 µV, 7,425 candidates pass the screens and 450 pairs are electrically compatible according to the archive. The maximum integral RMS among compatible pairs lies between 8.93756 and 9.42284 ms under the [method assumptions](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md#en). The 56,635 comparisons cover the finite four-axis design on KCL 01. The check uses archived nodal maxima and electrical errors for the examples. It neither reconstructs the ECGs nor repeats the search.
 
 Open [Bounds and sensitivity](../investigacion.html) and save a JSON session. To check the parameters, distances, margins and selected lead statistics, replace the example filename with your own.
 
-    python3 anexo/cotas12.py anexo/cotas.json --session study.json
+    python3 checks/cotas12.py anexo/cotas.json --session study.json
 
 The [version 1.2.0 matrix file](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/cotas.json) is reproduced unchanged. It credits the geometry to Shuang Qian and Martin J. Bishop, KCL 01, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -155,10 +175,10 @@ Identifiability and Bounds open with Q at 50 µV. In the comparator, “Reproduc
 
 For Section 20.2, set the margin to 25 µV before selecting P. Keep 25 µV when switching to Q, then raise the margin to 50 µV.
 
-Set the margin to 25 µV and export Q as JSON. From this directory, run the [checking script](anexo/comprobar11.py) with Python 3.9 or later. Replace Q.json with the path to your export.
+Set the margin to 25 µV and export Q as JSON. From this directory, run the [checking script](checks/comprobar11.py) with Python 3.9 or later. Replace Q.json with the path to your export.
 
-    python3 anexo/comprobar11.py Q.json
-    python3 anexo/comprobar11.py Q.json --margin 50
+    python3 checks/comprobar11.py Q.json
+    python3 checks/comprobar11.py Q.json --margin 50
 
 For Q, increasing the margin from 25 to 50 µV raises the number of leads meeting the limit from 3 to 12. On the primary mesh the nodal RMS of 10.20211 ms exceeds the 10 ms threshold. Integrating the squared piecewise-linear difference gives 8.93757 ms. Of these settings, only the nodal measure at 50 µV meets both criteria. The ECGs and maps stay fixed.
 
@@ -166,8 +186,8 @@ The script checks the leads against the contacts, verifies parameters and recalc
 
 To obtain the M − Endo difference, open **Cell profiles (standalone)** under **Research** and keep M and Endo visible. Open a lead, select **Measure Δ** (**Δ** on narrow screens), and save the JSON file. Measurements use the visible profiles. The general signal export retains all three. The script uses the saved criterion, defaulting to absolute mode if no measurement was saved. Override it with `--peak abs`, `--peak pos` or `--peak neg`. It reports width at half height, signed and absolute areas and, when cursors are available, B minus A. Missing measurements remain undefined. Replace T.json with your exported filename.
 
-    python3 anexo/comprobar11.py T.json --peak abs
-    python3 anexo/comprobar11.py T.json --peak pos
+    python3 checks/comprobar11.py T.json --peak abs
+    python3 checks/comprobar11.py T.json --peak pos
 
 Sections A–D of the appendix examine the archived predictions in four supplementary analyses. All four keep the original model fits fixed.
 
@@ -249,7 +269,7 @@ The problem book includes [problems 1–20](en/problemas.tex), [21–30](en/caso
 
 The manual includes [Chapters 1–13](en/manual.tex), [14–20](en/recuperacion.tex), [21–22](en/gradiente.tex), [23–24](en/isquemia.tex) and [25–26](en/pilotos17.tex). The [appendix](anexo/anexo.tex) includes the [checks for Chapters 25 and 26](anexo/pilotos17.tex).
 
-Use the checkers bundled with the application version that created the export. The 1.9.0 package includes the 1.8.2 books. The 1.9.1 edition revised figure legends, exercise links, and verification instructions. Edition 1.9.2 retains the page numbers and clarifies the assumptions in the worked problems. Sections B–D of the appendix require assessment waveforms and intermediate results that the archive omits. The checkers verify numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
+For new exports and compatible older sessions, follow [Checking exported sessions](#checking-exported-sessions). The 1.9.0 package includes the 1.8.2 books. The 1.9.1 edition revised figure legends, exercise links, and verification instructions. Edition 1.9.2 retains the page numbers and clarifies the assumptions in the worked problems. Sections B–D of the appendix require assessment waveforms and intermediate results that the archive omits. The checkers verify numerical values and the specified fields. To confirm that a complete session can be restored, import the JSON in the view where you saved it.
 
 [ZIP 1.6.0](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip) &nbsp; [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.6.0/MULE-M-GitHub-Pages.zip.sha256)
 
