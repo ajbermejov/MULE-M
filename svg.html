@@ -69,7 +69,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.12.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.12.2";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <style id="mx-institution">
@@ -1090,7 +1090,7 @@ function init(q){
  txt('reverse','Reverse X pacing');txt('stop','Stop');
  txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
  txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
- txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.12.1, Alejandro Jesús Bermejo Valdés.');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.12.2, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -1155,7 +1155,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.12.1',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.12.2',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -1177,7 +1177,7 @@ openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.12.1',pilot=version==='1.12.1';
+const version='1.12.2',pilot=version==='1.12.2';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';

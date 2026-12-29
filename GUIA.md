@@ -1,6 +1,6 @@
-# MULE-M 1.12.1
+# MULE-M 1.12.2
 
-[Download MULE-M 1.12.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.1)
+[Download MULE-M 1.12.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2)
 
 For **Module 12 · Track A V3**, extract the entire ZIP and open [anatomy-speed.html](anatomy-speed.html). The guided practice, free exploration, [worksheet](worksheet.html) and [instructor key](instructor.html) work offline. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -84,7 +84,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-Extract the complete 1.12.1 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+Extract the complete 1.12.2 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 
