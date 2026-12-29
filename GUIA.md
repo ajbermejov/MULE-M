@@ -1,4 +1,4 @@
-# MULE-M 1.9.2
+# MULE-M 1.10.0
 
 The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
@@ -80,7 +80,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-Extract the complete 1.9.2 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+Extract the complete 1.10.0 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 

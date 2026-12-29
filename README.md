@@ -1,4 +1,11 @@
-# MULE-M 1.9.2
+# MULE-M 1.10.0
+
+**[Measuring repolarization](explorar.html?lang=en)** · [Español](explorar.html?lang=es)
+
+* [ST–T prediction](educacion-st.html?lang=en) and [laboratory](st.html?lang=en). Move the two time markers independently. The fitted example has a 78 ms separation of sampled peak indices. The early match is lost on the reserved grid.
+* [Bipolar area Gₓ](estudio-gx.html?lang=en) and [fixed-charge experiment](vasos.html?lang=en). Compare 300 simulated conditions. Electrode distance, integration window, beat and discretization affect the sign. Subepicardial rotation of the composite is an exploratory assumption.
+
+The two modules include archived data, calculation notes and classroom exercises. They do not establish clinical diagnostic criteria. The books and their source files retain their original edition numbers.
 
 **Module 12 · [Path length and speed](anatomy-speed.html?mode=guided)** · Track A V3. Compare two constant-speed paths with a single travel time. Start from [Optimization](laboratorio.html?lang=en#optimizacion) to leave your current fit open in its tab. [Free exploration](anatomy-speed.html?mode=free) accepts custom path lengths, a target time and a tolerance. [The guide](guia.html?lang=en#path-speed) includes a student worksheet and a separate instructor key. The 25-minute activity works offline. The science website link requires a connection. Travel time in this exercise is distinct from surface QRS duration.
 
@@ -6,7 +13,7 @@
 
 **Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.9.2 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.10.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 

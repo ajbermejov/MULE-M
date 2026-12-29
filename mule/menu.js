@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.9.2',pilot=version==='1.9.2';
+const version='1.10.0',pilot=version==='1.10.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -173,7 +173,9 @@ function populate(){
  item(vg,'ord.html'+lang,'O’Hara–Rudy',ord&&!['#pairs','#gkr'].includes(hash));
  item(vg,'ord.html'+lang+'#gkr','GKr gradient',ord&&hash==='#gkr');
  item(vg,'ord.html'+lang+'#pairs','88 paired comparisons',ord&&hash==='#pairs');
+ item(vg,'vasos.html?lang=en','05 · Fixed charge',false);
  const phys=section('phys','Ventricular pathophysiology','',lab&&pos===7);
+ item(phys,'st.html?lang=en&view=tissue','ST–T · Tissue and gradients');
  item(phys,'fisiopatologia.html'+lang,'Transient ischemia',file==='fisiopatologia.html');
  item(phys,'staff/index.html'+lang,'Local STAFF III viewer',staff);
  if(pilot){
@@ -181,6 +183,9 @@ function populate(){
   item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
  }
  const res=section('research','Research');
+ item(res,'explorar.html?lang=en','ST–T and Gₓ · Overview');
+ item(res,'st.html?lang=en','ST–T · Measurement');
+ item(res,'st.html?lang=en&view=validation','ST–T · Validation');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
  item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');

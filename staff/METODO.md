@@ -1,4 +1,4 @@
-# MULE-M 1.9.2 | STAFF III
+# MULE-M 1.10.0 | STAFF III
 
 <a id="mule-m-190--staff-iii"></a>
 <a id="mule-m-182--staff-iii"></a>

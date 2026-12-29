@@ -2,7 +2,7 @@
 <html lang="en-US"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102a43">
-<link rel="icon" href="data:,"><title lang="en-US">Guide and data | MULE-M 1.9.2</title>
+<link rel="icon" href="data:,"><title lang="en-US">Guide and data | MULE-M 1.10.0</title>
 <script>document.documentElement.dataset.guideLang='en';
 document.addEventListener('DOMContentLoaded',()=>{
  const legacy={'st-es':'st-en','svg-es':'svg-en','i11-es':'i11-en','inicio':'english','peso-es':'peso-en','reading':'reading-en'};
@@ -151,10 +151,10 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.9.2";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.10.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style><style>article .parallel{display:block;max-width:76ch}article .parallel>div[lang=en]{display:block;padding-inline:0;border:0}aside nav p{display:flex;flex-wrap:wrap;column-gap:0.65rem}main article{min-width:0}article section{scroll-margin-top:6rem}</style></head>
-<body><a class="skip-read" href="#st">Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html#anatomy" aria-label="MULE-M home"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#FFA461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg> MULE-M <small>1.9.2</small></a>
+<body><a class="skip-read" href="#st">Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html#anatomy" aria-label="MULE-M home"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 23H15L18 28L22 3L32 21L42 3L46 28L49 23H62" fill="none" stroke="#FFA461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg> MULE-M <small>1.10.0</small></a>
 <h1>Guide and data</h1></nav></header>
 <main><aside><nav id="quickLinks" tabindex="-1" aria-label="MULE-M">
 <h2>Quick links</h2>
@@ -200,13 +200,14 @@ html.mm-shell.mm-lab .mast .brand:after{content:"1.9.2";font-size:12px;margin-le
 <div class="parallel">
 
 <div id="svg-en" lang="en">
-<h2>Four ventricular gradient experiments</h2>
+<h2>Five ventricular gradient experiments</h2>
 <p>Gx is the signed integral of a simulated bipolar signal along the X axis. A positive value points to +X. This single projection cannot determine the three-dimensional vector or provide a diagnosis.</p>
 <ol>
 <li><a href="svg.html?lang=en&amp;mode=prescribed&amp;geo=ball&amp;case=flat">Prescribed waveforms with uniform areas</a> <span>Change the activation sequence in the sphere. The signal can vary during the beat and still integrate to zero when all areas are equal. Compare cases 04 and 05 to separate duration from area.</span></li>
 <li><a href="svg.html?lang=en&amp;mode=coupled&amp;geo=ball&amp;case=hidden&amp;compare=simple">Coupled cells in spheres A and B</a> <span>In the Mitchell–Schaeffer model, switch to the opposite pacing site in each sphere. Compare Gx with the mean action potential duration to 90% repolarization (APD90) in each hemisphere.</span></li>
 <li><a href="svg-replay.html?lang=en&amp;lambda=1&amp;act=fwd&amp;H=0&amp;control=plateau">Plateau replay</a> <span>In sphere B, select pacing from −X and increase H from 0 to 3 mV. Check how Gx and APD10 change while activation time, peak voltage, and APD90 stay fixed. Repeat from +X and check sensitivity to grid spacing.</span></li>
 <li><a href="ord.html?lang=en">O’Hara–Rudy (44 beats)</a> <span>Compare the two pacing sites across the four precomputed runs. All four runs show adaptation, and none establishes ionic periodicity. Here the APD90 difference is (−X) − (+X). In the plateau replay, the mean uses (+X) − (−X), while the minimum uses (−X) − (+X).</span></li>
+<li><a href="vasos.html?lang=en">Fixed charge and microcirculation</a> <span>Compare cap heights in mm at fixed charge. The bath area uses +D minus −D. These heights differ from the plateau offsets in mV used in step 3. Check spatial and temporal refinement before interpreting the sign.</span> <a href="vasos.html" lang="es">Español</a></li>
 </ol>
 <p><a href="ord.html?lang=en#pairs">I − B differences</a>. Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.</p>
 <p><a href="ord.html?pairPole=minus&amp;pairBeat=44&amp;pairMarker=threshold#pairs">Open Problem 47</a> at −X, beat 44, with “Rest + 50 mV.” Use “Copy comparison link” to share a selection. The general link can reopen a saved comparison.</p>
@@ -258,7 +259,7 @@ html.mm-shell.mm-lab .mast .brand:after{content:"1.9.2";font-size:12px;margin-le
 <section><div class="parallel"><div lang="en">
 <h2 id="english" lang="en">User guide</h2>
 <p lang="en">By default, both “Identifiability” and “Bounds and sensitivity” open with Q at 50 µV. In the comparator, “Reproduce Q at 50 µV” restores the pair and its margin. To examine Q at 25 µV, change only the margin. “Bounds and sensitivity” covers the archived set and shows P at 25 µV.</p>
-<p lang="en">Extract the full MULE-M 1.9.2 archive and open <a href="index.html?lang=en">index.html</a> in a browser. Use the <a href="SHA256SUMS.txt">file manifest</a> to verify the extracted files. The STAFF III viewer requires a separate, locally verified file. The weighting comparison uses stored errors only.</p>
+<p lang="en">Extract the full MULE-M 1.10.0 archive and open <a href="index.html?lang=en">index.html</a> in a browser. Use the <a href="SHA256SUMS.txt">file manifest</a> to verify the extracted files. The STAFF III viewer requires a separate, locally verified file. The weighting comparison uses stored errors only.</p>
 <p lang="en">Archived downloads include the <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip">MULE-M 1.9.1 ZIP</a> (<a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.9.1/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>) and <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip">MULE-M 1.9.0 ZIP</a> (<a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.9.0/MULE-M-GitHub-Pages.zip.sha256">SHA-256</a>).</p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.2">Version 1.8.2 archive</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1">Version 1.8.1 archive</a></p>
@@ -326,7 +327,7 @@ if (location.protocol==='file:'){
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.9.2',pilot=version==='1.9.2';
+const version='1.10.0',pilot=version==='1.10.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -498,7 +499,9 @@ function populate(){
  item(vg,'ord.html'+lang,'O’Hara–Rudy',ord&&!['#pairs','#gkr'].includes(hash));
  item(vg,'ord.html'+lang+'#gkr','GKr gradient',ord&&hash==='#gkr');
  item(vg,'ord.html'+lang+'#pairs','88 paired comparisons',ord&&hash==='#pairs');
+ item(vg,'vasos.html?lang=en','05 · Fixed charge',false);
  const phys=section('phys','Ventricular pathophysiology','',lab&&pos===7);
+ item(phys,'st.html?lang=en&view=tissue','ST–T · Tissue and gradients');
  item(phys,'fisiopatologia.html'+lang,'Transient ischemia',file==='fisiopatologia.html');
  item(phys,'staff/index.html'+lang,'Local STAFF III viewer',staff);
  if(pilot){
@@ -506,6 +509,9 @@ function populate(){
   item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
  }
  const res=section('research','Research');
+ item(res,'explorar.html?lang=en','ST–T and Gₓ · Overview');
+ item(res,'st.html?lang=en','ST–T · Measurement');
+ item(res,'st.html?lang=en&view=validation','ST–T · Validation');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
  item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');

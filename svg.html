@@ -69,14 +69,14 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.9.2";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.10.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <main>
 <header><div><a id="home" href="index.html">MULE-M</a><span id="brand" class="tag"></span></div><div class="right"><button id="copy"></button><button id="reset"></button></div></header>
 <div id="feedback" role="status" aria-atomic="true"></div>
 <h1 id="title"></h1><p id="sub"></p>
-<nav id="sequence" aria-label="MULE-M"><a id="known"></a><a id="pair"></a><a id="replay"></a><a id="ord"></a></nav>
+<nav id="sequence" aria-label="MULE-M"><a id="known"></a><a id="pair"></a><a id="replay"></a><a id="ord"></a><a href="vasos.html?lang=en">5. Fixed charge · local</a></nav>
 <p id="preset"></p>
 <nav id="modes"><button id="coupled"></button><button id="prescribed"></button><a href="#method" id="jump"></a></nav>
 <div id="choose" role="group"></div>
@@ -545,7 +545,7 @@ function init(q){
  txt('reverse','Reverse X pacing');txt('stop','Stop');
  txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
  txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
- txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.9.2, Alejandro Jesús Bermejo Valdés.');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.10.0, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -610,7 +610,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.9.2',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.10.0',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -632,7 +632,7 @@ openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.9.2',pilot=version==='1.9.2';
+const version='1.10.0',pilot=version==='1.10.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -804,7 +804,9 @@ function populate(){
  item(vg,'ord.html'+lang,'O’Hara–Rudy',ord&&!['#pairs','#gkr'].includes(hash));
  item(vg,'ord.html'+lang+'#gkr','GKr gradient',ord&&hash==='#gkr');
  item(vg,'ord.html'+lang+'#pairs','88 paired comparisons',ord&&hash==='#pairs');
+ item(vg,'vasos.html?lang=en','05 · Fixed charge',false);
  const phys=section('phys','Ventricular pathophysiology','',lab&&pos===7);
+ item(phys,'st.html?lang=en&view=tissue','ST–T · Tissue and gradients');
  item(phys,'fisiopatologia.html'+lang,'Transient ischemia',file==='fisiopatologia.html');
  item(phys,'staff/index.html'+lang,'Local STAFF III viewer',staff);
  if(pilot){
@@ -812,6 +814,9 @@ function populate(){
   item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
  }
  const res=section('research','Research');
+ item(res,'explorar.html?lang=en','ST–T and Gₓ · Overview');
+ item(res,'st.html?lang=en','ST–T · Measurement');
+ item(res,'st.html?lang=en&view=validation','ST–T · Validation');
  item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
  item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
