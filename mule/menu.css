@@ -86,7 +86,7 @@ details a{min-height:38px;align-items:center}}
 .rail nav{padding-bottom:10px}
 .signature{border-color:var(--mx-hair);margin:0 18px;padding:17px 0 15px;color:var(--mx-ink)}
 .signature a{display:inline-flex;font:630 18px/1.18 var(--mx-type);letter-spacing:-.03em;color:var(--mx-red)}
-.signature a:after{content:"→";margin-left:.5em}
+.signature a:not([data-return-link]):after{content:"→";margin-left:.5em}
 .signature div{color:var(--mx-muted);font-size:13px;font-weight:450;margin:6px 0 0}
 .signature small,.signature span{color:var(--mx-muted)}
 nav p{color:var(--mx-muted);font:500 12px/1.2 var(--mx-type);letter-spacing:.065em;margin:19px 18px 6px}

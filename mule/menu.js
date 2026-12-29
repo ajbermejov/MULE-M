@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.12.0',pilot=version==='1.12.0';
+const version='1.12.1',pilot=version==='1.12.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -125,6 +125,7 @@ function populate(){
  science.title='MULE-M science website';
  science.referrerPolicy='no-referrer';
  science.className='mx-science';
+ if(lesson)science.dataset.returnLink='';
  start.style.fontSize=science.style.fontSize='14px';
  element('div','Multiscale Laboratory for Electrocardiology – Modeling',mast).lang='en';
  const section=(id,title,badge,defaultOpen=false)=>{

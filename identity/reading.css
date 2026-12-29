@@ -1,0 +1,39 @@
+/* System typography for pages that prohibit font requests.
+   MULE-M wordmark in Barlow Condensed ExtraBold © 2017 The Barlow Project Authors.
+   SIL Open Font License 1.1, identity/barlow-OFL.txt. */
+:root {
+  --mx-type:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mx-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --mx-identity-type:Montserrat,var(--mx-type);
+}
+@media screen {
+  html body,html:root body :is(main,header,footer) :is(h1,h2,h3,h4,label,button,input,textarea,select,summary,p),html:root body header nav a {
+    font-family:var(--mx-type);
+    font-size-adjust:.516;
+  }
+  html:root body :is(.brand,#brand,#lab) :is(small,.mxName),body .bar .brand>span {
+    font-family:var(--mx-identity-type);
+    font-size-adjust:.517;
+  }
+  body :is(button,input,select,output,table){font-variant-numeric:tabular-nums}
+  body :is(code,kbd,pre,samp){font-family:var(--mx-mono)}
+}
+svg.mxWord>path{fill:currentColor;stroke:none}
+html body :is(header,.mxEnd,.mxFooter) :is(#home,#brand,#lab,.brand) svg.mxWord {
+  display:block;
+  width:2.81em;
+  height:1em;
+  flex:none;
+  margin:0;
+  color:inherit;
+  filter:none;
+  cursor:inherit;
+  pointer-events:none;
+}
+@media screen {
+  html body header svg.mxWord {font-size:clamp(23px,2.55vw,37px)}
+  html body.site :is(header,.mxEnd,.mxFooter) .brand b svg.mxWord {font-size:inherit}
+  html body[data-kind] header #lab {display:inline-flex;align-items:center;gap:7px}
+  html body[data-kind] header #lab .mx-emblem {margin:0}
+  html body :is(.bar,header) .brand:has(.mxWord){gap:clamp(5px,.6vw,9px)}
+}
