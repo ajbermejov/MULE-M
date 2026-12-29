@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.11.0',pilot=version==='1.11.0';
+const version='1.11.1',pilot=version==='1.11.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -196,7 +196,7 @@ function populate(){
  anchor(res,'weights','RMSE sensitivity');
  anchor(res,'experiment','Surface map');
  anchor(doc,'anatomy','Overview');
- anchor(doc,'books','Books and workbooks');
+ anchor(doc,'books','Books and downloads');
  item(doc,'guia.html'+'#reading-en','Exercise guide',file==='guia.html');
  anchor(doc,'method','Method');
  anchor(doc,'sources','References');

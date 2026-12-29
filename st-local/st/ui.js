@@ -19,7 +19,7 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge=tr('ST–T y Gₓ','ST–T and Gₓ');
 function shell(){
- const version=['lab','explore'].includes(page)?'1.11.0':'1.6.0';
+ const version=['lab','explore'].includes(page)?'1.11.1':'1.6.0';
  const other=tr('en','es');
  const url=new URL(location.href);url.searchParams.set('lang',other);
  if(['student','teacher'].includes(page))url.pathname=url.pathname.replace(/-(en|es)\.html$/,'-'+other+'.html');
@@ -28,7 +28,7 @@ function shell(){
  <div class="edition">${['lab','explore'].includes(page)?words.lab:tr('Web científica','Science')} <strong>${version}</strong></div>
  <nav aria-label="${tr('Principal','Main')}">${['lab','edu','evidence','study'].map(k=>link(k,['study','evidence'].includes(k)&&guided?words[k]+tr(' · soluciones',' · answers'):words[k],'',k==='lab'&&guided?'&predict=1&zoom=early':'')).join('')}</nav>
  <a class="lng" id="lng" lang="${other}" href="${url.href}" hreflang="${other}" aria-label="${tr('Switch to English','Cambiar a español')}">${other.toUpperCase()}</a></div>`;
- const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')} 1.11.0 (EN)</a>`;
+ const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')} 1.11.1 (EN)</a>`;
  const baseWeb=area==='app'?'':`<a href="${area?'':'web/'}index.html">${tr('Web científica','Science website')} 1.6.0 (EN)</a>`;
  const hint=tr('Material de docencia e investigación.','For teaching and research.');
  $('bottom').innerHTML=`<div class="wrap foot"><div><b>MULE-M · ${badge}</b><br>${tr('Señales simuladas para docencia e investigación. Sin uso clínico.','Simulated signals for teaching and research. No clinical use.')}<br><small>${hint}</small></div><div class="inline"><a href="${area?'explorar.html':'index.html'}?lang=${lang}">${tr('Ambos estudios','Both studies')}</a><a href="${area?(area==='app'?'estudio-gx.html':'vasos.html'):'web/vasos.html'}?lang=${lang}">Gₓ · ${tr('Carga constante','Fixed charge')}</a>${baseLab}${baseWeb}<a href="${assets}datos/creditos.txt">${tr('Créditos','Credits')}</a></div></div>`;
