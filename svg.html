@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-US"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4tgBKcA/7sofzUZsDN2EvAY+LFcVk4UxMOUoviis2bc=' 'sha256-i2uQmEZxghb8awUT9jfvlSdQMHNjitoe7SWgZdEzlCM='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8dEvo3aD+UjyWlJkQDYcNsF9J0Od6wd08AVeEzYW2b0=' 'sha256-E//UrDrbzsUinpa3+zA/qT/r0hVBATn9IMzUs+iYI2E='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ventricular gradient | MULE-M</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0yMC4zMTI1IDY2IDY2Ij48cmVjdCB4PSItMSIgeT0iLTIwLjMxMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI2NiIgcng9IjgiIGZpbGw9IiMyMjI5MkYiLz48cGF0aCBkPSJNMiAyM0gxMS42TDE1LjIgMjlMMjAgLTFMMzIgMjAuNkw0NCAtMUw0OC44IDI5TDUyLjQgMjNINjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQTQ2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102f40;background:#f3f6f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;padding:24px;margin:auto}header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -71,7 +71,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.14.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.14.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <style id="mx-institution">
@@ -1093,7 +1093,7 @@ function init(q){
  txt('reverse','Reverse X pacing');txt('stop','Stop');
  txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
  txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
- txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.14.0, Alejandro Jesús Bermejo Valdés.');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.14.1, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -1158,7 +1158,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.14.0',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.14.1',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -1180,7 +1180,7 @@ openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.14.0';
+const version='1.14.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';

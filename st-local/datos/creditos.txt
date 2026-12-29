@@ -1,4 +1,4 @@
-MULE-M · ST–T · 1.14.0 / 1.9.0
+MULE-M · ST–T · 1.14.1 / 1.9.0
 Alejandro Jesús Bermejo Valdés
 Material para docencia e investigación. Datos sintéticos de la fase VI.
 Material for teaching and research. Synthetic data from phase VI.
@@ -7,7 +7,7 @@ Las nuevas páginas reproducen proyecciones precalculadas e interpolan sobre mue
 The new pages replay precomputed projections interpolated from archived Vm during data preparation. The browser evaluates observations on existing 1 ms series.
 Fuentes y licencias / Sources and licences
 ../../DERECHOS.md · ../../LICENSE · ../../mule/LICENCIAS.txt
-https://mule-m.org/licences.html · https://mule-m.org/plex-sans-OFL.txt · https://mule-m.org/plex-mono-OFL.txt
+https://mule-m.org/licenses.html#software · https://mule-m.org/plex-sans-OFL.txt · https://mule-m.org/plex-mono-OFL.txt
 Las referencias siguientes corresponden al modelo de origen y se conservan de la documentación histórica.
 The following source-model references are preserved from the original documentation.
 

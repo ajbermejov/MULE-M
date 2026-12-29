@@ -9,11 +9,11 @@ PREVIOUS = (
     "1.6.1", "1.7.0", "1.8.0", "1.8.1", "1.8.2", "1.9.0", "1.9.1",
     "1.9.2", "1.10.0", "1.11.0", "1.11.1", "1.12.0", "1.12.1", "1.12.2",
 )
-LAB = ("MULE-M", "1.14.0")
+LAB = ("MULE-M", "1.14.1")
 WEB = ("mule-m-science", "1.9.0")
 
 
-LAB_READERS = (LAB, ("MULE-M", "1.13.0"), ("MULE-M", "1.13.0-rc.1"), ("MULE-M", "1.13.0-rc.2"), ("MULE-M", "1.13.0-rc.3"))
+LAB_READERS = (LAB, ("MULE-M", "1.14.0"), ("MULE-M", "1.13.0"), ("MULE-M", "1.13.0-rc.1"), ("MULE-M", "1.13.0-rc.2"), ("MULE-M", "1.13.0-rc.3"))
 WEB_READERS = (WEB, ("mule-m-science", "1.8.0"), ("mule-m-science", "1.8.0-rc.1"), ("mule-m-science", "1.8.0-rc.2"), ("mule-m-science", "1.8.0-rc.3"))
 
 

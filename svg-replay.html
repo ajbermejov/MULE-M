@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5hieqiO9liutC86ocJqoepBXyL+9a69R/3Zzksosm+4=' 'sha256-i2uQmEZxghb8awUT9jfvlSdQMHNjitoe7SWgZdEzlCM='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kg58TUDSm9KDVyC60AUzCQJbvs04GuQ0UwWdzKqkQcI=' 'sha256-E//UrDrbzsUinpa3+zA/qT/r0hVBATn9IMzUs+iYI2E='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MULE-M | Activation, APD90 and the ventricular gradient</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0yMC4zMTI1IDY2IDY2Ij48cmVjdCB4PSItMSIgeT0iLTIwLjMxMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI2NiIgcng9IjgiIGZpbGw9IiMyMjI5MkYiLz48cGF0aCBkPSJNMiAyM0gxMS42TDE1LjIgMjlMMjAgLTFMMzIgMjAuNkw0NCAtMUw0OC44IDI5TDUyLjQgMjNINjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQTQ2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142d3b;background:#f4f6f7;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1140px;margin:auto;padding:0 24px 44px}header,.row,.top,.group,.buttons,.leg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.top{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #d5dfe2}header b{font-size:19px;letter-spacing:1px}.brand{border-left:1px solid #c5d0d5;padding-left:13px;font-size:12px;letter-spacing:1.55px;font-weight:650;color:#506572;text-transform:uppercase}h1{font-size:clamp(27px,3.55vw,43px);line-height:1.1;max-width:990px;letter-spacing:-.036em;margin:28px 0 11px}h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:-.35px;line-height:1.25}h3{font-size:15px}p{color:#405662}.lead{font-size:16px;max-width:90ch}.bar{display:grid;grid-template-columns:1.65fr 1fr;gap:21px;padding:17px 20px;margin-top:20px;background:#102e40;border-radius:15px;color:#fff}.bar .buttons{justify-content:space-between}.bar button{background:#1f4255;color:#fff;border:1px solid #547182;font-size:14px}.bar button[aria-pressed=true]{color:#102f3a;background:#c1ede3;border-color:#c1ede3}.bar label{font-size:14px;font-weight:600}.group,.buttons{gap:7px}.bar .group{margin-top:7px}.bar span{font-size:14px}.bar output{font-size:18px;font-weight:600}.pace{border-left:1px solid #4a6374;padding-left:20px}.pace button{flex:1}.bar input{min-width:60px;width:50%;flex:1;accent-color:#94e2d5}
@@ -74,7 +74,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.14.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.14.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style><style id="mx-institution">
 
@@ -9723,8 +9723,8 @@ function bindArchive(){
 }
 function openArchive(){
  const heading='APD10 in sphere B';
- document.title=heading+' | MULE-M 1.14.0';
- $('lab').innerHTML=`<header><div class="group"><a href="index.html"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b></a><span class="brand">1.14.0</span></div></header>
+ document.title=heading+' | MULE-M 1.14.1';
+ $('lab').innerHTML=`<header><div class="group"><a href="index.html"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b></a><span class="brand">1.14.1</span></div></header>
  <h1>${heading}</h1>
  <p class="lead">${'These results are archived. APD10 and APD90 measure the time from activation until voltage falls to 90% and 10% of the local peak, respectively. Compare the probe with the site of the largest APD10 decrease.'}</p>
  <article class="box block" id="archive"><h2>${'Pacing from −X and +X at H = 0 and 3 mV'}</h2><div id="archiveContent"></div></article>
@@ -9757,7 +9757,7 @@ function init(){
  <div class="box block"><details id="additional"><summary>${'Distance and waveform tests in sphere B'}</summary><div id="trials"></div></details></div>
  <div class="box block"><details id="methods"><summary>${'Methods, equations and limitations'}</summary><div id="method"></div></details>
  <div class="export buttons"><button id="trace" disabled>${'Traces'} CSV</button><button id="vox" disabled>${'Cell data'} CSV</button><button id="scan">${'All reference runs'} CSV</button><button id="reset">${'Reset'}</button></div><p class="sm" id="checks"></p></div>
- <footer class="sm"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>${'MULE-M 1.14.0. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
+ <footer class="sm"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>${'MULE-M 1.14.1. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
  $('copy').onclick=async()=>{
   const url=new URL(link()),local=url.protocol==='file:',v=local?'svg-replay.html'+url.search+url.hash:url.href;
   try{
@@ -9792,7 +9792,7 @@ function save(kind,header,rows){
    rows=rows.map(row=>[...row,idx/20,H,dir===1?'negative':'positive',1,.1,3,60]);
  }
  const prefix=kind==='reference'?'sweep':(dir===1?'from_negX':'from_posX')+'_lambda'+(idx/20).toFixed(2)+'_H'+H.toFixed(1);
- download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.14.0_'+prefix+'_'+kind+'.csv')
+ download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.14.1_'+prefix+'_'+kind+'.csv')
 }
 function download(csv,name){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -10035,7 +10035,7 @@ else{
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.14.0';
+const version='1.14.1';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';

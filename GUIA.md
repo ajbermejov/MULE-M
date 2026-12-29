@@ -1,7 +1,10 @@
-# MULE-M 1.14.0
+# MULE-M 1.14.1
 
+<a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Download MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.14.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
+
+[Laboratory 1.14.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
 
 [Laboratory 1.13.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
@@ -73,6 +76,8 @@ In **Cardiac cell** (Module 01), choose [Isolated action potential](laboratorio.
 
 [Cells and ECG](I11.md#en) · [Identifiability](I11.md)
 
+To compare exported profiles on the [twelve-lead grid](https://mule-m.org/cell.html#profiles?grid=1), open the JSON file in the web application. See [session checks](https://mule-m.org/reproducibility.html#session-checks).
+
 Use a common scale to compare amplitudes. The lead readouts follow the cursor. The overview selects peaks by absolute voltage over 180–560 ms and subtracts signed voltages. Δt may compare different lobes. The ▲ symbol marks peaks of opposite polarity. In the overview, Δt compares the times of the largest peaks by absolute voltage. In “Measure Δ”, B − A gives the difference between cursors. The peak table compares profiles in the order shown. Use the peak criterion menu to select the largest absolute voltage, positive maximum, or negative minimum. In the A/B comparator, Q reaches 10.20 ms with nodal RMS and 8.94 ms with linear interpolation and integration. Only the first measure exceeds 10 ms.
 
 <a id="inicio"></a>
@@ -87,7 +92,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-Extract the complete 1.14.0 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+Extract the complete 1.14.1 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 

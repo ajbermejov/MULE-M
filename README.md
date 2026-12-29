@@ -1,8 +1,9 @@
-# MULE-M 1.14.0
+# MULE-M 1.14.1
 
+<a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
 
-[Report a security concern privately](SECURITY.md)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Report a security concern privately](SECURITY.md)
 
 <a id="mule-m-1120"></a>
 <a id="laboratory-1120"></a>
@@ -10,13 +11,21 @@
 <a id="laboratory-1121"></a>
 <a id="mule-m-1122"></a>
 
+## Laboratory 1.14.1
+
+To exchange profile sessions, open [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula-profiles) and the [twelve-lead comparison on mule-m.org](https://mule-m.org/cell.html#profiles?grid=1). Export a JSON file in one application and import it in the other. Website 1.9.1 uses the 1.9.0 profile exporter. The readers also accept sessions from laboratory 1.13.0 and website 1.8.0. See [session compatibility and verification](https://mule-m.org/reproducibility.html#session-checks).
+
+Open the [Brugada diagram](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) or the [J-point alignment exercise](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment). The Brugada, ventricular tachycardia and transient ischemia exercises now link directly to their research objectives and measurements on the science website.
+
+Module 08 restores the position of the left leg electrode when returning from older thorax links. In Study 130, “Move the probe” opens the second experiment. The results directories link to the full module list.
+
+For two-way exchange with the website, profile JSON files retain the 1.14.0 exporter. Pair, study and cell–cable sessions use 1.14.1. The laboratory can still read sessions from 1.14.0.
+
 ## Laboratory 1.14.0
 
 A panel identifies modules that hold local data. Choose **Close all local data** to restart the laboratory in the current tab. Save any work you need first. The restart clears the in-memory history used to detect repeated ECGs. Files on your device and other tabs remain in place.
 
 Before exporting individual data, review the privacy warning. To reopen a registry in modules 19 and 20, keep the PR19 JSON file. Confirm that you saved the latest copy only after checking it in your private folder. See [Data and privacy](DATOS.md) for the controls in each viewer.
-
-Use the [scientific website](https://mule-m.org/) version 1.9.0 for two-way exchange of new profile sessions. The readers also accept sessions from laboratory 1.13.0 and website 1.8.0.
 
 [Laboratory 1.13.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
@@ -24,7 +33,7 @@ Use the [scientific website](https://mule-m.org/) version 1.9.0 for two-way exch
 
 Module 01 now reports the maximum upstroke slope at the integration step as well as at the sampling interval. A late-activation check distinguishes the time of the upstroke from a later peak. In Module 02, compare arrival times at fixed sites across five spatial resolutions. Modules 08–10 support keyboard placement on the full torso. In the J-point exercise, compare the known shift with the estimated shift.
 
-Use laboratory 1.13.0 with the [scientific website](https://mule-m.org/) version 1.8.0 to share measurements in both directions. The readers check session fields and units. See the [session checks](manual/README.en.md) and [local data guide](DATOS.md). Earlier releases may lack a return link or a compatible file format. For a link that omits the comparison view, choose the difference or both curves in the laboratory.
+Use laboratory 1.13.0 with [website version 1.8.0](https://mule-m.org/updates.html#website-1-8-0) to share measurements in both directions. The readers check session fields and units. See the [session checks](manual/README.en.md#checking-exported-sessions) and [local data guide](DATOS.md). Earlier releases may lack a return link or a compatible file format. For a link that omits the comparison view, choose the difference or both curves in the laboratory.
 
 ## Laboratory 1.12.2
 
@@ -41,7 +50,7 @@ Module 08 prepares the initial thorax view while the simulation runs. Opening th
 Open **index.html** after extracting the entire archive. The module directory, simulation data and exercise controls work locally. The Science site links require a connection. To reproduce the V3 example, open [pair Q](identificabilidad.html?lang=en&pair=0&margin=50&view=v3), select 294 ms and compare the two ventricular sections. Omitting the view option retains the original recovery display. The updated views use the same numerical models and historical books.
 
 
-[Download MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
+[Download MULE-M 1.14.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
 
 For **Module 12 · Track A V3**, extract the entire ZIP and open [anatomy-speed.html](anatomy-speed.html). The guided practice, free exploration, [worksheet](worksheet.html) and [instructor key](instructor.html) work offline. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -62,7 +71,7 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.14.0 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.14.1 archive and open [index.html](index.html) in a browser. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
@@ -158,6 +167,8 @@ Extract the ZIP and open `index.html`.
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
 ### Published releases
+
+**[MULE-M 1.14.0 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
 
 **[MULE-M 1.12.2 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2)
 

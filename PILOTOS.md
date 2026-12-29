@@ -1,5 +1,6 @@
-# MULE-M 1.14.0
+# MULE-M 1.14.1
 
+<a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
 <a id="mule-m-190"></a>
 <a id="mule-m-182"></a>
@@ -7,6 +8,10 @@
 <a id="mule-m-180"></a>
 
 ## Ventricular pathophysiology
+
+**Open online** · [Brugada diagram at 100 Hz](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) · [J-point alignment at 1,000 Hz](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment) · [Ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html?lang=en)
+
+For offline use, extract the complete ZIP and follow the section links below.
 
 The two teaching diagrams connect points placed by hand. Neither diagram uses clinical waveforms or ionic simulations. The measurements illustrate how to use the cursors. The tools do not classify patients or validate disease mechanisms.
 
@@ -46,7 +51,7 @@ Shading extends from the `(VT` rhythm marker up to but excluding the next rhythm
 
 ## Data and licenses
 
-The application checks SHA-256 before displaying the records. It does not transmit the signals or store copies. Close records before screen sharing. The ZIP excludes HUCA and Leipzig signals, clinical metadata and annotations. Review files offline with a verified copy. The entire HUCA metadata file is read even for a subset. Avoid linking records to personal information. See [Data and privacy](DATOS.md#data-and-privacy-in-mule-m-170) for other data included in the application. MULE-M terms apply only to original material. Each source retains its own terms.
+The application checks SHA-256 before displaying the records. It does not transmit the signals or store copies. Close records before screen sharing. The ZIP excludes HUCA and Leipzig signals, clinical metadata and annotations. Review files offline with a verified copy. The entire HUCA metadata file is read even for a subset. Avoid linking records to personal information. See [Data and privacy](DATOS.md) for other data included in the application. MULE-M terms apply only to original material. Each source retains its own terms.
 
 * Costa Cortez N, Garcia Iglesias D. [Brugada-HUCA 2.0.0](https://doi.org/10.13026/9gvk-m592). PhysioNet, 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Attribute the source, identify changes and share adaptations under the same or a compatible license.
 * Klehs S, Franke D, Alhamad B, Gebauer R, Teich L, Teich T, Paech C. [Leipzig Heart Center ECG-Database 1.0.0](https://doi.org/10.13026/7a4j-vn37). PhysioNet, 2025. [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). The database license requires attribution and does not settle individual content rights.
