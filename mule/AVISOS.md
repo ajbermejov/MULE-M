@@ -582,3 +582,12 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+## Interface typefaces
+
+The laboratory includes the following typefaces under the SIL Open Font License 1.1. Each link opens the copyright notice and license that accompany the local font file.
+
+- [Barlow Condensed](../identity/barlow-OFL.txt)
+- [Montserrat](../identity/montserrat-OFL.txt)
+- [IBM Plex Sans](../identity/plex-sans-OFL.txt)
+- [IBM Plex Mono](../identity/plex-mono-OFL.txt)

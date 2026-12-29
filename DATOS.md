@@ -1,4 +1,4 @@
-# Data and privacy in MULE-M 1.11.1
+# Data and privacy in MULE-M 1.12.0
 
 <a id="datos-y-privacidad-en-mule-m-190"></a>
 <a id="datos-y-privacidad-en-mule-m-182"></a>

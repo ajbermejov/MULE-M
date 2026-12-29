@@ -1,0 +1,276 @@
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+/* Valores del diseño aprobado. Integrar por función en cada componente. */
+:root {
+  --mx-brand-type: 'Barlow', 'Barlow Condensed', sans-serif;
+  --mx-identity-type: Montserrat, 'Plex', Arial, sans-serif;
+  --mx-web-sidebar: #e8e9e9;
+  --mx-web-contact: #e0e1e1;
+  --mx-contact-name: #32383e;
+  --mx-footer: #222528;
+  --mx-footer-text: #e2e4e6;
+  --mx-footer-link: #b4d8ff;
+  --mx-tab-tile: #22292f;
+  --mx-tab-pulse: #ffa461;
+}
+
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+
+/* Compact signatures next to a text label in the lab. */
+footer svg.mx-emblem, header a svg.mx-emblem{display:inline-block;font-size:inherit;width:1.75em;height:auto;vertical-align:-.09em;margin-right:.38em;flex:none}
+header a svg.mx-emblem{width:1.6em;color:inherit}
+/* The laboratory shares the typography and interface colours of the front page.
+   Never recolour data series, scales, anatomical labels or mathematical symbols here. */
+html:root {
+ --mx-bar:62px;
+ --ui-type:var(--mx-type);--ui-navy:var(--mx-wine);--ui-text:var(--mx-ink);--ui-muted:var(--mx-muted);
+ --ui-blue:var(--mx-blue);--ui-hover:var(--mx-orange);--ui-border:var(--mx-hair);--ui-control:#abaeaf;
+ --ui-rule:#e1e2df;--ui-focus:var(--mx-orange);--ui-selected:#fff2f4;
+ --ink:var(--mx-ink);--muted:var(--mx-muted);--graphite:#1c232b;
+ --sans:var(--mx-type);--mono:var(--mx-mono);--tool:var(--mx-red);
+ --ui-gap:clamp(14px,1.3vw,24px)
+}
+body,body :is(button,input,select,textarea,h1,h2,h3,h4,label,summary){font-family:var(--mx-type)}
+body{color:var(--mx-ink);background:white}
+body :is(input,button,select,textarea,output,table){font-variant-numeric:tabular-nums}
+body :is(a,button,select,input,summary):focus-visible{outline:2px solid var(--mx-orange);outline-offset:2px}
+body :is(a[href],a[download]){color:var(--mx-blue);text-underline-offset:3px}
+body :is(a[href],a[download]):hover{color:var(--mx-orange)}
+body :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--mx-red)}
+body :is(input[type=range],input[type=checkbox],input[type=radio]):is(:active,:focus-visible,:hover){accent-color:var(--mx-orange)}
+@media screen{
+ html body header:is(.navbar.mast,.ui-mast,.mast),html body>header:first-of-type,html.mm-shell body>div>header:first-child{background-color:var(--mx-wine);color:white;box-shadow:none;border-bottom:0}
+ html body :is(.mast,.ui-mast) :is(a.brand,.brand>span,nav a):not(.module-nav a),body>header:first-of-type a{color:white;text-decoration:none}
+ html.mm-shell body header:is(.mast,.ui-mast) a:is(:hover,:focus-visible),body>header:first-of-type a:hover{color:var(--mx-hot);text-decoration:none}
+ html.mm-shell body header:is(.mast,.ui-mast) :focus-visible{outline-color:var(--mx-hot)}
+ html.mm-shell.mm-lab header.mast .wrap{min-height:var(--mx-bar);gap:clamp(10px,1.4vw,27px);flex-wrap:nowrap}
+ html.mm-shell.mm-lab .mast .brand{gap:9px;font:800 35px/1 "Barlow",var(--mx-type);letter-spacing:-.008em;white-space:nowrap;display:inline-flex;align-items:center}
+ html.mm-shell.mm-lab .mast .brand img{width:37px;filter:brightness(0) invert(1)}
+ html.mm-shell.mm-lab .mast .brand:after{display:none}
+ html.mm-shell.mm-lab .mast .brand:hover span{color:var(--mx-hot)}
+ .mast .mx-sections{display:flex;align-items:center;gap:clamp(14px,1.75vw,32px);font:510 15px/1.3 var(--mx-type);padding-left:clamp(16px,2.1vw,36px);border-left:1px solid #ffffff50}
+ html.mm-lab .mast .step-modules{margin-left:auto;display:inline-flex;gap:3px}
+ html.mm-shell.mm-lab .mast .actions{margin-left:0;gap:8px;align-items:center;display:flex}
+ html.mm-lab .mast :is(.step-modules button,.actions .btn){min-height:34px;border-radius:0;font:520 14px/1.15 var(--mx-type)}
+ html.mm-lab .mast .step-modules button{min-width:32px;border:1px solid #ffffff63}
+ html.mm-lab .mast .actions .btn.solid{color:var(--mx-blue);border:0;background:white;white-space:nowrap}
+ html.mm-lab .mast .actions .btn.solid:enabled:hover{color:var(--mx-orange);background:#fff3e7}
+ html.mm-lab .mast :is(.step-modules button,.actions .quiet):enabled:hover{color:var(--mx-hot);background:#51011c}
+}
+body #mule-ident{border-bottom-color:var(--mx-hair);color:var(--mx-ink)}
+body #mule-ident button{font:490 13.5px/1.35 var(--mx-type);color:var(--mx-ink)}
+body #mule-ident a,body #mule-ident a::after{color:var(--mx-blue);font-weight:510}
+body #mule-ident :is(button,a):hover{color:var(--mx-orange)}
+main.wrap .intro,main .intro{padding-block:15px 16px;gap:12px}
+main .intro .eyebrow,main .eyebrow{font:620 13px/1.25 var(--mx-type);letter-spacing:.03em;color:var(--mx-red)}
+main .intro h1,main.wrap h1{font:635 clamp(23px,1.93vw,35px)/1.13 var(--mx-type);letter-spacing:-.036em;color:var(--mx-ink);margin:2px 0 5px;text-wrap:pretty}
+main .intro p{font:420 14px/1.35 var(--mx-type);color:var(--mx-muted);margin:0}
+main .card,main .multi-stops,main .card .card,dialog{border-radius:0;box-shadow:none;border-color:var(--mx-hair)}
+main .card .heading h2,main .card h2,dialog h2{font:620 17px/1.22 var(--mx-type);letter-spacing:-.02em;color:var(--mx-ink)}
+main .card .heading h2 svg,main .card h2 svg{color:var(--mx-ink)}
+main :is(.btn,.bd-link,.ref-btn,.tabs button,.selector,.selector button,.playbar button,select,.card select:not([multiple]),.intro select),dialog :is(.btn,button){border-radius:1px}
+main .selector button{font-size:13.5px;line-height:1.25;min-height:32px;font-weight:480}
+main :is(.selector,.tabs,.torso-tabs) button:not([aria-pressed=true]):enabled:hover,
+main :is(.btn:not(.solid),.ref-btn,.bd-link,.link,.icon-btn):enabled:hover{color:var(--mx-orange);background:#fff5ee}
+main .selector button[aria-pressed=true],main .playbar .play,main .btn.solid,dialog .btn.solid,main :is(.bd-link,.ref-btn)[aria-pressed=true]{background:var(--mx-red);color:white;border-color:var(--mx-red);box-shadow:none;font-weight:560}
+main .selector button[aria-pressed=true]:enabled:hover,main .playbar .play:enabled:hover,main .btn.solid:enabled:hover,dialog .btn.solid:enabled:hover{background:var(--mx-orange);color:white;border-color:var(--mx-orange)}
+main .playbar .play[aria-label=Pause],main .playbar .play[aria-pressed=true]{background:var(--mx-orange);border-color:var(--mx-orange)}
+main :is(.tabs,.torso-tabs){gap:0;border-bottom:1px solid var(--mx-hair)}
+main :is(.tabs,.torso-tabs) button{font:480 14px/1.3 var(--mx-type);color:var(--mx-ink);border:0;border-radius:0}
+html body main :is(.tabs,.torso-tabs) button[aria-pressed=true]{color:var(--mx-red);box-shadow:none;background:white;font-weight:650;border:0;text-decoration:none}
+main :is(.tabs,.torso-tabs) button[aria-pressed=true]::after{display:none}
+main .ec-grid button[aria-pressed=true]{border-color:var(--mx-red);box-shadow:inset 0 0 0 1px var(--mx-red);border-radius:0}
+main .ec-grid button[aria-pressed=true]>span,main .ec-grid button[aria-pressed=true]>span b{color:var(--mx-red)}
+main .ec-grid button:hover{border-color:var(--mx-orange)}
+main .playbar input[type=range],main .card input[type=range]{accent-color:var(--mx-red)}
+main :is(.playbar,.card) input[type=range]:is(:focus-visible,:hover,:active){accent-color:var(--mx-orange)}
+main :is(.playbar,.entry):has(input:active) :is(b,output){color:var(--mx-orange)}
+main .heart-stage,main .heart-stage button,main .optics,main .optics button{border-radius:0}
+main .heart-stage .heart-cameras button,main .heart-stage .heart-tools button,main .optics button{background:#0b1c2ce6;color:white;border:1px solid #b0bbc7}
+main .heart-stage .heart-cameras button[aria-pressed=true],main .heart-stage .heart-tools button[aria-pressed=true],main .optics button[aria-pressed=true]{background:var(--mx-red);border-color:white;color:white}
+main .heart-stage :is(.heart-cameras,.heart-tools) button:hover,main .optics button:hover{background:#943300;color:white}
+main .heart-stage :focus-visible,main .optics :focus-visible{outline-color:var(--mx-hot)}
+main .optics{background:#102337}
+main .optics input[type=range]{accent-color:#e6edf2}
+main .optics input[type=range]:is(:active,:hover,:focus-visible){accent-color:var(--mx-hot)}
+main.thorax-lab:not(.multi-lab):not(.ref-lab) .heart-stage{height:clamp(410px,35vw,565px)}
+main .heart-cameras{display:flex;gap:4px;justify-content:center;max-width:100%}
+main .heart-stage .heart-cameras button{white-space:nowrap;font-size:13px;padding:5px 8px;line-height:1.15}
+main .heart-time{font-variant-numeric:tabular-nums;background:#0b1c2ce6}
+main .card a[href],main :is(.ref-credit,.credit) a,footer a[href], main .bd-link:not([aria-pressed=true]){color:var(--mx-blue)}
+main .card a[href]:hover,main :is(.ref-credit,.credit) a:hover,footer a[href]:hover{color:var(--mx-orange)}
+main .ok,main [data-status="success"],main [data-state="ok"]{color:var(--mx-green)}
+@media(min-width:1650px){html.mm-shell.mm-open{--mm-width:clamp(255px,16vw,300px)}}
+@media(max-width:1240px){html:root{--mx-bar:58px}}
+@media(max-width:1030px){.mast .mx-sections a:nth-child(n+3){display:none}}
+@media(max-width:790px){.mast .mx-sections{display:none}}
+@media(max-width:700px){
+ html:root{--mx-bar:54px}
+ html.mm-shell.mm-lab .mast .brand{font-size:26px;gap:6px}
+ html.mm-shell.mm-lab .mast .brand img{width:30px}
+ html.mm-shell.mm-lab header.mast .wrap{gap:6px}
+ html.mm-shell.mm-lab .mast .actions{gap:4px}
+ html.mm-lab .mast :is(.step-modules button,.actions .btn){font-size:12px;min-height:32px;padding:4px 6px}
+ html.mm-lab .mast .step-modules button{min-width:27px}
+ main .intro .eyebrow{font-size:12px}
+ main .intro h1,main.wrap h1{font-size:25px}
+ main .card .heading h2,main .card h2{font-size:16px}
+ main .intro p{font-size:13.5px}
+ main :is(.tabs,.torso-tabs) button{font-size:13px}
+ main .selector button{font-size:13px}
+ main.thorax-lab:not(.multi-lab):not(.ref-lab) .heart-stage{height:clamp(395px,105vw,440px)}
+ main .heart-stage .heart-cameras button{font-size:12px;padding:6px 6px}
+}
+@media(max-width:460px){
+ html.mm-shell.mm-lab .mast .brand{font-size:23px}
+ html.mm-shell.mm-lab .mast .brand img{width:25px}
+ html.mm-lab .mast .actions .btn svg{display:none}
+ html.mm-lab .mast .step-modules button{padding-inline:3px}
+ main .heart-cameras{gap:3px}
+ main .heart-stage .heart-cameras button{padding-inline:4px}
+}
+@media(max-width:370px){
+ html.mm-shell.mm-lab .mast .brand{gap:4px}
+ html.mm-shell.mm-lab header.mast .wrap{gap:4px}
+ html.mm-lab .mast :is(.step-modules button,.actions .btn){padding-inline:4px}
+ main .heart-stage .heart-cameras button{font-size:11.5px;padding-inline:3px}
+}
+
+/* Distinguish navigation, editing and results. */
+html:root{--ui-navy:#102337;--canvas:#0a1e2e}
+html.mm-lab .mast .step-modules{order:2;margin-left:auto}
+html.mm-shell.mm-lab .mast .actions{order:3}
+html.mm-shell.mm-lab .mast .brand img{width:41px}
+html.mm-lab .mast .mx-sections{margin-left:1.6vw}
+html.mm-shell.mm-lab .mast .brand{font-size:37px}
+main .heart-stage:not(.mx-full){background:radial-gradient(ellipse at 38% 30%,#243e50,#081a2b 82%)}
+main .heart-stage .heart-tools button{border-color:#9cabb7}
+main .heart-stage .heart-tools button[aria-pressed=true],main .optics button[aria-pressed=true]{color:white;border-color:white;background:#373d49}
+main .heart-stage .heart-tools button:hover,main .optics button:hover{color:var(--mx-hot);border-color:var(--mx-hot)}
+main .heart-stage .heart-cameras button[aria-pressed=true]{color:var(--mx-red);background:white;font-weight:650}
+main .heart-stage .heart-cameras button[aria-pressed=true]:hover{color:var(--mx-orange)}
+main .selector{background:#fff;box-shadow:inset 0 0 0 1px #c5c6c7}
+main .selector button[aria-pressed=true],main :is(.ref-btn,.bd-link)[aria-pressed=true]{color:var(--mx-red);background:#fff5f6;box-shadow:inset 0 0 0 1px var(--mx-red);font-weight:620}
+main .selector button[aria-pressed=true]:enabled:hover,main :is(.ref-btn,.bd-link)[aria-pressed=true]:hover{background:#fff6ee;color:var(--mx-orange);box-shadow:inset 0 0 0 1px var(--mx-orange)}
+main .cell-navigation button[role=tab][aria-selected=true]{color:var(--mx-red);border-color:transparent;font-weight:650}
+main .cell-navigation button[role=tab]:hover{background:#fff5ee;color:var(--mx-orange)}
+main .cell-navigation button[aria-expanded=true]{color:var(--mx-red)}
+main .cell-related a{color:var(--mx-blue)}
+main .dynamic-progress span.ready:first-child{color:var(--mx-ink)}
+main .dynamic-progress span[data-mx-done=true]:first-child{color:var(--mx-green);font-weight:620}
+main .dynamic-progress span[data-mx-done=true]:first-child::before{content:"✓ ";font-weight:bold}
+main .dynamic-progress:has([data-mx-done=true]) progress{accent-color:var(--mx-green)}
+main .dynamic-progress:has([data-mx-done=true]) progress::-webkit-progress-value{background:var(--mx-green)}
+body .study-comparison a[href],body .study-comparison a[href]:visited{color:#90d4ff;text-decoration:none}
+body .study-comparison a[href]:is(:focus-visible,:hover),body .study-comparison summary:hover{color:var(--mx-hot);text-decoration:underline}
+body .study-comparison :focus-visible{outline-color:var(--mx-hot)}
+main .p19 :is(.p19-row,.p19-row.ok) {color:var(--mx-ink)}
+main .p19 .ok{--tone:var(--mx-green)}
+main .p19 .p19-row[aria-pressed=true]{color:var(--mx-red)}
+main .im-volume button.bd-link:not([aria-pressed=true]),main .im-slice button.bd-link:not([aria-pressed=true]){color:white;background:#102337}
+main :is(.im-volume,.im-slice,.pv-scan) button:not([aria-pressed=true]):enabled:hover{background:#8c3100;color:white}
+main .card:has(.ec-grid) .ec-grid button[aria-pressed=true] :is(span,b){color:var(--mx-red)}
+main .ec-grid button[aria-pressed=true]{border-radius:0}
+main .ec-grid button:focus-visible{outline-color:var(--mx-orange)}
+main input[type=range]{--mx-thumb:#3f4b57;--mx-track:#d3d8db}
+main input[type=range]:is(:hover,:active,:focus-visible){--mx-thumb:var(--mx-orange)}
+main input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--mx-thumb) 0% var(--progress,0%),var(--mx-track) var(--progress,0%) 100%)}
+main input[type=range]::-webkit-slider-thumb{background:var(--mx-thumb)}
+main input[type=range]::-moz-range-progress,main input[type=range]::-moz-range-thumb{background:var(--mx-thumb)}
+main .optics input[type=range]{--mx-thumb:#e1eff8;--mx-track:#6b8190}
+main .optics input[type=range]:is(:hover,:active,:focus-visible){--mx-thumb:var(--mx-hot)}
+main .optics input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--mx-thumb) 0% var(--progress,0%),var(--mx-track) var(--progress,0%) 100%)}
+main .optics input[type=range]::-webkit-slider-thumb{background:var(--mx-thumb)}
+main .multi-anatomy .heart-stage:not(.mx-full) .heart-cameras{gap:3px}
+main .multi-anatomy .heart-stage:not(.mx-full) .heart-cameras button{padding-inline:4px;font-size:12px}
+main :is(.ec-traces,.ec-grid,.playbar,.heart-stage,.heading){scroll-margin-block-start:118px}
+.mx-viewing,.mx-viewing body{overflow:hidden}
+html body main .heart-stage.mx-full{position:fixed!important;inset:0!important;z-index:3000!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;min-height:0!important;background:radial-gradient(ellipse at 42% 34%,#253e50,#061624 80%)}
+main .heart-stage.mx-full .heart-time,main .heart-stage.mx-full .heart-tools{top:16px}
+main .heart-stage.mx-full .heart-tools button{width:38px;height:38px}
+main .heart-stage.mx-full .heart-cameras button{font-size:14px;padding:8px 12px}
+main .heart-stage.mx-full canvas{height:calc(100% - 55px);outline-offset:-3px}
+main .heart-stage.mx-full .mx-expand svg path{d:path("M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6")}
+@media(max-width:700px){
+ html.mm-shell.mm-lab .mast .brand{font-size:26px}
+ html.mm-shell.mm-lab .mast .brand img{width:29px}
+ main .heart-stage.mx-full .heart-cameras button{font-size:12px;padding:7px 5px}
+ main .heart-stage.mx-full .heart-tools button{width:30px;height:30px}
+}
+@media(max-width:460px){
+ html.mm-shell.mm-lab .mast .brand{font-size:23px}
+ html.mm-shell.mm-lab .mast .brand img{width:24px}
+}
+@media(max-height:460px){main .heart-stage.mx-full .heart-tools button{width:30px;height:30px}}
+
+
+@media(max-width:350px){
+ html.mm-shell .mast .brand span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+ html.mm-shell.mm-lab .mast .brand span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+ html.mm-shell.mm-lab .mast .brand{font-size:21px}
+ html.mm-shell.mm-lab .mast .brand img{width:21px}
+}
+html.mm-shell:not(.mm-lab) .mast .brand svg,html.mm-shell .ui-mast .brand svg{filter:brightness(0) invert(1)}
+html.mm-shell body .ui-mast .brand{font:800 27px/1 'Barlow',var(--mx-type)}
+html.mm-shell body .ui-mast .brand svg{width:32px}
+html.mm-shell body .ui-mast .brand small{font:430 12px/1 var(--mx-type)}
+@media(min-width:1240px){html.mm-shell body header.ui-mast>nav{min-height:var(--mx-bar);box-sizing:border-box}}
+html.mm-shell.mm-lab body main :is(.im-volume,.im-slice) button.icon-btn{background-color:#102337;color:white}
+html.mm-shell.mm-lab body main :is(.im-volume,.im-slice) button.icon-btn:enabled:hover{color:white;background:#923600}
+
+/* The selected lead and the selected row have the same emphasis in all studies.
+   In overlays the two signal colours still identify the measured and fitted series. */
+main.val-lab .val-small button[aria-pressed=true]{color:var(--mx-red);border-color:var(--mx-red);box-shadow:0 0 0 1px var(--mx-red);background:#fff7f8}
+main.val-lab .val-small button[aria-pressed=true] b,main.val-lab .val-row[aria-pressed=true],main.val-lab .val-group button[aria-pressed=true],main .multi-stops button[aria-pressed=true],main .m18-ends button[aria-pressed=true],main .m18-line[aria-pressed=true] b{color:var(--mx-red);font-weight:620}
+main.val-lab .val-small button:enabled:hover,main.val-lab .val-row:enabled:hover,main.val-lab .val-group button:enabled:hover,main .multi-stops button:enabled:hover,main .m18-ends button:enabled:hover{color:var(--mx-orange);border-color:var(--mx-orange);background:#fff6ee}
+main.opt-lab .l2-bar[aria-pressed=true]{color:var(--mx-red);background:var(--ui-selected);box-shadow:inset 3px 0 currentColor}
+main.opt-lab .l2-body a[href]{color:var(--mx-blue)}
+main .dynamic-progress span[data-mx-done=true]{color:var(--mx-green)}
+main .study-comparison :is(summary,summary span),section.study-comparison summary{color:#f3f5f8}
+section.study-comparison summary:hover{color:var(--mx-hot)}
+main .ec-traces .ec-grid button[aria-pressed=true] .ec-paper + span{color:var(--mx-muted)}
+main .heart-stage .heart-cameras button[aria-pressed=true]{border:1px solid #fff}
+@media(min-width:1240px) and (max-width:1340px){
+ main .multi-anatomy .heart-stage:not(.mx-full) .heart-cameras button{padding-inline:3px;font-size:11.5px}
+}
+
+html.mm-lab .mast .actions .btn.solid[data-mx-saved=true]{background:white;color:var(--mx-green);font-weight:620}
+
+/* Selected research settings, distinct from colors of the plots. */
+body main :is(.seg,.tabs,.presets,.controls,.modes) button[aria-pressed=true]:not(.play){
+ color:var(--mx-red);background:#fff3f6;border-color:var(--mx-red);box-shadow:inset 0 0 0 1px currentColor;font-weight:620
+}
+body main :is(.seg,.tabs,.presets,.controls,.modes) button[aria-pressed=true]:not(.play):is(:hover,:focus-visible){color:var(--mx-orange);background:#fff4ea}

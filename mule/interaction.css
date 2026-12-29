@@ -1,0 +1,121 @@
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+/* Valores del diseño aprobado. Integrar por función en cada componente. */
+:root {
+  --mx-brand-type: 'Barlow', 'Barlow Condensed', sans-serif;
+  --mx-identity-type: Montserrat, 'Plex', Arial, sans-serif;
+  --mx-web-sidebar: #e8e9e9;
+  --mx-web-contact: #e0e1e1;
+  --mx-contact-name: #32383e;
+  --mx-footer: #222528;
+  --mx-footer-text: #e2e4e6;
+  --mx-footer-link: #b4d8ff;
+  --mx-tab-tile: #22292f;
+  --mx-tab-pulse: #ffa461;
+}
+
+@font-face{font-family:Plex;src:url(../st-local/web/plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../st-local/web/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+
+/* Compact signatures next to a text label in the lab. */
+footer svg.mx-emblem, header a svg.mx-emblem{display:inline-block;font-size:inherit;width:1.75em;height:auto;vertical-align:-.09em;margin-right:.38em;flex:none}
+header a svg.mx-emblem{width:1.6em;color:inherit}
+/* Commands and reading surfaces only. Leave scientific series and scales intact. */
+@media screen {
+ body{font-family:var(--mx-type);color:var(--mx-ink);background:white}
+ body :is(button,input,select,textarea){font-family:inherit;font-variant-numeric:tabular-nums}
+ body header:first-of-type,body header:first-of-type>.mast,body header.bar{background:var(--mx-wine);color:white}
+ body header:first-of-type :is(a,.brand,button){color:white}
+ body header:first-of-type :is(.brand span,.edition,.scope,.edition strong){color:#ffe8ee}
+ body header:first-of-type .brand img{content:url("../track-a-assets/mark.svg");filter:brightness(0) invert(1);object-fit:contain}
+ body header:first-of-type .brand svg{color:white}
+ body header:first-of-type #domain{color:white}
+ body header:first-of-type button#lang,html[lang=es] body header nav a[lang=es],html[lang=en] body header nav a[lang=en]{color:var(--mx-wine);background:white;border-color:white;font-weight:650}
+ body header:first-of-type button#lang:is(:hover,:focus-visible){color:var(--mx-orange)}
+ body header:first-of-type .skip[href],body .skip[href]:focus{background:white;color:var(--mx-blue)}
+ body header:first-of-type :is(a,button)[aria-current]:not([aria-current=false]){background:var(--mx-scarlet);color:white}
+ body header:first-of-type :is(a,button):is(:hover,:focus-visible){color:var(--mx-hot);background:var(--mx-wine)}
+ body .mx-return{display:flex;align-items:center;gap:clamp(15px,2.4vw,36px);padding:0 4%;margin:0;background:#eeefef;border-bottom:1px solid var(--mx-hair);white-space:nowrap;line-height:1.15}
+ body .mx-return a{font:550 clamp(13px,1.14vw,15px)/1.1 var(--mx-type);text-decoration:none;color:var(--mx-ink);min-height:37px;display:inline-flex;align-items:center}
+ body .mx-return a:first-child{color:var(--mx-red)}
+ body .mx-return a:is(:hover,:focus-visible){color:var(--mx-orange)}
+ body main :is(h1,.rtitle h1,.hero h1,.labTitle h1,.intro h1){font:640 clamp(1.82rem,3vw,2.85rem)/1.1 var(--mx-type);letter-spacing:-.036em}
+ body main h2{font-family:var(--mx-type);font-weight:620;letter-spacing:-.025em}
+ body main :is(button,select,a.cta,.btn,.modes,.modes a,.opt,.preset){border-radius:1px}
+ body main :is(.rtitle .cta,.rprose .cta,.inline a:not(.primary),.textLink,.links a:not(.primary),.minor a,.files a,.reset,.subtle,.actions #csv){color:var(--mx-blue);background:white}
+ body main .actions #csv{border:1px solid currentColor}
+ body main :is(.kicker,.eyebrow,.rtitle .rsmall,.labTitle .eyebrow){color:var(--mx-red)}
+ body main .kicker::before{background:currentColor}
+ body main :is(.kicker b,.kicker span:only-child){color:inherit}
+ body main :is(.introBox,.answer,.curve,.dark) :is(.kicker,.eyebrow){color:#e1effa}
+ body main :is(.introBox,.answer,.curve,.dark) :focus-visible{outline-color:var(--mx-hot)}
+ body main :is(button.primary:not(#csv),a.primary,.btn:not(.subtle),.modes [aria-current],.steps [aria-current] span){
+  background:var(--mx-red);border-color:var(--mx-red);color:white
+ }
+ body main .steps [aria-current]{color:var(--mx-red);font-weight:630}
+ body main .steps .done:not([aria-current]),body main .steps .done:not([aria-current]) span{color:var(--mx-green);font-weight:610}
+ body main :is(.seg,.rseg,.presets,.settings,.switch,.filters,.tools,.options,.choices,.modes,.presetRow,#kcl-tabs) :is(button[aria-pressed=true],[role=tab][aria-selected=true]),
+ body main #kcl-tabs button[aria-selected=true],body main .opt:has(:checked){
+  color:var(--mx-red);border-color:var(--mx-red);box-shadow:inset 0 0 0 1px currentColor;background:#fff3f6;font-weight:625
+ }
+ body main .presets .preset[aria-pressed=true] span{color:inherit}
+ body main :is(.tabs,.chips) button[aria-pressed=true],body main button[aria-pressed=true]:not(:is(.rseg,.presets,.settings,.tools,.seg,.switch,.filters,.options,.choices,.modes,.presetRow) *){
+  background:#fff3f6;color:var(--mx-red);border-color:var(--mx-red);font-weight:620;box-shadow:inset 0 0 0 1px var(--mx-red)
+ }
+ body main :is(.tabs,.chips) button[aria-pressed=true]:is(:hover,:focus-visible){color:var(--mx-orange);box-shadow:inset 0 0 0 1px currentColor}
+ body main .challenge{background:#f2f3f3;color:var(--mx-ink);border-color:var(--mx-hair)}
+ body main .challenge button{color:var(--mx-red);border:1px solid currentColor;background:white}
+ body main input:is([type=range],[type=radio],[type=checkbox]){accent-color:var(--mx-red)}
+ body main input:is([type=range],[type=radio],[type=checkbox]):is(:active,:hover,:focus-visible){accent-color:var(--mx-orange)}
+ body :is(a,button,input,textarea,select,summary):focus-visible{outline:2.5px solid var(--mx-orange);outline-offset:3px}
+ body :is(header,footer) :is(a,button):focus-visible{outline-color:var(--mx-hot);outline-offset:1px}
+ body main :is(.btn,.modes a,.preset[aria-pressed],.reset,button:not(:disabled),.cta,.links a,.primary,.opt,summary):is(:hover,:focus-visible),body main .actions #csv:is(:hover,:focus-visible){
+  color:var(--mx-orange);background:#fff5ee;border-color:currentColor
+ }
+ body main :is(.inline,.rtitle,.rprose,.files) a:is(:hover,:focus-visible){color:var(--mx-orange);background:#fff5ee}
+}
+@media print{.mx-return{display:none!important}}
+
+
+@media screen and (max-width:380px){
+ body .mx-return{gap:0;justify-content:space-between;padding-inline:12px}
+ body .mx-return a{font-size:12.5px}
+}
+@media screen and (max-width:445px){
+ body header .bar .brand:has(svg.mx-emblem){gap:5px}
+ body header .bar .brand svg.mx-emblem{display:block;width:24px;height:auto;flex:none}
+}

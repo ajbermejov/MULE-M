@@ -1,3 +1,35 @@
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+/* Valores del diseño aprobado. Integrar por función en cada componente. */
+:root {
+  --mx-brand-type: 'Barlow', 'Barlow Condensed', sans-serif;
+  --mx-identity-type: Montserrat, 'Plex', Arial, sans-serif;
+  --mx-web-sidebar: #e8e9e9;
+  --mx-web-contact: #e0e1e1;
+  --mx-contact-name: #32383e;
+  --mx-footer: #222528;
+  --mx-footer-text: #e2e4e6;
+  --mx-footer-link: #b4d8ff;
+  --mx-tab-tile: #22292f;
+  --mx-tab-pulse: #ffa461;
+}
+
 *{box-sizing:border-box}
 :host{all:initial;display:block;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142a40;color-scheme:light}
 [hidden]{display:none!important}
@@ -44,3 +76,41 @@ footer{padding:16px 15px;font-size:12px;color:#475f74}
 .rail:has(nav[hidden]) .launch:before{display:none}
 details a{min-height:38px;align-items:center}}
 @media print{.rail,.shade{display:none}}
+
+/* Styles live inside the navigation shadow root. */
+:host{font:400 14px/1.35 var(--mx-type);color:var(--mx-ink);font-variant-numeric:tabular-nums}
+.rail,.rail:has(nav[hidden]){background:var(--mx-rail);border-color:var(--mx-hair)}
+.rail .launch{position:relative;min-height:var(--mx-bar,58px);background:var(--mx-scarlet);font:580 16px/1.2 var(--mx-type);padding-inline:19px}
+.rail .launch[aria-expanded=true]::after{content:"";position:absolute;top:calc(50% - 5px);right:18px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(-45deg);width:9px;height:9px}
+.rail .launch:hover,.rail:has(nav[hidden]) .launch:hover{background:#942f00;color:white}
+.rail nav{padding-bottom:10px}
+.signature{border-color:var(--mx-hair);margin:0 18px;padding:17px 0 15px;color:var(--mx-ink)}
+.signature a{display:inline-flex;font:630 18px/1.18 var(--mx-type);letter-spacing:-.03em;color:var(--mx-red)}
+.signature a:after{content:"→";margin-left:.5em}
+.signature div{color:var(--mx-muted);font-size:13px;font-weight:450;margin:6px 0 0}
+.signature small,.signature span{color:var(--mx-muted)}
+nav p{color:var(--mx-muted);font:500 12px/1.2 var(--mx-type);letter-spacing:.065em;margin:19px 18px 6px}
+nav summary{font-weight:585;letter-spacing:-.01em;line-height:1.28;padding:10px 12px 10px 17px}
+nav summary::before,.cell-disclosure::before{border-color:currentColor}
+nav summary small,nav details a b{font:400 12px/1.4 var(--mx-mono);color:var(--mx-muted)}
+nav details{border-color:var(--mx-hair)}
+nav details a{color:var(--mx-ink);padding:8px 8px 8px 28px;line-height:1.34;font-size:14px}
+nav :is(#docs,#research) a{color:var(--mx-blue)}
+nav details a[aria-current],nav :is(#docs,#research) a[aria-current],nav .cell-heading.current a{color:var(--mx-red);background:white;font-weight:650;border-left-color:var(--mx-red)}
+nav details a[aria-current] b,nav .cell-heading.current a b{color:var(--mx-red)}
+nav :is(summary,a,.cell-disclosure):is(:hover,:focus-visible){background:#fff;color:var(--mx-orange)!important}
+nav a:hover{text-decoration:underline;text-underline-offset:3px}
+nav footer svg.mx-emblem{width:23px;height:auto;vertical-align:-.09em;margin-right:6px}
+nav footer{margin:0;padding:16px 18px;font-size:12.5px;line-height:1.45;color:var(--mx-muted)}
+@media(max-width:1239px){
+ .rail .launch{min-height:46px}
+ .rail:has(nav[hidden]) .launch{background:var(--mx-scarlet);font:560 14px/1 var(--mx-type)}
+ nav details a{min-height:40px}
+}
+
+nav #research details{border-top:1px solid var(--mx-hair);background:#ffffff75;border-bottom:0}
+nav #research details>summary{padding-left:29px;font-size:13.5px}
+nav #research details>summary:before{transform:rotate(45deg)}
+nav #research details[open]>summary:before{transform:rotate(135deg)}
+nav #research[open]>summary,nav #research details[open]>summary{color:var(--mx-red)}
+nav #research details a{padding-left:40px;font-size:13.5px}

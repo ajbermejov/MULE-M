@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.11.1',pilot=version==='1.11.1';
+const version='1.12.0',pilot=version==='1.12.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -53,12 +53,12 @@ function openMenu(open){
  page.classList.toggle('mm-open',open);
  launch.setAttribute('aria-expanded',String(open));
  nav.hidden=!open;shade.hidden=!open||!mobile.matches;
- launch.textContent=(open?'‹  ':'☰  ')+'Navigation';
+ launch.textContent=open?'Laboratory':'☰  Laboratory';
  launch.title=open?'Hide navigation':'Show navigation';
  launch.setAttribute('aria-label',launch.title);
  if(opening){
   const group=nav.querySelector('[aria-current]')?.closest('details');
-  if(group&&!group.open)group.open=true;
+  for(let d=group;d;d=d.parentElement?.closest('details'))d.open=true;
   if(nav.querySelector('.cell-heading.current'))showCellViews(true);
   revealCurrent();
  }
@@ -113,10 +113,20 @@ function populate(){
  const focusedId=root.activeElement?.id;
  nav.replaceChildren();
  const mast=element('div','',nav);mast.className='signature';
- const brand=element('a','MULE-M',mast);brand.href=base+'laboratorio.html'+lang+'#torax';brand.title='Open module 08';brand.setAttribute('aria-label','MULE-M interactive laboratory, module 08');
- element('span',version,mast);
+ const brand=element('a','All 20 modules',mast);
+ brand.href=base+'index.html?lang=en#modules';
+ const directory=element('div','',mast);
+ const start=element('a','Lab home',directory);
+ start.href=base+'index.html';
+ directory.append(' / ');
+ const lesson=window.muleLesson?.context();
+ const science=element('a',lesson?'← '+lesson[0]:'Science site',directory);
+ science.href=lesson?lesson[1]:new URL('https://mule-m.org/index.html',new URL(base, location.href)).href;
+ science.title='MULE-M science website';
+ science.referrerPolicy='no-referrer';
+ science.className='mx-science';
+ start.style.fontSize=science.style.fontSize='14px';
  element('div','Multiscale Laboratory for Electrocardiology – Modeling',mast).lang='en';
- element('small','Alejandro Bermejo',mast);
  const section=(id,title,badge,defaultOpen=false)=>{
   const d=element('details','',nav);d.id=id;
   const summary=element('summary',title,d);
@@ -173,9 +183,9 @@ function populate(){
  item(vg,'ord.html'+lang,'O’Hara–Rudy',ord&&!['#pairs','#gkr'].includes(hash));
  item(vg,'ord.html'+lang+'#gkr','GKr gradient',ord&&hash==='#gkr');
  item(vg,'ord.html'+lang+'#pairs','88 paired comparisons',ord&&hash==='#pairs');
- item(vg,'vasos.html?lang=en','05 · Fixed charge',false);
- const phys=section('phys','Ventricular pathophysiology','',lab&&pos===7);
- item(phys,'st.html?lang=en&view=tissue','ST–T · Tissue and gradients');
+ item(vg,'vasos.html?lang=en','Fixed charge',file==='vasos.html');
+ const phys=section('phys','Pathophysiology');
+ item(phys,'st.html?lang=en&view=tissue','ST–T tissue and gradients',file==='st.html'&&query.get('view')==='tissue');
  item(phys,'fisiopatologia.html'+lang,'Transient ischemia',file==='fisiopatologia.html');
  item(phys,'staff/index.html'+lang,'Local STAFF III viewer',staff);
  if(pilot){
@@ -183,25 +193,33 @@ function populate(){
   item(phys,'tv.html'+lang,'Ventricular tachycardia',file==='tv.html');
  }
  const res=section('research','Research');
- item(res,'explorar.html?lang=en','ST–T and Gₓ · Overview');
- item(res,'explorar130.html?lang=en','Study 130 · Move the probe');
- item(res,'st.html?lang=en','ST–T · Measurement');
- item(res,'st.html?lang=en&view=validation','ST–T · Validation');
- item(res,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
- item(res,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
- item(res,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
- item(res,'apd-islands.html'+lang,'APD islands and layers',file==='apd-islands.html');
+ res.append(vg,phys);
+ const recovery=section('recovery','Repolarization');
+ const compare=section('comparison','Model comparisons');
+ res.append(recovery,compare);
+ item(recovery,'explorar.html?lang=en','ST–T and Gₓ overview',file==='explorar.html');
+ item(recovery,'explorar130.html?lang=en','Study 130, move the probe',file==='explorar130.html');
+ item(recovery,'st.html?lang=en','ST–T measurement',file==='st.html'&&(!query.has('view')||query.get('view')==='measure'));
+ item(recovery,'st.html?lang=en&view=validation','ST–T validation',file==='st.html'&&query.get('view')==='validation');
+ item(compare,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
+ item(compare,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
+ item(compare,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
+ item(recovery,'apd-islands.html'+lang,'APD islands and layers',file==='apd-islands.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);
- anchor(res,'weights','RMSE sensitivity');
- anchor(res,'experiment','Surface map');
+ anchor(compare,'weights','RMSE sensitivity');
+ anchor(compare,'experiment','Surface map');
+ if([vg,phys,recovery,compare].some(d=>d.open))res.open=true;
  anchor(doc,'anatomy','Overview');
  anchor(doc,'books','Books and downloads');
  item(doc,'guia.html'+'#reading-en','Exercise guide',file==='guia.html');
  anchor(doc,'method','Method');
  anchor(doc,'sources','References');
  anchor(doc,'privacy','Privacy and licenses');
- element('footer','Teaching and research. No clinical use.',nav);
+ const note=element('footer','MULE-M '+version,nav);
+ note.insertAdjacentHTML('afterbegin',"<svg class=\"mx-emblem\" aria-hidden=\"true\" width=\"26\" viewBox=\"-1 -4 66 36\"><path d=\"M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>");
+ element('div','Alejandro Bermejo, M.D.',note);
+ element('div','Teaching and research. No clinical use.',note);
  openMenu(hash==='#modules'&&home?true:(expanded??(!mobile.matches&&!folded)));
  nav.scrollTop=previous;
  if(focusedId)root.getElementById(focusedId)?.focus({preventScroll:true});

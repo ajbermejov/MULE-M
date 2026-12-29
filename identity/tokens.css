@@ -1,0 +1,31 @@
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+/* Valores del diseño aprobado. Integrar por función en cada componente. */
+:root {
+  --mx-brand-type: 'Barlow', 'Barlow Condensed', sans-serif;
+  --mx-identity-type: Montserrat, 'Plex', Arial, sans-serif;
+  --mx-web-sidebar: #e8e9e9;
+  --mx-web-contact: #e0e1e1;
+  --mx-contact-name: #32383e;
+  --mx-footer: #222528;
+  --mx-footer-text: #e2e4e6;
+  --mx-footer-link: #b4d8ff;
+  --mx-tab-tile: #22292f;
+  --mx-tab-pulse: #ffa461;
+}
