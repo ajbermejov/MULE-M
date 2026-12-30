@@ -2,18 +2,16 @@
 (function(){
   'use strict';
   const $=id=>document.getElementById(id);
-  const es=document.documentElement.lang==='es', tr=(a,b)=>es?b:a;
   const {experiment,absolute,N,unit}=window.Annulus;
   const {plotCurve,profile,errors}=window.Plots;
-  const locale=$('locale').getAttribute('href');
   const label=(id,value)=>{$(id).textContent=value;};
-  const dec=(v,n=1)=>v.toFixed(n).replace('.',es?',':'.').replace(/^-0([,.]0+)?$/,'0$1').replace('-','−');
+  const dec=(v,n=1)=>v.toFixed(n).replace(/^-0([.]0+)?$/,'0$1').replace('-','−');
   const fmt=v=>{
     if(v==null)return '—';
     if(v===0)return '0';
     if(v>=0.001&&v<1000)return dec(v,Math.max(0,3-Math.floor(Math.log10(v))));
     const [base,exp]=v.toExponential(2).split('e');
-    return base.replace('.',es?',':'.')+'·10'+[...String(+exp)].map(d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+    return base+'·10'+[...String(+exp)].map(d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
   };
   const error=p=>p&&Math.sqrt(p.D)*100;
   const pct=p=>p?(error(p)===0?'0':error(p)<0.01?fmt(error(p)):dec(error(p),error(p)>=100?1:2))+' %':'—';
@@ -36,25 +34,20 @@
     $('snr').value=snr;$('silent').checked=silent;
     refresh();
   }
-  function url(){
-    const args=new URLSearchParams({seed,snr,lambda,j,full:+!zoom,exact:+silent,show:+revealed});
-    if(revealed)args.set('saved',saved);
-    $('locale').href=locale+'?'+args;
-  }
   function refresh(){
     m=experiment(silent?null:snr,seed);
     $('seed').value=seed;
     $('snr').disabled=$('newNoise').disabled=silent;
     $('focus').disabled=$('useL').disabled=!m.corner;
     label('snrVal',silent?'∞ dB':snr+' dB');
-    $('snr').setAttribute('aria-valuetext',silent?tr('No noise','Sin ruido'):snr+' dB');
+    $('snr').setAttribute('aria-valuetext',silent?'No noise':snr+' dB');
     $('triangle').hidden=!m.corner;
     if(m.corner){
       for(const [name,q] of [['a',m.corner],['b',m.end]]){
         label(name+'Lambda',fmt(q.lambda));label(name+'Rho',dec(q.rho,4));label(name+'Eta',dec(q.eta,4));
       }
       const dx=m.end.rho-m.corner.rho,dy=m.corner.eta-m.end.eta;
-      label('slope',tr('Drop / run','Descenso / avance')+' ≈ '+dec(dy,4)+' / '+dec(dx,4)+' ≈ '+dec(dy/dx,4)+'  →  β ≈ '+dec(m.beta,2)+'°');
+      label('slope','Drop / run'+' ≈ '+dec(dy,4)+' / '+dec(dx,4)+' ≈ '+dec(dy/dx,4)+'  →  β ≈ '+dec(m.beta,2)+'°');
     }
     label('corner',fmt(m.corner?.lambda));
     label('beta',m.beta===null?'—':dec(m.beta,2)+'°');
@@ -67,11 +60,10 @@
     }
     const diff=Math.max(0,error(p)-error(m.best));
     label('feedback',m.snr===null?
-      tr('With exact data, λ = 0 recovers the source. Its zero residual lies outside the logarithmic plot.','Con datos exactos, λ = 0 recupera la fuente. Su residuo nulo queda fuera de la gráfica logarítmica.'):
-      diff<0.005?tr('Your current error is within 0.005 percentage points of the minimum.','Tu error actual coincide con el mínimo con una tolerancia de 0,005 puntos porcentuales.'):
-      tr('Your current error exceeds the minimum by '+dec(diff,2)+' percentage points. '+(lambda<m.best.lambda?'Try a larger λ.':'Try a smaller λ.'),
-         'Tu error supera al mínimo en '+dec(diff,2)+' puntos porcentuales. '+(lambda<m.best.lambda?'Prueba una λ mayor.':'Prueba una λ menor.')));
-    label('errorText',tr('Select a point to change λ. Both axes are logarithmic. The limit λ = 0 is not plotted.','Elige un punto para cambiar λ. Ambos ejes son logarítmicos. El límite λ = 0 no se representa.'));
+      'With exact data, λ = 0 recovers the source. Its zero residual lies outside the logarithmic plot.':
+      diff<0.005?'Your current error is within 0.005 percentage points of the minimum.':
+      'Your current error exceeds the minimum by '+dec(diff,2)+' percentage points. '+(lambda<m.best.lambda?'Try a larger λ.':'Try a smaller λ.'));
+    label('errorText','Select a point to change λ. Both axes are logarithmic. The limit λ = 0 is not plotted.');
     errors(m,p);
   }
   function probe(){
@@ -80,7 +72,6 @@
     for(const [name,v] of [['readX',p.x[j]],['readY',m.y[j]],['readT',m.truth[j]]])
       label(name,name==='readT'&&!revealed?'':dec(v,Math.abs(v)>=10?1:3));
     profile(m,p,revealed,j);
-    url();
   }
   function draw(){
     p=m.at(lambda,true);
@@ -90,18 +81,18 @@
     $('lambda').setAttribute('aria-valuetext',fmt(lambda));
     $('focus').setAttribute('aria-pressed',String(focus));$('all').setAttribute('aria-pressed',String(!focus));
     $('reveal').setAttribute('aria-pressed',String(revealed));
-    label('reveal',revealed?tr('Hide source','Ocultar fuente'):tr('Reveal source','Ver fuente'));
+    label('reveal',revealed?'Hide source':'Reveal source');
     $('task').hidden=revealed;$('comparison').hidden=!revealed;
     for(const e of document.querySelectorAll('.showTruth'))e.hidden=!revealed;
     for(const e of document.querySelectorAll('.key .cor,.key .sec'))e.hidden=!m.corner;
     for(const e of document.querySelectorAll('.key .opt'))e.hidden=!revealed||m.best.lambda===0;
     label('res',fmt(p.R));label('pen',fmt(p.P));
     const visible=plotCurve(m,p,focus,revealed);
-    const context=!m.corner?tr('No positive interior corner was found. β is undefined.','No se encontró una esquina interior positiva. β queda sin definir.'):
-      m.peaks.length>1?tr(m.peaks.length+' positive peaks. β uses the largest signed curvature.',m.peaks.length+' picos positivos. β usa el de mayor curvatura con signo.'):
-      tr('β depends on the curve. Moving λ alone leaves the angle unchanged.','β depende de la curva. Mover solo λ deja el ángulo sin cambios.');
-    const extra=lambda===0?tr('λ = 0 gives R = 0, outside the log scale. ','Con λ = 0, R = 0 queda fuera de la escala logarítmica. '):
-      visible?'':tr('Your λ is outside this view. Select Full curve. ','Tu λ queda fuera de la vista. Elige Curva completa. ');
+    const context=!m.corner?'No positive interior corner was found. β is undefined.':
+      m.peaks.length>1?m.peaks.length+' positive peaks. β uses the largest signed curvature.':
+      'β depends on the curve. Moving λ alone leaves the angle unchanged.';
+    const extra=lambda===0?'λ = 0 gives R = 0, outside the log scale. ':
+      visible?'':'Your λ is outside this view. Select Full curve. ';
     label('explain',extra+context);
     probe();
     if(revealed)compare();
@@ -111,7 +102,7 @@
     revealed=!revealed;
     saved=revealed?lambda:null;
     draw();
-    label('status',revealed?tr('Source shown. Relative error ','Fuente visible. Error relativo ')+pct(p):tr('Source hidden.','Fuente oculta.'));
+    label('status',revealed?'Source shown. Relative error '+pct(p):'Source hidden.');
   }
   const listen=(id,event,fn)=>$(id).addEventListener(event,fn);
   const click=(id,fn)=>listen(id,'click',fn);
@@ -123,7 +114,7 @@
   click('optimum',()=>choose(m.best.lambda));
   click('focus',()=>{zoom=true;draw();});
   click('all',()=>{zoom=false;draw();});
-  click('reset',()=>{reset();label('status',tr('Default settings restored.','Valores iniciales restaurados.'));});
+  click('reset',()=>{reset();label('status','Default settings restored.');});
   listen('lambda','keydown',e=>{
     const delta=({ArrowLeft:-.05,ArrowRight:.05,PageDown:-1,PageUp:1})[e.key];
     if(delta==null||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -138,7 +129,7 @@
   click('newNoise',()=>{
     seed=1+seed%9999;
     refresh();
-    label('status',tr('New noise sample. Seed ','Nueva muestra de ruido. Semilla ')+seed);
+    label('status','New noise sample. Seed '+seed);
   });
   listen('seed','change',()=>{
     if(!$('seed').checkValidity()){$('seed').reportValidity();return;}

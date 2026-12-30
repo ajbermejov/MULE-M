@@ -2,9 +2,8 @@
 (function(root){
   'use strict';
   const blue='#0040bd',red='#b10f32',orange='#b43900',green='#00694a',navy='#122f45';
-  const es=document.documentElement.lang==='es', tr=(a,b)=>es?b:a;
   const $=id=>document.getElementById(id);
-  const dec=(v,n=1)=>v.toFixed(n).replace('.',es?',':'.').replace(/^-0([,.]0+)?$/,'0$1').replace('-','−');
+  const dec=(v,n=1)=>v.toFixed(n).replace(/^-0([.]0+)?$/,'0$1').replace('-','−');
   const limit=(v,min,max)=>Math.max(min,Math.min(v,max));
   const xy=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
   const line=(x,y,X,Y,c,w=1,dash='')=>'<path d="M'+xy(x,y)+'L'+xy(X,Y)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(dash||'none')+'"/>';
@@ -70,7 +69,7 @@
     const inside=([u,v])=>u>=L&&u<=R&&v>=T&&v<=B;
     const pts=grid.map(xyP);
     let s=frame(a,x,y,ticks(xMin,xMin+W/scale,W/59),ticks(yMax-H/scale,yMax,H/38),
-      tr('Residual','Residuo')+'  ·  log₁₀ R',tr('Penalty','Penalización')+'  ·  log₁₀ P',short,short);
+      'Residual'+'  ·  log₁₀ R','Penalty'+'  ·  log₁₀ P',short,short);
     s+='<defs><clipPath id="windowL"><rect x="'+L+'" y="'+T+'" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     s+='<g clip-path="url(#windowL)">'+stroke(pts,navy,3)+'</g>';
     const [u,v]=xyP(p);
@@ -113,7 +112,7 @@
       });
       return idx<0?null:grid[idx].lambda;
     };
-    paint(a,s,tr('L-curve, log residual versus log penalty','Curva L, logaritmos del residuo y de la penalización')+(c?', β '+dec(m.beta)+'°':''));
+    paint(a,s,'L-curve, log residual versus log penalty'+(c?', β '+dec(m.beta)+'°':''));
     return !!visible;
   }
   function profile(m,p,show,j){
@@ -126,7 +125,7 @@
     const d=i=>i*360/33;
     const pts=arr=>[...arr,arr[0]].map((v,i)=>[x(d(i)),y(v)]);
     let s=frame(a,x,y,[0,90,180,270,360],amp===1.25?[-amp,0,amp]:[-amp,-amp/2,0,amp/2,amp],
-      tr('Angular position (°)','Posición angular (°)'),tr('Potential (a.u.)','Potencial (u. a.)'),short,v=>dec(v,Number.isInteger(v)?0:Math.abs(v*10-Math.round(v*10))<1e-4?1:Math.abs(v*100-Math.round(v*100))<1e-4?2:3));
+      'Angular position (°)','Potential (a.u.)',short,v=>dec(v,Number.isInteger(v)?0:Math.abs(v*10-Math.round(v*10))<1e-4?1:Math.abs(v*100-Math.round(v*100))<1e-4?2:3));
     s+=line(x(d(j)),T,x(d(j)),B,'#71869a',1.25,'4 3');
     s+=stroke(pts(m.y),blue,1.4)+stroke(pts(p.x),red,2.65);
     if(show)s+=stroke(pts(m.truth),green,2.35,'6 4');
@@ -134,7 +133,7 @@
     if(show)s+=dot(x(d(j)),y(m.truth[j]),4.5,green);
     s+=dot(x(d(j)),y(p.x[j]),4.9,red);
     a.svg.pick=X=>Math.round(limit((X-L)/W,0,1)*33)%33;
-    paint(a,s,tr('Potential around the rings','Potencial a lo largo de los anillos'));
+    paint(a,s,'Potential around the rings');
     rings(m,p,j,amp);
   }
   function rings(m,p,j,amp){
@@ -167,7 +166,7 @@
     const size=w<157?9.5:11.5;
     s+=text(lo-4,base+6,'−'+short(amp),'end','#f4faff',size)+text(cx+a+4,base+6,'+'+short(amp),'start','#f4faff',size);
     svg.pick=(x,y)=>(Math.round(Math.atan2(cy-y,x-cx)*33/(2*Math.PI))+33)%33;
-    paint({svg,w,h},s,tr('Outer measurements and inner estimate','Medidas exteriores y estimación interior'));
+    paint({svg,w,h},s,'Outer measurements and inner estimate');
   }
   function errors(m,p){
     const a=axes('errorPlot'),{L,T,W,H,B}=a;
@@ -177,7 +176,7 @@
     const lo=Math.floor(Math.min(...grid.map(logE))),hi=Math.ceil(Math.max(...grid.map(logE)));
     const x=t=>L+5+(W-10)*(t+16)/18,y=d=>T+6+(H-12)*(hi-d)/(hi-lo);
     const sx=v=>x(v.t),sy=v=>y(logE(v));
-    let s=frame(a,x,y,W<355?[-16,-10,-4,2]:[-16,-13,-10,-7,-4,-1,2],ticks(lo,hi,H/42),'log₁₀ (λ / σ₁²)',tr('log₁₀ error (%)','log₁₀ error (%)'),short,short);
+    let s=frame(a,x,y,W<355?[-16,-10,-4,2]:[-16,-13,-10,-7,-4,-1,2],ticks(lo,hi,H/42),'log₁₀ (λ / σ₁²)','log₁₀ error (%)',short,short);
     s+=stroke(grid.map(v=>[sx(v),sy(v)]),navy,2.7);
     function mark(q,fn,col){
       if(!q||!q.lambda)return;
@@ -186,7 +185,7 @@
     mark(corner,diamond,blue);mark(best,tri,green);
     if(p.lambda)mark(p,(X,Y)=>chosen(X,Y,[corner,best].some(q=>q?.lambda&&Math.hypot(X-sx(q),Y-sy(q))<12)),red);
     a.svg.pick=X=>root.Annulus.absolute(limit((X-L-5)/(W-10)*18-16,-16,2));
-    paint(a,s,tr('Log relative error against log relative parameter','Logaritmo del error relativo según el logaritmo del parámetro relativo'));
+    paint(a,s,'Log relative error against log relative parameter');
   }
   root.Plots={plotCurve,profile,errors};
 })(globalThis);

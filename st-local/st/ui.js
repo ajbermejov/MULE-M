@@ -19,7 +19,7 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge=tr('ST–T y Gₓ','ST–T and Gₓ');
 function shell(){
- const version='1.17.0';
+ const version='1.17.1';
  const other=tr('en','es');
  const url=new URL(location.href);url.searchParams.set('lang',other);
  if(['student','teacher'].includes(page))url.pathname=url.pathname.replace(/-(en|es)\.html$/,'-'+other+'.html');

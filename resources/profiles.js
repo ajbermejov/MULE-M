@@ -312,14 +312,14 @@ function sameJSON(expected,actual,tolerance=0){
     Object.prototype.hasOwnProperty.call(actual,k)&&sameJSON(expected[k],actual[k],tolerance));
 }
 // The format identifies the numerical protocol. The producer version identifies the software.
-const labSession11={producer:'MULE-M',version:'1.17.0'};
+const labSession11={producer:'MULE-M',version:'1.17.1'};
 // Website 1.9.1 reads the 1.14.0 profile exporter.
 const profileSession11={producer:'MULE-M',version:'1.14.0'};
 const previous11=['1.1.0','1.1.1','1.2.0','1.2.1','1.2.2','1.2.3','1.3.0','1.3.1','1.3.2','1.3.3','1.3.4','1.3.5','1.4.0','1.4.1','1.4.2','1.5.0','1.5.1','1.5.2','1.6.0','1.6.1','1.7.0','1.8.0','1.8.1','1.8.2','1.9.0','1.9.1','1.9.2','1.10.0','1.11.0','1.11.1','1.12.0','1.12.1','1.12.2'];
 function sessionSource11(x,format){
  if(!('format' in x)&&!('producer' in x)&&previous11.includes(x.version))return 'archive';
  if(x.format!==format)throw Error();
- if(x.producer===labSession11.producer&&[labSession11.version,'1.16.0','1.15.0','1.14.1',profileSession11.version,'1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version))return 'laboratory';
+ if(x.producer===labSession11.producer&&[labSession11.version,'1.17.0','1.16.0','1.15.0','1.14.1',profileSession11.version,'1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version))return 'laboratory';
  if(format==='I11-ORd-fixed/1'&&x.producer==='mule-m-science'&&['1.9.0','1.8.0','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(x.version))return 'website';
  throw Error();
 }
@@ -462,20 +462,20 @@ function measure12({T,lang,leads,lead,ecg,visible,colors,dashes,save,restore}){
   id('cursorResult122').textContent=`A = ${A} ms, B = ${B} ms, B − A = ${B-A} ms`;
   const rows=series.map(s=>({...row12(s.values,kind,A,B),name:s.name,color:s.color}));
   const marks=rows.filter(s=>!s.peak.error).map(s=>({...s.peak,color:s.color}));
-  figure={series,caption:`MULE-M 1.17.0    ${leadName} (${labels[kind]})`,cursors:[A,B],marks};
+  figure={series,caption:`MULE-M 1.17.1    ${leadName} (${labels[kind]})`,cursors:[A,B],marks};
   id('wave12').innerHTML=waveSVG12({...figure,mobile:dlg.clientWidth<680});
   let html=rect([('Profile'),('Peak µV'),'t ms','A µV','B µV','B − A µV',('Width ms'),'∫V µV·ms','∫|V| µV·ms'],rows.map(r=>[r.name,errors[r.peak.error]||f(r.peak.value),f(r.peak.idx*2,0),f(r.A),f(r.B),signed(r.dv),f(r.width),f(r.signed),f(r.absolute)]));
   const pairs=rows.flatMap((u,i)=>rows.slice(0,i).map(z=>[u.name+' − '+z.name,u.peak.value-z.peak.value,2*(u.peak.idx-z.peak.idx)]));
   if(pairs.length)html+=rect([('Peaks'),'ΔV µV','Δt ms'],pairs.map(([s,x,t])=>[s,signed(x),signed(t,0)]));
   id('read12').innerHTML=html;
-  csv=[['version','method','lead','criterion','reference_uV','window_ms','step_ms','cursor_A_ms','cursor_B_ms','zone','background'],['1.17.0','I11-ORd-fixed',leadName,kind,0,'180..560',2,A,B,zone,zone==='whole'?null:base],
+  csv=[['version','method','lead','criterion','reference_uV','window_ms','step_ms','cursor_A_ms','cursor_B_ms','zone','background'],['1.17.1','I11-ORd-fixed',leadName,kind,0,'180..560',2,A,B,zone,zone==='whole'?null:base],
    ['profile','status','peak_uV','peak_ms','A_uV','B_uV','B_minus_A_uV','half_width_ms','area_uV_ms','absolute_area_uV_ms'],
    ...rows.map(r=>[r.name,r.peak.error||'ok',r.peak.value,r.peak.error?null:2*r.peak.idx,r.A,r.B,r.dv,r.width,r.signed,r.absolute]),
    ['peaks','delta_uV','delta_ms'],...pairs.map(r=>r.map(x=>Number.isNaN(x)?null:x)),['time_ms',...series.map(s=>s.name+'_uV')],...Array.from({length:191},(_,j)=>[180+2*j,...series.map(s=>s.values[90+j])])];
  }
  for(const i of ['A','B'])id('cur'+i).oninput=e=>{cfg[i]=+e.target.value;render()};
  id('pMode').onchange=e=>{cfg.kind=e.target.value;render()};
- const name='MULE-M-1.17.0-T-'+leadName;
+ const name='MULE-M-1.17.1-T-'+leadName;
  for(const fmt of ['SVG','PNG'])id('ex'+fmt).onclick=()=>{
    const {A,B}=cfg,exportPlot=document.createElement('div');
    exportPlot.innerHTML=waveSVG12({...figure,footer:`${region}    A = ${A} ms    B = ${B} ms    Δt = ${B-A} ms    ${('Reference')} 0 µV`});

@@ -1,11 +1,14 @@
-# MULE-M 1.17.0
+# MULE-M 1.17.1
 
+<a id="mule-m-1170"></a>
 <a id="mule-m-1160"></a>
 <a id="mule-m-1150"></a>
 <a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.17.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.0)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.17.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
+
+[Laboratory 1.17.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.0)
 
 [Laboratory 1.16.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.16.0)
 
@@ -17,7 +20,7 @@
 
 [Laboratory 1.13.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
-Try [Noise and the L-curve](l-curve.html) or [El ruido y la curva L](l-curve-es.html). Compare the corner with your estimate and the known source in a synthetic inverse problem. The [exercise guide](guia.html#l-curve) explains the steps.
+Try [Noise and the L-curve](l-curve.html). Compare the corner with your estimate and the known source in a synthetic inverse problem. The [exercise guide](guia.html#l-curve) explains the steps.
 
 Open **Module 12 · Track A V3** online for [guided practice and free exploration](https://ajbermejov.github.io/MULE-M/anatomy-speed.html), the [worksheet](https://ajbermejov.github.io/MULE-M/worksheet.html) and the [instructor key](https://ajbermejov.github.io/MULE-M/instructor.html). To work offline, extract the entire ZIP and open `anatomy-speed.html`, `worksheet.html` or `instructor.html`. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -103,7 +106,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-For offline use, extract the complete 1.17.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.17.1 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 

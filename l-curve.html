@@ -1,23 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Reconstruct a synthetic potential from 33 measurements. Vary noise and Tikhonov regularization, measure the angle β and check the error against the known source.">
 <link rel="canonical" href="https://mule-m.org/l-curve.html">
-<link rel="alternate" hreflang="en" href="https://mule-m.org/l-curve.html">
-<link rel="alternate" hreflang="es" href="https://mule-m.org/l-curve-es.html">
-<link rel="alternate" hreflang="x-default" href="https://mule-m.org/l-curve.html">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Noise and the L-curve | MULE-M</title>
 <link rel="icon" href="track-a-assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="identity/tokens.css">
 <link rel="stylesheet" href="identity/type.css">
-<link rel="stylesheet" href="l-curve-assets/practice.css">
+<link rel="stylesheet" href="l-curve-assets/practice.css?v=2">
 <script defer src="l-curve-assets/model.js"></script>
-<script defer src="l-curve-assets/plots.js"></script>
-<script defer src="l-curve-assets/practice.js"></script>
+<script defer src="l-curve-assets/plots.js?v=2"></script>
+<script defer src="l-curve-assets/practice.js?v=2"></script>
 </head>
 <body class="lab">
 <a class="skip" href="#main">Skip to the experiment</a>
@@ -25,7 +22,6 @@
 <nav aria-label="Practice navigation">
 <a href="index.html?view=overview#studies">← Experiments</a>
 <a href="#method">Method</a>
-<a class="locale" id="locale" href="l-curve-es.html" lang="es">Español</a>
 </nav></div></header>
 <main id="main" class="wrap" tabindex="-1">
 <section class="intro">
@@ -93,7 +89,7 @@
 <div class="prow showTruth" hidden><span>Source x</span><b id="readT"></b></div>
 </div></div>
 <svg id="profiles" role="img" aria-describedby="spaceText"></svg>
-<figcaption id="spaceText">One instant at 33 positions, in arbitrary units (a.u.). Choose an angle on either plot. Both scales adapt to the largest amplitude. Blue on the rings means negative, orange means positive.</figcaption>
+<figcaption id="spaceText">One instant at 33 positions, in arbitrary units (a.u.). Choose an angle on either plot. Both scales adapt to the largest amplitude. Blue indicates negative potentials on the rings. Orange indicates positive potentials.</figcaption>
 </figure>
 </section>
 </div>
@@ -121,22 +117,22 @@
 <div><h3>Remove the noise</h3><p>With exact data, can you recover the source without a penalty? Why might the curve lack a corner? Repeat with another noise sample.</p><button type="button" id="exact">Try exact data ↑</button></div>
 </div>
 <details id="answers"><summary>What to look for</summary>
-<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. A large penalty shrinks the estimate towards zero and can erase real features.</p>
+<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. A large penalty shrinks the estimate toward zero and can erase real features.</p>
 <p>The corner uses only the model and the measurements. The error minimum also needs the source. The two choices need not agree. For fixed data, moving λ changes your point but leaves β unchanged. Different noise samples at the same signal-to-noise ratio can give different angles. Try seed 1 at 30 and 50 dB. In this example β increases as noise decreases. The angle is not a universal noise scale.</p>
 <p>Here the same finite model generates and inverts the data. All 32 retained modes have nonzero gain. Without noise, λ = 0 recovers the source up to rounding. The noise amplification that often produces a steep branch disappears. A positive corner can be absent, depending on the source and the interval searched. This ideal limit does not establish accuracy in ECGI.</p>
 </details>
 </section>
 <section id="method">
 <h2>Method and limits</h2>
-<p>A two-dimensional example inspired by electrocardiographic imaging (ECGI). The rings represent a prescribed source and a measurement boundary in a passive conductor. There is no atrial anatomy, time evolution, electrode displacement or patient data. β alone cannot identify the cause of an error or certify a reconstruction.</p>
+<p>A two-dimensional example inspired by electrocardiographic imaging (ECGI). The rings represent a prescribed source and a measurement boundary in a passive conductor. There is no atrial anatomy, time evolution, electrode displacement, or patient data. β alone cannot identify the cause of an error or certify a reconstruction.</p>
 <details><summary>From the inner ring to the measurements</summary>
-<p>We solve Laplace’s equation in a homogeneous annulus with radius ratio q = 0.54, prescribed inner potential and zero normal current at the outer boundary. For each of 33 angles θⱼ = 2πj/33, j = 0,…,32, we sample the function below, subtract its mean and divide by its maximum absolute value to obtain x.</p>
+<p>We solve Laplace’s equation in a homogeneous annulus with a radius ratio of q = 0.54, a prescribed inner potential, and zero normal current at the outer boundary. For each of 33 angles θⱼ = 2πj/33, j = 0,…,32, we sample the function below, subtract its mean, and divide by its maximum absolute value to obtain x.</p>
 <p class="eq">f(θ) = exp[5(cos(θ − 1.42) − 1)] − 0.82 exp[3(cos(θ − 4.12) − 1)]</p>
 <p>We propagate the trigonometric interpolant. Each orthonormal sine and cosine pair of order k = 1,…,16 has gain σₖ = 2qᵏ/(1 + q²ᵏ), from the radial solution proportional to rᵏ + r⁻ᵏ with outer radius 1. The constant mode is removed by mean referencing. A maps inner samples to outer samples. Lines between plotted samples are visual guides.</p>
 <p>We draw independent standard normal variates before centering and rescaling (Mulberry32 and Box–Muller). For each sample we take two successive uniform values u and v from Mulberry32 and use √(−2 ln(1−u)) cos(2πv). The seed fixes the direction of the noise vector. Increasing SNR by 20 dB divides its amplitude by 10.</p>
 <p class="eq">y = Ax + e &nbsp; · &nbsp; SNR = 20 log₁₀(‖Ax‖₂ / ‖e‖₂) dB</p>
 </details>
-<details><summary>Tikhonov, corner and angle β</summary>
+<details><summary>Tikhonov regularization, the corner, and the angle β</summary>
 <p>Zero-order Tikhonov regularization minimizes R + λP. The multiplier is λ itself. Each data coefficient is multiplied by σₖ/(σₖ² + λ).</p>
 <p class="eq">R = ‖Ax̂<sub>λ</sub> − y‖₂² &nbsp; · &nbsp; P = ‖x̂<sub>λ</sub>‖₂² &nbsp; · &nbsp; (ρ, η) = (log₁₀ R, log₁₀ P)</p>
 <p id="rangeInfo">The left and right arrow keys move by 0.05 decades and Page Up or Page Down by one decade. The far left selects λ = 0. For positive λ the slider is logarithmic. We sample t = log₁₀(λ/σ₁²) from −16 to 2 with 80 intervals per decade. For increasing t, the signed curvature uses analytic derivatives. We refine local maxima by golden-section search and select the highest positive interior peak above both endpoints.</p>
@@ -146,7 +142,7 @@
 <p>We compare the relative error ‖x̂<sub>λ</sub> − x‖₂ / ‖x‖₂ with its numerical minimum over the sampled interval, refining local minima and checking the unregularized limit separately. The minimum uses information unavailable in real measurements.</p>
 </details>
 <details><summary>Scientific references</summary><p>Noise generator · <a href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c" rel="noreferrer">Mulberry32</a>, Tommy Ettinger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a>.</p>
-<p>The printed notation in equation 9 is ambiguous in scale and sign. We interpret the two orders of magnitude in §2.4.2 as multiplication by 100. Following the geometry of figure 1a, we report the positive magnitude of the downward angle. This is our implementation with squared norms, one spatial snapshot and our own parameter grid.</p>
+<p>The printed notation in equation 9 is ambiguous in scale and sign. We interpret the two orders of magnitude in §2.4.2 as multiplication by 100. Following the geometry of figure 1a, we report the positive magnitude of the downward angle. This is our implementation with squared norms, one spatial snapshot, and our own parameter grid.</p>
 <ul><li>R. Molero, M. Martínez-Pérez, C. Herrero-Martín, J. Reventós-Presmanes, I. Roca-Luque, L. Mont, A. M. Climent &amp; M. S. Guillem (2024). <a href="https://doi.org/10.1016/j.compbiomed.2024.109141" rel="noreferrer">Computers in Biology and Medicine 182, 109141</a>. <a href="https://riunet.upv.es/server/api/core/bitstreams/2f657fb6-81c7-419e-b17c-57f854c2f22b/content#page=3" rel="noreferrer">Full text</a> · <a href="https://ars.els-cdn.com/content/image/1-s2.0-S0010482524012265-mmc1.docx" rel="noreferrer">Supplement</a>.</li>
 <li>P. C. Hansen &amp; D. P. O’Leary (1993). <a href="https://doi.org/10.1137/0914086" rel="noreferrer">The Use of the L-Curve in the Regularization of Discrete Ill-Posed Problems</a>. SIAM Journal on Scientific Computing 14, 1487–1503.</li></ul>
 </details>
