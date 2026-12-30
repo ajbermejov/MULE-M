@@ -1,10 +1,10 @@
 # MULE-M · Reproducible experiments
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.14.1 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.15.0 package for Chapters 20–24.
 
 ## Transient ischemia
 
-[Teaching lab](fisiopatologia.html) and [research viewer](staff/index.html). In the lab, reverse the vector and examine the sign of the ST change across twelve leads. Compare the levels using a common reference and after aligning the baselines. All teaching traces are synthetic and work offline.
+[Teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html) and [research viewer](https://ajbermejov.github.io/MULE-M/staff/index.html). In the lab, reverse the vector and examine the sign of the ST change across twelve leads. Compare the levels using a common reference and after aligning the baselines. All teaching traces are synthetic and work offline.
 
 The viewer opens without data. To view the 16 private pilot cases, load the verified file. The public ZIP excludes the importer and STAFF III recordings. For offline use open `fisiopatologia.html` or `staff/index.html` in the extracted folder. See the [method](staff/METODO.md) and [terms](staff/LEEME.txt).
 
@@ -83,7 +83,7 @@ Use a fresh directory. Creating `PAUSE` there stops the batch after active segme
 
 ## Ventricular pathophysiology pilots
 
-[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
+[Brugada pattern](https://ajbermejov.github.io/MULE-M/brugada.html) and [ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html). Original teaching diagrams and local readers. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
 
 ## Module 02 · Probe B at five discretizations
 

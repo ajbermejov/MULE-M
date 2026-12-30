@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Propagation in cardiac tissue | MULE-M 02</title>
+<meta name="description" content="Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/02/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/02/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Propagation in cardiac tissue | MULE-M 02">
+<meta property="og:description" content="Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Propagation in cardiac tissue","learningResourceType":"Experiment guide","teaches":"How much later does a wave reach a probe behind a barrier?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/02/","description":"Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#foundations">Foundations</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 02</p>
+<h1>Propagation in cardiac tissue</h1>
+<p class="intro">Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#tejido">Open module 02 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Probe B · fixed grid example</h2>
+
+<dl><div><dt>Plane wave</dt><dd>86.5253 ms</dd></div><div><dt>Partial barrier</dt><dd>98.1769 ms</dd></div><div><dt>Added delay</dt><dd>11.6516 ms</dd></div></dl>
+<p>The reference calculation uses a 0.5 mm grid, a 0.05 ms step, longitudinal diffusion of 0.2 mm²/ms and an anisotropy ratio of 3. The screen rounds the times to 86.5 and 98.2 ms.</p>
+</section>
+<div class="task">
+<h2>How much later does a wave reach a probe behind a barrier?</h2>
+<ol><li>Choose Mitchell–Schaeffer and Plane wavefront. Keep the default horizontal fibers and probe positions. Set Fixed time to 120 ms.</li>
+<li>Read Arrival B, the first upward crossing of 0.5. Select Partial barrier, set Fixed time to 120 ms again and read Arrival B.</li>
+<li>Subtract the first arrival time from the second. Compare the activation map with the route the wave takes around the barrier.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The delay includes the effect of the longer path. A delayed arrival alone cannot separate path length from local propagation speed. Grid spacing and time step also affect the estimate.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../CIENCIA.md">Probe B refinement tables (Markdown)</a></li>
+<li><a href="../03/index.html">Module 03 · Extracellular potential</a></li>
+<li><a href="https://mule-m.org/tissue.html">Place a barrier between probes <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../01/index.html"><small>Previous · 01</small>Cardiac cell</a><a rel="next" href="../03/index.html"><small>Next · 03</small>Extracellular potential</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

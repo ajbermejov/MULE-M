@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Follow-up in a simulated registry | MULE-M 19</title>
+<meta name="description" content="Move a registry cutoff and count the predictions with a follow-up ECG inside the prespecified window of 7 to 21 days.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/19/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/19/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Follow-up in a simulated registry | MULE-M 19">
+<meta property="og:description" content="Move a registry cutoff and count the predictions with a follow-up ECG inside the prespecified window of 7 to 21 days.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Follow-up in a simulated registry","learningResourceType":"Experiment guide","teaches":"Why does the coverage denominator differ from enrollment?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/19/","description":"Move a registry cutoff and count the predictions with a follow-up ECG inside the prespecified window of 7 to 21 days.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#studies">Study design</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 19</p>
+<h1>Follow-up in a simulated registry</h1>
+<p class="intro">Move a registry cutoff and count the predictions with a follow-up ECG inside the prespecified window of 7 to 21 days.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#prospectiva">Open module 19 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Day 60 · simulated follow-up</h2>
+
+<dl><div><dt>Enrolled</dt><dd>7</dd></div><div><dt>In window / predictions</dt><dd>4 / 6</dd></div><div><dt>Coverage</dt><dd>66.7%</dd></div></dl>
+<p>One model failure leaves six predictions. A late measurement and a loss to follow-up leave four usable observations in the window.</p>
+</section>
+<div class="task">
+<h2>Why does the coverage denominator differ from enrollment?</h2>
+<ol><li>Choose Demonstration and set Study cutoff to day 60. Compare the enrolled count with the number of predictions.</li>
+<li>Inspect the rows for model failure, late acquisition and loss to follow-up. Count the predictions with a measurement inside the window.</li>
+<li>Move the cutoff earlier. Follow one case through its prediction date and measurement date, then restore the latest cutoff.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The example uses fictional dates, three simulated sites, five PTB-XL recordings and two fictional cases without measurements. Coverage describes the availability of observations. If working with a local registry, keep the PR19 JSON file to reopen it.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../DATOS.md">Data handling and local files (Markdown)</a></li>
+<li><a href="../20/index.html">Module 20 · Simulated countries</a></li>
+<li><a href="https://mule-m.org/licenses.html#privacy">Privacy and public discussion <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../18/index.html"><small>Previous · 18</small>Simulated centers</a><a rel="next" href="../20/index.html"><small>Next · 20</small>Simulated countries</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

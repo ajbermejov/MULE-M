@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>From a cell model to the ECG | MULE-M 06</title>
+<meta name="description" content="Follow a plane wave from a simulated cell through tissue, the extracellular field and an idealized torso to twelve ECG leads.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/06/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/06/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="From a cell model to the ECG | MULE-M 06">
+<meta property="og:description" content="Follow a plane wave from a simulated cell through tissue, the extracellular field and an idealized torso to twelve ECG leads.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"From a cell model to the ECG","learningResourceType":"Experiment guide","teaches":"Which changes in the cell reach the ECG?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/06/","description":"Follow a plane wave from a simulated cell through tissue, the extracellular field and an idealized torso to twelve ECG leads.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#foundations">Foundations</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 06</p>
+<h1>From a cell model to the ECG</h1>
+<p class="intro">Follow a plane wave from a simulated cell through tissue, the extracellular field and an idealized torso to twelve ECG leads.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#integracion">Open module 06 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Plane wave · initial example</h2>
+
+<dl><div><dt>Cell APD90</dt><dd>288.6 ms</dd></div><div><dt>Probe arrival</dt><dd>122.3 ms</dd></div><div><dt>Lead II range</dt><dd>4.574 mV</dd></div></dl>
+<p>The first two readings describe different events. The third is the difference between the maximum and minimum of lead II over the trace.</p>
+</section>
+<div class="task">
+<h2>Which changes in the cell reach the ECG?</h2>
+<ol><li>Start with Beeler–Reuter and wait for the synchronized traces. Select Set reference.</li>
+<li>Change only the slow inward conductance. Keep propagation, torso geometry and electrode positions fixed.</li>
+<li>Compare the changes in cellular APD90, arrival at the tissue probe and peak-to-peak voltage in lead II. Move the cursor to inspect the same time in every panel.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The cell model shares parameters with module 01. The mapping from tissue columns to torso nodes can be reused when cell parameters change. This construction assumes a plane wave, so it leaves out the chamber geometry of the 3D models.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../guia.html?lang=en#i11-en">Cell profiles and ECG measurements</a></li>
+<li><a href="../09/index.html">Module 09 · Multiscale integration</a></li>
+<li><a href="https://mule-m.org/education.html#cell-profiles">Compare repolarization profiles <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../05/index.html"><small>Previous · 05</small>The twelve leads</a><a rel="next" href="../07/index.html"><small>Next · 07</small>Three-dimensional heart</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

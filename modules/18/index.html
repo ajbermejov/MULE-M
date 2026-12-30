@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Weighting a simulated multicenter study | MULE-M 18</title>
+<meta name="description" content="Compare participant and site weighting for five PTB-XL recordings distributed across three fictional sites.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/18/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/18/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Weighting a simulated multicenter study | MULE-M 18">
+<meta property="og:description" content="Compare participant and site weighting for five PTB-XL recordings distributed across three fictional sites.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Weighting a simulated multicenter study","learningResourceType":"Experiment guide","teaches":"Do small sites have the same influence as large ones?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/18/","description":"Compare participant and site weighting for five PTB-XL recordings distributed across three fictional sites.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#studies">Study design</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 18</p>
+<h1>Weighting a simulated multicenter study</h1>
+<p class="intro">Compare participant and site weighting for five PTB-XL recordings distributed across three fictional sites.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#multicentrica">Open module 18 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Demonstration · patient weighting</h2>
+
+<dl><div><dt>V01 · two cases</dt><dd>40%</dd></div><div><dt>V02 · two cases</dt><dd>40%</dd></div><div><dt>V03 · one case</dt><dd>20%</dd></div></dl>
+<p>Equal site weighting gives each site one third of the total. The single case at V03 then has more influence than either individual case at V01.</p>
+</section>
+<div class="task">
+<h2>Do small sites have the same influence as large ones?</h2>
+<ol><li>Select Demonstration, all sites and all imaging modalities. Record the primary change in root mean square error (RMSE) per participant.</li>
+<li>Switch the exploratory weighting from Per patient to Per site. Compare the weight given to V03 with the weights of V01 and V02.</li>
+<li>Exclude one site from the exploratory view. Check which summary changes and which still uses the full set of cases.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The primary calculation keeps equal participant weights across the complete demonstration. The site assignments are simulated and the example anatomy is unrelated to the ECGs. Three fictional sites cannot establish performance across real centers.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../guia.html?lang=en#results">Source comparisons and sensitivity</a></li>
+<li><a href="../19/index.html">Module 19 · Simulated registry</a></li>
+<li><a href="https://mule-m.org/reproducibility.html#scope">Scope of replication <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../17/index.html"><small>Previous · 17</small>Paired ECGs</a><a rel="next" href="../19/index.html"><small>Next · 19</small>Simulated registry</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

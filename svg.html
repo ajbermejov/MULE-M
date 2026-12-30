@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="en-US"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8dEvo3aD+UjyWlJkQDYcNsF9J0Od6wd08AVeEzYW2b0=' 'sha256-E//UrDrbzsUinpa3+zA/qT/r0hVBATn9IMzUs+iYI2E='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ventricular gradient | MULE-M</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0yMC4zMTI1IDY2IDY2Ij48cmVjdCB4PSItMSIgeT0iLTIwLjMxMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI2NiIgcng9IjgiIGZpbGw9IiMyMjI5MkYiLz48cGF0aCBkPSJNMiAyM0gxMS42TDE1LjIgMjlMMjAgLTFMMzIgMjAuNkw0NCAtMUw0OC44IDI5TDUyLjQgMjNINjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQTQ2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0KLGmD6LO3YysQt4znNHvx0kydgf6+yJApAViM7BRvU=' 'sha256-lAGavT38E/hjPYEy1MO89KOj6r9rwSZgFnfqV+1WI14='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventricular gradient and bipolar ECG | MULE-M</title>
+<meta name="description" content="Compare prescribed action potentials and coupled tissue to study the effect of spatial variation on the bipolar ECG integral.">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/svg.html?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ventricular gradient and bipolar ECG | MULE-M">
+<meta property="og:description" content="Compare prescribed action potentials and coupled tissue to study the effect of spatial variation on the bipolar ECG integral.">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/svg.html?lang=en">
+<meta property="og:site_name" content="MULE-M"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0yMC4zMTI1IDY2IDY2Ij48cmVjdCB4PSItMSIgeT0iLTIwLjMxMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI2NiIgcng9IjgiIGZpbGw9IiMyMjI5MkYiLz48cGF0aCBkPSJNMiAyM0gxMS42TDE1LjIgMjlMMjAgLTFMMzIgMjAuNkw0NCAtMUw0OC44IDI5TDUyLjQgMjNINjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQTQ2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102f40;background:#f3f6f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;padding:24px;margin:auto}header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 b,.tag{font-weight:650}.tag,small{font-size:12px;letter-spacing:1.6px;color:#00665d;text-transform:uppercase}
@@ -71,7 +78,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.14.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.15.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <style id="mx-institution">
@@ -622,7 +629,7 @@ body main :is(.seg,.tabs,.presets,.controls,.modes) button[aria-pressed=true]:no
 <main>
 <header><div><a id="home" href="index.html"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>MULE-M</a><span id="brand" class="tag"></span></div><div class="right"><button id="copy"></button><button id="reset"></button></div></header>
 <div id="feedback" role="status" aria-atomic="true"></div>
-<h1 id="title"></h1><p id="sub"></p>
+<h1 id="title">Ventricular gradient and bipolar ECG</h1><p id="sub">Compare prescribed action potentials and coupled tissue to study the effect of spatial variation on the bipolar ECG integral.</p>
 <nav id="sequence" aria-label="MULE-M"><a id="known"></a><a id="pair"></a><a id="replay"></a><a id="ord"></a><a href="vasos.html?lang=en">5. Fixed charge · local</a></nav>
 <p id="preset"></p>
 <nav id="modes"><button id="coupled"></button><button id="prescribed"></button><a href="#method" id="jump"></a></nav>
@@ -1093,7 +1100,7 @@ function init(q){
  txt('reverse','Reverse X pacing');txt('stop','Stop');
  txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
  txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
- txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.14.1, Alejandro Jesús Bermejo Valdés.');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.15.0, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -1158,7 +1165,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.14.1',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.15.0',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -1180,7 +1187,7 @@ openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.14.1';
+const version='1.15.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -1377,7 +1384,7 @@ function populate(){
  const compare=section('comparison','Model comparisons');
  res.append(recovery,compare);
  item(recovery,'explorar.html?lang=en','ST–T and Gₓ overview',file==='explorar.html');
- item(recovery,'explorar130.html?lang=en','Study 130, move the probe',file==='explorar130.html');
+ item(recovery,'explorar130.html?lang=en&caso=2','Study 130, move the probe',file==='explorar130.html');
  item(recovery,'st.html?lang=en','ST–T measurement',file==='st.html'&&(!query.has('view')||query.get('view')==='measure'));
  item(recovery,'st.html?lang=en&view=validation','ST–T validation',file==='st.html'&&query.get('view')==='validation');
  item(compare,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Anatomy from synthetic CT and MRI | MULE-M 14</title>
+<meta name="description" content="Trace a contour on a synthetic CT slice, inspect its position on the reconstructed torso and check which structures come from the template.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/14/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/14/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Anatomy from synthetic CT and MRI | MULE-M 14">
+<meta property="og:description" content="Trace a contour on a synthetic CT slice, inspect its position on the reconstructed torso and check which structures come from the template.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Anatomy from synthetic CT and MRI","learningResourceType":"Experiment guide","teaches":"Which parts of a reconstructed anatomy come from the images?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/14/","description":"Trace a contour on a synthetic CT slice, inspect its position on the reconstructed torso and check which structures come from the template.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#fitting">Fitting and evaluation</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 14</p>
+<h1>Anatomy from synthetic CT and MRI</h1>
+<p class="intro">Trace a contour on a synthetic CT slice, inspect its position on the reconstructed torso and check which structures come from the template.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#imagenes">Open module 14 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Synthetic CT · KCL 01</h2>
+
+<dl><div><dt>Image matrix</dt><dd>240 × 164 × 85</dd></div><div><dt>Slice spacing</dt><dd>5 mm</dd></div><div><dt>In-plane spacing</dt><dd>2 × 2 mm</dd></div></dl>
+<p>The depth step differs from the in-plane spacing. A displacement of one voxel therefore has different physical lengths along the three axes.</p>
+</section>
+<div class="task">
+<h2>Which parts of a reconstructed anatomy come from the images?</h2>
+<ol><li>Use the KCL 01 synthetic example. Inspect torso slice 43 and locate its intersection with the three-dimensional surface.</li>
+<li>Compare neighboring slices, then open 3D registration. Examine the reconstructed envelopes and the reported range of element volume ratios.</li>
+<li>Check the image source and the origin of each contour before interpreting a model result. Distinguish the selected anatomy from the selected image example.</li></ol>
+<h2>How to interpret the result</h2>
+<p>A positive element volume ratio checks orientation after deformation. It cannot establish anatomical accuracy. Cavities, fibers, lungs and electrode positions still depend on the template. The exercise requires no personal images.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../results/cruce/cortes.csv">Fitting and test slices (CSV)</a></li>
+<li><a href="../15/index.html">Module 15 · Individual assessment</a></li>
+<li><a href="https://mule-m.org/about.html#anatomy08">Sources of the thorax geometry <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../13/index.html"><small>Previous · 13</small>Electrical personalization</a><a rel="next" href="../15/index.html"><small>Next · 15</small>Individual assessment</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

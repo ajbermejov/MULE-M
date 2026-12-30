@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Numerical convergence of the 3D bidomain model | MULE-M 10</title>
+<meta name="description" content="Compare the effects of mesh refinement on electrical propagation and on the transfer of a prescribed cardiac source to the torso.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/10/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/10/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Numerical convergence of the 3D bidomain model | MULE-M 10">
+<meta property="og:description" content="Compare the effects of mesh refinement on electrical propagation and on the transfer of a prescribed cardiac source to the torso.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Numerical convergence of the 3D bidomain model","learningResourceType":"Experiment guide","teaches":"Can refining the mesh change the predicted ECG?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/10/","description":"Compare the effects of mesh refinement on electrical propagation and on the transfer of a prescribed cardiac source to the torso.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#heart">Heart and torso</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 10</p>
+<h1>Numerical convergence of the 3D bidomain model</h1>
+<p class="intro">Compare the effects of mesh refinement on electrical propagation and on the transfer of a prescribed cardiac source to the torso.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#bidominio3d">Open module 10 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Fixed source · U2 to U3</h2>
+
+<dl><div><dt>KCL 01</dt><dd>4.67%</dd></div><div><dt>Gerach</dt><dd>1.98%</dd></div><div><dt>Target per change</dt><dd>&lt; 2%</dd></div></dl>
+<p>The criterion requires two successive changes below 2%. Neither model met it in this comparison.</p>
+</section>
+<div class="task">
+<h2>Can refining the mesh change the predicted ECG?</h2>
+<ol><li>In Dynamic 3D bidomain, record the mesh, cell model and field step. Inspect the voltage at the cardiac probe and the ECG.</li>
+<li>Open Numerical convergence and compare waveforms on successive meshes. Identify which comparisons evolve the entire beat.</li>
+<li>Use the field transfer table below to compare U2 with U3 for trial 0. Keep the source trajectory fixed when comparing these rows.</li></ol>
+<h2>How to interpret the result</h2>
+<p>One small difference between successive meshes cannot establish convergence. The transfer test holds the source fixed, while the coupled calculation also changes propagation. The coupled beat has not met the stated convergence criterion.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../results/uniforme/campo.csv">Field transfer table (CSV)</a></li>
+<li><a href="../09/index.html">Module 09 · Multiscale integration</a></li>
+<li><a href="https://mule-m.org/signals.html#model10">Explore a precomputed cardiac mesh <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../09/index.html"><small>Previous · 09</small>Multiscale integration</a><a rel="next" href="../11/index.html"><small>Next · 11</small>ECG comparison</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

@@ -96,7 +96,7 @@ CSV exports of measured PTB-XL waveforms must travel with the [data credits in s
 
 ## Ventricular pathophysiology pilots
 
-[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. The [paired J-point exercise](brugada.html#alignment) generates its own 1,000 Hz signals in the browser and reads no files. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
+[Brugada pattern](https://ajbermejov.github.io/MULE-M/brugada.html) and [ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html). Original teaching diagrams and local readers. The [paired J-point exercise](https://ajbermejov.github.io/MULE-M/brugada.html#alignment) generates its own 1,000 Hz signals in the browser and reads no files. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
 
 ## Distribution and attribution
 

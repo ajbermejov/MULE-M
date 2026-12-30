@@ -116,7 +116,7 @@ The interaction is negative for all five ECGs after refined fitting. Omitting ea
 
 A separate implementation in Python and SciPy assembles the system by inverting affine bases, uses a different potential reference and applies sparse LU factorization. For KCL 01 at 7.5 mm and 0.25 ms, the peak absolute difference across 9 612 values was $2.40\times10^{-8}$ mV and the joint relative difference was $2.33\times10^{-8}$. Both implementations share the mesh and parameters.
 
-The static edition includes [26 simulated ECGs](results/convergencia/ondas/index.html), 22 controls and four with fitted population parameters. The filename stem matches the series identifier or includes the fitted model prefix. Omit the first column (time in milliseconds) before computing norms. Use `SHA256SUMS.txt` in the root directory to verify the web edition. The lists in subdirectories also cover research files omitted from this edition.
+The static edition includes [26 simulated ECGs](https://ajbermejov.github.io/MULE-M/results/convergencia/ondas/index.html), 22 controls and four with fitted population parameters. The filename stem matches the series identifier or includes the fitted model prefix. Omit the first column (time in milliseconds) before computing norms. Use `SHA256SUMS.txt` in the root directory to verify the web edition. The lists in subdirectories also cover research files omitted from this edition.
 
 ## Local reproduction
 

@@ -1,5 +1,6 @@
-# MULE-M 1.14.1
+# MULE-M 1.15.0
 
+<a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
 <a id="mule-m-190"></a>
@@ -17,7 +18,7 @@ The two teaching diagrams connect points placed by hand. Neither diagram uses cl
 
 The first slider moves the window along the recording. The second positions the marker within that window. Use − and + to step by one sample. Markers retain their positions in the recording when the window moves. If the active marker lies outside the window, select “Return to marker” to bring it back into view. Closing the recordings restores the teaching diagram.
 
-### [Brugada pattern](brugada.html)
+### [Brugada pattern](https://ajbermejov.github.io/MULE-M/brugada.html)
 
 In the diagram, V2 equals 1.26 × V1. The traces have the same morphology. Choose V1 or V2 and compare the two traces. Place the reference on an isoelectric segment. Mark J and a point on the T wave of the same beat. A single reference sample is sensitive to noise and drift. Shift J by one sample in each direction. To calculate the ST slope, subtract the voltage at J from the voltage at J + 80 ms and divide by 80 ms. The T marker need not coincide with the peak. A dash denotes an unavailable measurement.
 
@@ -27,7 +28,7 @@ In HUCA, switching leads preserves marker times. If J is hard to locate in V1 or
 
 Of 363 records, `basal_pattern` identifies 7 prominent type I tracings (2), 27 abnormal tracings without a subtype (1) and 329 without a pathological baseline pattern (0). The last group includes 128 with and 201 without a recorded diagnosis according to `brugada`. The list numbers indicate order within the local selection. Electrode height, mechanism and risk are not inferred.
 
-#### [Alignment and the J point](brugada.html#alignment)
+#### [Alignment and the J point](https://ajbermejov.github.io/MULE-M/brugada.html#alignment)
 
 This separate exercise uses two synthetic recordings at 1,000 Hz. A negative shift means B occurs earlier. The eight ECG leads are sums of Gaussian curves. A ninth synthetic signal, Y, is reserved for measurement. The simulation supplies both QRS onsets. It has no connection to the 100 Hz diagram, the HUCA reader, or local files.
 
@@ -41,7 +42,7 @@ At −16.5 ms, the aligned times fall between samples. Linear interpolation join
 
 A lead needs at least 50 µV peak to peak in both initial segments. At least five leads must vote within 2 ms of the median with correlation score ≥0.80. Other checks include a median score ≥0.85, median absolute deviation ≤1.5 ms, directional disagreement ≤2 ms, onset correction ≤6 ms, and change ≤1.5 ms after omitting any one lead. Shifts at or beyond ±32 ms are rejected. The displayed sign describes the current settings only. Values from −5 through +5 µV fall in an illustrative band. These engineering limits have no diagnostic meaning.
 
-### [Ventricular tachycardia](tv.html)
+### [Ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html)
 
 In the diagram, the voltage in lead II is −0.68 times the voltage in V1. A–B is the time between two manual markers. It represents QRS duration only if the markers delimit one complex in a surface lead. The electrophysiology recording does not establish a mechanism or prove that each episode was induced.
 

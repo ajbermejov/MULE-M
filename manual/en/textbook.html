@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Computational Electrocardiography: Biophysical Foundations and Numerical Methods</title>
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="description" content="Read the textbook on forward ECG modeling by Alejandro Jesús Bermejo Valdés. Access the full text, worked problems, supplementary analyses and citation files.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/manual/en/textbook.html">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/manual/en/textbook.html">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Computational Electrocardiography: Biophysical Foundations and Numerical Methods">
+<meta property="og:description" content="Read the textbook on forward ECG modeling by Alejandro Jesús Bermejo Valdés. Access the full text, worked problems, supplementary analyses and citation files.">
+<meta name="citation_title" content="Computational Electrocardiography: Biophysical Foundations and Numerical Methods">
+<meta name="citation_author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_doi" content="10.5281/zenodo.25729586">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://ajbermejov.github.io/MULE-M/manual/en/textbook.html">
+<meta name="citation_pdf_url" content="https://ajbermejov.github.io/MULE-M/manual/en/manual.pdf">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../identity/records.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","@id":"https://doi.org/10.5281/zenodo.25729586","name":"Computational Electrocardiography: Biophysical Foundations and Numerical Methods","url":"https://ajbermejov.github.io/MULE-M/manual/en/textbook.html","author":{"@type":"Person","@id":"https://orcid.org/0000-0002-8407-487X","name":"Alejandro Jesús Bermejo Valdés","givenName":"Alejandro Jesús","familyName":"Bermejo Valdés"},"datePublished":"2026-12-28","version":"1.9.2","description":"Read the textbook on forward ECG modeling by Alejandro Jesús Bermejo Valdés. Access the full text, worked problems, supplementary analyses and citation files.","inLanguage":"en","bookEdition":"1.9.2","bookFormat":"https://schema.org/EBook","numberOfPages":174,"identifier":"10.5281/zenodo.25729586","publisher":{"@type":"Organization","name":"Zenodo"},"encoding":{"@type":"MediaObject","contentUrl":"https://ajbermejov.github.io/MULE-M/manual/en/manual.pdf","encodingFormat":"application/pdf"},"abstract":"This book develops a finite element formulation of the forward problem of electrocardiography. It describes how to calculate body surface potentials from transmembrane voltages in the myocardium and how to derive the standard 12-lead electrocardiogram (ECG) from electrode potentials. Numerical experiments examine the effects of mesh resolution, torso conductivity, and electrode position on simulated waveforms.\n\nIn a comparison of two heart–torso models using five recordings from PTB-XL, the KCL 01 model had a lower pooled root mean square error than the Gerach–BodyParts3D model over leads I, II, and V1–V6. Giving equal weight to all 12 leads reversed the ranking. With unit weights for the original eight leads, the pooled errors were equal when the squared errors in leads III, aVR, aVL, and aVF each received a weight of approximately 0.4941. Both models retained the same predictions throughout the comparison.\n\nThe analysis of individual ECG fits addresses parameter identifiability, residual covariance, and the contributions of timing and amplitude differences to prediction error. Perturbations of the lead weights and reference waveforms establish conditions under which the model ranking changes.\n\nSimulations with ventricular action potentials from the O’Hara–Rudy model illustrate how cellular heterogeneity affects T-wave timing and polarity. With activation times held fixed, a separate analysis quantifies how much ventricular recovery maps can differ while the root mean square voltage difference remains within a prescribed tolerance in each of the 12 leads.\n\nThe chapters on the ventricular gradient relate spatial differences in action potential area to the time integral of a bipolar lead. Subsequent experiments examine the effects of action potential shape and adaptation to repeated pacing on the sign of the integral.\n\nThe final chapters examine baseline selection in ST-segment measurements using synthetic waveforms and recordings from the STAFF III database, J-point measurements in the Brugada pattern, and the distinction between cycle length and episode duration in ventricular tachycardia.\n\nThe book comprises 26 chapters and 174 pages. A companion workbook contains 60 worked problems in 72 pages. A four-page appendix presents supplementary analyses and numerical checks. The accompanying MULE-M 1.9.2 distribution includes the computational experiments, archived predictions, and verification scripts."}</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../software.html">Software</a><a href="../../guia.html?lang=en">Guide</a><a href="https://mule-m.org/publications.html">Publications</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<div class="head">
+<p class="kind">Textbook <span>Version 1.9.2</span></p>
+<h1>Computational Electrocardiography: Biophysical Foundations and Numerical Methods</h1>
+<p class="by"><a href="https://orcid.org/0000-0002-8407-487X">Alejandro Jesús Bermejo Valdés</a> <span>Zenodo · <time datetime="2026-12-28">28 December 2026</time></span></p>
+<div class="actions"><a class="primary" href="manual.pdf">Read the full text (PDF)</a><a href="#citation">Cite this book</a><a href="#files">Files and downloads</a></div>
+</div>
+<div class="content">
+<div class="text">
+<section aria-labelledby="abstract">
+<h2 id="abstract">Abstract</h2>
+<p>This book develops a finite element formulation of the forward problem of electrocardiography. It describes how to calculate body surface potentials from transmembrane voltages in the myocardium and how to derive the standard 12-lead electrocardiogram (ECG) from electrode potentials. Numerical experiments examine the effects of mesh resolution, torso conductivity, and electrode position on simulated waveforms.</p>
+<p>In a comparison of two heart&ndash;torso models using five recordings from PTB-XL, the KCL 01 model had a lower pooled root mean square error than the Gerach&ndash;BodyParts3D model over leads I, II, and V1&ndash;V6. Giving equal weight to all 12 leads reversed the ranking. With unit weights for the original eight leads, the pooled errors were equal when the squared errors in leads III, aVR, aVL, and aVF each received a weight of approximately 0.4941. Both models retained the same predictions throughout the comparison.</p>
+<p>The analysis of individual ECG fits addresses parameter identifiability, residual covariance, and the contributions of timing and amplitude differences to prediction error. Perturbations of the lead weights and reference waveforms establish conditions under which the model ranking changes.</p>
+<p>Simulations with ventricular action potentials from the O&rsquo;Hara&ndash;Rudy model illustrate how cellular heterogeneity affects T-wave timing and polarity. With activation times held fixed, a separate analysis quantifies how much ventricular recovery maps can differ while the root mean square voltage difference remains within a prescribed tolerance in each of the 12 leads.</p>
+<p>The chapters on the ventricular gradient relate spatial differences in action potential area to the time integral of a bipolar lead. Subsequent experiments examine the effects of action potential shape and adaptation to repeated pacing on the sign of the integral.</p>
+<p>The final chapters examine baseline selection in ST-segment measurements using synthetic waveforms and recordings from the STAFF III database, J-point measurements in the Brugada pattern, and the distinction between cycle length and episode duration in ventricular tachycardia.</p>
+<p>The book comprises 26 chapters and 174 pages. A companion workbook contains 60 worked problems in 72 pages. A four-page appendix presents supplementary analyses and numerical checks. The accompanying <a href="https://doi.org/10.5281/zenodo.25729477">MULE-M 1.9.2 distribution</a> includes the computational experiments, archived predictions, and verification scripts.</p>
+</section>
+<section aria-labelledby="citation">
+<h2 id="citation">Cite this edition</h2>
+<p>Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. <a href="https://doi.org/10.5281/zenodo.25729586">https://doi.org/10.5281/zenodo.25729586</a></p>
+<p>For a worked problem, include its number. For a table in the appendix, include the section and page. The <a href="https://doi.org/10.5281/zenodo.25685019">book series</a> groups editions together.</p>
+<p>For calculations, also cite the <a href="../../software.html">software release you ran</a>. The <a href="https://doi.org/10.5281/zenodo.25729477">software archive for 1.9.2</a> has its own DOI.</p>
+</section>
+</div>
+<aside aria-label="Files and downloads" id="files">
+<h2>Edition files</h2>
+<ul>
+<li><a href="manual.pdf">Textbook</a><small>26 chapters · 174 pages</small></li>
+<li><a href="problemas.pdf">Worked Problems</a><small>60 problems · 72 pages</small></li>
+<li><a href="../anexo/anexo.pdf">Supplementary analyses</a><small>Appendix · 4 pages</small></li>
+</ul>
+<h2>Citation files</h2>
+<div class="formats"><a download href="../../citations/Computational-Electrocardiography-1.9.2.bib" aria-label="BibTeX for Computational-Electrocardiography-1.9.2">BibTeX</a><a download href="../../citations/Computational-Electrocardiography-1.9.2.ris" aria-label="RIS for Computational-Electrocardiography-1.9.2">RIS</a></div>
+<a class="source" href="https://doi.org/10.5281/zenodo.25729586">DOI 10.5281/zenodo.25729586</a>
+<a class="source" href="../../guia.html?lang=en#chapters-and-worked-problems">Chapter and problem index</a>
+</aside>
+</div>
+</article>
+</main>
+<footer><div class="bar"><span>MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

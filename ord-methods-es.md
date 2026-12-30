@@ -1,5 +1,6 @@
-# MULE-M 1.14.1 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.15.0 / Direction of the bipolar integral in coupled ORd tissue
 
+<a id="mule-m-1141--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-1140--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-1130--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-190--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
@@ -11,4 +12,4 @@
 <a id="mule-m-150--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 <a id="mule-m-142--dirección-de-la-integral-bipolar-en-tejido-ventricular-acoplado"></a>
 
-[Open the complete methods and all numerical checks](ord-methods.md) for the [O’Hara–Rudy laboratory](ord.html).
+[Open the complete methods and all numerical checks](ord-methods.md) for the [O’Hara–Rudy laboratory](https://ajbermejov.github.io/MULE-M/ord.html).

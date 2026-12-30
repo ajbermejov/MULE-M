@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Individual electrical fitting | MULE-M 13</title>
+<meta name="description" content="Fit the electrical model to the first seven seconds of a PTB-XL recording, then evaluate the selected profile on the final three seconds.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/13/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/13/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Individual electrical fitting | MULE-M 13">
+<meta property="og:description" content="Fit the electrical model to the first seven seconds of a PTB-XL recording, then evaluate the selected profile on the final three seconds.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Individual electrical fitting","learningResourceType":"Experiment guide","teaches":"Does an individual fit carry over to a later segment?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/13/","description":"Fit the electrical model to the first seven seconds of a PTB-XL recording, then evaluate the selected profile on the final three seconds.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#fitting">Fitting and evaluation</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 13</p>
+<h1>Individual electrical fitting</h1>
+<p class="intro">Fit the electrical model to the first seven seconds of a PTB-XL recording, then evaluate the selected profile on the final three seconds.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#personalizacion">Open module 13 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">PTB-XL 00057 · fitting segment</h2>
+
+<dl><div><dt>Group RMSE</dt><dd>0.2082 mV</dd></div><div><dt>Individual RMSE</dt><dd>0.2063 mV</dd></div><div><dt>Flat signal RMSE</dt><dd>0.204 mV</dd></div></dl>
+<p>In this example the individual model improves on the group fit. The flat reference still has a smaller error, which makes the choice of baseline important.</p>
+</section>
+<div class="task">
+<h2>Does an individual fit carry over to a later segment?</h2>
+<ol><li>Choose PTB-XL 00057 and the initial segment. Compare the group model with the selected individual profile.</li>
+<li>Record the root mean square error (RMSE) of both fits and the flat-signal comparison. Decide which settings to keep before viewing the holdout.</li>
+<li>Choose Evaluate holdout. Compare the ordering of the models on the later segment with the ordering on the fitting segment.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The two segments come from one recording. The example uses generic anatomy. A better fit on the first segment does not establish a unique electrical profile or performance on another participant.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../guia.html?lang=en#timing">Timing and individual fitting</a></li>
+<li><a href="../15/index.html">Module 15 · Individual assessment</a></li>
+<li><a href="https://mule-m.org/research-objectives.html#inverse">Inverse problem objectives <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../12/index.html"><small>Previous · 12</small>Optimization</a><a rel="next" href="../14/index.html"><small>Next · 14</small>MRI and CT anatomy</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

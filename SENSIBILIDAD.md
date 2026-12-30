@@ -1,5 +1,6 @@
-# MULE-M 1.14.1 (I11-A)
+# MULE-M 1.15.0 (I11-A)
 
+<a id="mule-m-1141-i11-a"></a>
 <a id="mule-m-1140-i11-a"></a>
 <a id="mule-m-1130-i11-a"></a>
 <a id="mule-m-190-i11-a"></a>
@@ -25,7 +26,7 @@
 
 ## Bounds and sensitivity
 
-[Compare pairs](investigacion.html) &nbsp; [Measure the T wave](identificabilidad.html?mode=cell)
+[Compare pairs](https://ajbermejov.github.io/MULE-M/investigacion.html) &nbsp; [Measure the T wave](https://ajbermejov.github.io/MULE-M/identificabilidad.html?mode=cell)
 
 For the finite four-axis I11-A set on KCL 01 with shared activation, can two maps have an integral recovery RMS difference of at least 10 ms while keeping electrical RMS within the margin in **each of the twelve leads**? The electrical window contains 161 samples from 180 to 500 ms inclusive. These exploratory criteria have no direct clinical interpretation.
 

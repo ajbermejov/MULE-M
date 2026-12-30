@@ -22,7 +22,7 @@ Bisection nominates each element’s longest edge, retains candidates at least 9
 
 ## Signals and stability
 
-Each of the [46 synthetic ECGs](results/espacial/ondas/index.html) contains 801 samples per lead on a 1 ms clock from 0 to 800 ms. The code `baseline` identifies the baseline model and `frozen` the vector selected in the previous population fit. The [52 comparisons](results/espacial/convergencia.csv) cover changes in mesh and time step. The primary change is $\|Y_c-Y_f\|_F/\|Y_f\|_F$ without alignment, centering or gain adjustment. The diagnostic `shifted_L2_diagnostic` uses the first ventricular crossing and is excluded from the decision.
+Each of the [46 synthetic ECGs](https://ajbermejov.github.io/MULE-M/results/espacial/ondas/index.html) contains 801 samples per lead on a 1 ms clock from 0 to 800 ms. The code `baseline` identifies the baseline model and `frozen` the vector selected in the previous population fit. The [52 comparisons](results/espacial/convergencia.csv) cover changes in mesh and time step. The primary change is $\|Y_c-Y_f\|_F/\|Y_f\|_F$ without alignment, centering or gain adjustment. The diagnostic `shifted_L2_diagnostic` uses the first ventricular crossing and is excluded from the decision.
 
 | Pair | KCL · 0.25 ms | Gerach · 0.25 ms | KCL · 0.125 ms | Gerach · 0.125 ms |
 |---|---:|---:|---:|---:|
@@ -48,7 +48,7 @@ $$
 
 separates the change in field transfer from the change in electrical state, including extracellular feedback on propagation. The result depends on substitution order. Adding the percentages would omit the interaction between the two terms. To recover the squared joint norm, include the normalized cross term `cross_term`. The direct CSV rounds nodal potentials to single precision before electrode sampling. Reciprocal calculations use double precision. The discrepancy is recorded in `reciprocity_L2`.
 
-[Ten substitutions](results/espacial/transferencia.csv) · [Intermediate ECGs](results/espacial/transferencia/index.html)
+[Ten substitutions](results/espacial/transferencia.csv) · [Intermediate ECGs](https://ajbermejov.github.io/MULE-M/results/espacial/transferencia/index.html)
 
 Between L3 and L4 with a 0.25 ms step, transfer changes by 3.49% in KCL and 1.40% in Gerach. Relative norms of the electrical state term are 21.77% and 30.52%, respectively. This term is larger in all ten pairs. Greater accuracy in the linear solve alone is insufficient.
 

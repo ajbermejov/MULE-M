@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How twelve ECG leads are formed | MULE-M 05</title>
+<meta name="description" content="Calculate the limb leads from electrode potentials on a synthetic torso and test Einthoven’s law at a single time point.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/05/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/05/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="How twelve ECG leads are formed | MULE-M 05">
+<meta property="og:description" content="Calculate the limb leads from electrode potentials on a synthetic torso and test Einthoven’s law at a single time point.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How twelve ECG leads are formed","learningResourceType":"Experiment guide","teaches":"Can three limb leads provide three independent measurements?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/05/","description":"Calculate the limb leads from electrode potentials on a synthetic torso and test Einthoven’s law at a single time point.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#foundations">Foundations</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 05</p>
+<h1>How twelve ECG leads are formed</h1>
+<p class="intro">Calculate the limb leads from electrode potentials on a synthetic torso and test Einthoven’s law at a single time point.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#ecg">Open module 05 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Synthetic beat · 288 ms</h2>
+
+<dl><div><dt>Lead I</dt><dd>+0.717 mV</dd></div><div><dt>Lead III</dt><dd>+0.967 mV</dd></div><div><dt>Lead II</dt><dd>+1.684 mV</dd></div></dl>
+<p>The three limb leads share electrodes. Two independent limb differences determine all three values.</p>
+</section>
+<div class="task">
+<h2>Can three limb leads provide three independent measurements?</h2>
+<ol><li>Choose Synthetic beat, restore the electrode positions and set the cursor to 288 ms.</li>
+<li>Read leads I, II and III at the same instant. Add I and III and compare the sum with II.</li>
+<li>Switch the potential reference from Skin mean to Wilson and repeat the calculation. Keep the electrodes in place.</li></ol>
+<h2>How to interpret the result</h2>
+<p>Lead I is LA − RA and lead III is LL − LA. Their sum gives lead II, or LL − RA. The left arm term cancels. Adding peaks measured at different times can break this comparison.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../index.html?view=overview#anatomy">Surface potentials and leads</a></li>
+<li><a href="../08/index.html">Module 08 · Heart and thorax</a></li>
+<li><a href="https://mule-m.org/formation.html">Change the ECG connections <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../04/index.html"><small>Previous · 04</small>Torso potentials</a><a rel="next" href="../06/index.html"><small>Next · 06</small>Integrated ECG simulation</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Testing adapted and generic anatomy | MULE-M 15</title>
+<meta name="description" content="Compare generic and adapted geometry under a shared electrical profile. Examine the temporal ECG split and the held-out image slices separately.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/15/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/15/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Testing adapted and generic anatomy | MULE-M 15">
+<meta property="og:description" content="Compare generic and adapted geometry under a shared electrical profile. Examine the temporal ECG split and the held-out image slices separately.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Testing adapted and generic anatomy","learningResourceType":"Experiment guide","teaches":"How can the effect of geometry be isolated from the electrical fit?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/15/","description":"Compare generic and adapted geometry under a shared electrical profile. Examine the temporal ECG split and the held-out image slices separately.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#fitting">Fitting and evaluation</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 15</p>
+<h1>Testing adapted and generic anatomy</h1>
+<p class="intro">Compare generic and adapted geometry under a shared electrical profile. Examine the temporal ECG split and the held-out image slices separately.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#validacion3d">Open module 15 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">KCL 01 images · fitting / test</h2>
+
+<dl><div><dt>Torso slices</dt><dd>57 / 12</dd></div><div><dt>Heart slices</dt><dd>10 / 5</dd></div><div><dt>ECG time split</dt><dd>70% / 30%</dd></div></dl>
+<p>The slice counts concern the synthetic torso and heart series. The percentages refer to time in the ECG recording.</p>
+</section>
+<div class="task">
+<h2>How can the effect of geometry be isolated from the electrical fit?</h2>
+<ol><li>Select the KCL 01 example and PTB-XL 00057. Confirm that the screen identifies an unpaired example.</li>
+<li>Keep the electrical profile fixed. Compare the adapted and generic root mean square errors (RMSE) on the same initial ECG segment.</li>
+<li>Check the fitting and test slice counts under Imaging holdout. Record your prediction for the final 30% of the ECG before choosing Lock and evaluate holdout.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The images are synthetic and unrelated to the recorded participant. Reserved image slices test the geometric fit. The later ECG segment tests signal agreement on the same recording. These checks address different sources of error.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../results/cruce/cortes.csv">Inspect the reserved slices (CSV)</a></li>
+<li><a href="../16/index.html">Module 16 · 3D fitting</a></li>
+<li><a href="https://mule-m.org/reproducibility.html#scope">What a replication can establish <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../14/index.html"><small>Previous · 14</small>MRI and CT anatomy</a><a rel="next" href="../16/index.html"><small>Next · 16</small>3D fitting</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

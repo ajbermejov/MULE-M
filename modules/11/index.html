@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Measured and simulated ECGs | MULE-M 11</title>
+<meta name="description" content="Compare a simulated beat with a measured PTB-XL median. Separate the effects of timing, amplitude and window selection on ECG error.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/11/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/11/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Measured and simulated ECGs | MULE-M 11">
+<meta property="og:description" content="Compare a simulated beat with a measured PTB-XL median. Separate the effects of timing, amplitude and window selection on ECG error.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Measured and simulated ECGs","learningResourceType":"Experiment guide","teaches":"Can a gain adjustment reduce error without changing correlation?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/11/","description":"Compare a simulated beat with a measured PTB-XL median. Separate the effects of timing, amplitude and window selection on ECG error.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#fitting">Fitting and evaluation</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 11</p>
+<h1>Measured and simulated ECGs</h1>
+<p class="intro">Compare a simulated beat with a measured PTB-XL median. Separate the effects of timing, amplitude and window selection on ECG error.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#validacion">Open module 11 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">PTB-XL 00010 · initial comparison</h2>
+
+<dl><div><dt>Median</dt><dd>10 beats</dd></div><div><dt>12-lead RMSE</dt><dd>0.226 mV</dd></div><div><dt>Lead II correlation</dt><dd>−0.619</dd></div></dl>
+<p>This comparison uses KCL 01 with the full window from 180 ms before the marker to 380 ms after it. The error and correlation refer to different sets of leads.</p>
+</section>
+<div class="task">
+<h2>Can a gain adjustment reduce error without changing correlation?</h2>
+<ol><li>Choose PTB-XL 00010, its median beat and the full Beat window. Keep the time shift at zero.</li>
+<li>Record the root mean square error (RMSE) across twelve leads and the Pearson correlation for lead II.</li>
+<li>Change the positive gain alone. Check how the error and correlation respond. Restore the gain before testing a time shift.</li></ol>
+<h2>How to interpret the result</h2>
+<p>Positive scaling leaves the correlation of nonconstant traces unchanged. RMSE also depends on amplitude. Both statistics depend on the comparison window, and neither establishes the identity of the underlying physiology.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../guia.html?lang=en#l2">Errors and correlations</a></li>
+<li><a href="../12/index.html">Module 12 · Optimization</a></li>
+<li><a href="https://mule-m.org/reproducibility.html#scope">Replication scope <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../10/index.html"><small>Previous · 10</small>Dynamic 3D bidomain</a><a rel="next" href="../12/index.html"><small>Next · 12</small>Optimization</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

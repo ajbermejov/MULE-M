@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Paired comparison of ECG predictions | MULE-M 17</title>
+<meta name="description" content="Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/17/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/17/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Paired comparison of ECG predictions | MULE-M 17">
+<meta property="og:description" content="Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Paired comparison of ECG predictions","learningResourceType":"Experiment guide","teaches":"What is paired when the ECG and images have different sources?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/17/","description":"Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#studies">Study design</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 17</p>
+<h1>Paired comparison of ECG predictions</h1>
+<p class="intro">Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#clinica">Open module 17 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Full beat · paired comparison</h2>
+
+<dl><div><dt>ECG leads</dt><dd>12</dd></div><div><dt>Samples per lead</dt><dd>281</dd></div><div><dt>Values per prediction</dt><dd>3,372</dd></div></dl>
+<p>The full comparison uses the same samples in both predictions. A negative change in RMSE means the selected prediction has the smaller error.</p>
+</section>
+<div class="task">
+<h2>What is paired when the ECG and images have different sources?</h2>
+<ol><li>Open Individual case with PTB-XL 00057. Read the acquisition and anatomy labels before comparing the predictions.</li>
+<li>Wait for the controls, then choose Use example fit. Keep the same median, window and lead set for both predictions.</li>
+<li>Read the change in 12-channel root mean square error (RMSE), selected minus initial. Compare the selected model’s 12-channel and 8-channel RMSE. Agreement and series shows a separate fixed series.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The two errors share a reference signal. The example combines a measured ECG with unrelated synthetic images. Agreement between traces cannot verify participant identity or acquisition comparability.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../guia.html?lang=en#timing">How the fitting windows are defined</a></li>
+<li><a href="../18/index.html">Module 18 · Simulated centers</a></li>
+<li><a href="https://mule-m.org/reproducibility.html#scope">Interpret a replication <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../16/index.html"><small>Previous · 16</small>3D fitting</a><a rel="next" href="../18/index.html"><small>Next · 18</small>Simulated centers</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

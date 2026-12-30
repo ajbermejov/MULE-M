@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ECG model ranking and optimization | MULE-M 12</title>
+<meta name="description" content="Compare the pooled error of KCL 01 and Gerach across five ECGs. Omit one recording at a time while keeping both predictions fixed.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/12/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/12/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="ECG model ranking and optimization | MULE-M 12">
+<meta property="og:description" content="Compare the pooled error of KCL 01 and Gerach across five ECGs. Omit one recording at a time while keeping both predictions fixed.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ECG model ranking and optimization","learningResourceType":"Experiment guide","teaches":"Can one recording reverse the ranking of two models?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/12/","description":"Compare the pooled error of KCL 01 and Gerach across five ECGs. Omit one recording at a time while keeping both predictions fixed.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#fitting">Fitting and evaluation</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 12</p>
+<h1>ECG model ranking and optimization</h1>
+<p class="intro">Compare the pooled error of KCL 01 and Gerach across five ECGs. Omit one recording at a time while keeping both predictions fixed.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#optimizacion">Open module 12 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Pooled RMSE · KCL 01 − Gerach</h2>
+
+<dl><div><dt>All five records</dt><dd>+1.864 µV</dd></div><div><dt>Without 00079</dt><dd>−0.248 µV</dd></div><div><dt>Without 00201</dt><dd>−0.072 µV</dd></div></dl>
+<p>A negative difference favors KCL 01. The positive difference with all five records favors Gerach.</p>
+</section>
+<div class="task">
+<h2>Can one recording reverse the ranking of two models?</h2>
+<ol><li>Open the PTB-XL influence comparison for the five evaluation records. Include all twelve leads with equal weights.</li>
+<li>Read the pooled root mean square error (RMSE) for each model. Use the reported difference, KCL 01 minus Gerach, to avoid subtracting rounded values.</li>
+<li>Omit record 00079, then restore it and omit 00201. Compare the signs of the two differences with the full sample.</li></ol>
+<h2>How to interpret the result</h2>
+<p>The omission test recalculates both errors without fitting new parameters. It measures the influence of a recording on this small sample. The evaluation fold had already been inspected, so it cannot serve as a new independent test.</p>
+<p class="credit">PTB-XL 1.0.3 · Wagner et al. · <a href="../../mule/LICENCIAS.txt">Data credits and licenses</a></p>
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../results/seleccion/influencia.csv">Omission results (CSV)</a></li>
+<li><a href="../11/index.html">Module 11 · ECG comparison</a></li>
+<li><a href="https://mule-m.org/experiment.html">Change the weights of four leads <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../11/index.html"><small>Previous · 11</small>ECG comparison</a><a rel="next" href="../13/index.html"><small>Next · 13</small>Electrical personalization</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

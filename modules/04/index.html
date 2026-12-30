@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Potentials on the torso surface | MULE-M 04</title>
+<meta name="description" content="Trace a prescribed cardiac potential through a passive torso and compare the surface map in a uniform medium and a model with lungs.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/04/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/04/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Potentials on the torso surface | MULE-M 04">
+<meta property="og:description" content="Trace a prescribed cardiac potential through a passive torso and compare the surface map in a uniform medium and a model with lungs.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Potentials on the torso surface","learningResourceType":"Experiment guide","teaches":"What changes when the torso has more than one conductivity?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/04/","description":"Trace a prescribed cardiac potential through a passive torso and compare the surface map in a uniform medium and a model with lungs.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#foundations">Foundations</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 04</p>
+<h1>Potentials on the torso surface</h1>
+<p class="intro">Trace a prescribed cardiac potential through a passive torso and compare the surface map in a uniform medium and a model with lungs.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#torso">Open module 04 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Homogeneous torso · 32 ms</h2>
+
+<dl><div><dt>Heart range</dt><dd>15.995 mV</dd></div><div><dt>Skin range</dt><dd>5.480 mV</dd></div><div><dt>Skin / heart</dt><dd>34.3%</dd></div></dl>
+<p>Each range is the maximum minus the minimum at one instant. The ratio depends on the geometry and source.</p>
+</section>
+<div class="task">
+<h2>What changes when the torso has more than one conductivity?</h2>
+<ol><li>Select Homogeneous and Rotating dipole. Keep the cardiac source, cursor time and electrode positions fixed.</li>
+<li>Use Shared scale. Change the uniform medium conductivity and compare the skin range and the voltage A − B.</li>
+<li>Restore the starting conductivity. Select With lungs and compare the distribution at the same phase of the cycle.</li></ol>
+<h2>How to interpret the result</h2>
+<p>With prescribed cardiac potentials and an insulated skin, a uniform conductivity factor cancels from the passive field equation. The same argument does not apply when the ratio of lung to background conductivity changes.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../manual/en/textbook.html">Volume conduction and the forward problem</a></li>
+<li><a href="../05/index.html">Module 05 · The twelve leads</a></li>
+<li><a href="https://mule-m.org/signals.html#thorax">Inspect a 3D torso map <span class="domain">mule-m.org</span></a></li>
+</ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../03/index.html"><small>Previous · 03</small>Extracellular potential</a><a rel="next" href="../05/index.html"><small>Next · 05</small>The twelve leads</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

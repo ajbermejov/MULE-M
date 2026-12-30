@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Extracellular potential in the bidomain model | MULE-M 03</title>
+<meta name="description" content="Compare intracellular, extracellular and membrane potentials in a two-dimensional bidomain simulation with two recording sites.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/03/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/03/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="Extracellular potential in the bidomain model | MULE-M 03">
+<meta property="og:description" content="Compare intracellular, extracellular and membrane potentials in a two-dimensional bidomain simulation with two recording sites.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Extracellular potential in the bidomain model","learningResourceType":"Experiment guide","teaches":"Does a new voltage reference change the difference between probes?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/03/","description":"Compare intracellular, extracellular and membrane potentials in a two-dimensional bidomain simulation with two recording sites.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#foundations">Foundations</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 03</p>
+<h1>Extracellular potential in the bidomain model</h1>
+<p class="intro">Compare intracellular, extracellular and membrane potentials in a two-dimensional bidomain simulation with two recording sites.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#bidominio">Open module 03 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">Two probes · zero mean · 46 ms</h2>
+
+<dl><div><dt>Probe A</dt><dd>−10.06 mV</dd></div><div><dt>Probe B</dt><dd>−8.46 mV</dd></div><div><dt>A − B</dt><dd>−1.60 mV</dd></div></dl>
+<p>With A as the reference, the same pair reads 0 and approximately +1.60 mV. The order of subtraction matters.</p>
+</section>
+<div class="task">
+<h2>Does a new voltage reference change the difference between probes?</h2>
+<ol><li>Use Mitchell–Schaeffer, Coupled bidomain and Central focus. Keep the initial anisotropic conductivities and the two probes fixed. Set the time to 46 ms.</li>
+<li>Choose Zero mean as the reference. Record the extracellular potentials at A and B and select Show A − B.</li>
+<li>Use Probe A as the reference. Check that A now reads zero and recalculate A − B from the two displayed potentials.</li></ol>
+<h2>How to interpret the result</h2>
+<p>A common offset cancels in a difference. Changing a conductivity instead changes the field calculation and can also affect subsequent propagation. At a single site, membrane voltage is the intracellular potential minus the extracellular potential.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../manual/en/textbook.html">Forward problem textbook</a></li>
+<li><a href="../04/index.html">Module 04 · Torso potentials</a></li>
+<li><a href="https://mule-m.org/research-objectives.html#forward">Forward modeling objectives <span class="domain">mule-m.org</span></a></li>
+</ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../02/index.html"><small>Previous · 02</small>Tissue propagation</a><a rel="next" href="../04/index.html"><small>Next · 04</small>Torso potentials</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

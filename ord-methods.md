@@ -1,5 +1,6 @@
-# MULE-M 1.14.1 / Direction of the bipolar integral in coupled ORd tissue
+# MULE-M 1.15.0 / Direction of the bipolar integral in coupled ORd tissue
 
+<a id="mule-m-1141--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-1140--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-1130--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
 <a id="mule-m-190--direction-of-the-bipolar-integral-in-coupled-ord-tissue"></a>
@@ -27,7 +28,7 @@ In the 44-beat series described below, mean APD90 is always shorter in the hemis
 
 For a fixed bipolar lead, is the sign of the beat integral consistent with the hemisphere containing the shortest local APD90, or with the shorter volume-weighted mean? Hold the substrate and electrode order fixed while switching which pole is paced. A regional comparison is a descriptive test. It provides neither a causal rule nor an estimate of the full spatial ventricular gradient. The experiment concerns an axial projection in an idealized sphere and cannot establish a clinical rule.
 
-Open [the laboratory](ord.html) in a browser. The four trajectories and the separate control tables are stored locally. The controls select existing measurements. Playback speed is for inspection only. The [example link](ord.html?pole=plus&case=I&beat=44) selects the intervention paced from +X at beat 44. Accepted values are minus or plus, B or I and integers 1 to 44.
+Open [the laboratory](https://ajbermejov.github.io/MULE-M/ord.html) in a browser. The four trajectories and the separate control tables are stored locally. The controls select existing measurements. Playback speed is for inspection only. The [example link](https://ajbermejov.github.io/MULE-M/ord.html?pole=plus&case=I&beat=44) selects the intervention paced from +X at beat 44. Accepted values are minus or plus, B or I and integers 1 to 44.
 
 ## Tissue and pacing for the 44-beat series
 
@@ -75,7 +76,7 @@ In this formulation, diffusion acts on voltage and the stimulus is accounted for
 
 ## Additional measurements in 1.3.1
 
-The viewer and CSV files use the same archived runs as 1.3.0 with two additional archived control configurations, w and ax. Select the marker for the main map and its time series separately from the comparison, paired analysis, mesh controls and GKr test. For the latter, use [this refinement link](ord.html?view=fine&krField=rt&krMarker=slope#gkr) to share a refinement example. No simulation runs in this viewer.
+The viewer and CSV files use the same archived runs as 1.3.0 with two additional archived control configurations, w and ax. Select the marker for the main map and its time series separately from the comparison, paired analysis, mesh controls and GKr test. For the latter, use [this refinement link](https://ajbermejov.github.io/MULE-M/ord.html?view=fine&krField=rt&krMarker=slope#gkr) to share a refinement example. No simulation runs in this viewer.
 
 The 88-pair comparison remembers the beat, pacing site and activation marker you choose. Opening the comparison without a specified selection restores your last choice if the browser allows storage for that address. The website and the local copy keep separate preferences. “Reset” clears the saved selection and returns the comparison to −X, beat 44 and Rest + 50 mV.
 

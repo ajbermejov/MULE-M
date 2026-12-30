@@ -1,5 +1,6 @@
-# MULE-M 1.14.1. Ventricular gradient
+# MULE-M 1.15.0. Ventricular gradient
 
+<a id="mule-m-1141-ventricular-gradient"></a>
 <a id="mule-m-1140-ventricular-gradient"></a>
 <a id="mule-m-1130-ventricular-gradient"></a>
 <a id="mule-m-190-ventricular-gradient"></a>
@@ -16,12 +17,12 @@
 
 <a id="español"></a>
 
-1. [Prescribed waveforms](svg.html?mode=prescribed&geo=ball&case=flat)
-2. [Coupled spheres A and B](svg.html?mode=coupled&geo=ball&case=hidden&compare=simple)
-3. [Replay](svg-replay.html?lambda=1&act=fwd&H=0&control=plateau)
-4. [O’Hara–Rudy (44 beats)](ord.html)
+1. [Prescribed waveforms](https://ajbermejov.github.io/MULE-M/svg.html?mode=prescribed&geo=ball&case=flat)
+2. [Coupled spheres A and B](https://ajbermejov.github.io/MULE-M/svg.html?mode=coupled&geo=ball&case=hidden&compare=simple)
+3. [Replay](https://ajbermejov.github.io/MULE-M/svg-replay.html?lambda=1&act=fwd&H=0&control=plateau)
+4. [O’Hara–Rudy (44 beats)](https://ajbermejov.github.io/MULE-M/ord.html)
 
-Steps 1–3 are described below. Step 4 uses a separate ionic model. It shows four archived trajectories during adaptation. A separate [GKr gradient](ord.html#gkr) compares opposite pacing sites in a fixed substrate on the first beat. See the [ionic protocol](ord-methods.md) for definitions and numerical checks.
+Steps 1–3 are described below. Step 4 uses a separate ionic model. It shows four archived trajectories during adaptation. A separate [GKr gradient](https://ajbermejov.github.io/MULE-M/ord.html#gkr) compares opposite pacing sites in a fixed substrate on the first beat. See the [ionic protocol](ord-methods.md) for definitions and numerical checks.
 
 ## Question and endpoint
 
@@ -63,7 +64,7 @@ At λ = 0.95 and H = 2.2 mV from −X, the main grid gives +0.043 mV·ms. Reduci
 
 ## Verifying the APD10 decrease
 
-[Open the archived APD10 comparison](svg-replay.html?view=apd10) to inspect the measurements without running the simulator. The same table appears below the λ graph in the interactive page. The two downloads contain the original duration measurements for sphere B, beat 3, 800 ms cycle, ±60 mm electrodes, Δx = 1 mm, Δt = 0.1 ms, diffusion 0.2 mm²/ms and the missing-neighbor boundary. They remain fixed when the interactive controls change.
+[Open the archived APD10 comparison](https://ajbermejov.github.io/MULE-M/svg-replay.html?view=apd10) to inspect the measurements without running the simulator. The same table appears below the λ graph in the interactive page. The two downloads contain the original duration measurements for sphere B, beat 3, 800 ms cycle, ±60 mm electrodes, Δx = 1 mm, Δt = 0.1 ms, diffusion 0.2 mm²/ms and the missing-neighbor boundary. They remain fixed when the interactive controls change.
 
 1. Choose `fwd_APD10.csv` for pacing from −X or `rev_APD10.csv` for pacing from +X. Each file has 4,416 symmetry groups. The `mass` column counts the voxels in a group and sums to 33,552. Each `x,y,z` triple identifies a representative center in mm.
 2. Sort `delta10` in ascending numerical order. Each row gives `APD10_3 − APD10_0` in ms, using H = 3 and 0 mV, respectively. Check the first row against `APD90_0` and `APD90_3`. For either pacing site, the largest decrease occurs in eight equivalent voxels represented by (19.5, −2.5, −3.5) mm.

@@ -44,7 +44,7 @@ For each source, `Y_j = H_j P₁⟶ⱼ V₁`. Stimulation takes place on U1 and 
 | KCL 01 | 6.18 % | 4.67 % | 5.07 µV |
 | Gerach | 2.66 % | 1.98 % | 2.98 µV |
 
-The denominator is the Frobenius norm of the second ECG. Each pair contains 801 time points per lead without temporal alignment or rescaling. [Simulated signals](results/uniforme/ondas/index.html) · [Numerical parameters](results/uniforme/series.csv) · [Joint changes](results/uniforme/campo.csv) · [Leads](results/uniforme/por_derivacion.csv).
+The denominator is the Frobenius norm of the second ECG. Each pair contains 801 time points per lead without temporal alignment or rescaling. [Simulated signals](https://ajbermejov.github.io/MULE-M/results/uniforme/ondas/index.html) · [Numerical parameters](results/uniforme/series.csv) · [Joint changes](results/uniforme/campo.csv) · [Leads](results/uniforme/por_derivacion.csv).
 
 Module 12 compares six prespecified source configurations at fixed conductivities. Candidates 0 and 1 use baseline kinetics and insertion heights of 0 and 15 mm. Candidates 2 and 3 retain those heights with β = 8 000 m⁻¹, τᵢₙ = 0.22 ms and an AV delay of 95 ms. Candidate 4 adds a closing time constant of 175 ms to candidate 3. Candidate 5 also reduces τᵢₙ to 0.16 ms. For each mesh, we select the candidate with the lowest cost on PTB-XL fold 9. Baseline gain is fitted separately. Both methods are evaluated on fold 10. The study uses five ECGs from each fold, all previously examined in other experiments.
 

@@ -1,16 +1,19 @@
-# MULE-M 1.14.1
+# MULE-M 1.15.0
 
+<a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.14.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.15.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.15.0)
+
+[Laboratory 1.14.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
 
 [Laboratory 1.14.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
 
 [Laboratory 1.13.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
-For **Module 12 · Track A V3**, extract the entire ZIP and open [anatomy-speed.html](anatomy-speed.html). The guided practice, free exploration, [worksheet](worksheet.html) and [instructor key](instructor.html) work offline. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
+Open **Module 12 · Track A V3** online for [guided practice and free exploration](https://ajbermejov.github.io/MULE-M/anatomy-speed.html), the [worksheet](https://ajbermejov.github.io/MULE-M/worksheet.html) and the [instructor key](https://ajbermejov.github.io/MULE-M/instructor.html). To work offline, extract the entire ZIP and open `anatomy-speed.html`, `worksheet.html` or `instructor.html`. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
-The application opens [module 08](laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
+The application opens [module 08](https://ajbermejov.github.io/MULE-M/laboratorio.html#torax). Rotate the thorax and drag along any lead. Expand the module groups, laboratories and documentation in the sidebar. On narrow screens select Navigation.
 
 [Chapters 25 and 26, Problems 55–60 and reading checks](manual/README.en.md#part-vi-measurements-in-ventricular-recordings)
 
@@ -38,7 +41,7 @@ The application opens [module 08](laboratorio.html#torax). Rotate the thorax and
 
 ## Transient ischemia
 
-[Teaching lab](fisiopatologia.html) and [local STAFF III viewer](staff/index.html). In the lab, reverse the vector and examine the sign of the ST change across twelve leads. Compare the levels using a common reference and after aligning the baselines. The traces are synthetic. The lab works offline. “Method” displays the equations and measurement windows.
+[Teaching lab](https://ajbermejov.github.io/MULE-M/fisiopatologia.html) and [local STAFF III viewer](https://ajbermejov.github.io/MULE-M/staff/index.html). In the lab, reverse the vector and examine the sign of the ST change across twelve leads. Compare the levels using a common reference and after aligning the baselines. The traces are synthetic. The lab works offline. “Method” displays the equations and measurement windows.
 
 The viewer opens without data. To view the 16 private pilot cases, load the verified file. The public ZIP excludes the importer and STAFF III recordings. For offline use open `fisiopatologia.html` or `staff/index.html` in the extracted folder. See the [method](staff/METODO.md) and [terms](staff/LEEME.txt).
 
@@ -47,32 +50,32 @@ The viewer opens without data. To view the 16 private pilot cases, load the veri
 
 ## Four ventricular gradient experiments
 
-[Open the interactive guide](guia.html#svg-en)
+[Open the interactive guide](https://ajbermejov.github.io/MULE-M/guia.html#svg-en)
 
 Gx is the signed integral of a simulated bipolar signal along the X axis. A positive value points to +X. This single projection cannot determine the three-dimensional vector or provide a diagnosis.
 
-1. [Prescribed waveforms with uniform areas](svg.html?mode=prescribed&geo=ball&case=flat)  Change the activation sequence in the sphere. The signal can vary during the beat and still integrate to zero when all areas are equal. Compare cases 04 and 05 to separate duration from area.
-2. [Coupled cells in spheres A and B](svg.html?mode=coupled&geo=ball&case=hidden&compare=simple)  In the Mitchell–Schaeffer model, switch to the opposite pacing site in each sphere. Compare Gx with the mean action potential duration to 90% repolarization (APD90) in each hemisphere.
-3. [Plateau replay](svg-replay.html?lambda=1&act=fwd&H=0&control=plateau)  In sphere B, select pacing from −X and increase H from 0 to 3 mV. Check how Gx and APD10 change while activation time, peak voltage, and APD90 stay fixed. Repeat from +X and check sensitivity to grid spacing.
-4. [O’Hara–Rudy (44 beats)](ord.html)  Compare the two pacing sites across the four precomputed runs. All four runs show adaptation, and none establishes ionic periodicity. Here the APD90 difference is (−X) − (+X). In the plateau replay, the mean uses (+X) − (−X), while the minimum uses (−X) − (+X).
+1. [Prescribed waveforms with uniform areas](https://ajbermejov.github.io/MULE-M/svg.html?mode=prescribed&geo=ball&case=flat)  Change the activation sequence in the sphere. The signal can vary during the beat and still integrate to zero when all areas are equal. Compare cases 04 and 05 to separate duration from area.
+2. [Coupled cells in spheres A and B](https://ajbermejov.github.io/MULE-M/svg.html?mode=coupled&geo=ball&case=hidden&compare=simple)  In the Mitchell–Schaeffer model, switch to the opposite pacing site in each sphere. Compare Gx with the mean action potential duration to 90% repolarization (APD90) in each hemisphere.
+3. [Plateau replay](https://ajbermejov.github.io/MULE-M/svg-replay.html?lambda=1&act=fwd&H=0&control=plateau)  In sphere B, select pacing from −X and increase H from 0 to 3 mV. Check how Gx and APD10 change while activation time, peak voltage, and APD90 stay fixed. Repeat from +X and check sensitivity to grid spacing.
+4. [O’Hara–Rudy (44 beats)](https://ajbermejov.github.io/MULE-M/ord.html)  Compare the two pacing sites across the four precomputed runs. All four runs show adaptation, and none establishes ionic periodicity. Here the APD90 difference is (−X) − (+X). In the plateau replay, the mean uses (+X) − (−X), while the minimum uses (−X) − (+X).
 
-[I − B differences](ord.html#pairs)  Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.
+[I − B differences](https://ajbermejov.github.io/MULE-M/ord.html#pairs)  Compare intervention I with baseline B for the same beat and pacing site. Switch between the two activation markers and check whether APD90 changes. The 88 comparisons from the four runs are not independent observations.
 
-[Open Problem 47](ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs) at −X, beat 44, with “Rest + 50 mV.” Use “Copy comparison link” to share the displayed selection. The general link can restore a saved preference.
+[Open Problem 47](https://ajbermejov.github.io/MULE-M/ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs) at −X, beat 44, with “Rest + 50 mV.” Use “Copy comparison link” to share the displayed selection. The general link can restore a saved preference.
 
 The panel flags invalid link parameters. The total change in Gₓ and its three components are rounded separately. For the first beat paced from −X, the I − B difference in the mean APD90 contrast reverses sign as the mesh spacing decreases from 1/12 to 1/16 mm.
 
 If you reload the page while dragging the beat slider, the comparison restores the last beat displayed, even on a slow connection. To restore the last beat, pacing site and activation marker, open the comparison from the navigation menu or guide in the same browser. A link to a specific case takes precedence and leaves your preference intact until you adjust a comparison control. “Reset” clears the selection and restores −X, beat 44 and Rest + 50 mV. This feature requires local storage. Clearing browser data or moving the folder may erase your selection.
 
-**[Separate GKr experiment](ord.html#gkr)**  Compare the precomputed first beat from each pacing site with the same conductance gradient. Gx is negative in both cases. The −X hemisphere has the shorter mean APD90 for either pacing site. This first beat cannot establish what happens at steady state.
+**[Separate GKr experiment](https://ajbermejov.github.io/MULE-M/ord.html#gkr)**  Compare the precomputed first beat from each pacing site with the same conductance gradient. Gx is negative in both cases. The −X hemisphere has the shorter mean APD90 for either pacing site. This first beat cannot establish what happens at steady state.
 
 [Steps 1–3 protocol](svg-protocol.md) &nbsp; [O’Hara–Rudy methods](ord-methods.md) &nbsp; [Reference (CSV)](svg-reference.csv) &nbsp; [Beats (CSV)](ord-beats.csv) &nbsp; [I − B differences (CSV)](ord-pairs.csv) &nbsp; [Numerical checks (CSV)](ord-checks.csv) &nbsp; [GKr (CSV)](ord-gkr.csv)
 
 ## Cells and ECG
 
-In **Cardiac cell** (Module 01), choose [Isolated action potential](laboratorio.html#celula) to change model parameters. “Export CSV” saves the current trace only. A pinned reference remains on screen. Choose [Cell profiles and 12-lead ECG](laboratorio.html#celula-profiles) to compare ventricular profiles and export the signals as JSON. Switching tabs preserves the settings of each experiment. The comparison uses precomputed O’Hara–Rudy profiles independently of the isolated cell models.
+In **Cardiac cell** (Module 01), choose [Isolated action potential](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula) to change model parameters. “Export CSV” saves the current trace only. A pinned reference remains on screen. Choose [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles) to compare ventricular profiles and export the signals as JSON. Switching tabs preserves the settings of each experiment. The comparison uses precomputed O’Hara–Rudy profiles independently of the isolated cell models.
 
-[Bounds and sensitivity](investigacion.html) · [Methods](SENSIBILIDAD.md)
+[Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html) · [Methods](SENSIBILIDAD.md)
 
 [Cells and ECG](I11.md#en) · [Identifiability](I11.md)
 
@@ -88,11 +91,11 @@ By default, both “Identifiability” and “Bounds and sensitivity” open wit
 
 Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root. The convergence, spatial resolution and uniform fitting inventories describe the full research archive. This package contains only the results selected for the application.
 
-[Try the paired timing exercise](brugada.html#alignment) with the synthetic signals sampled at 1,000 Hz. Choose “Reset exercise,” “B only +5 ms,” then “Both +5 ms.” Only A moves in the last step. Compare measured ΔY with imposed ΔY. The separate 100 Hz diagram uses 10 ms steps.
+[Try the paired timing exercise](https://ajbermejov.github.io/MULE-M/brugada.html#alignment) with the synthetic signals sampled at 1,000 Hz. Choose “Reset exercise,” “B only +5 ms,” then “Both +5 ms.” Only A moves in the last step. Compare measured ΔY with imposed ΔY. The separate 100 Hz diagram uses 10 ms steps.
 
 ### Offline use
 
-Extract the complete 1.14.1 archive before opening [index.html](index.html). The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.15.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 
@@ -149,7 +152,11 @@ Chapters 21–24 and Problems 43–54 cover the four ventricular gradient experi
 
 ## Laboratory guide
 
-Extract the ZIP and open [`index.html`](index.html). To go straight to a module, open [`guia.html`](guia.html).
+[Guides to all twenty modules](https://ajbermejov.github.io/MULE-M/modules/) · [Lead II at 202 ms](https://ajbermejov.github.io/MULE-M/modules/08/) · [Model ranking](https://ajbermejov.github.io/MULE-M/modules/12/)
+
+To read the guides offline, open `modules/index.html` in the extracted laboratory folder. Each guide links to the corresponding experiment.
+
+Online, start at the [laboratory home page](https://ajbermejov.github.io/MULE-M/) or the [module guide](https://ajbermejov.github.io/MULE-M/guia.html). Offline, extract the ZIP and open `index.html` or `guia.html`.
 
 - [Compare action potentials with the ECG](#09)
 - [View body surface potentials](#08)
@@ -162,7 +169,7 @@ Extract the ZIP and open [`index.html`](index.html). To go straight to a module,
 
 ## Lead weights
 
-In the navigation menu choose Research, then [RMSE sensitivity](index.html#weights). Find “When do the models tie?”
+In the navigation menu choose Research, then [RMSE sensitivity](https://ajbermejov.github.io/MULE-M/#weights). Find “When do the models tie?”
 
 [Errors](results/seleccion/errores.csv) · [Thresholds](results/seleccion/robustness.csv) · [Pairs](results/seleccion/pairs.csv) · [Median beat](results/seleccion/medians.csv)
 
@@ -170,31 +177,31 @@ Use the keyboard or mouse to move the weight from 0 to 1. For each model, sum th
 
 ## 08
 
-**Thorax.** In [module 08](laboratorio.html#torax), open “Interactive model.” Select “Skin,” then select lead II and move the ECG cursor. Watch the skin potential map at the same instant. Distinguish the voltage at the cursor from the peak-to-peak voltage over the entire beat. The other tabs cover the KCL 01 finite element model, four PhysioNet cases, and numerical verification.
+**Thorax.** In [module 08](https://ajbermejov.github.io/MULE-M/laboratorio.html#torax), open “Interactive model.” Select “Skin,” then select lead II and move the ECG cursor. Watch the skin potential map at the same instant. Distinguish the voltage at the cursor from the peak-to-peak voltage over the entire beat. The other tabs cover the KCL 01 finite element model, four PhysioNet cases, and numerical verification.
 
 To move an electrode with the keyboard, select it and choose “Reposition.” Enter a number in “Skin node” or select a neighbor from “Adjacent nodes.” Select “Preview” to check the location and potential. Select “Place LL” for the left leg electrode, or the corresponding button for another electrode. Press Escape to cancel.
 
 ## 09
 
-**Multiscale integration.** In [module 09](laboratorio.html#multiescala), compare the action potentials and the twelve ECG leads during the same simulated beat.
+**Multiscale integration.** In [module 09](https://ajbermejov.github.io/MULE-M/laboratorio.html#multiescala), compare the action potentials and the twelve ECG leads during the same simulated beat.
 
 ## 10
 
-**Field.** Under Heart and torso choose module 10, [3D bidomain](laboratorio.html#bidominio3d) and open the waveform comparison.
+**Field.** Under Heart and torso choose module 10, [3D bidomain](https://ajbermejov.github.io/MULE-M/laboratorio.html#bidominio3d) and open the waveform comparison.
 
 ## 12
 
-**Influence.** Under Fitting and assessment choose module 12, [Optimization](laboratorio.html#optimizacion) and omit one recording to see which model has the lower error.
+**Influence.** Under Fitting and assessment choose module 12, [Optimization](https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion) and omit one recording to see which model has the lower error.
 
 ## 16
 
-**Images.** Under Fitting and assessment choose module 16, [3D fitting](laboratorio.html#optimizacion3d) to compare fits with two synthetic image pairs.
+**Images.** Under Fitting and assessment choose module 16, [3D fitting](https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion3d) to compare fits with two synthetic image pairs.
 
 ## Reading and interpretation
 
 The [computational electrocardiography manual](manual/en/manual.pdf) explains how to calculate the ECG and compare models. Chapters 14–20 of the manual and Problems 21–42 in the [workbook](manual/en/problemas.pdf) cover the T wave and ventricular recovery. Use Problems 31–34 to practice measuring the T wave. To reproduce the I11-A bounds, follow Section 20.6 and the [reading guide](manual/README.en.md).
 
-Extract the entire ZIP for this version. Open [the guide](guia.html) for direct links to each view or [the home page](index.html) for module 08. The README images are screenshots. The weighting comparison uses stored errors only.
+Extract the entire ZIP for this version. Open `guia.html` for direct links to each view or `index.html` for module 08. Online, use the [guide](https://ajbermejov.github.io/MULE-M/guia.html) or the [home page](https://ajbermejov.github.io/MULE-M/). The README images are screenshots. The weighting comparison uses stored errors only.
 
 Module 12 retains [parameters](results/seleccion/fijos.csv) selected on fold 9. Fold 10 had already been inspected. For module 16, select rows with `scheme=l2`, `stage=selected`, and `leads=12` in [contrasts](results/uniforme/contrastes.csv). Average KG minus GG and KK minus GK separately. The letters identify the model and synthetic image source in that order. Individual fits use the first seven seconds for fitting and the remaining three for scoring. In module 10, distinguish prescribed transfer from coupled evolution. The tests performed so far have not established spatial convergence for the coupled beat. Modules 17–20 reuse recordings or simulate settings. For research and teaching only. No diagnostic use.
 
@@ -230,4 +237,4 @@ Match `selected_trial` in [individual.csv](results/seleccion/individual.csv) to 
 
 ## Ventricular pathophysiology pilots
 
-[Brugada pattern](brugada.html) and [ventricular tachycardia](tv.html). Original teaching diagrams and local readers. The [paired J-point exercise](brugada.html#alignment) generates its own 1,000 Hz signals in the browser and reads no files. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).
+[Brugada pattern](https://ajbermejov.github.io/MULE-M/brugada.html) and [ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html). Original teaching diagrams and local readers. The [paired J-point exercise](https://ajbermejov.github.io/MULE-M/brugada.html#alignment) generates its own 1,000 Hz signals in the browser and reads no files. HUCA and Leipzig signals and annotations are excluded from the ZIP. [Methods, sources and licenses](PILOTOS.md).

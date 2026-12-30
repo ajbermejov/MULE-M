@@ -4,9 +4,11 @@
 
 *Biophysical Foundations and Numerical Methods*
 
-**Alejandro Jesús Bermejo Valdés** | [Open MULE-M](../index.html) | [Online application](https://ajbermejov.github.io/MULE-M/?lang=en)
+**Alejandro Jesús Bermejo Valdés** | [Open MULE-M online](https://ajbermejov.github.io/MULE-M/?lang=en) | Offline · `../index.html`
 
 Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I, II and V1–V6. Adding III, aVR, aVL and aVF with unit weights reversed the ranking. The Gerach-based model now had the lower error, although both models retained the same predictions. The manual explains how to calculate body surface potentials and how the choice of error measure affects the comparison between models.
+
+[Book record and full text](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) · [Edition 1.9.2 on Zenodo](https://doi.org/10.5281/zenodo.25729586) · [BibTeX](../citations/Computational-Electrocardiography-1.9.2.bib) · [RIS](../citations/Computational-Electrocardiography-1.9.2.ris)
 
 | Reading | PDF |
 |---|---|
@@ -16,7 +18,7 @@ Across the five PTB-XL assessment records, KCL 01 had the lower pooled RMSE on I
 
 The 1.9.2 edition includes 26 chapters and 60 worked problems. Part V examines ventricular gradient experiments, synthetic ST displacement and the STAFF III pilot. The [original study](https://github.com/ajbermejov/MULE-M/tree/v1.0.0) remains available.
 
-**Offline use.** Extract the complete laboratory package. The books and the historical checkers in `manual/anexo` retain edition 1.9.2. Keep the directory structure intact. Open [the guide](../guia.html#reading-en) for Chapter 20. The historical 1.2.0 ZIP contains the earlier 1.1.1 tutorial.
+**Offline use.** Extract the complete laboratory package. The books and the historical checkers in `manual/anexo` retain edition 1.9.2. Keep the directory structure intact. For Chapter 20, open `guia.html` in the extracted folder or use the [online reading guide](https://ajbermejov.github.io/MULE-M/guia.html#reading-en). The historical 1.2.0 ZIP contains the earlier 1.1.1 tutorial.
 
 ## Checking exported sessions
 
@@ -30,7 +32,7 @@ Use Python 3.9 or later from the `manual` directory. The current [checkers](chec
 | Cell profiles, `I11-ORd-fixed/1` | `python3 checks/comprobar11.py T.json` | Three fixed profiles, all contacts, all leads and late peaks |
 | Bounds and sensitivity, `I11-study/1` | `python3 checks/cotas12.py anexo/cotas.json --session study.json` | Saved settings and archived distances, bounds and lead errors |
 
-The `format` field identifies the data layout. The `producer` and `version` fields identify the application that wrote the file. MULE-M 1.14.1 uses the 1.14.0 profile exporter to exchange sessions with the website. Pair, study and cell–cable sessions identify the laboratory as 1.14.1. The [website comparison](https://mule-m.org/cell.html#profiles?grid=1) in version 1.9.1 writes `mule-m-science` 1.9.0 for profile sessions and retains the MULE-M 1.8.2 reference model. Older files use their original protocol, method or study format and version. The [compatibility list](checks/session_format.py) covers laboratory releases through 1.14.1, starting with 1.1.0 for pairs and profiles and 1.2.0 for study sessions. The historical checkers in `anexo` stop at 1.9.2.
+The `format` field identifies the data layout. The `producer` and `version` fields identify the application that wrote the file. MULE-M 1.15.0 uses the 1.14.0 profile exporter to exchange sessions with the website. Pair, study and cell–cable sessions identify the laboratory as 1.15.0. The [website comparison](https://mule-m.org/cell.html#profiles?grid=1) in versions 1.9.1 and 1.9.2 writes `mule-m-science` 1.9.0 for profile sessions and retains the MULE-M 1.8.2 reference model. Older files use their original protocol, method or study format and version. The [compatibility list](checks/session_format.py) covers laboratory releases through 1.15.0, starting with 1.1.0 for pairs and profiles and 1.2.0 for study sessions. The historical checkers in `anexo` stop at 1.9.2.
 
 The current checkers also read files from the three prerelease versions of these applications. Keep the original program and format identifiers. In the pair protocol, contact voltages in mV are converted to µV before comparison. The stored geometry, units and reference must match exactly. Duplicate JSON members are rejected.
 
@@ -40,9 +42,9 @@ To test restoration, import the JSON into the matching laboratory view. See the 
 
 **Predictions to record before opening the worked examples**
 
-1. Assign each of the Endo, M and Epi profiles to both ventricles in turn. Rank them by action potential duration at 90% repolarization. Would you expect the T-wave peaks in V1 to occur in the same order? [Measure in Cell profiles and 12-lead ECG](../laboratorio.html#celula-profiles). [Check the result in Chapter 20](en/manual.pdf#page=126).
-2. In the synthetic ST experiment, set the amplitude to 200 µV, the frontal angle to 0° and the anterior tilt to 30°. Predict the changes during inflation at J in I and V1 if you rotate the frontal angle to 180°. What would happen if you returned to 0° and selected **Reverse vector**? [Measure the changes](../fisiopatologia.html) · [Check problem 51](en/problemas.pdf#page=62).
-3. Keep J at 260 ms in the first Brugada diagram. If the reference level rose by 40 µV, how would the three amplitudes and the secant slope change? [Inspect the original V1 trace](../brugada.html) · [Check problem 56](en/problemas.pdf#page=68).
+1. Assign each of the Endo, M and Epi profiles to both ventricles in turn. Rank them by action potential duration at 90% repolarization. Would you expect the T-wave peaks in V1 to occur in the same order? [Measure in Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles). [Check the result in Chapter 20](en/manual.pdf#page=126).
+2. In the synthetic ST experiment, set the amplitude to 200 µV, the frontal angle to 0° and the anterior tilt to 30°. Predict the changes during inflation at J in I and V1 if you rotate the frontal angle to 180°. What would happen if you returned to 0° and selected **Reverse vector**? [Measure the changes](https://ajbermejov.github.io/MULE-M/fisiopatologia.html) · [Check problem 51](en/problemas.pdf#page=62).
+3. Keep J at 260 ms in the first Brugada diagram. If the reference level rose by 40 µV, how would the three amplitudes and the secant slope change? [Inspect the original V1 trace](https://ajbermejov.github.io/MULE-M/brugada.html) · [Check problem 56](en/problemas.pdf#page=68).
 
 ## Chapters and worked problems
 
@@ -108,14 +110,14 @@ Links use PDF page numbers, including the cover and contents. Each problem inclu
 
 ## Working with MULE-M 1.9.2
 
-In Module 01, open [Isolated action potential](../laboratorio.html#celula) for the single-cell models or [Cell profiles and 12-lead ECG](../laboratorio.html#celula-profiles) for Chapter 20. The two tabs retain separate settings. The second tab uses precomputed ventricular profiles with a separate pacing protocol. To compare profiles without the two tabs, open [Cell profiles (standalone)](../identificabilidad.html?mode=cell) under Research.
+In Module 01, open [Isolated action potential](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula) for the single-cell models or [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles) for Chapter 20. The two tabs retain separate settings. The second tab uses precomputed ventricular profiles with a separate pacing protocol. To compare profiles without the two tabs, open [Cell profiles (standalone)](https://ajbermejov.github.io/MULE-M/identificabilidad.html?mode=cell) under Research.
 
 | Question | Chapters | Practical work |
 |---|---|---|
-| How does cardiac activity reach the electrodes? | 1 | [09 Multiscale integration](../laboratorio.html#multiescala) and [08 Heart and thorax](../laboratorio.html#torax) |
-| What changes with mesh refinement? | 2 | [10 3D bidomain, field resolution](../laboratorio.html?view=resolution#bidominio3d) |
-| Why does the ranking change and how much does one recording matter? | 3 and 13 | [Lead weights](../index.html#weights) and [12 Optimization, influence of individual records](../laboratorio.html?view=influence#optimizacion) |
-| How does the synthetic image source affect the fit? | 4 and 5 | [16 3D fitting, image comparison](../laboratorio.html?view=comparison#optimizacion3d) and the twelve-lead atlas |
+| How does cardiac activity reach the electrodes? | 1 | [09 Multiscale integration](https://ajbermejov.github.io/MULE-M/laboratorio.html#multiescala) and [08 Heart and thorax](https://ajbermejov.github.io/MULE-M/laboratorio.html#torax) |
+| What changes with mesh refinement? | 2 | [10 3D bidomain, field resolution](https://ajbermejov.github.io/MULE-M/laboratorio.html?view=resolution#bidominio3d) |
+| Why does the ranking change and how much does one recording matter? | 3 and 13 | [Lead weights](https://ajbermejov.github.io/MULE-M/#weights) and [12 Optimization, influence of individual records](https://ajbermejov.github.io/MULE-M/laboratorio.html?view=influence#optimizacion) |
+| How does the synthetic image source affect the fit? | 4 and 5 | [16 3D fitting, image comparison](https://ajbermejov.github.io/MULE-M/laboratorio.html?view=comparison#optimizacion3d) and the twelve-lead atlas |
 | How sensitive is the result to weights, timing and the observed ECG? | 6–12 | Problems 9–16 and 19–20, with the appendix |
 
 <a id="parte-v-gradiente-ventricular-y-segmento-st"></a>
@@ -123,12 +125,12 @@ In Module 01, open [Isolated action potential](../laboratorio.html#celula) for t
 
 | Chapter | Practical work | Workbook |
 |---|---|---|
-| [21. Action potential area](en/manual.pdf#page=135) | [Prescribed sources, coupling and replay](../guia.html#svg-en) | [43–45](en/problemas.pdf#page=54) |
-| [22. Adaptation in ORd](en/manual.pdf#page=143) | [I − B differences](../ord.html?lang=en#pairs) and [GKr](../ord.html?lang=en#gkr) | [46–48](en/problemas.pdf#page=57) |
-| [23. ST displacement](en/manual.pdf#page=151) | [Synthetic traces](../fisiopatologia.html?lang=en#method) | [49–51](en/problemas.pdf#page=60) |
+| [21. Action potential area](en/manual.pdf#page=135) | [Prescribed sources, coupling and replay](https://ajbermejov.github.io/MULE-M/guia.html#svg-en) | [43–45](en/problemas.pdf#page=54) |
+| [22. Adaptation in ORd](en/manual.pdf#page=143) | [I − B differences](https://ajbermejov.github.io/MULE-M/ord.html?lang=en#pairs) and [GKr](https://ajbermejov.github.io/MULE-M/ord.html?lang=en#gkr) | [46–48](en/problemas.pdf#page=57) |
+| [23. ST displacement](en/manual.pdf#page=151) | [Synthetic traces](https://ajbermejov.github.io/MULE-M/fisiopatologia.html?lang=en#method) | [49–51](en/problemas.pdf#page=60) |
 | [24. STAFF III pilot](en/manual.pdf#page=157) | [Selection, measurements and missing values](../staff/METODO.md) | [52–54](en/problemas.pdf#page=63) |
 
-[Open Problem 47 at −X, beat 44, with Rest + 50 mV](../ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs). Use **Copy comparison link** to share the selected pole, beat, and marker. The general I − B link reopens the selection saved in your browser.
+[Open Problem 47 at −X, beat 44, with Rest + 50 mV](https://ajbermejov.github.io/MULE-M/ord.html?pairPole=minus&pairBeat=44&pairMarker=threshold#pairs). Use **Copy comparison link** to share the selected pole, beat, and marker. The general I − B link reopens the selection saved in your browser.
 
 From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [checker](anexo/verificar_gradiente.py) reads three archived ORd tables. [Sections E and F of the appendix](anexo/anexo.pdf#page=3) separate numerical verification from the interpretation of aggregate counts. No private pilot file is required.
 
@@ -137,17 +139,17 @@ From the main folder run `python3 manual/anexo/verificar_gradiente.py`. The [che
 
 | Chapter | Exercise | Workbook |
 |---|---|---|
-| [25. The J point in the Brugada pattern](en/manual.pdf#page=166) | [Sensitivity to J point placement](../brugada.html?lang=en) | [55–57](en/problemas.pdf#page=67) |
-| [26. Measuring ventricular tachycardia](en/manual.pdf#page=168) | [Episode duration, cycle length and A–B interval](../tv.html?lang=en) | [58–60](en/problemas.pdf#page=70) |
+| [25. The J point in the Brugada pattern](en/manual.pdf#page=166) | [Sensitivity to J point placement](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) | [55–57](en/problemas.pdf#page=67) |
+| [26. Measuring ventricular tachycardia](en/manual.pdf#page=168) | [Episode duration, cycle length and A–B interval](https://ajbermejov.github.io/MULE-M/tv.html?lang=en) | [58–60](en/problemas.pdf#page=70) |
 
-For Problem 55, move J by one sample (10 ms) in the first Brugada diagram at 100 Hz and read V1. In the separate [Alignment and the J point](../brugada.html#alignment) exercise, compare mean Y voltages in two synthetic recordings sampled at 1,000 Hz.
+For Problem 55, move J by one sample (10 ms) in the first Brugada diagram at 100 Hz and read V1. In the separate [Alignment and the J point](https://ajbermejov.github.io/MULE-M/brugada.html#alignment) exercise, compare mean Y voltages in two synthetic recordings sampled at 1,000 Hz.
 
 Repeat the [appendix checks](anexo/anexo.pdf#page=4) with the teaching diagrams. [Local file import](../PILOTOS.md) is optional. All eight Leipzig episodes come from a single recording. Obtain original HUCA and Leipzig files separately.
 
 <a id="ponderación-de-las-derivaciones"></a>
 ## Lead weighting
 
-In the navigation menu, select **Research**, then **[RMSE sensitivity](../index.html#weights)**. Find the heading **When do the models tie?** Move the common weight for III, aVR, aVL and aVF from zero to one. The pooled RMSE difference, K minus G, moves from −2.382 to +1.864 µV. Section 13.5 of the manual shows the calculation on either side of the crossing.
+In the navigation menu, select **Research**, then **[RMSE sensitivity](https://ajbermejov.github.io/MULE-M/#weights)**. Find the heading **When do the models tie?** Move the common weight for III, aVR, aVL and aVF from zero to one. The pooled RMSE difference, K minus G, moves from −2.382 to +1.864 µV. Section 13.5 of the manual shows the calculation on either side of the crossing.
 
 <a id="recuperación-ventricular-en-mule-m-120"></a>
 ## Ventricular recovery in MULE-M 1.2.0
@@ -158,7 +160,7 @@ In the navigation menu, select **Research**, then **[RMSE sensitivity](../index.
 
 At 50 µV, 7,425 candidates pass the screens and 450 pairs are electrically compatible according to the archive. The maximum integral RMS among compatible pairs lies between 8.93756 and 9.42284 ms under the [method assumptions](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/SENSIBILIDAD.md#en). The 56,635 comparisons cover the finite four-axis design on KCL 01. The check uses archived nodal maxima and electrical errors for the examples. It neither reconstructs the ECGs nor repeats the search.
 
-Open [Bounds and sensitivity](../investigacion.html) and save a JSON session. To check the parameters, distances, margins and selected lead statistics, replace the example filename with your own.
+Open [Bounds and sensitivity](https://ajbermejov.github.io/MULE-M/investigacion.html) and save a JSON session. To check the parameters, distances, margins and selected lead statistics, replace the example filename with your own.
 
     python3 checks/cotas12.py anexo/cotas.json --session study.json
 
@@ -167,7 +169,7 @@ The [version 1.2.0 matrix file](https://github.com/ajbermejov/MULE-M/blob/v1.2.0
 <a id="medidas-de-la-onda-t-y-comparación-ab"></a>
 ### T-wave measurements and the A/B comparison
 
-[Part IV](en/manual.pdf#page=74) covers Chapters 14–20. In [Cell profiles (standalone)](../identificabilidad.html?mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](../identificabilidad.html) and examine pairs P and Q. [Problems 21–30](en/problemas.pdf#page=29) follow the index on page 28.
+[Part IV](en/manual.pdf#page=74) covers Chapters 14–20. In [Cell profiles (standalone)](https://ajbermejov.github.io/MULE-M/identificabilidad.html?mode=cell), compare the time and voltage of the late peak in V1 for Endo and M. Then open the [map comparator](https://ajbermejov.github.io/MULE-M/identificabilidad.html) and examine pairs P and Q. [Problems 21–30](en/problemas.pdf#page=29) follow the index on page 28.
 
 [Protocol I11-A](https://github.com/ajbermejov/MULE-M/blob/v1.2.0/I11.md#en) uses a prescribed source distinct from the ORd cell profiles. The 56,635 synthetic comparisons in the four-axis design form a separate study from the five PTB-XL records. No pair met both the 10 ms and 25 µV criteria. The result applies only to the pairs examined.
 

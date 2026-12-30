@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The heart, the thorax and lead II | MULE-M 08</title>
+<meta name="description" content="Reconstruct lead II from two skin potentials on the KCL 01 torso. Test how moving an electrode changes the voltage at a fixed time.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/08/">
+<meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/08/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:title" content="The heart, the thorax and lead II | MULE-M 08">
+<meta property="og:description" content="Reconstruct lead II from two skin potentials on the KCL 01 torso. Test how moving an electrode changes the voltage at a fixed time.">
+<link rel="icon" href="../../m.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../identity/tokens.css">
+<link rel="stylesheet" href="../../identity/type.css">
+<link rel="stylesheet" href="../../modules/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The heart, the thorax and lead II","learningResourceType":"Experiment guide","teaches":"Why is lead II negative at 202 ms?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/08/","description":"Reconstruct lead II from two skin potentials on the KCL 01 torso. Test how moving an electrode changes the voltage at a fixed time.","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="../../index.html?view=overview" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+<nav aria-label="Laboratory"><a href="../../guia.html?lang=en">Guide and data</a><a href="../../software.html">Cite MULE-M</a><a href="https://mule-m.org/laboratory.html">Science website</a></nav></div></header>
+<main id="main" tabindex="-1">
+<article>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">All 20 guides</a><span aria-hidden="true">/</span><a href="../index.html#heart">Heart and torso</a></nav>
+<div class="layout">
+<div class="opening"><p class="eyebrow">Module 08</p>
+<h1>The heart, the thorax and lead II</h1>
+<p class="intro">Reconstruct lead II from two skin potentials on the KCL 01 torso. Test how moving an electrode changes the voltage at a fixed time.</p>
+<a class="launch" href="../../laboratorio.html?lang=en#torax">Open module 08 <span aria-hidden="true">→</span></a>
+<p class="hint">The interactive laboratory requires JavaScript.</p></div>
+<section class="readout" aria-labelledby="sample">
+<h2 id="sample">KCL 01 · sinus rhythm · 202 ms</h2>
+<svg class="trace" role="img" aria-label="Simulated KCL 01 lead II from 0 to 700 milliseconds. The sample at 202 milliseconds is minus 0.440 millivolts." viewBox="0 0 360 154">
+<g transform="translate(5 46) scale(0.5)">
+<path class="base" d="M0 0H700"/>
+<polyline points="0,0 3,0 4,0 7,0 8,0 11,0 12,0 15,0 16,0 19,0.01 20,0.02 23,0.16 24,0.28 27,0.87 28,0.96 31,0.5 32,0.18 35,-1.5 36,-2.35 39,-5.41 40,-6.37 43,-7.82 44,-7.61 47,-5.57 48,-5.19 51,-4.89 52,-4.61 54,-4.29 56,-4.44 59,-4.69 60,-5 63,-6.37 64,-6.5 67,-5.12 68,-4.08 71,-0.15 72,1.07 75,6.83 76,9.61 79,17.87 80,20.3 83,24.27 84,24.53 87,23.07 88,22.4 91,21.18 92,21.48 95,26.12 96,28.6 99,35.56 101,37.69 103,36.33 104,34.16 107,22.05 108,16.89 111,4.44 112,2.39 115,0.28 116,0.13 119,0.02 120,0.01 123,0 124,0 127,0 128,0 131,0.01 132,0.01 135,0.01 136,0.01 139,0.01 140,0.01 143,0.02 144,0.02 147,0.03 148,0.03 151,0.04 152,0.04 155,0.06 156,0.06 158,0.07 160,0.06 163,-0.14 164,-0.36 167,-2.03 168,-3.2 171,-10.98 172,-15.48 175,-34.83 176,-42.79 179,-64.24 180,-68.33 182,-70.43 184,-66.21 187,-53.34 188,-45.8 191,-13.4 192,-1.26 195,34.97 196,45.35 199,68.64 200,75.14 202,88.04 203,95.09 204,102.79 207,122.34 208,124.14 211,110.96 212,101.24 215,65.88 216,54.46 219,25.08 220,17.65 223,4.44 224,2.21 227,-1.35 228,-1.99 231,-3.58 232,-4.11 235,-5.77 236,-6.35 239,-8.13 240,-8.73 243,-10.51 244,-11.09 247,-12.72 248,-13.22 251,-14.55 252,-14.93 255,-15.85 256,-16.07 259,-16.48 261,-16.53 263,-16.39 264,-16.25 267,-15.58 268,-15.27 271,-14.14 272,-13.71 275,-12.28 276,-11.77 279,-10.21 280,-9.69 283,-8.18 284,-7.69 287,-6.33 288,-5.92 291,-4.77 292,-4.43 295,-3.52 296,-3.26 299,-2.56 300,-2.35 303,-1.83 304,-1.68 307,-1.3 308,-1.19 311,-0.91 312,-0.84 315,-0.64 316,-0.58 319,-0.44 320,-0.4 323,-0.3 324,-0.27 327,-0.2 328,-0.17 331,-0.12 332,-0.1 335,-0.05 336,-0.04 339,0 340,0.01 343,0.06 344,0.07 347,0.12 348,0.14 351,0.2 352,0.22 355,0.3 356,0.34 359,0.45 360,0.49 363,0.65 364,0.72 367,0.94 368,1.03 371,1.34 372,1.47 375,1.91 376,2.09 379,2.7 380,2.95 383,3.79 384,4.12 387,5.26 388,5.7 391,7.19 392,7.75 395,9.63 396,10.32 399,12.56 400,13.35 403,15.81 404,16.64 407,19.05 408,19.79 411,21.71 412,22.21 415,23.16 416,23.26 419,22.83 420,22.44 423,20.51 424,19.64 427,16.46 428,15.25 431,11.39 432,10.07 435,6.24 436,5.05 439,1.85 440,0.94 443,-1.29 444,-1.86 447,-3.09 448,-3.35 451,-3.78 453,-3.83 455,-3.73 456,-3.64 459,-3.27 460,-3.13 463,-2.67 464,-2.52 467,-2.07 468,-1.94 471,-1.56 472,-1.44 475,-1.14 476,-1.05 479,-0.83 480,-0.76 483,-0.59 484,-0.54 487,-0.42 488,-0.38 491,-0.29 492,-0.27 495,-0.21 496,-0.19 499,-0.14 500,-0.13 503,-0.1 504,-0.09 507,-0.07 508,-0.06 511,-0.05 512,-0.04 515,-0.03 516,-0.03 519,-0.02 520,-0.02 523,-0.02 524,-0.02 527,-0.01 528,-0.01 531,-0.01 532,-0.01 535,-0.01 536,-0.01 539,-0 540,-0 543,-0 544,-0 547,-0 548,-0 551,-0 552,-0 555,-0 556,-0 559,-0 560,-0 563,-0 564,-0 567,-0 568,-0 571,-0 572,-0 575,-0 576,-0 579,-0 580,-0 583,-0 584,-0 587,-0 588,-0 591,-0 592,-0 595,-0 596,-0 599,-0 600,-0 603,-0 604,-0 607,-0 608,-0 611,-0 612,-0 615,-0 616,-0 619,-0 620,-0 623,-0 624,-0 627,-0 628,-0 631,-0 632,-0 635,-0 636,-0 639,-0 640,-0 643,-0 644,-0 647,-0 648,-0 651,-0 652,-0 655,-0 656,-0 659,-0 660,-0 663,-0 664,-0 667,-0 668,-0 671,-0 672,-0 675,-0 676,-0 679,-0 680,-0 683,-0 684,-0 687,-0 688,-0 691,-0 692,-0 695,-0 696,-0 699,-0 700,-0"/>
+<path class="cursor" d="M202 -84V144"/>
+<circle cx="202" cy="88.04" r="9"/>
+</g>
+<text x="5" y="146">0</text><text x="106" y="146" text-anchor="middle" class="selected">202 ms</text><text x="355" y="146" text-anchor="end">700 ms</text>
+<text x="355" y="36" text-anchor="end">0 mV</text></svg>
+<dl><div><dt>Left leg</dt><dd>−0.661 mV</dd></div><div><dt>Right arm</dt><dd>−0.221 mV</dd></div><div><dt>Lead II</dt><dd>−0.440 mV</dd></div></dl>
+<p>The orange marker identifies the selected sample in a simulated beat. The ECG scale differs from the scale used to display myocardial voltage.</p>
+</section>
+<div class="task">
+<h2>Why is lead II negative at 202 ms?</h2>
+<ol><li>Open Interactive model with KCL 01, Sinus and With lungs. Restore the initial electrode placement and choose Skin.</li>
+<li>Select lead II at 202 ms. Read the left leg (LL) and right arm (RA) potentials. Subtract RA from LL.</li>
+<li>Select LL and choose Reposition. Preview a neighboring skin node, place LL there and compare lead II at 202 ms. Restore the initial placement.</li></ol>
+<h2>How to interpret the result</h2>
+<p>Both potentials are negative here. LL is more negative than RA, so LL − RA is negative. The peak-to-peak voltage of this trace is 0.973 mV. It measures the range over the beat and has no polarity.</p>
+
+</div>
+<aside aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<ul><li><a href="../../guia.html?lang=en#interactive-thorax">Thorax controls and verification</a></li>
+<li><a href="../05/index.html">Module 05 · The twelve leads</a></li>
+<li><a href="https://mule-m.org/education.html#torso-ii">Reconstruct lead II from the electrodes <span class="domain">mule-m.org</span></a></li>
+<li><a href="../../manual/en/textbook.html">Textbook and worked problems</a></li></ul>
+</aside>
+</div>
+</article>
+<nav class="pager" aria-label="Module guides"><a rel="prev" href="../07/index.html"><small>Previous · 07</small>Three-dimensional heart</a><a rel="next" href="../09/index.html"><small>Next · 09</small>Multiscale integration</a></nav>
+</main>
+<footer><div class="bar"><span>For research and teaching. MULE-M has not been validated for clinical use.</span><a href="#main">Back to top</a></div></footer>
+</body></html>

@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.14.1';
+const version='1.15.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -197,7 +197,7 @@ function populate(){
  const compare=section('comparison','Model comparisons');
  res.append(recovery,compare);
  item(recovery,'explorar.html?lang=en','ST–T and Gₓ overview',file==='explorar.html');
- item(recovery,'explorar130.html?lang=en','Study 130, move the probe',file==='explorar130.html');
+ item(recovery,'explorar130.html?lang=en&caso=2','Study 130, move the probe',file==='explorar130.html');
  item(recovery,'st.html?lang=en','ST–T measurement',file==='st.html'&&(!query.has('view')||query.get('view')==='measure'));
  item(recovery,'st.html?lang=en&view=validation','ST–T validation',file==='st.html'&&query.get('view')==='validation');
  item(compare,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
