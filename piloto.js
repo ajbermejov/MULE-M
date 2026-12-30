@@ -50,7 +50,7 @@ function groupName(g){return [
 ][g]}
 function labels(){
  const title=vt?'Ventricular tachycardia':'Brugada pattern';
- document.title=title+' | MULE-M 1.15.0';
+ document.title=title+' | MULE-M 1.16.0';
  put('title',title);
  put('area','Ventricular pathophysiology');
  put('recenter','Return to marker');
