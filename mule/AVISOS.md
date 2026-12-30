@@ -591,3 +591,7 @@ The laboratory includes the following typefaces under the SIL Open Font License 
 - [Montserrat](../identity/montserrat-OFL.txt)
 - [IBM Plex Sans](../identity/plex-sans-OFL.txt)
 - [IBM Plex Mono](../identity/plex-mono-OFL.txt)
+
+## Noise and the L-curve
+
+The [interactive exercise](../l-curve.html) uses a local implementation of [Mulberry32](https://gist.github.com/tommyettinger/46a874533244883189143505d203312c) by Tommy Ettinger, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The plots and example data are computed in the browser. The scientific references and conventions are given in the [method](../l-curve.html#method).

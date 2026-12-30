@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reconstruye un potencial sintético a partir de 33 medidas. Varía el ruido y la regularización de Tikhonov, mide el ángulo β y comprueba el error.">
+<link rel="canonical" href="https://mule-m.org/l-curve-es.html">
+<link rel="alternate" hreflang="en" href="https://mule-m.org/l-curve.html">
+<link rel="alternate" hreflang="es" href="https://mule-m.org/l-curve-es.html">
+<link rel="alternate" hreflang="x-default" href="https://mule-m.org/l-curve.html">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>El ruido y la curva L | MULE-M</title>
+<link rel="icon" href="track-a-assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="identity/tokens.css">
+<link rel="stylesheet" href="identity/type.css">
+<link rel="stylesheet" href="l-curve-assets/practice.css">
+<script defer src="l-curve-assets/model.js"></script>
+<script defer src="l-curve-assets/plots.js"></script>
+<script defer src="l-curve-assets/practice.js"></script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Saltar al experimento</a>
+<header><div class="wrap bar"><a class="brand" href="index.html?view=overview" aria-label="MULE-M Laboratory home"><img src="track-a-assets/mark.svg" width="38" height="38" alt=""><svg class="mxWord" role="img" aria-label="MULE-M" viewBox="0 0 2810 1000" width="2.81em" height="1em"><title>MULE-M</title><path fill="currentColor" d="M376 150H515Q520 150 523.5 153.5Q527 157 527 162V838Q527 843 523.5 846.5Q520 850 515 850H373Q368 850 364.5 846.5Q361 843 361 838V409Q361 405 359.0 404.5Q357 404 355 407L285 529Q281 537 279 537Q277 537 272 529L202 407Q200 404 198.0 404.0Q196 404 196 408V838Q196 843 192.5 846.5Q189 850 184 850H42Q37 850 33.5 846.5Q30 843 30 838V162Q30 157 33.5 153.5Q37 150 42 150H182Q192 150 197 158L277 303Q280 307 283 303L361 158Q365 150 376 150ZM590 646V162Q590 157 593.5 153.5Q597 150 602 150H744Q749 150 752.5 153.5Q756 157 756 162V662Q756 686 767.5 701.0Q779 716 798 716Q817 716 828.5 701.0Q840 686 840 662V162Q840 157 843.5 153.5Q847 150 852 150H994Q999 150 1002.5 153.5Q1006 157 1006 162V646Q1006 709 980.0 757.0Q954 805 907.0 831.5Q860 858 798 858Q736 858 689.0 831.5Q642 805 616.0 757.0Q590 709 590 646ZM1073 838V162Q1073 157 1076.5 153.5Q1080 150 1085 150H1227Q1232 150 1235.5 153.5Q1239 157 1239 162V703Q1239 708 1244 708H1448Q1453 708 1456.5 711.5Q1460 715 1460 720V838Q1460 843 1456.5 846.5Q1453 850 1448 850H1085Q1080 850 1076.5 846.5Q1073 843 1073 838ZM1882 292H1681Q1676 292 1676 297V423Q1676 428 1681 428H1791Q1796 428 1799.5 431.5Q1803 435 1803 440V559Q1803 564 1799.5 567.5Q1796 571 1791 571H1681Q1676 571 1676 576V703Q1676 708 1681 708H1882Q1887 708 1890.5 711.5Q1894 715 1894 720V838Q1894 843 1890.5 846.5Q1887 850 1882 850H1522Q1517 850 1513.5 846.5Q1510 843 1510 838V162Q1510 157 1513.5 153.5Q1517 150 1522 150H1882Q1887 150 1890.5 153.5Q1894 157 1894 162V280Q1894 285 1890.5 288.5Q1887 292 1882 292ZM1936 619V501Q1936 496 1939.5 492.5Q1943 489 1948 489H2220Q2225 489 2228.5 492.5Q2232 496 2232 501V619Q2232 624 2228.5 627.5Q2225 631 2220 631H1948Q1943 631 1939.5 627.5Q1936 624 1936 619ZM2628 150H2767Q2772 150 2775.5 153.5Q2779 157 2779 162V838Q2779 843 2775.5 846.5Q2772 850 2767 850H2625Q2620 850 2616.5 846.5Q2613 843 2613 838V409Q2613 405 2611.0 404.5Q2609 404 2607 407L2537 529Q2533 537 2531 537Q2529 537 2524 529L2454 407Q2452 404 2450.0 404.0Q2448 404 2448 408V838Q2448 843 2444.5 846.5Q2441 850 2436 850H2294Q2289 850 2285.5 846.5Q2282 843 2282 838V162Q2282 157 2285.5 153.5Q2289 150 2294 150H2434Q2444 150 2449 158L2529 303Q2532 307 2535 303L2613 158Q2617 150 2628 150Z"/></svg> <span>Laboratory</span></a>
+<nav aria-label="Navegación de la práctica">
+<a href="index.html?view=overview#studies">← Experimentos</a>
+<a href="#method">Método</a>
+<a class="locale" id="locale" href="l-curve.html" lang="en">English</a>
+</nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="intro">
+<div><div class="kicker">Problema inverso <span>/</span> Práctica interactiva</div>
+<h1>El ruido y la curva L</h1>
+<p>Reconstruye el potencial interior a partir de 33 medidas externas. ¿Puede un mejor ajuste dar una peor estimación?</p></div>
+<div class="tools">
+<button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reiniciar</button>
+<a href="#guide">Guía práctica ↓</a></div>
+</section>
+<noscript>Activa JavaScript para simular. El método figura al final de la página.</noscript>
+<section class="settings" aria-label="Ajustes de la simulación">
+<div class="set">
+<div class="row"><label for="snr">Relación señal/ruido</label><output id="snrVal" for="snr"></output>
+<label class="check"><input type="checkbox" id="silent">Sin ruido</label></div>
+<div class="rangeRow"><div class="slide"><input type="range" id="snr" min="0" max="50" value="20" step="1">
+<div class="ends"><span>0 dB · más ruido</span><span>50 dB · menos</span></div></div>
+<button type="button" id="newNoise">Otra muestra</button></div>
+</div>
+<div class="set">
+<div class="row"><label for="lambda">Regularización λ</label><output id="lVal" for="lambda"></output></div>
+<div class="rangeRow"><div class="slide"><input type="range" id="lambda" min="-16.001" max="2" step="0.001" value="-2.8" aria-describedby="rangeInfo">
+<div class="ends"><span>Más débil</span><span>Más fuerte</span></div></div>
+<button id="useL" type="button">Ir a la esquina</button></div>
+</div>
+</section>
+<div class="board">
+<section class="panel">
+<div class="panelHead"><h2><span>01</span>Curva L</h2>
+<div class="switch" aria-label="Escala" role="group">
+<button id="focus" type="button" aria-pressed="true">Esquina</button><button type="button" id="all" aria-pressed="false">Curva completa</button>
+</div></div>
+<div class="key"><span class="sel">Tu λ</span><span class="cor">λ<sub>L</sub></span><span class="sec">100λ<sub>L</sub></span><span hidden class="opt showTruth">λ<sub>min</sub></span></div>
+<figure><svg id="curve" role="img" aria-describedby="curveText"></svg>
+<figcaption id="curveText">Elige un punto de la curva o mueve el control de λ. Los dos ejes tienen la misma escala.</figcaption></figure>
+<dl class="stats">
+<div><dt>Esquina λ<sub>L</sub></dt><dd id="corner"></dd></div>
+<div><dt>Ángulo β</dt><dd id="beta"></dd></div>
+<div><dt>Residuo R</dt><dd id="res"></dd></div>
+<div><dt>Penalización P</dt><dd id="pen"></dd></div>
+</dl>
+<p class="notice" id="explain"></p><p class="notice hint">Una λ mayor da más peso a reducir P, la norma al cuadrado de la estimación, y menos a reducir R, la suma de los errores al cuadrado en las medidas.</p>
+<details id="triangle">
+<summary>¿Cómo se mide β?</summary>
+<p>Parte del rombo azul, el punto de mayor curvatura positiva. Multiplica su λ por 100 para llegar al cuadrado. El ángulo de esta secante se mide hacia abajo desde la horizontal.</p>
+<table><caption>Extremos de la secante</caption>
+<thead><tr><th>Punto</th><th>λ</th><th>log₁₀ R</th><th>log₁₀ P</th></tr></thead>
+<tbody><tr><th scope="row">λ<sub>L</sub></th><td id="aLambda"></td><td id="aRho"></td><td id="aEta"></td></tr>
+<tr><th scope="row">100λ<sub>L</sub></th><td id="bLambda"></td><td id="bRho"></td><td id="bEta"></td></tr></tbody></table>
+<p id="slope"></p>
+<button type="button" id="useEnd">Ir a 100λ<sub>L</sub></button>
+</details>
+</section>
+<section class="panel">
+<div class="panelHead"><h2><span>02</span>Potenciales espaciales</h2>
+<button class="primary" type="button" id="reveal" aria-pressed="false" aria-controls="comparison">Ver fuente</button></div>
+<div class="key"><span class="outer">Medidas externas</span><span class="inner">Estimación interna</span><span class="src showTruth" hidden>Fuente</span></div>
+<figure>
+<div class="rings"><svg id="rings" role="img" aria-label="Potenciales en 33 posiciones equidistantes de cada anillo"></svg>
+<div class="probe">
+<div class="prow"><label for="probe">Posición</label><output id="angle" for="probe"></output></div>
+<input type="range" min="0" max="32" value="7" step="1" id="probe">
+<div class="prow"><span>Exterior y</span><b id="readY"></b></div>
+<div class="prow"><span>Interior x̂</span><b id="readX"></b></div>
+<div class="prow showTruth" hidden><span>Fuente x</span><b id="readT"></b></div>
+</div></div>
+<svg id="profiles" role="img" aria-describedby="spaceText"></svg>
+<figcaption id="spaceText">Un instante en 33 posiciones, en unidades arbitrarias (u. a.). Elige un ángulo en cualquiera de las vistas. Las dos escalas se adaptan a la amplitud máxima. En los anillos, el azul indica valores negativos y el naranja, positivos.</figcaption>
+</figure>
+</section>
+</div>
+<section class="task" id="task"><div><h2>Haz una predicción</h2><p>Elige λ para recuperar el perfil interior. Prueba una penalización débil y otra fuerte. Muestra la fuente para comprobar tu elección.</p></div>
+<button type="button" class="primary" id="check">Comprobar mi elección</button></section>
+<section hidden id="comparison" tabindex="-1">
+<div class="panelHead"><h2><span>03</span>Comparación con la fuente</h2><button id="optimum" type="button">Ir al mínimo error</button></div>
+<div class="compareGrid">
+<div><p id="feedback" role="status"></p>
+<table><caption>Error relativo del perfil interior</caption>
+<thead><tr><th>Elección</th><th>λ</th><th>Error</th></tr></thead><tbody>
+<tr><th scope="row">Actual</th><td id="chosenL"></td><td id="chosenE"></td></tr>
+<tr><th scope="row"><button id="restore" type="button">Mi predicción ↶</button></th><td id="savedL"></td><td id="savedE"></td></tr>
+<tr><th scope="row">Esquina</th><td id="cornerL"></td><td id="cornerE"></td></tr>
+<tr><th scope="row">Mínimo</th><td id="bestL"></td><td id="bestE"></td></tr>
+</tbody></table>
+<p class="note">La predicción conserva el valor de λ que elegiste antes de ver la fuente. Su error se recalcula al cambiar los datos.</p></div>
+<figure><svg id="errorPlot" role="img" aria-describedby="errorText"></svg><div class="key"><span class="sel">Tu λ</span><span class="cor">λ<sub>L</sub></span><span class="opt">λ<sub>min</sub></span></div><figcaption id="errorText"></figcaption></figure>
+</div>
+</section>
+<section id="guide"><h2>Tres experimentos</h2>
+<div class="steps">
+<div><h3>Ajusta el ruido</h3><p>Con 20 dB, reduce λ hasta que R sea muy pequeño. ¿Aparecen picos en la estimación? Comprueba el error al revelar la fuente.</p><button id="weak" type="button">Probar penalización débil ↑</button></div>
+<div><h3>Lee el ángulo</h3><p>Conserva la muestra de ruido. Compara β a 10 y 30 dB. Ahora cambia solo λ. ¿Qué puntos definen el ángulo?</p><button type="button" id="ten">10 dB ↑</button> <button type="button" id="thirty">30 dB ↑</button></div>
+<div><h3>Elimina el ruido</h3><p>Con datos exactos, ¿puedes recuperar la fuente sin penalización? ¿Por qué podría faltar una esquina? Repite la prueba con otra muestra de ruido.</p><button type="button" id="exact">Probar datos exactos ↑</button></div>
+</div>
+<details id="answers"><summary>Qué observar</summary>
+<p>El anillo exterior atenúa las variaciones espaciales finas. La inversión directa amplifica el ruido en esos modos. Un residuo pequeño puede coexistir con una reconstrucción deficiente. Una penalización grande acerca la estimación a cero y puede borrar detalles reales.</p>
+<p>La esquina utiliza el modelo y las medidas. El mínimo de error requiere conocer también la fuente. Ambas elecciones pueden diferir. Con datos fijos, mover λ cambia tu punto y deja β invariable. Distintas muestras de ruido con igual relación señal/ruido pueden dar ángulos diferentes. Prueba la semilla 1 a 30 y 50 dB. En este ejemplo, β aumenta al bajar el ruido. El ángulo no es una escala universal de ruido.</p>
+<p>Aquí el mismo modelo finito genera e invierte los datos. Los 32 modos conservados tienen ganancia distinta de cero. Sin ruido, λ = 0 recupera la fuente salvo redondeo. Desaparece la amplificación del ruido que suele originar una rama empinada. Puede faltar una esquina positiva según la fuente y el intervalo explorado. Este límite ideal no demuestra la precisión en ECGI.</p>
+</details>
+</section>
+<section id="method">
+<h2>Método y límites</h2>
+<p>Ejemplo bidimensional inspirado en la imagen electrocardiográfica (ECGI). Los anillos representan una fuente prescrita y una frontera de medida en un conductor pasivo. No hay anatomía auricular, evolución temporal, desplazamiento de electrodos ni datos de pacientes. β por sí solo no identifica la causa de un error ni certifica una reconstrucción.</p>
+<details><summary>Del anillo interior a las medidas</summary>
+<p>Resolvemos la ecuación de Laplace en un anillo homogéneo de razón de radios q = 0,54, con potencial interior prescrito y corriente normal exterior nula. En 33 ángulos θⱼ = 2πj/33, j = 0,…,32, muestreamos la función siguiente, restamos su media y dividimos por su máximo valor absoluto para obtener x.</p>
+<p class="eq">f(θ) = exp[5(cos(θ − 1.42) − 1)] − 0.82 exp[3(cos(θ − 4.12) − 1)]</p>
+<p>Propagamos el interpolante trigonométrico. Cada pareja ortonormal de seno y coseno de orden k = 1,…,16 tiene ganancia σₖ = 2qᵏ/(1 + q²ᵏ), por la solución radial proporcional a rᵏ + r⁻ᵏ con radio exterior 1. La referencia media elimina el modo constante. A transforma muestras interiores en exteriores. Las líneas entre muestras solo guían la vista.</p>
+<p>Partimos de variables normales estándar independientes antes de centrar y reescalar (Mulberry32 y Box–Muller). Para cada muestra, con dos uniformes sucesivos u y v de Mulberry32, usamos √(−2 ln(1−u)) cos(2πv). La semilla fija la dirección del vector de ruido. Aumentar la SNR en 20 dB divide su amplitud por 10.</p>
+<p class="eq">y = Ax + e &nbsp; · &nbsp; SNR = 20 log₁₀(‖Ax‖₂ / ‖e‖₂) dB</p>
+</details>
+<details><summary>Tikhonov, esquina y ángulo β</summary>
+<p>La regularización de Tikhonov de orden cero minimiza R + λP. El multiplicador es la propia λ. Cada coeficiente de los datos se multiplica por σₖ/(σₖ² + λ).</p>
+<p class="eq">R = ‖Ax̂<sub>λ</sub> − y‖₂² &nbsp; · &nbsp; P = ‖x̂<sub>λ</sub>‖₂² &nbsp; · &nbsp; (ρ, η) = (log₁₀ R, log₁₀ P)</p>
+<p id="rangeInfo">Las flechas izquierda y derecha avanzan 0,05 décadas y las teclas de página, una década. El extremo izquierdo selecciona λ = 0. Para λ positiva, el control es logarítmico. Muestreamos t = log₁₀(λ/σ₁²) desde −16 hasta 2 con 80 intervalos por década. En sentido creciente de t, calculamos la curvatura con signo mediante derivadas analíticas. Refinamos los máximos locales por sección áurea y elegimos el mayor pico interior positivo que supere ambos extremos.</p>
+<p class="eq">κ = (ρ′η″ − η′ρ″) / (ρ′² + η′²)<sup>3/2</sup></p>
+<p>Desde la esquina λ<sub>L</sub> trazamos una secante hasta 100λ<sub>L</sub>. Su ángulo descendente desde la horizontal es β, en grados. La misma escala en ambos ejes conserva el ángulo. Sin un pico válido dejamos β sin definir. Omitimos la alternativa de la mediana de la figura suplementaria S1 y no aplicamos correcciones empíricas.</p>
+<p class="eq">β = (180/π) atan2[η(λ<sub>L</sub>) − η(100λ<sub>L</sub>), ρ(100λ<sub>L</sub>) − ρ(λ<sub>L</sub>)]</p>
+<p>Comparamos el error relativo ‖x̂<sub>λ</sub> − x‖₂ / ‖x‖₂ con su mínimo numérico en el intervalo muestreado, refinando mínimos locales y comprobando aparte el límite sin regularizar. El mínimo usa información que no está disponible en medidas reales.</p>
+</details>
+<details><summary>Referencias científicas</summary><p>Generador de ruido · <a href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c" rel="noreferrer">Mulberry32</a>, Tommy Ettinger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a>.</p>
+<p>La notación impresa de la ecuación 9 es ambigua en escala y signo. Interpretamos los dos órdenes de magnitud del apartado 2.4.2 como un factor de 100. Siguiendo la geometría de la figura 1a, expresamos como positiva la magnitud del ángulo descendente. Esta implementación utiliza normas al cuadrado, una instantánea espacial y una malla de parámetros propia.</p>
+<ul><li>R. Molero, M. Martínez-Pérez, C. Herrero-Martín, J. Reventós-Presmanes, I. Roca-Luque, L. Mont, A. M. Climent &amp; M. S. Guillem (2024). <a href="https://doi.org/10.1016/j.compbiomed.2024.109141" rel="noreferrer">Computers in Biology and Medicine 182, 109141</a>. <a href="https://riunet.upv.es/server/api/core/bitstreams/2f657fb6-81c7-419e-b17c-57f854c2f22b/content#page=3" rel="noreferrer">Texto completo</a> · <a href="https://ars.els-cdn.com/content/image/1-s2.0-S0010482524012265-mmc1.docx" rel="noreferrer">Suplemento</a>.</li>
+<li>P. C. Hansen &amp; D. P. O’Leary (1993). <a href="https://doi.org/10.1137/0914086" rel="noreferrer">The Use of the L-Curve in the Regularization of Discrete Ill-Posed Problems</a>. SIAM Journal on Scientific Computing 14, 1487–1503.</li></ul>
+</details>
+</section>
+<div class="download"><div><h3>Reproducir el experimento</h3><p id="csvNote">Los CSV incluyen la fuente conocida o su error.</p></div>
+<label for="seed">Semilla</label><input id="seed" type="number" min="1" max="9999" step="1" value="12" required>
+<button id="export" type="button">Curva ↓ CSV</button><button id="signals" type="button">Perfiles ↓ CSV</button></div>
+<p role="status" id="status" class="sr"></p>
+</main>
+<footer><div class="wrap"><span>MULE-M · Alejandro Jesús Bermejo Valdés</span><a href="guia.html#l-curve">Guía</a><a href="index.html?view=overview#privacy">Licencias</a><a href="#main">Volver arriba ↑</a></div></footer>
+</body></html>

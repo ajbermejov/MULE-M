@@ -80,7 +80,7 @@ function labels(){
  lbl:'Case',lbref:'Reference',ttlGrid:'Twelve leads',
  beat:'Complex',focus:'ST detail',lt:'Start',tm:'Measurement methods and limitations'};
  for(const [k,v] of Object.entries(textos))$(k).textContent=v;
- document.title='STAFF III | MULE-M 1.16.0';
+ document.title='STAFF III | MULE-M 1.17.0';
  mensaje();
  $('prev').setAttribute('aria-label','Previous case');
  $('next').setAttribute('aria-label','Next case');
@@ -100,7 +100,7 @@ function labels(){
  '<p><b>Scope.</b> Surface ECG alone cannot separate diastolic shifts from plateau changes. Estimates are exploratory and lack clinical adjudication. This selected sample cannot establish prevalence, lesion location or causality.</p>');
  $('credito').innerHTML='For teaching and research. No clinical validation. The local file contains information from '+
  '<a href="https://physionet.org/content/staffiii/1.0.0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">STAFF III Database 1.0.0</a> (Leif Sörnmo, PhysioNet, 2017)'+' under '+
- '<a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ODC-By 1.0</a>. <a href="datos/AVISO.txt" target="_blank" rel="noopener noreferrer">'+'Adaptation and references'+'</a>.<br>MULE-M 1.16.0 © 2026 Alejandro Jesús Bermejo Valdés.';
+ '<a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ODC-By 1.0</a>. <a href="datos/AVISO.txt" target="_blank" rel="noopener noreferrer">'+'Adaptation and references'+'</a>.<br>MULE-M 1.17.0 © 2026 Alejandro Jesús Bermejo Valdés.';
 }
 function alertas(){
  const a={j:'uncertain J point',hetero:'variable rhythm and morphology',umbral:'QRS offset depends on the detection criterion',ruido:'local noise',deriva:'variable reference',disp:'beat-to-beat spread',base:'reference sensitivity',n:'few comparable beats',serie:'systematic beat-to-beat variation',morf:'two distinct QRS morphologies'};

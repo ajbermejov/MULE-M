@@ -25,7 +25,7 @@ function intro(){
  function paths(){
   const lab=full?'&zoom=all':practice;
   const more=(title,query)=>full?link('lab',title,'',query):`<small class="muted">${tr('Disponible al revelar las curvas','Available after you reveal the traces')}</small>`;
-  $('start').innerHTML=home?cta('lab',tr('Abrir el laboratorio 1.16.0','Open laboratory 1.16.0'),'primary',lab)+link('edu',tr('Práctica de 15 min','15-minute lesson')):cta('student',words.student)+link('lab',tr('Abrir Medición','Open Measurement'),'',lab);
+  $('start').innerHTML=home?cta('lab',tr('Abrir el laboratorio 1.17.0','Open laboratory 1.17.0'),'primary',lab)+link('edu',tr('Práctica de 15 min','15-minute lesson')):cta('student',words.student)+link('lab',tr('Abrir Medición','Open Measurement'),'',lab);
   $('steps').innerHTML=(home?[
    ['01 · '+words.lab,tr('Dos señales, tres medidas','Two signals, three measurements'),tr('Compara niveles y pendiente. Desplaza uno o ambos marcadores y prueba los filtros.','Compare levels and slope. Move one or both markers and test the filters.'),link('lab',tr('Medir el ST','Measure ST'),'',lab)],
    ['02 · '+tr('Tejido','Tissue'),tr('Del potencial celular al registro','From cells to the recording'),tr('Sigue el voltaje de membrana y los aportes de cada región a la señal exterior.','Follow membrane voltage and each region’s contribution to the external signal.'),more(tr('Explorar los mapas','Explore maps'),'&view=tissue')],

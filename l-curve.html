@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reconstruct a synthetic potential from 33 measurements. Vary noise and Tikhonov regularization, measure the angle β and check the error against the known source.">
+<link rel="canonical" href="https://mule-m.org/l-curve.html">
+<link rel="alternate" hreflang="en" href="https://mule-m.org/l-curve.html">
+<link rel="alternate" hreflang="es" href="https://mule-m.org/l-curve-es.html">
+<link rel="alternate" hreflang="x-default" href="https://mule-m.org/l-curve.html">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Noise and the L-curve | MULE-M</title>
+<link rel="icon" href="track-a-assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="identity/tokens.css">
+<link rel="stylesheet" href="identity/type.css">
+<link rel="stylesheet" href="l-curve-assets/practice.css">
+<script defer src="l-curve-assets/model.js"></script>
+<script defer src="l-curve-assets/plots.js"></script>
+<script defer src="l-curve-assets/practice.js"></script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to the experiment</a>
+<header><div class="wrap bar"><a class="brand" href="index.html?view=overview" aria-label="MULE-M Laboratory home"><img src="track-a-assets/mark.svg" width="38" height="38" alt=""><svg class="mxWord" role="img" aria-label="MULE-M" viewBox="0 0 2810 1000" width="2.81em" height="1em"><title>MULE-M</title><path fill="currentColor" d="M376 150H515Q520 150 523.5 153.5Q527 157 527 162V838Q527 843 523.5 846.5Q520 850 515 850H373Q368 850 364.5 846.5Q361 843 361 838V409Q361 405 359.0 404.5Q357 404 355 407L285 529Q281 537 279 537Q277 537 272 529L202 407Q200 404 198.0 404.0Q196 404 196 408V838Q196 843 192.5 846.5Q189 850 184 850H42Q37 850 33.5 846.5Q30 843 30 838V162Q30 157 33.5 153.5Q37 150 42 150H182Q192 150 197 158L277 303Q280 307 283 303L361 158Q365 150 376 150ZM590 646V162Q590 157 593.5 153.5Q597 150 602 150H744Q749 150 752.5 153.5Q756 157 756 162V662Q756 686 767.5 701.0Q779 716 798 716Q817 716 828.5 701.0Q840 686 840 662V162Q840 157 843.5 153.5Q847 150 852 150H994Q999 150 1002.5 153.5Q1006 157 1006 162V646Q1006 709 980.0 757.0Q954 805 907.0 831.5Q860 858 798 858Q736 858 689.0 831.5Q642 805 616.0 757.0Q590 709 590 646ZM1073 838V162Q1073 157 1076.5 153.5Q1080 150 1085 150H1227Q1232 150 1235.5 153.5Q1239 157 1239 162V703Q1239 708 1244 708H1448Q1453 708 1456.5 711.5Q1460 715 1460 720V838Q1460 843 1456.5 846.5Q1453 850 1448 850H1085Q1080 850 1076.5 846.5Q1073 843 1073 838ZM1882 292H1681Q1676 292 1676 297V423Q1676 428 1681 428H1791Q1796 428 1799.5 431.5Q1803 435 1803 440V559Q1803 564 1799.5 567.5Q1796 571 1791 571H1681Q1676 571 1676 576V703Q1676 708 1681 708H1882Q1887 708 1890.5 711.5Q1894 715 1894 720V838Q1894 843 1890.5 846.5Q1887 850 1882 850H1522Q1517 850 1513.5 846.5Q1510 843 1510 838V162Q1510 157 1513.5 153.5Q1517 150 1522 150H1882Q1887 150 1890.5 153.5Q1894 157 1894 162V280Q1894 285 1890.5 288.5Q1887 292 1882 292ZM1936 619V501Q1936 496 1939.5 492.5Q1943 489 1948 489H2220Q2225 489 2228.5 492.5Q2232 496 2232 501V619Q2232 624 2228.5 627.5Q2225 631 2220 631H1948Q1943 631 1939.5 627.5Q1936 624 1936 619ZM2628 150H2767Q2772 150 2775.5 153.5Q2779 157 2779 162V838Q2779 843 2775.5 846.5Q2772 850 2767 850H2625Q2620 850 2616.5 846.5Q2613 843 2613 838V409Q2613 405 2611.0 404.5Q2609 404 2607 407L2537 529Q2533 537 2531 537Q2529 537 2524 529L2454 407Q2452 404 2450.0 404.0Q2448 404 2448 408V838Q2448 843 2444.5 846.5Q2441 850 2436 850H2294Q2289 850 2285.5 846.5Q2282 843 2282 838V162Q2282 157 2285.5 153.5Q2289 150 2294 150H2434Q2444 150 2449 158L2529 303Q2532 307 2535 303L2613 158Q2617 150 2628 150Z"/></svg> <span>Laboratory</span></a>
+<nav aria-label="Practice navigation">
+<a href="index.html?view=overview#studies">← Experiments</a>
+<a href="#method">Method</a>
+<a class="locale" id="locale" href="l-curve-es.html" lang="es">Español</a>
+</nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="intro">
+<div><div class="kicker">Inverse problem <span>/</span> Interactive practice</div>
+<h1>Noise and the L-curve</h1>
+<p>Recover the inner potential from 33 outer measurements. Can a better fit give a worse estimate?</p></div>
+<div class="tools">
+<button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reset</button>
+<a href="#guide">How to explore ↓</a></div>
+</section>
+<noscript>Enable JavaScript to run the simulation. The method is available below.</noscript>
+<section class="settings" aria-label="Simulation settings">
+<div class="set">
+<div class="row"><label for="snr">Signal-to-noise ratio</label><output id="snrVal" for="snr"></output>
+<label class="check"><input type="checkbox" id="silent">No noise</label></div>
+<div class="rangeRow"><div class="slide"><input type="range" id="snr" min="0" max="50" value="20" step="1">
+<div class="ends"><span>0 dB · more noise</span><span>50 dB · less</span></div></div>
+<button type="button" id="newNoise">New sample</button></div>
+</div>
+<div class="set">
+<div class="row"><label for="lambda">Regularization λ</label><output id="lVal" for="lambda"></output></div>
+<div class="rangeRow"><div class="slide"><input type="range" id="lambda" min="-16.001" max="2" step="0.001" value="-2.8" aria-describedby="rangeInfo">
+<div class="ends"><span>Weaker</span><span>Stronger</span></div></div>
+<button id="useL" type="button">Use corner</button></div>
+</div>
+</section>
+<div class="board">
+<section class="panel">
+<div class="panelHead"><h2><span>01</span>L-curve</h2>
+<div class="switch" aria-label="Scale" role="group">
+<button id="focus" type="button" aria-pressed="true">Corner</button><button type="button" id="all" aria-pressed="false">Full curve</button>
+</div></div>
+<div class="key"><span class="sel">Your λ</span><span class="cor">λ<sub>L</sub></span><span class="sec">100λ<sub>L</sub></span><span hidden class="opt showTruth">λ<sub>min</sub></span></div>
+<figure><svg id="curve" role="img" aria-describedby="curveText"></svg>
+<figcaption id="curveText">Choose a point on the curve or move the λ slider. Both axes have the same scale.</figcaption></figure>
+<dl class="stats">
+<div><dt>Corner λ<sub>L</sub></dt><dd id="corner"></dd></div>
+<div><dt>Angle β</dt><dd id="beta"></dd></div>
+<div><dt>Residual R</dt><dd id="res"></dd></div>
+<div><dt>Penalty P</dt><dd id="pen"></dd></div>
+</dl>
+<p class="notice" id="explain"></p><p class="notice hint">A larger λ gives more weight to reducing P, the squared size of the estimate, and less to reducing R, the squared mismatch with the measurements.</p>
+<details id="triangle">
+<summary>How is β measured?</summary>
+<p>Start at the blue diamond, the point of highest positive curvature. Multiply its λ by 100 to reach the square. The angle of this secant is measured down from the horizontal.</p>
+<table><caption>Secant endpoints</caption>
+<thead><tr><th>Point</th><th>λ</th><th>log₁₀ R</th><th>log₁₀ P</th></tr></thead>
+<tbody><tr><th scope="row">λ<sub>L</sub></th><td id="aLambda"></td><td id="aRho"></td><td id="aEta"></td></tr>
+<tr><th scope="row">100λ<sub>L</sub></th><td id="bLambda"></td><td id="bRho"></td><td id="bEta"></td></tr></tbody></table>
+<p id="slope"></p>
+<button type="button" id="useEnd">Use 100λ<sub>L</sub></button>
+</details>
+</section>
+<section class="panel">
+<div class="panelHead"><h2><span>02</span>Spatial potentials</h2>
+<button class="primary" type="button" id="reveal" aria-pressed="false" aria-controls="comparison">Reveal source</button></div>
+<div class="key"><span class="outer">Outer measurements</span><span class="inner">Inner estimate</span><span class="src showTruth" hidden>Source</span></div>
+<figure>
+<div class="rings"><svg id="rings" role="img" aria-label="Potentials at 33 equally spaced positions on each ring"></svg>
+<div class="probe">
+<div class="prow"><label for="probe">Position</label><output id="angle" for="probe"></output></div>
+<input type="range" min="0" max="32" value="7" step="1" id="probe">
+<div class="prow"><span>Outer y</span><b id="readY"></b></div>
+<div class="prow"><span>Inner x̂</span><b id="readX"></b></div>
+<div class="prow showTruth" hidden><span>Source x</span><b id="readT"></b></div>
+</div></div>
+<svg id="profiles" role="img" aria-describedby="spaceText"></svg>
+<figcaption id="spaceText">One instant at 33 positions, in arbitrary units (a.u.). Choose an angle on either plot. Both scales adapt to the largest amplitude. Blue on the rings means negative, orange means positive.</figcaption>
+</figure>
+</section>
+</div>
+<section class="task" id="task"><div><h2>Make a prediction</h2><p>Choose λ to recover the inner profile. Try a weaker penalty, then a stronger one. Reveal the source when you are ready to test your choice.</p></div>
+<button type="button" class="primary" id="check">Check my choice</button></section>
+<section hidden id="comparison" tabindex="-1">
+<div class="panelHead"><h2><span>03</span>Check against the source</h2><button id="optimum" type="button">Use minimum error</button></div>
+<div class="compareGrid">
+<div><p id="feedback" role="status"></p>
+<table><caption>Relative error in the inner profile</caption>
+<thead><tr><th>Choice</th><th>λ</th><th>Error</th></tr></thead><tbody>
+<tr><th scope="row">Current</th><td id="chosenL"></td><td id="chosenE"></td></tr>
+<tr><th scope="row"><button id="restore" type="button">My prediction ↶</button></th><td id="savedL"></td><td id="savedE"></td></tr>
+<tr><th scope="row">Corner</th><td id="cornerL"></td><td id="cornerE"></td></tr>
+<tr><th scope="row">Minimum</th><td id="bestL"></td><td id="bestE"></td></tr>
+</tbody></table>
+<p class="note">The prediction stays fixed at the λ you chose before revealing the source. It is evaluated again when you change the data.</p></div>
+<figure><svg id="errorPlot" role="img" aria-describedby="errorText"></svg><div class="key"><span class="sel">Your λ</span><span class="cor">λ<sub>L</sub></span><span class="opt">λ<sub>min</sub></span></div><figcaption id="errorText"></figcaption></figure>
+</div>
+</section>
+<section id="guide"><h2>Three experiments</h2>
+<div class="steps">
+<div><h3>Fit the noise</h3><p>At 20 dB, reduce λ until R is very small. Does the estimated profile develop peaks? Check the error after revealing the source.</p><button id="weak" type="button">Try weak regularization ↑</button></div>
+<div><h3>Read the angle</h3><p>Keep the same noise sample. Compare β at 10 and 30 dB. Now change λ alone. Which points define the angle?</p><button type="button" id="ten">10 dB ↑</button> <button type="button" id="thirty">30 dB ↑</button></div>
+<div><h3>Remove the noise</h3><p>With exact data, can you recover the source without a penalty? Why might the curve lack a corner? Repeat with another noise sample.</p><button type="button" id="exact">Try exact data ↑</button></div>
+</div>
+<details id="answers"><summary>What to look for</summary>
+<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. A large penalty shrinks the estimate towards zero and can erase real features.</p>
+<p>The corner uses only the model and the measurements. The error minimum also needs the source. The two choices need not agree. For fixed data, moving λ changes your point but leaves β unchanged. Different noise samples at the same signal-to-noise ratio can give different angles. Try seed 1 at 30 and 50 dB. In this example β increases as noise decreases. The angle is not a universal noise scale.</p>
+<p>Here the same finite model generates and inverts the data. All 32 retained modes have nonzero gain. Without noise, λ = 0 recovers the source up to rounding. The noise amplification that often produces a steep branch disappears. A positive corner can be absent, depending on the source and the interval searched. This ideal limit does not establish accuracy in ECGI.</p>
+</details>
+</section>
+<section id="method">
+<h2>Method and limits</h2>
+<p>A two-dimensional example inspired by electrocardiographic imaging (ECGI). The rings represent a prescribed source and a measurement boundary in a passive conductor. There is no atrial anatomy, time evolution, electrode displacement or patient data. β alone cannot identify the cause of an error or certify a reconstruction.</p>
+<details><summary>From the inner ring to the measurements</summary>
+<p>We solve Laplace’s equation in a homogeneous annulus with radius ratio q = 0.54, prescribed inner potential and zero normal current at the outer boundary. For each of 33 angles θⱼ = 2πj/33, j = 0,…,32, we sample the function below, subtract its mean and divide by its maximum absolute value to obtain x.</p>
+<p class="eq">f(θ) = exp[5(cos(θ − 1.42) − 1)] − 0.82 exp[3(cos(θ − 4.12) − 1)]</p>
+<p>We propagate the trigonometric interpolant. Each orthonormal sine and cosine pair of order k = 1,…,16 has gain σₖ = 2qᵏ/(1 + q²ᵏ), from the radial solution proportional to rᵏ + r⁻ᵏ with outer radius 1. The constant mode is removed by mean referencing. A maps inner samples to outer samples. Lines between plotted samples are visual guides.</p>
+<p>We draw independent standard normal variates before centering and rescaling (Mulberry32 and Box–Muller). For each sample we take two successive uniform values u and v from Mulberry32 and use √(−2 ln(1−u)) cos(2πv). The seed fixes the direction of the noise vector. Increasing SNR by 20 dB divides its amplitude by 10.</p>
+<p class="eq">y = Ax + e &nbsp; · &nbsp; SNR = 20 log₁₀(‖Ax‖₂ / ‖e‖₂) dB</p>
+</details>
+<details><summary>Tikhonov, corner and angle β</summary>
+<p>Zero-order Tikhonov regularization minimizes R + λP. The multiplier is λ itself. Each data coefficient is multiplied by σₖ/(σₖ² + λ).</p>
+<p class="eq">R = ‖Ax̂<sub>λ</sub> − y‖₂² &nbsp; · &nbsp; P = ‖x̂<sub>λ</sub>‖₂² &nbsp; · &nbsp; (ρ, η) = (log₁₀ R, log₁₀ P)</p>
+<p id="rangeInfo">The left and right arrow keys move by 0.05 decades and Page Up or Page Down by one decade. The far left selects λ = 0. For positive λ the slider is logarithmic. We sample t = log₁₀(λ/σ₁²) from −16 to 2 with 80 intervals per decade. For increasing t, the signed curvature uses analytic derivatives. We refine local maxima by golden-section search and select the highest positive interior peak above both endpoints.</p>
+<p class="eq">κ = (ρ′η″ − η′ρ″) / (ρ′² + η′²)<sup>3/2</sup></p>
+<p>From the corner λ<sub>L</sub>, take a secant to 100λ<sub>L</sub>. Its downward angle from the horizontal is β, in degrees. The same scale on both axes preserves this angle. With no qualifying peak, we leave β undefined. We omit the fallback median in supplementary figure S1 and apply no empirical correction.</p>
+<p class="eq">β = (180/π) atan2[η(λ<sub>L</sub>) − η(100λ<sub>L</sub>), ρ(100λ<sub>L</sub>) − ρ(λ<sub>L</sub>)]</p>
+<p>We compare the relative error ‖x̂<sub>λ</sub> − x‖₂ / ‖x‖₂ with its numerical minimum over the sampled interval, refining local minima and checking the unregularized limit separately. The minimum uses information unavailable in real measurements.</p>
+</details>
+<details><summary>Scientific references</summary><p>Noise generator · <a href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c" rel="noreferrer">Mulberry32</a>, Tommy Ettinger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a>.</p>
+<p>The printed notation in equation 9 is ambiguous in scale and sign. We interpret the two orders of magnitude in §2.4.2 as multiplication by 100. Following the geometry of figure 1a, we report the positive magnitude of the downward angle. This is our implementation with squared norms, one spatial snapshot and our own parameter grid.</p>
+<ul><li>R. Molero, M. Martínez-Pérez, C. Herrero-Martín, J. Reventós-Presmanes, I. Roca-Luque, L. Mont, A. M. Climent &amp; M. S. Guillem (2024). <a href="https://doi.org/10.1016/j.compbiomed.2024.109141" rel="noreferrer">Computers in Biology and Medicine 182, 109141</a>. <a href="https://riunet.upv.es/server/api/core/bitstreams/2f657fb6-81c7-419e-b17c-57f854c2f22b/content#page=3" rel="noreferrer">Full text</a> · <a href="https://ars.els-cdn.com/content/image/1-s2.0-S0010482524012265-mmc1.docx" rel="noreferrer">Supplement</a>.</li>
+<li>P. C. Hansen &amp; D. P. O’Leary (1993). <a href="https://doi.org/10.1137/0914086" rel="noreferrer">The Use of the L-Curve in the Regularization of Discrete Ill-Posed Problems</a>. SIAM Journal on Scientific Computing 14, 1487–1503.</li></ul>
+</details>
+</section>
+<div class="download"><div><h3>Reproduce this run</h3><p id="csvNote">The CSV files include the known source or its error.</p></div>
+<label for="seed">Seed</label><input id="seed" type="number" min="1" max="9999" step="1" value="12" required>
+<button id="export" type="button">Curve ↓ CSV</button><button id="signals" type="button">Profiles ↓ CSV</button></div>
+<p role="status" id="status" class="sr"></p>
+</main>
+<footer><div class="wrap"><span>MULE-M · Alejandro Jesús Bermejo Valdés</span><a href="guia.html#l-curve">Guide</a><a href="index.html?view=overview#privacy">Licenses</a><a href="#main">Back to top ↑</a></div></footer>
+</body></html>

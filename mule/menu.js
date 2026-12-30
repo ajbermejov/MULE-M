@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.16.0';
+const version='1.17.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -203,6 +203,10 @@ function populate(){
  item(compare,'identificabilidad.html'+lang,'Identifiability',file==='identificabilidad.html'&&query.get('mode')!=='cell');
  item(compare,'identificabilidad.html'+lang+'&mode=cell','Cell profiles (standalone)',file==='identificabilidad.html'&&query.get('mode')==='cell');
  item(compare,'investigacion.html'+lang,'Bounds and sensitivity',file==='investigacion.html');
+ const curveLink=item(compare,'l-curve.html','Noise and the L-curve ↗');
+ curveLink.target='_blank';
+ curveLink.rel='noopener noreferrer';
+ curveLink.setAttribute('aria-label','Noise and the L-curve (new tab)');
  item(recovery,'apd-islands.html'+lang,'APD islands and layers',file==='apd-islands.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);
