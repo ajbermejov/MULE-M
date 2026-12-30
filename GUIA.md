@@ -1,12 +1,15 @@
-# MULE-M 1.17.1
+# MULE-M 1.18.0
 
+<a id="mule-m-1171"></a>
 <a id="mule-m-1170"></a>
 <a id="mule-m-1160"></a>
 <a id="mule-m-1150"></a>
 <a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.17.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.18.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
+
+[Laboratory 1.17.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
 
 [Laboratory 1.17.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.0)
 
@@ -49,6 +52,14 @@ The application opens [module 08](https://ajbermejov.github.io/MULE-M/laboratori
 <a id="mule-m-123"></a>
 <a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
+
+## Cardiac sodium identifiability
+
+[Six experiments](https://ajbermejov.github.io/MULE-M/sodium.html) · [Five chapters](https://ajbermejov.github.io/MULE-M/sodium-guide.html) · [Model credits](sodium.html#credits)
+
+1. Open `sodium.html` in the extracted folder. In S₁–S₂ pacing, select **Matched peaks · M2**. Compare the early voltage maxima, then compare the conductance estimate with the value used in the simulation.
+2. In voltage clamp, choose the four observations of protocol R. Use the nominal parameters without noise. Delay the second reading by 5 µs and fit the model with timing correction off. Compare the estimated reversal potential with 80 mV.
+3. Turn on timing correction and repeat the fit. Save both CSV files and compare the residuals and parameter errors. The [guide](sodium-guide.html#gradient) explains the model assumptions.
 
 ## Transient ischemia
 
@@ -106,7 +117,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-For offline use, extract the complete 1.17.1 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.18.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 

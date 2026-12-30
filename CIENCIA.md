@@ -1,6 +1,12 @@
 # MULE-M · Reproducible experiments
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.17.1 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.18.0 package for Chapters 20–24.
+
+## Cardiac sodium identifiability
+
+In the [pacing experiment](sodium.html#pacing), **Matched peaks · M2** gives nearly identical peak voltages during the first 6 ms after S₁ and S₂. The S₂ estimate of maximal sodium conductance is about 40% below the simulated value. The peaks alone cannot establish that the calibration is valid.
+
+The [voltage-clamp experiments](sodium.html#clamp) use a reduced O’Hara–Rudy model. The [guide](sodium-guide.html#gradient) describes the sampling times, the scaled Jacobian, and tests under measurement error. Full local rank does not guarantee precise estimates or a unique global solution. The [recovery](sodium-assets/recovery/CREDITS.md) and [separation](sodium-assets/separation/CREDITS.md) records distinguish the human ventricular formulations and document the assumptions used for each synthetic case.
 
 ## Transient ischemia
 
@@ -120,8 +126,8 @@ The last row uses the three grids with spacings 1/2, 1/6 and 1/18 mm. At B, redu
 
 ### Reproduction settings
 
-The sheet measures 60 × 40 mm. Use a five-point cell-centred stencil with zero normal flux at the boundary and barrier. Along x and y the diffusivities are 0.2 and 0.2/3 mm²/ms. Use the same Mitchell–Schaeffer kinetics as in module 02. Set the initial state to u = 0 and gate = 1. Apply a stimulus of 0.3 per ms from 0 to 2 ms. Interpolate the first upward crossing of u = 0.5 between adjacent samples. Stop after both crossings or at 200 ms.
+The sheet measures 60 × 40 mm. Use a five-point cell-centered stencil with zero normal flux at the boundary and barrier. Along x and y the diffusivities are 0.2 and 0.2/3 mm²/ms. Use the same Mitchell–Schaeffer kinetics as in module 02. Set the initial state to u = 0 and gate = 1. Apply a stimulus of 0.3 per ms from 0 to 2 ms. Interpolate the first upward crossing of u = 0.5 between adjacent samples. Stop after both crossings or at 200 ms.
 
-For planar stimulation use x < 4 mm. In the barrier case exclude cells with 29 < x < 31 mm and y < 26 mm. For one or two foci use disks of radius 3 mm centred at x = 30.25 mm or x = 11.25 and 49.25 mm, respectively. Include cells whose centres lie on the disk boundary. Disk centres and probes lie at y = 20.25 mm. The probe abscissae (A, B) in mm are (16.25, 43.25) for both planar stimuli, (36.75, 46.75) for one focus and (19.75, 30.25) for two. Use 2, 6, 10, 14 and 18 cells per mm.
+For planar stimulation use x < 4 mm. In the barrier case exclude cells with 29 < x < 31 mm and y < 26 mm. For one or two foci use disks of radius 3 mm centered at x = 30.25 mm or x = 11.25 and 49.25 mm, respectively. Include cells whose centers lie on the disk boundary. Disk centers and probes lie at y = 20.25 mm. The probe abscissae (A, B) in mm are (16.25, 43.25) for both planar stimuli, (36.75, 46.75) for one focus and (19.75, 30.25) for two. Use 2, 6, 10, 14 and 18 cells per mm.
 
-The independent check used a 0.005 ms Heun step for all five grids and repeated the three grids used for the order estimate at 0.0025 ms. Only the displayed examples were analysed. The interactive computation retains its original grid and time step.
+The independent check used a 0.005 ms Heun step for all five grids and repeated the three grids used for the order estimate at 0.0025 ms. Only the displayed examples were analyzed. The interactive computation retains its original grid and time step.

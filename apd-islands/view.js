@@ -6,24 +6,22 @@ const app=document.body.dataset.host==='app',preview=document.body.dataset.previ
 const inputs=new URLSearchParams(location.search);
 const state={pair:Object.hasOwn(pairs,inputs.get('pair'))?inputs.get('pair'):'6ml',
  common:inputs.get('scale')!=='each',short:inputs.get('w')==='rec',overlay:inputs.get('view')==='both',
- es:inputs.has('lang')?inputs.get('lang')==='es':preview,
  t:346.5};
 const levels=()=>pairs[state.pair].levels, max=()=>levels().length-1;
 const level=()=>levels()[state.level], fmtL=n=>n===6?'L6c':'L'+n;
-const T=(en,es)=>state.es?es:en;
+const T=en=>en;
 const channels=['V3','aVF'];
 const [left,right]=data.support, duration=right-left;
 const index=t=>Math.max(0,Math.min(760,Math.round((t-180)*2)));
-const f=(n,d=3)=>n.toFixed(d).replace('.',T('.',','));
+const f=(n,d=3)=>n.toFixed(d).replace('.','.');
 const nlevel=Number(inputs.get('l')),nt=Number(inputs.get('t'));
 state.level=inputs.has('l')&&Number.isInteger(nlevel)&&nlevel>=0&&nlevel<=max()?nlevel:max();
 if(nt>=180&&nt<=560)state.t=180+index(nt)/2;
-const translations=Array.from(document.querySelectorAll('[data-es]'),el=>[el,el.textContent]);
 const pressed=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
-const chartLabel=()=>state.overlay?T('Island and layer','Isla y lámina'):T('Island minus layer','Isla menos lámina');
+const chartLabel=()=>state.overlay?'Island and layer':'Island minus layer';
 const sample=(row,j)=>row.I[j]-row.C[j];
 function params(){
- return new URLSearchParams({pair:state.pair,l:state.level,w:state.short?'rec':'full',view:state.overlay?'both':'diff',t:state.t,lang:state.es?'es':'en',scale:state.common?"same":"each",v:data.version}).toString();
+ return new URLSearchParams({pair:state.pair,l:state.level,w:state.short?'rec':'full',view:state.overlay?'both':'diff',t:state.t,lang:'en',scale:state.common?"same":"each",v:data.version}).toString();
 }
 function link(){
  const u=new URL(location.href);u.search=params();u.hash='';return u.href;
@@ -34,13 +32,10 @@ function sync(){
  if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'',link()+location.hash);
 }
 function translate(){
- document.documentElement.lang=T('en','es');
- translations.forEach(([el,en])=>el.textContent=T(en,el.dataset.es));
  document.title=document.querySelector('h1').textContent+' · MULE-M';
- $('lang').textContent=T('Español','English');$('lang').lang=T('es','en');
- $('domain').textContent=(app?T('Laboratory','Laboratorio'):T('Research','Investigación'))+(preview?T(' / Preview',' / Vista previa'):'');
- $('intro').textContent=app?T('Inspect how the mesh and the measurement window affect the difference between two simulated T waves.','Examina cómo influyen la malla y la ventana de medida en la diferencia entre dos ondas T simuladas.'):T('If the same volume of tissue has a longer action potential duration (APD), which lead best distinguishes the two distributions?','Con igual volumen de tejido y la misma prolongación del potencial de acción, ¿qué derivación distingue mejor la isla de la lámina?');
- $('short').textContent=T('Recovery','Recuperación')+' · '+f(duration,2)+' ms';
+ $('domain').textContent=(app?'Laboratory':'Research')+(preview?' / Preview':'');
+ $('intro').textContent=app?'Inspect how the mesh and the measurement window affect the difference between two simulated T waves.':'If the same volume of tissue has a longer action potential duration (APD), which lead best distinguishes the two distributions?';
+ $('short').textContent='Recovery'+' · '+f(duration,2)+' ms';
  $('pair').value=state.pair;
  $('level').replaceChildren(...levels().map((_,i)=>new Option(fmtL(i),i)));
  $('level').value=state.level;
@@ -50,11 +45,11 @@ function maps(){
  ['I','C'].forEach((w,i)=>{
   const svg=$('map'+w),volume=p.volumes[i].reduce((a,b)=>a+b)/1000;
   $('vol'+w).textContent=f(volume,1)+' ml';
-  svg.setAttribute('aria-label',(i?T('Layer','Lámina'):T('Island','Isla'))+', '+f(volume,1)+' ml. '+T('Ventricular boundary contact','Contacto con la frontera ventricular')+' '+f(p.area[i],2)+' mm²');
+  svg.setAttribute('aria-label',(i?'Layer':'Island')+', '+f(volume,1)+' ml. '+'Ventricular boundary contact'+' '+f(p.area[i],2)+' mm²');
   svg.innerHTML='<path fill="#dbe5ed" fill-rule="evenodd" d="'+p.section.wall+'"/><path fill="'+(i?'#b74a2b':'#00736f')+'" fill-rule="evenodd" d="'+p.section[w]+'"/><rect x="12" y="169" width="79" height="41" rx="3" fill="white" opacity=".93"/><path d="M25 201h50" stroke="#132e45" stroke-width="3"/><text x="50" y="190" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#132e45">5 mm</text>';
  });
  const [a,b]=p.area.map(v=>f(v,v<1?2:1));
- $('contact').textContent=T('Contact with the ventricular boundary is '+a+' mm² for the island and '+b+' mm² for the layer.','El contacto con la frontera ventricular es de '+a+' mm² en la isla y de '+b+' mm² en la lámina.')+' '+(state.pair==='1ml'?T('The layer has two components.','La lámina tiene dos componentes.'):T('Both regions are connected in 3D.','Ambas regiones son conexas en 3D.'));
+ $('contact').textContent=T('Contact with the ventricular boundary is '+a+' mm² for the island and '+b+' mm² for the layer.','El contacto con la frontera ventricular es de '+a+' mm² en la isla y de '+b+' mm² en la lámina.')+' '+(state.pair==='1ml'?'The layer has two components.':'Both regions are connected in 3D.');
 }
 function compute(series,short){
  // D is evaluated with the time integral fixed. The shorter window contains the entire contrast.
@@ -65,45 +60,45 @@ function compute(series,short){
 function pairPass(row){return channels.every(ch=>row[ch].cumple===1)}
 function showMeasures(){
  const current=level();
- const tags={E:T('Equivalent','Equivalente'),S:T('Separated','Separable'),'?':T('Undetermined','Indeterminada')};
+ const tags={E:'Equivalent',S:'Separated','?':'Undetermined'};
  for(const ch of channels){
   const r=compute(current[ch],state.short),box=$('metric'+ch);
   box.dataset.value=r.d;box.dataset.class=r.tag;box.className='result '+(r.tag==='?'?'U':r.tag);
   box.innerHTML='<small>'+ch+' · RMS</small><strong>'+f(r.d)+' µV</strong><em>'+tags[r.tag]+'</em>';
  }
- const w=state.short?T('Secondary analysis','Análisis secundario'):T('Original protocol','Protocolo original');
- const ov=state.short?T('The signal energy is unchanged. Averaging over less time increases the RMS. The spatial test still uses 380 ms.','La energía de la diferencia se conserva. Al promediar en menos tiempo aumenta el RMS. La prueba espacial mantiene los 380 ms.'):T('The same volume does not imply the same boundary contact. The contrast cannot be attributed to shape alone.','Igual volumen no implica igual contacto con la frontera. El contraste no puede atribuirse solo a la forma.');
+ const w=state.short?'Secondary analysis':'Original protocol';
+ const ov=state.short?'The signal energy is unchanged. Averaging over less time increases the RMS. The spatial test still uses 380 ms.':'The same volume does not imply the same boundary contact. The contrast cannot be attributed to shape alone.';
  $('interpretation').innerHTML='<b>'+w+' · '+(state.short?f(left,2)+'–'+f(right,2):'180–560')+' ms</b><span>'+ov+'</span>';
- $('rule').textContent=T('D is the RMS difference in the selected window. On this mesh, a lead shows equivalence if its upper bound is below 5 µV and separation if its lower bound exceeds 10 µV. Otherwise the result is undetermined. These experimental criteria are not clinical thresholds.','D es la diferencia RMS en la ventana elegida. En esta malla, para cada derivación hay equivalencia si el límite superior es menor de 5 µV y separación si el inferior supera 10 µV. El resto queda indeterminado. Son criterios experimentales.');
+ $('rule').textContent='D is the RMS difference in the selected window. On this mesh, a lead shows equivalence if its upper bound is below 5 µV and separation if its lower bound exceeds 10 µV. Otherwise the result is undetermined. These experimental criteria are not clinical thresholds.';
 }
 function convergence(){
  const pass=state.level>0&&pairPass(level()),twice=state.level>1&&pass&&pairPass(levels()[state.level-1]);
- const test=(ok)=>ok?T('Pass','Cumple'):T('Fail','Falla');
- $('verdict').textContent=fmtL(state.level)+' · '+(!state.level?T('Initial mesh. No previous step.','Malla inicial. Sin salto previo.'):T('Last step','Último salto')+' — '+test(pass)+'. '+T('Two consecutive steps','Dos saltos consecutivos')+' — '+(state.level>1?test(twice):T('insufficient levels','faltan niveles'))+'.');
+ const test=(ok)=>ok?'Pass':'Fail';
+ $('verdict').textContent=fmtL(state.level)+' · '+(!state.level?'Initial mesh. No previous step.':'Last step'+' — '+test(pass)+'. '+'Two consecutive steps'+' — '+(state.level>1?test(twice):'insufficient levels')+'.');
  $('levels').innerHTML=levels().map((row,i)=>'<tr'+(i===state.level?' class="selected" aria-current="true"':'')+'><td>'+fmtL(i)+'</td>'+channels.map(ch=>'<td>'+f(row[ch].D)+'</td><td>'+(i?f(row[ch].pct,2)+'%':'—')+'</td>').join('')+'<td>'+(i?test(pairPass(row)):'—')+'</td></tr>').join('');
  const a=level().resolution;
- $('resolution').textContent=T('Central thickness divided by the largest crossed edge, island then layer','Espesor central dividido por la mayor arista atravesada, primero isla y después lámina')+' — '+a.map(r=>f(r[0],2)).join(' / ')+'. '+T('Fraction of sampled segments reaching six edge lengths','Fracción de segmentos muestreados que alcanzan seis aristas')+' — '+a.map(r=>f(100*r[1],1)+'%').join(' / ')+'. '+T('Local stability of D does not imply uniform resolution along the edges or convergence of the entire torso.','La estabilidad local de D no certifica la resolución uniforme de los bordes ni la convergencia de todo el torso.');
+ $('resolution').textContent='Central thickness divided by the largest crossed edge, island then layer'+' — '+a.map(r=>f(r[0],2)).join(' / ')+'. '+'Fraction of sampled segments reaching six edge lengths'+' — '+a.map(r=>f(100*r[1],1)+'%').join(' / ')+'. '+'Local stability of D does not imply uniform resolution along the edges or convergence of the entire torso.';
 }
 function methods(){
  const r=level(),pair=pairs[state.pair];
  const paras=[
- T('KCL 03, reduced torso. The binary regions are integrated over tetrahedra and projected to nodal fractions. Both patterns use the same prescribed activation map, a 100 mV pulse and APD80 of 280 or 320 ms. Only V3 and aVF are presented. This study is separate from I11-A on KCL 01.','KCL 03, torso reducido. Las regiones binarias se integran en tetraedros y se proyectan a fracciones nodales. Ambos patrones usan el mismo mapa de activación prescrito, pulsos de 100 mV y APD80 de 280 o 320 ms. Solo se presentan V3 y aVF. Este estudio es independiente de I11-A en KCL 01.'),
- T('The two partial sections use one plane per pair and a common scale. They come from the original support and remain fixed across mesh levels. The traces were computed in advance. No active propagation or electrotonic interaction is inferred.','Los dos cortes parciales usan un plano por par y una escala común. Proceden del soporte original y permanecen fijas en cada nivel. Las señales están precalculadas. No se infiere propagación activa ni interacción electrotónica.'),
- T('D = √(∫(I − C)² dt / T). The protocol uses trapezoids at 0.5 ms. The allowance is 0.00001 µV plus the larger deviation at 1 or 2 ms. Classification uses the bounds for the selected mesh. The two-level envelope includes both meshes and their allowances. These bounds have no probabilistic interpretation.','D = √(∫(I − C)² dt / T). El protocolo usa trapecios cada 0,5 ms. El margen suma 0,00001 µV y la mayor desviación a 1 o 2 ms. La clasificación usa los límites de la malla elegida. La envolvente incluye dos niveles consecutivos con sus márgenes. Estos límites son operativos y carecen de interpretación probabilística.'),
- T('The secondary window covers the entire possible difference. Both D and its allowance are multiplied by √(380/T). Traces stay fixed. Shading marks that window. Clear Common scale to inspect each lead on its own scale.','La ventana secundaria cubre toda la diferencia posible. D y su margen se multiplican por √(380/T). Las curvas no cambian. El sombreado delimita esa ventana. Desactiva Escala común para ampliar cada derivación por separado.'),
- T('The main pair and original control were selected from an earlier study of the same torso. Results at L0–L2 were known. The additional control was chosen by geometry before examining its ECG. The controls differ from the main example in both volume and location. We added L6c after we observed the V3 instability in the original control.','El par principal y el control original proceden de un estudio previo del mismo torso. Se conocían los resultados de L0–L2. El control adicional se eligió por su geometría antes de examinar su ECG. Los controles cambian de volumen y posición respecto al caso principal. Se añadió L6c tras observar la inestabilidad de V3 en el control original.'),
- T('The main island touches two ventricular interfaces. The patterns sample different parts of the activation map. At boundary nodes the two prescribed pulses can mix, giving intermediate APD80 values. The findings depend on the reduced torso and its electrode positions. They cannot establish cell identity or which pattern produced a recorded ECG.','La isla principal toca dos interfaces ventriculares. Cada patrón ocupa zonas distintas del mapa de activación. En los nodos de borde se mezclan los dos pulsos y la APD80 puede ser intermedia. Los resultados dependen del torso reducido y sus electrodos. No permiten identificar tipos celulares ni deducir qué patrón originó un ECG registrado.'),
- T('Signed absolute peaks of I − C in the original window','Picos absolutos firmados de I − C en la ventana original')+' — '+channels.map(ch=>ch+' '+f(r[ch].pico_dif)+' µV ('+f(r[ch].t_pico,1)+' ms)').join(' · ')+'.',
- (state.level?T('Two-level bounds, original window','Envolvente de dos niveles, ventana original'):T('Single level bounds','Límites de un nivel'))+' — '+channels.map(ch=>ch+' ['+f(r[ch].lo,5)+' – '+f(r[ch].hi,5)+'] µV').join(' · ')+'.',
- T('Study','Estudio')+' '+data.version+' · '+pair.id+' · '+fmtL(state.level),
- T('Sections and projections derived from Shuang Qian and Martin Bishop, KCL, case 03. Changes include coordinate transformation, remeshing, binary clipping and projection.','Cortes y proyecciones derivados de Shuang Qian y Martin Bishop, KCL, caso 03. Cambios de coordenadas, remallado, corte binario y proyección.')+' <a href="https://doi.org/10.5281/zenodo.7253863" rel="noreferrer">DOI 10.5281/zenodo.7253863</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.'
+ 'KCL 03, reduced torso. The binary regions are integrated over tetrahedra and projected to nodal fractions. Both patterns use the same prescribed activation map, a 100 mV pulse and APD80 of 280 or 320 ms. Only V3 and aVF are presented. This study is separate from I11-A on KCL 01.',
+ 'The two partial sections use one plane per pair and a common scale. They come from the original support and remain fixed across mesh levels. The traces were computed in advance. No active propagation or electrotonic interaction is inferred.',
+ 'D = √(∫(I − C)² dt / T). The protocol uses trapezoids at 0.5 ms. The allowance is 0.00001 µV plus the larger deviation at 1 or 2 ms. Classification uses the bounds for the selected mesh. The two-level envelope includes both meshes and their allowances. These bounds have no probabilistic interpretation.',
+ 'The secondary window covers the entire possible difference. Both D and its allowance are multiplied by √(380/T). Traces stay fixed. Shading marks that window. Clear Common scale to inspect each lead on its own scale.',
+ 'The main pair and original control were selected from an earlier study of the same torso. Results at L0–L2 were known. The additional control was chosen by geometry before examining its ECG. The controls differ from the main example in both volume and location. We added L6c after we observed the V3 instability in the original control.',
+ 'The main island touches two ventricular interfaces. The patterns sample different parts of the activation map. At boundary nodes the two prescribed pulses can mix, giving intermediate APD80 values. The findings depend on the reduced torso and its electrode positions. They cannot establish cell identity or which pattern produced a recorded ECG.',
+ 'Signed absolute peaks of I − C in the original window'+' — '+channels.map(ch=>ch+' '+f(r[ch].pico_dif)+' µV ('+f(r[ch].t_pico,1)+' ms)').join(' · ')+'.',
+ (state.level?'Two-level bounds, original window':'Single level bounds')+' — '+channels.map(ch=>ch+' ['+f(r[ch].lo,5)+' – '+f(r[ch].hi,5)+'] µV').join(' · ')+'.',
+ 'Study'+' '+data.version+' · '+pair.id+' · '+fmtL(state.level),
+ 'Sections and projections derived from Shuang Qian and Martin Bishop, KCL, case 03. Changes include coordinate transformation, remeshing, binary clipping and projection.'+' <a href="https://doi.org/10.5281/zenodo.7253863" rel="noreferrer">DOI 10.5281/zenodo.7253863</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.'
  ];
  $('methodText').innerHTML=paras.map(s=>'<p>'+s+'</p>').join('');
 }
 
 const coords={};
 function plots(){
- $('legend').innerHTML=state.overlay?'<span class="key island">'+T('Island','Isla')+'</span><span class="key layer">'+T('Layer','Lámina')+'</span>':chartLabel()+' (µV)';
+ $('legend').innerHTML=state.overlay?'<span class="key island">'+'Island'+'</span><span class="key layer">'+'Layer'+'</span>':chartLabel()+' (µV)';
  $('common').checked=state.common;
  channels.forEach(ch=>{
   const row=level()[ch],holder=$('plot'+ch);
@@ -131,7 +126,7 @@ function plots(){
    code+='<circle id="point'+ch+k+'" r="4.3" stroke="white" stroke-width="1.25" fill="'+color+'"/>';
   });
   holder.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img"><g>'+code+'<path id="line'+ch+'" stroke="#24475d" stroke-dasharray="3 3"/></g></svg>';
-  holder.firstChild.setAttribute('aria-label',ch+' · '+chartLabel()+'. '+T('Peak difference','Pico de diferencia')+' '+f(row.pico_dif)+' µV · '+f(row.t_pico,1)+' ms');
+  holder.firstChild.setAttribute('aria-label',ch+' · '+chartLabel()+'. '+'Peak difference'+' '+f(row.pico_dif)+' µV · '+f(row.t_pico,1)+' ms');
  });
  cursor();
 }
@@ -168,7 +163,6 @@ for(const ch of channels){
 for(const [id,k,v] of [['short','short',true],['protocol','short',false],['overlay','overlay',true],['difference','overlay',false]]){
  $(id).onclick=()=>{state[k]=v;refresh()};
 }
-$('lang').onclick=()=>{state.es=!state.es;refresh()};
 $('reset').onclick=()=>{Object.assign(state,{pair:'6ml',level:5,common:true,short:false,overlay:false,t:346.5});refresh()};
 $('print').onclick=()=>window.print();
 $('share').onclick=async()=>{
@@ -176,9 +170,9 @@ $('share').onclick=async()=>{
  if(!['https:','http:'].includes(location.protocol)){
   // Do not export the user's file system path.
   $('copyable').value='?'+params();$('copyable').hidden=false;$('copyable').focus();$('copyable').select();
-  $('msg').textContent=T('Append these settings to the page address.','Añade estos parámetros a la dirección de la página.');return;
+  $('msg').textContent='Append these settings to the page address.';return;
  }
- try{await navigator.clipboard.writeText(url);$('msg').textContent=T('Link copied','Enlace copiado')}
+ try{await navigator.clipboard.writeText(url);$('msg').textContent='Link copied'}
  catch{ $('copyable').value=url;$('copyable').hidden=false;$('copyable').focus();$('copyable').select() }
 };
 $('csv').onclick=()=>{
@@ -192,7 +186,7 @@ $('csv').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
  a.href=url;a.download=[data.version,state.pair,fmtL(state.level),state.short?'rec':'protocol'].join('-')+'.csv';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
- $('msg').textContent=T('761 samples · Both leads','761 muestras · Ambas derivaciones');
+ $('msg').textContent='761 samples · Both leads';
 };
 $('convergence').open=app;
 refresh();

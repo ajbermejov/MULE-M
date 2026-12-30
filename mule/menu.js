@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.17.1';
+const version='1.18.0';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -207,6 +207,10 @@ function populate(){
  curveLink.target='_blank';
  curveLink.rel='noopener noreferrer';
  curveLink.setAttribute('aria-label','Noise and the L-curve (new tab)');
+ const sodiumLink=item(compare,'sodium.html','Sodium identifiability ↗');
+ sodiumLink.target='_blank';
+ sodiumLink.rel='noopener noreferrer';
+ sodiumLink.setAttribute('aria-label','Sodium identifiability (new tab)');
  item(recovery,'apd-islands.html'+lang,'APD islands and layers',file==='apd-islands.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html'+lang)+'#'+id,en,home&&hash==='#'+id);

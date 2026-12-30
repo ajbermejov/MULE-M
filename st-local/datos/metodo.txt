@@ -1,39 +1,5 @@
-MULE-M · ST–T · 1.17.1 / 1.12.1
-Medición de ST–T · ST–T measurement
-
-ESPAÑOL
-
-1. Reproducción desde las curvas
-
-Abra inicio-st.html desde la raíz de la copia completa, sin conexión. Las tablas usan UTF-8, coma como separador y punto decimal. No se necesitan credenciales ni un servidor. Se simula el primer ciclo de una lámina ventricular ORd endocárdica de 12 × 8 mm. No son registros humanos. No se ha establecido periodicidad para los pares focales. Cada caso combina un par (3 o 4) y el número de columnas (48, 60 o 72). Por ejemplo, 348 corresponde al par 3 con 48 columnas. X e Y designan los tejidos activos.
-
-curvas.csv contiene 465 muestras por señal de −8 a +456 ms en pasos de 1 ms. El cero J* corresponde a la última activación de cada brazo más 12 ms. Cada señal se refiere a la media de sus 25 primeras muestras originales, anteriores a esta ventana. Los tres bipolos comparten los mismos voltajes transmembrana por tejido y malla. C es fijo. Las posiciones ajustadas y conjuntas se eligen por par en la malla de 0,25 mm o en las dos primeras mallas respectivamente. La malla de 1/6 mm evalúa el traslado sin reajuste.
-
-Seleccione el caso 348, sonda ajustada. Defina F(t) = X(t) − Y(t), en µV. En 0 y 60, F es prácticamente nula. En 40 y 80 vale aproximadamente +0,238 en ambos tiempos. La igualdad de secantes no fija las alturas en 40 y 80. Entre 0 y 450 inclusive busque el máximo de cada brazo. Aparecen en 138 y 216 ms. Inspeccione los dos picos de cada señal antes de interpretar el cambio de máximo dominante. Repita en 372 sin mover los polos y compare los márgenes. En C, un extremo de la ventana puede ser el máximo.
-
-2. Cálculo y controles
-
-Para cada brazo y cada t entero se usa k=t+δ. Los desplazamientos de X e Y pueden ser comunes o independientes y toman valores enteros de −4 a +4 ms. Sin filtro se lee E(k). El centrado devuelve [E(k−1)+2E(k)+E(k+1)]/4, que requiere una muestra futura. El causal evalúa esa expresión en k−1. La referencia basal y el reloj físico de cada brazo se conservan. En el CSV de lectura, marker_X_ms y marker_Y_ms son los desplazamientos. reading_ms es el cursor y t_ms el tiempo de fila desde la marca modificada. kX_from_Jstar_ms y kY_from_Jstar_ms indican k respecto a cada J*. centreX_from_Jstar_ms y centreY_from_Jstar_ms indican el centro del núcleo, k−1 en causal y k en los demás modos. nominal_s_uV queda vacío con desplazamiento o filtro. st/motor.js opera sobre las series de datos/data.js.
-
-contrastes.csv incluye polos P y N en mm y magnitudes nominales. d=max(|F0|,|F60|), d4 añade 40 y 80 al máximo y g=(F80−F40)/40 en µV/ms. RX y RY representan el activo menos el control con GKr restaurada conservando PCa, cada uno a +60 de su propio J*. s=RX−RY en µV. Solo se dispone de esas respuestas nominales. cumple3 exige d≤0,10, |g|≤0,005 y |s|≥0,50 antes del redondeo. Las diferencias de precisión entre s archivado y la resta de las columnas RX y RY son del orden de 10⁻¹² µV o menores. Las decisiones usan s archivado. El filtro y los desplazamientos solo permiten contrastar d y g. Estos márgenes experimentales carecen de interpretación clínica.
-
-Regla de forma por señal nominal (µV, ms), aplicada a muestras enteras. Sea p el primer instante del máximo global M entre 0 y 450. Se exige 100 ≤ p ≤ 350, E > 1 en [0,p], los 40 incrementos de +40 a +80 positivos, E80−E40 > 1, M−E80 > 5, caída desde el máximo acumulado a partir de +80 ≤ 0,1 M hasta p, mínimo global ≥ −0,1 M y máximo de |E| en [425,450] ≤ 0,05 M. Para la prueba conjunta se exigen las dos formas y los tres márgenes. En 348 ajustado los 78 ms son la diferencia entre índices desde los dos J*. Desde el origen del ciclo la diferencia es 78 + J_Y − J_X ≈ 77,86954 ms. Un desplazamiento altera los índices relativos y puede modificar qué pico entra en la ventana.
-
-picos.csv da el origen J_ms del brazo respecto al inicio del ciclo, el máximo de ventana y los máximos locales estrictos interiores desde +40 con altura ≥10 % del máximo. mapas.csv contiene 1.536 volúmenes por brazo en la malla de desarrollo, activación AT desde el inicio del ciclo, duración APD90 y contribución a la secante ajustada en µV/ms. La suma de contribuciones recupera la secante. No equivale a una fracción de onda T.
-
-3. Dos controles suplementarios
-
-ruido.csv contiene probabilidades analíticas de ordenar mal dos señales conocidas en C, con órdenes equiprobables y ruido blanco gaussiano independiente de desviación sigma_uV por muestra. B usa 0 y 60, M añade la secante, T añade solo 80 a B y A usa los cuatro niveles. El riesgo es erfc(norm(v)/(2σ))/2. v incorpora F0 y F60, más (F80−F40)/√2 en M, F80 en T o F40 y F80 en A. El caso v72 procede de la fase V y solo se incluye su resumen. Los otros dos casos pueden recalcularse desde curvas.csv. No se trata de incertidumbre clínica.
-
-periodo.csv contrasta dos controles separados de los pares focales. max1 es el máximo de |z(n)−z(n−1)|/(1+|z(n−1)|) sobre variables y volúmenes en sus unidades nativas. Vm1_mV es la discrepancia máxima de los voltajes entre ciclos, vacía en el primero. consecutivos cuenta ciclos seguidos con captura única, max1<10⁻⁶ y Vm1_mV<0,01. El uniforme alcanza diez en el ciclo 781. La franja no los alcanza en 2.000 ciclos.
-
-4. Alcance y procedencia
-
-El certificado de existencia se refiere al operador de observación de las muestras archivadas tomadas como exactas en 0,25 mm. Con tres coordenadas del bipolo variables, el problema es hallar un cero de (F0,F60,F80−F40). Una contracción local certifica una posición por par, dentro de 10⁻⁹ mm del centro numérico en norma infinito. Ese radio no es una precisión experimental. Las curvas decimales y el navegador no prueban una igualdad exacta. La evidencia no se extiende al continuo, a una derivación V3 ni a pacientes.
-
-fuentes.csv y anexos.csv identifican por SHA-256 las entradas de la fase VI. Las rutas se refieren al archivo de investigación base/vi, conservado aparte con las simulaciones activas, el certificado escrito y las tablas de referencia. El paquete de navegación permite repetir las lecturas sin recalcular la integración iónica. La referencia bibliográfica y las licencias están en creditos.txt.
-
-ENGLISH
+MULE-M · ST–T · 1.18.0 / 1.13.0
+ST–T measurement
 
 1. Replay
 
@@ -41,11 +7,11 @@ Open inicio-st.html from the complete local copy. CSV files are UTF-8 with comma
 
 curvas.csv spans −8 to +456 ms at 1 ms intervals relative to the last activation of each arm plus 12 ms (J*). Baseline is the mean of the first 25 original samples before this window. Each simulation is reused for three projections. C was fixed in advance. The fitted and joint positions use the first grid and the first two grids respectively for each pair. The 1/6 mm grid tests transfer without refitting.
 
-In 348 ajustado, define F(t)=X(t)−Y(t) in µV. F0 and F60 are near zero but F40 and F80 are both about +0.238. Equal secants leave both endpoint levels undetermined. The maxima over 0–450 ms occur at 138 and 216 ms. Inspect both peaks in each trace before interpreting the switch in dominance. Repeat in 372 with unchanged poles. At C a window endpoint may be the maximum.
+For case 348 with the fitted probe (ajustado in the source table), define F(t)=X(t)−Y(t) in µV. F0 and F60 are near zero but F40 and F80 are both about +0.238. Equal secants leave both endpoint levels undetermined. The maxima over 0–450 ms occur at 138 and 216 ms. Inspect both peaks in each trace before interpreting the switch in dominance. Repeat in 372 with unchanged poles. At C a window endpoint may be the maximum.
 
 2. Measurement
 
-For each arm read E(k) with k=t+δ. Integer offsets from −4 to +4 ms can be shared or independent. The centred filter returns [E(k−1)+2E(k)+E(k+1)]/4 and uses a future sample. The causal filter evaluates this expression at k−1. Baseline and each physical clock are unchanged. In the exported CSV, marker_X_ms and marker_Y_ms are offsets. reading_ms identifies the cursor and t_ms the row time from the shifted marker. kX_from_Jstar_ms and kY_from_Jstar_ms give k relative to each J*. centreX_from_Jstar_ms and centreY_from_Jstar_ms give the kernel centre, k−1 for the causal filter and k otherwise. nominal_s_uV is blank with any nonzero offset or filtering. st/motor.js uses datos/data.js.
+For each arm read E(k) with k=t+δ. Integer offsets from −4 to +4 ms can be shared or independent. The centered filter returns [E(k−1)+2E(k)+E(k+1)]/4 and uses a future sample. The causal filter evaluates this expression at k−1. Baseline and each physical clock are unchanged. In the exported CSV, marker_X_ms and marker_Y_ms are offsets. reading_ms identifies the cursor and t_ms the row time from the shifted marker. kX_from_Jstar_ms and kY_from_Jstar_ms give k relative to each J*. centerX_from_Jstar_ms and centerY_from_Jstar_ms give the kernel center, k−1 for the causal filter and k otherwise. nominal_s_uV is blank with any nonzero offset or filtering. st/motor.js uses datos/data.js.
 
 contrastes.csv lists P and N in mm. d=max(|F0|,|F60|), d4 also includes 40 and 80, g=(F80−F40)/40 in µV/ms. RX and RY subtract the GKr-restored control at unchanged PCa from the active arm, each at +60 on its own clock. s=RX−RY in µV. Only nominal control responses are available. cumple3 requires d≤0.10, |g|≤0.005 and |s|≥0.50 before rounding. The stored s and direct subtraction of the RX and RY columns can differ by about 10⁻¹² µV or less due to numerical precision. Decisions use the stored s. Only d and g are tested after filtering or marker shifts. These thresholds have no diagnostic meaning.
 
@@ -55,12 +21,12 @@ picos.csv lists J_ms from beat onset, window maximum and strict interior local p
 
 3. Additional controls
 
-ruido.csv reports analytical order error for two known templates at C with equal priors and independent Gaussian white noise of standard deviation sigma_uV per sample. B uses 0 and 60, M adds the secant, T adds only 80 to B, A uses all four levels. Error is erfc(norm(v)/(2σ))/2. v contains F0 and F60 plus (F80−F40)/√2 for M, F80 for T or F40 and F80 for A. Phase V case v72 is a summary only. Both phase VI cases can be recalculated from curvas.csv.
+ruido.csv reports the probability of assigning two observed traces to the wrong order at C. The two possible orders of the known templates have equal prior probabilities. Each trace has independent Gaussian white noise with standard deviation sigma_uV per sample. The difference of the two traces has variance 2σ² per sample. B uses 0 and 60, M adds the secant, T adds only 80 to B, A uses all four levels. Error is erfc(norm(v)/(2σ))/2. v contains F0 and F60 plus (F80−F40)/√2 for M, F80 for T or F40 and F80 for A. Phase V case v72 is a summary only. Both phase VI cases can be recalculated from curvas.csv.
 
 periodo.csv covers two separate controls. max1 is the maximum |z(n)−z(n−1)|/(1+|z(n−1)|) over all variables and volumes in native units. Vm1_mV is maximum interbeat voltage mismatch, absent on beat one. consecutivos counts successive beats with single capture, max1<10⁻⁶ and Vm1_mV<0.01. The uniform control reaches ten on beat 781. The heterogeneous strip does not within 2,000 beats.
 
 4. Scope and provenance
 
-The existence certificate treats the archived samples at 0.25 mm as exact inputs. Three coordinates of the bipolar probe vary. A local contraction certifies a zero of (F0,F60,F80−F40) for each pair within 10⁻⁹ mm in infinity norm of its numerical centre. The radius is not an experimental precision. Decimal curves and browser computations cannot prove exact equality. No claim follows for the continuous tissue, lead V3 or patients.
+The existence certificate treats the archived samples at 0.25 mm as exact inputs. Three coordinates of the bipolar probe vary. A local contraction certifies a zero of (F0,F60,F80−F40) for each pair within 10⁻⁹ mm in infinity norm of its numerical center. The radius applies to the numerical certificate only. Decimal curves and browser computations cannot prove exact equality. No claim follows for the continuous tissue, lead V3 or patients.
 
-fuentes.csv and anexos.csv list phase VI source hashes relative to the separate base/vi research archive. That archive retains active simulations, a written certificate and reference tables. The browser package supports independent measurement replay without rerunning the ionic integration. See creditos.txt for references and licences.
+fuentes.csv and anexos.csv list phase VI source hashes relative to the separate base/vi research archive. That archive retains active simulations, a written certificate and reference tables. The browser package supports independent measurement replay without rerunning the ionic integration. See creditos.txt for references and licenses.

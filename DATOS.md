@@ -1,5 +1,6 @@
-# Data and privacy in MULE-M 1.17.1
+# Data and privacy in MULE-M 1.18.0
 
+<a id="data-and-privacy-in-mule-m-1171"></a>
 <a id="data-and-privacy-in-mule-m-1170"></a>
 <a id="data-and-privacy-in-mule-m-1160"></a>
 <a id="data-and-privacy-in-mule-m-1150"></a>
@@ -38,6 +39,7 @@
 
 | Source | Content and purpose |
 |---|---|
+| [Cardiac sodium identifiability](sodium.html#credits) | The six experiments use simulated data. CSV files contain model settings and calculated results. Retain the model credits with the exported data. |
 | Transient ischemia | Projecting a vector onto twelve axes in a schematic beat shows how the diastolic baseline can shift while the measured ST displacement stays the same. |
 | [STAFF III](https://physionet.org/content/staffiii/1.0.0/) | The viewer is empty. The [method](staff/METODO.md), [credits](staff/datos/AVISO.txt) and aggregate counts are included. The signal file, individual review decisions and importer are reserved for private research. |
 | [PTB-XL 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/) | Ten losslessly compressed 500 Hz ECGs. Folds and record keys allow readers to repeat fitting comparisons and check them against the result tables and source catalog. Demographic records are omitted. Synthetic scans and fictional sites have no patient-level correspondence with these recordings. |

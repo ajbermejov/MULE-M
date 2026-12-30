@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-US"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-S1y+vOwyatRFq3ZSKXlDUoMI589RW6nXiNjLmb6KFEI=' 'sha256-SlxqTuGlvMNt6zU9TMcYeUuKJae9PHLbQOg0PC0dZn8=' 'sha256-ehsvQCtgZOu0war+3cffkWfEF1d6eqhUX4hmO9uVffQ='; worker-src blob:; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-S1y+vOwyatRFq3ZSKXlDUoMI589RW6nXiNjLmb6KFEI=' 'sha256-EeCbr4t6l3oRbciwGLpXKPayXnhH638TZFq6sZQBnE4=' 'sha256-ceZLji8Y9/m3iFYFguIie6iyCxGofjlr4eks6M8WcHA='; worker-src blob:; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,follow">
 <title>ECG identifiability and cell profiles | MULE-M</title>
 <meta name="description" content="Compare recovery gradients, spatial RMS differences and 12-lead ECG signals on KCL 01. Inspect paired cases and three O’Hara–Rudy cell profiles.">
@@ -729,7 +729,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.17.1";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.18.0";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 #protocol01,#scaleAdvice{font:500 12px/1.3 var(--ui-type);color:#41576b}
 #protocol01{max-width:41ch;text-wrap:balance}
@@ -1554,7 +1554,7 @@ html body :is(header,.mxEnd,.mxFooter) :is(#home,#brand,#lab,.brand) svg.mxWord 
 }
 </style>
 </head><body>
-<header class="ui-mast"><nav><a class="brand" id="home" href="index.html"><svg viewBox="-1 -4 66 36" aria-hidden="true"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mxWord" role="img" aria-label="MULE-M" viewBox="0 0 2810 1000" width="2.81em" height="1em"><title>MULE-M</title><path fill="currentColor" d="M376 150H515Q520 150 523.5 153.5Q527 157 527 162V838Q527 843 523.5 846.5Q520 850 515 850H373Q368 850 364.5 846.5Q361 843 361 838V409Q361 405 359.0 404.5Q357 404 355 407L285 529Q281 537 279 537Q277 537 272 529L202 407Q200 404 198.0 404.0Q196 404 196 408V838Q196 843 192.5 846.5Q189 850 184 850H42Q37 850 33.5 846.5Q30 843 30 838V162Q30 157 33.5 153.5Q37 150 42 150H182Q192 150 197 158L277 303Q280 307 283 303L361 158Q365 150 376 150ZM590 646V162Q590 157 593.5 153.5Q597 150 602 150H744Q749 150 752.5 153.5Q756 157 756 162V662Q756 686 767.5 701.0Q779 716 798 716Q817 716 828.5 701.0Q840 686 840 662V162Q840 157 843.5 153.5Q847 150 852 150H994Q999 150 1002.5 153.5Q1006 157 1006 162V646Q1006 709 980.0 757.0Q954 805 907.0 831.5Q860 858 798 858Q736 858 689.0 831.5Q642 805 616.0 757.0Q590 709 590 646ZM1073 838V162Q1073 157 1076.5 153.5Q1080 150 1085 150H1227Q1232 150 1235.5 153.5Q1239 157 1239 162V703Q1239 708 1244 708H1448Q1453 708 1456.5 711.5Q1460 715 1460 720V838Q1460 843 1456.5 846.5Q1453 850 1448 850H1085Q1080 850 1076.5 846.5Q1073 843 1073 838ZM1882 292H1681Q1676 292 1676 297V423Q1676 428 1681 428H1791Q1796 428 1799.5 431.5Q1803 435 1803 440V559Q1803 564 1799.5 567.5Q1796 571 1791 571H1681Q1676 571 1676 576V703Q1676 708 1681 708H1882Q1887 708 1890.5 711.5Q1894 715 1894 720V838Q1894 843 1890.5 846.5Q1887 850 1882 850H1522Q1517 850 1513.5 846.5Q1510 843 1510 838V162Q1510 157 1513.5 153.5Q1517 150 1522 150H1882Q1887 150 1890.5 153.5Q1894 157 1894 162V280Q1894 285 1890.5 288.5Q1887 292 1882 292ZM1936 619V501Q1936 496 1939.5 492.5Q1943 489 1948 489H2220Q2225 489 2228.5 492.5Q2232 496 2232 501V619Q2232 624 2228.5 627.5Q2225 631 2220 631H1948Q1943 631 1939.5 627.5Q1936 624 1936 619ZM2628 150H2767Q2772 150 2775.5 153.5Q2779 157 2779 162V838Q2779 843 2775.5 846.5Q2772 850 2767 850H2625Q2620 850 2616.5 846.5Q2613 843 2613 838V409Q2613 405 2611.0 404.5Q2609 404 2607 407L2537 529Q2533 537 2531 537Q2529 537 2524 529L2454 407Q2452 404 2450.0 404.0Q2448 404 2448 408V838Q2448 843 2444.5 846.5Q2441 850 2436 850H2294Q2289 850 2285.5 846.5Q2282 843 2282 838V162Q2282 157 2285.5 153.5Q2289 150 2294 150H2434Q2444 150 2449 158L2529 303Q2532 307 2535 303L2613 158Q2617 150 2628 150Z"/></svg> <small>1.17.1</small></a>
+<header class="ui-mast"><nav><a class="brand" id="home" href="index.html"><svg viewBox="-1 -4 66 36" aria-hidden="true"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mxWord" role="img" aria-label="MULE-M" viewBox="0 0 2810 1000" width="2.81em" height="1em"><title>MULE-M</title><path fill="currentColor" d="M376 150H515Q520 150 523.5 153.5Q527 157 527 162V838Q527 843 523.5 846.5Q520 850 515 850H373Q368 850 364.5 846.5Q361 843 361 838V409Q361 405 359.0 404.5Q357 404 355 407L285 529Q281 537 279 537Q277 537 272 529L202 407Q200 404 198.0 404.0Q196 404 196 408V838Q196 843 192.5 846.5Q189 850 184 850H42Q37 850 33.5 846.5Q30 843 30 838V162Q30 157 33.5 153.5Q37 150 42 150H182Q192 150 197 158L277 303Q280 307 283 303L361 158Q365 150 376 150ZM590 646V162Q590 157 593.5 153.5Q597 150 602 150H744Q749 150 752.5 153.5Q756 157 756 162V662Q756 686 767.5 701.0Q779 716 798 716Q817 716 828.5 701.0Q840 686 840 662V162Q840 157 843.5 153.5Q847 150 852 150H994Q999 150 1002.5 153.5Q1006 157 1006 162V646Q1006 709 980.0 757.0Q954 805 907.0 831.5Q860 858 798 858Q736 858 689.0 831.5Q642 805 616.0 757.0Q590 709 590 646ZM1073 838V162Q1073 157 1076.5 153.5Q1080 150 1085 150H1227Q1232 150 1235.5 153.5Q1239 157 1239 162V703Q1239 708 1244 708H1448Q1453 708 1456.5 711.5Q1460 715 1460 720V838Q1460 843 1456.5 846.5Q1453 850 1448 850H1085Q1080 850 1076.5 846.5Q1073 843 1073 838ZM1882 292H1681Q1676 292 1676 297V423Q1676 428 1681 428H1791Q1796 428 1799.5 431.5Q1803 435 1803 440V559Q1803 564 1799.5 567.5Q1796 571 1791 571H1681Q1676 571 1676 576V703Q1676 708 1681 708H1882Q1887 708 1890.5 711.5Q1894 715 1894 720V838Q1894 843 1890.5 846.5Q1887 850 1882 850H1522Q1517 850 1513.5 846.5Q1510 843 1510 838V162Q1510 157 1513.5 153.5Q1517 150 1522 150H1882Q1887 150 1890.5 153.5Q1894 157 1894 162V280Q1894 285 1890.5 288.5Q1887 292 1882 292ZM1936 619V501Q1936 496 1939.5 492.5Q1943 489 1948 489H2220Q2225 489 2228.5 492.5Q2232 496 2232 501V619Q2232 624 2228.5 627.5Q2225 631 2220 631H1948Q1943 631 1939.5 627.5Q1936 624 1936 619ZM2628 150H2767Q2772 150 2775.5 153.5Q2779 157 2779 162V838Q2779 843 2775.5 846.5Q2772 850 2767 850H2625Q2620 850 2616.5 846.5Q2613 843 2613 838V409Q2613 405 2611.0 404.5Q2609 404 2607 407L2537 529Q2533 537 2531 537Q2529 537 2524 529L2454 407Q2452 404 2450.0 404.0Q2448 404 2448 408V838Q2448 843 2444.5 846.5Q2441 850 2436 850H2294Q2289 850 2285.5 846.5Q2282 843 2282 838V162Q2282 157 2285.5 153.5Q2289 150 2294 150H2434Q2444 150 2449 158L2529 303Q2532 307 2535 303L2613 158Q2617 150 2628 150Z"/></svg> <small>1.18.0</small></a>
 <a id="lab"></a><a id="headerCell"></a><a id="headerStudy"></a><a id="headerGuide"></a></nav></header>
 <main id="app"><h1>ECG identifiability and cell profiles</h1>
 <p>Compare spatial recovery differences with the 12-lead ECG. In the cell experiment, inspect the effect of assigning one action potential profile to both ventricles.</p>
@@ -1873,14 +1873,14 @@ function sameJSON(expected,actual,tolerance=0){
     Object.prototype.hasOwnProperty.call(actual,k)&&sameJSON(expected[k],actual[k],tolerance));
 }
 // The format identifies the numerical protocol. The producer version identifies the software.
-const labSession11={producer:'MULE-M',version:'1.17.1'};
+const labSession11={producer:'MULE-M',version:'1.18.0'};
 // Website 1.9.1 reads the 1.14.0 profile exporter.
 const profileSession11={producer:'MULE-M',version:'1.14.0'};
 const previous11=['1.1.0','1.1.1','1.2.0','1.2.1','1.2.2','1.2.3','1.3.0','1.3.1','1.3.2','1.3.3','1.3.4','1.3.5','1.4.0','1.4.1','1.4.2','1.5.0','1.5.1','1.5.2','1.6.0','1.6.1','1.7.0','1.8.0','1.8.1','1.8.2','1.9.0','1.9.1','1.9.2','1.10.0','1.11.0','1.11.1','1.12.0','1.12.1','1.12.2'];
 function sessionSource11(x,format){
  if(!('format' in x)&&!('producer' in x)&&previous11.includes(x.version))return 'archive';
  if(x.format!==format)throw Error();
- if(x.producer===labSession11.producer&&[labSession11.version,'1.17.0','1.16.0','1.15.0','1.14.1',profileSession11.version,'1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version))return 'laboratory';
+ if(x.producer===labSession11.producer&&[labSession11.version,'1.17.1','1.17.0','1.16.0','1.15.0','1.14.1',profileSession11.version,'1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version))return 'laboratory';
  if(format==='I11-ORd-fixed/1'&&x.producer==='mule-m-science'&&['1.9.0','1.8.0','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(x.version))return 'website';
  throw Error();
 }
@@ -2023,20 +2023,20 @@ function measure12({T,lang,leads,lead,ecg,visible,colors,dashes,save,restore}){
   id('cursorResult122').textContent=`A = ${A} ms, B = ${B} ms, B − A = ${B-A} ms`;
   const rows=series.map(s=>({...row12(s.values,kind,A,B),name:s.name,color:s.color}));
   const marks=rows.filter(s=>!s.peak.error).map(s=>({...s.peak,color:s.color}));
-  figure={series,caption:`MULE-M 1.17.1    ${leadName} (${labels[kind]})`,cursors:[A,B],marks};
+  figure={series,caption:`MULE-M 1.18.0    ${leadName} (${labels[kind]})`,cursors:[A,B],marks};
   id('wave12').innerHTML=waveSVG12({...figure,mobile:dlg.clientWidth<680});
   let html=rect([('Profile'),('Peak µV'),'t ms','A µV','B µV','B − A µV',('Width ms'),'∫V µV·ms','∫|V| µV·ms'],rows.map(r=>[r.name,errors[r.peak.error]||f(r.peak.value),f(r.peak.idx*2,0),f(r.A),f(r.B),signed(r.dv),f(r.width),f(r.signed),f(r.absolute)]));
   const pairs=rows.flatMap((u,i)=>rows.slice(0,i).map(z=>[u.name+' − '+z.name,u.peak.value-z.peak.value,2*(u.peak.idx-z.peak.idx)]));
   if(pairs.length)html+=rect([('Peaks'),'ΔV µV','Δt ms'],pairs.map(([s,x,t])=>[s,signed(x),signed(t,0)]));
   id('read12').innerHTML=html;
-  csv=[['version','method','lead','criterion','reference_uV','window_ms','step_ms','cursor_A_ms','cursor_B_ms','zone','background'],['1.17.1','I11-ORd-fixed',leadName,kind,0,'180..560',2,A,B,zone,zone==='whole'?null:base],
+  csv=[['version','method','lead','criterion','reference_uV','window_ms','step_ms','cursor_A_ms','cursor_B_ms','zone','background'],['1.18.0','I11-ORd-fixed',leadName,kind,0,'180..560',2,A,B,zone,zone==='whole'?null:base],
    ['profile','status','peak_uV','peak_ms','A_uV','B_uV','B_minus_A_uV','half_width_ms','area_uV_ms','absolute_area_uV_ms'],
    ...rows.map(r=>[r.name,r.peak.error||'ok',r.peak.value,r.peak.error?null:2*r.peak.idx,r.A,r.B,r.dv,r.width,r.signed,r.absolute]),
    ['peaks','delta_uV','delta_ms'],...pairs.map(r=>r.map(x=>Number.isNaN(x)?null:x)),['time_ms',...series.map(s=>s.name+'_uV')],...Array.from({length:191},(_,j)=>[180+2*j,...series.map(s=>s.values[90+j])])];
  }
  for(const i of ['A','B'])id('cur'+i).oninput=e=>{cfg[i]=+e.target.value;render()};
  id('pMode').onchange=e=>{cfg.kind=e.target.value;render()};
- const name='MULE-M-1.17.1-T-'+leadName;
+ const name='MULE-M-1.18.0-T-'+leadName;
  for(const fmt of ['SVG','PNG'])id('ex'+fmt).onclick=()=>{
    const {A,B}=cfg,exportPlot=document.createElement('div');
    exportPlot.innerHTML=waveSVG12({...figure,footer:`${region}    A = ${A} ms    B = ${B} ms    Δt = ${B-A} ms    ${('Reference')} 0 µV`});
@@ -3942,7 +3942,7 @@ function run(p){
   const tic=performance.now();
   const c=[cell(p,p.a,false),cell(p,p.b,true)];
   const fibers=[cable(p,0),cable(p,p.gradient)];
-  return {version:'MULE-M 1.17.1 • cell-cable/1',p,cell:c,cable:fibers,compute_ms:performance.now()-tic,
+  return {version:'MULE-M 1.18.0 • cell-cable/1',p,cell:c,cable:fibers,compute_ms:performance.now()-tic,
     cellProtocol:{model:p.kind==='ord'?'O’Hara–Rudy 2011 • PMR e65b98c':'Mitchell–Schaeffer 2003',
       doi:p.kind==='ord'?'10.1371/journal.pcbi.1002061':'10.1016/S0092-8240(03)00041-7',
       initial:p.kind==='ord'?Object.fromEntries(stateNames.map((k,i)=>[k,yInitial[i]])):{u:0,h:1},
@@ -4166,7 +4166,7 @@ function initCells(){
    try{
      if(file.size>16000000)throw Error('size');
      const d=await readSession11(file);
-     if(!['MULE-M 1.1 • cell-cable/1','MULE-M 1.1.1 • cell-cable/1','MULE-M 1.2.0 • cell-cable/1','MULE-M 1.2.1 • cell-cable/1','MULE-M 1.2.2 • cell-cable/1','MULE-M 1.2.3 • cell-cable/1','MULE-M 1.3.0 • cell-cable/1','MULE-M 1.3.1 • cell-cable/1','MULE-M 1.3.2 • cell-cable/1','MULE-M 1.3.3 • cell-cable/1','MULE-M 1.3.4 • cell-cable/1','MULE-M 1.3.5 • cell-cable/1','MULE-M 1.4.0 • cell-cable/1','MULE-M 1.4.1 • cell-cable/1','MULE-M 1.4.2 • cell-cable/1','MULE-M 1.5.0 • cell-cable/1','MULE-M 1.5.1 • cell-cable/1','MULE-M 1.5.2 • cell-cable/1','MULE-M 1.6.0 • cell-cable/1','MULE-M 1.6.1 • cell-cable/1','MULE-M 1.7.0 • cell-cable/1','MULE-M 1.8.0 • cell-cable/1','MULE-M 1.8.1 • cell-cable/1','MULE-M 1.8.2 • cell-cable/1','MULE-M 1.9.0 • cell-cable/1','MULE-M 1.9.1 • cell-cable/1','MULE-M 1.9.2 • cell-cable/1','MULE-M 1.10.0 • cell-cable/1','MULE-M 1.11.0 • cell-cable/1','MULE-M 1.11.1 • cell-cable/1','MULE-M 1.12.0 • cell-cable/1','MULE-M 1.12.1 • cell-cable/1','MULE-M 1.12.2 • cell-cable/1','MULE-M 1.13.0-rc.1 • cell-cable/1','MULE-M 1.13.0-rc.2 • cell-cable/1','MULE-M 1.13.0-rc.3 • cell-cable/1','MULE-M 1.13.0 • cell-cable/1','MULE-M 1.14.0 • cell-cable/1','MULE-M 1.14.1 • cell-cable/1','MULE-M 1.15.0 • cell-cable/1','MULE-M 1.16.0 • cell-cable/1','MULE-M 1.17.0 • cell-cable/1','MULE-M 1.17.1 • cell-cable/1'].includes(d.version)||!d.p||!Array.isArray(d.cell)||!Array.isArray(d.cable))throw Error('schema');
+     if(!['MULE-M 1.1 • cell-cable/1','MULE-M 1.1.1 • cell-cable/1','MULE-M 1.2.0 • cell-cable/1','MULE-M 1.2.1 • cell-cable/1','MULE-M 1.2.2 • cell-cable/1','MULE-M 1.2.3 • cell-cable/1','MULE-M 1.3.0 • cell-cable/1','MULE-M 1.3.1 • cell-cable/1','MULE-M 1.3.2 • cell-cable/1','MULE-M 1.3.3 • cell-cable/1','MULE-M 1.3.4 • cell-cable/1','MULE-M 1.3.5 • cell-cable/1','MULE-M 1.4.0 • cell-cable/1','MULE-M 1.4.1 • cell-cable/1','MULE-M 1.4.2 • cell-cable/1','MULE-M 1.5.0 • cell-cable/1','MULE-M 1.5.1 • cell-cable/1','MULE-M 1.5.2 • cell-cable/1','MULE-M 1.6.0 • cell-cable/1','MULE-M 1.6.1 • cell-cable/1','MULE-M 1.7.0 • cell-cable/1','MULE-M 1.8.0 • cell-cable/1','MULE-M 1.8.1 • cell-cable/1','MULE-M 1.8.2 • cell-cable/1','MULE-M 1.9.0 • cell-cable/1','MULE-M 1.9.1 • cell-cable/1','MULE-M 1.9.2 • cell-cable/1','MULE-M 1.10.0 • cell-cable/1','MULE-M 1.11.0 • cell-cable/1','MULE-M 1.11.1 • cell-cable/1','MULE-M 1.12.0 • cell-cable/1','MULE-M 1.12.1 • cell-cable/1','MULE-M 1.12.2 • cell-cable/1','MULE-M 1.13.0-rc.1 • cell-cable/1','MULE-M 1.13.0-rc.2 • cell-cable/1','MULE-M 1.13.0-rc.3 • cell-cable/1','MULE-M 1.13.0 • cell-cable/1','MULE-M 1.14.0 • cell-cable/1','MULE-M 1.14.1 • cell-cable/1','MULE-M 1.15.0 • cell-cable/1','MULE-M 1.16.0 • cell-cable/1','MULE-M 1.17.0 • cell-cable/1','MULE-M 1.17.1 • cell-cable/1','MULE-M 1.18.0 • cell-cable/1'].includes(d.version)||!d.p||!Array.isArray(d.cell)||!Array.isArray(d.cable))throw Error('schema');
      const changes=[];
      for(const k of Object.keys(get())){
        const v=d.p[k];
@@ -4182,7 +4182,7 @@ function initCells(){
  function save(){
    if(!last)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify({...last,credits:{ord:typeof credits11==='undefined'?'CellML e65b98c · CC BY 3.0 · doi:10.1371/journal.pcbi.1002061':credits11.ord,ms:'Mitchell and Schaeffer · doi:10.1016/S0092-8240(03)00041-7'},view:{language:('en'),frame_ms:+node('time').value,current:last.cell[0].names[node('current').selectedIndex]}})],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='MULE-M-1.17.1-'+(('cell-cable'))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+   const a=document.createElement('a');a.href=url;a.download='MULE-M-1.18.0-'+(('cell-cable'))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  function activate(){if(location.hash==='#tejido')detail.open=true;if(detail.open&&!ready)build();}
  detail.addEventListener('toggle',()=>{if(detail.open&&!ready)build();else if(!detail.open&&busy)cancel()});
@@ -4195,7 +4195,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.17.1';
+const version='1.18.0';
 const file=location.pathname.split('/').pop().replace('-local.html','.html')||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -4403,6 +4403,10 @@ function populate(){
  curveLink.target='_blank';
  curveLink.rel='noopener noreferrer';
  curveLink.setAttribute('aria-label','Noise and the L-curve (new tab)');
+ const sodiumLink=item(compare,'sodium.html','Sodium identifiability ↗');
+ sodiumLink.target='_blank';
+ sodiumLink.rel='noopener noreferrer';
+ sodiumLink.setAttribute('aria-label','Sodium identifiability (new tab)');
  item(recovery,'apd-islands.html'+lang,'APD islands and layers',file==='apd-islands.html');
  const doc=section('docs','Documentation','',home);
  const anchor=(sect,id,en)=>item(sect,(home?'':'index.html?view=overview')+'#'+id,en,home&&hash==='#'+id);

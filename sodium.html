@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two S₁–S₂ responses and test which currents distinguish sodium conductance, activation, recovery and driving force.">
+<link rel="canonical" href="https://mule-m.org/sodium.html">
+<link rel="alternate" hreflang="en" href="https://mule-m.org/sodium.html">
+<link rel="alternate" hreflang="x-default" href="https://mule-m.org/sodium.html">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Laboratory · Cardiac sodium identifiability | MULE-M</title>
+<link rel="icon" href="track-a-assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="identity/tokens.css">
+<link rel="stylesheet" href="identity/type.css">
+<link rel="stylesheet" href="sodium-assets/lab.css">
+<script defer src="sodium-assets/pacing.js"></script>
+<script defer src="sodium-assets/voltage.js"></script>
+<script defer src="sodium-assets/examples.js"></script>
+<script defer src="sodium-assets/plots.js"></script>
+<script defer src="sodium-assets/experiments.js"></script>
+<script defer src="sodium-assets/ui.js"></script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to the experiment</a>
+<header><div class="wrap bar"><a class="brand" href="index.html?view=overview" aria-label="MULE-M Laboratory home"><img src="track-a-assets/mark.svg" width="38" height="38" alt=""><svg class="mxWord" role="img" aria-label="MULE-M" viewBox="0 0 2810 1000" width="2.81em" height="1em"><title>MULE-M</title><path fill="currentColor" d="M376 150H515Q520 150 523.5 153.5Q527 157 527 162V838Q527 843 523.5 846.5Q520 850 515 850H373Q368 850 364.5 846.5Q361 843 361 838V409Q361 405 359.0 404.5Q357 404 355 407L285 529Q281 537 279 537Q277 537 272 529L202 407Q200 404 198.0 404.0Q196 404 196 408V838Q196 843 192.5 846.5Q189 850 184 850H42Q37 850 33.5 846.5Q30 843 30 838V162Q30 157 33.5 153.5Q37 150 42 150H182Q192 150 197 158L277 303Q280 307 283 303L361 158Q365 150 376 150ZM590 646V162Q590 157 593.5 153.5Q597 150 602 150H744Q749 150 752.5 153.5Q756 157 756 162V662Q756 686 767.5 701.0Q779 716 798 716Q817 716 828.5 701.0Q840 686 840 662V162Q840 157 843.5 153.5Q847 150 852 150H994Q999 150 1002.5 153.5Q1006 157 1006 162V646Q1006 709 980.0 757.0Q954 805 907.0 831.5Q860 858 798 858Q736 858 689.0 831.5Q642 805 616.0 757.0Q590 709 590 646ZM1073 838V162Q1073 157 1076.5 153.5Q1080 150 1085 150H1227Q1232 150 1235.5 153.5Q1239 157 1239 162V703Q1239 708 1244 708H1448Q1453 708 1456.5 711.5Q1460 715 1460 720V838Q1460 843 1456.5 846.5Q1453 850 1448 850H1085Q1080 850 1076.5 846.5Q1073 843 1073 838ZM1882 292H1681Q1676 292 1676 297V423Q1676 428 1681 428H1791Q1796 428 1799.5 431.5Q1803 435 1803 440V559Q1803 564 1799.5 567.5Q1796 571 1791 571H1681Q1676 571 1676 576V703Q1676 708 1681 708H1882Q1887 708 1890.5 711.5Q1894 715 1894 720V838Q1894 843 1890.5 846.5Q1887 850 1882 850H1522Q1517 850 1513.5 846.5Q1510 843 1510 838V162Q1510 157 1513.5 153.5Q1517 150 1522 150H1882Q1887 150 1890.5 153.5Q1894 157 1894 162V280Q1894 285 1890.5 288.5Q1887 292 1882 292ZM1936 619V501Q1936 496 1939.5 492.5Q1943 489 1948 489H2220Q2225 489 2228.5 492.5Q2232 496 2232 501V619Q2232 624 2228.5 627.5Q2225 631 2220 631H1948Q1943 631 1939.5 627.5Q1936 624 1936 619ZM2628 150H2767Q2772 150 2775.5 153.5Q2779 157 2779 162V838Q2779 843 2775.5 846.5Q2772 850 2767 850H2625Q2620 850 2616.5 846.5Q2613 843 2613 838V409Q2613 405 2611.0 404.5Q2609 404 2607 407L2537 529Q2533 537 2531 537Q2529 537 2524 529L2454 407Q2452 404 2450.0 404.0Q2448 404 2448 408V838Q2448 843 2444.5 846.5Q2441 850 2436 850H2294Q2289 850 2285.5 846.5Q2282 843 2282 838V162Q2282 157 2285.5 153.5Q2289 150 2294 150H2434Q2444 150 2449 158L2529 303Q2532 307 2535 303L2613 158Q2617 150 2628 150Z"/></svg> <span>Laboratory</span></a>
+<nav aria-label="Practice navigation">
+<a href="index.html?view=overview#studies">← Experiments</a>
+<a href="sodium-guide.html">Five chapters</a>
+
+</nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="intro">
+<div><div class="kicker">Cell electrophysiology <span>/</span> Interactive laboratory</div>
+<h1>Cardiac sodium identifiability</h1>
+<p>Can two cells with different sodium conductances produce the same upstroke slope?</p></div>
+<div class="tools"><button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reset</button><button type="button" class="primary" id="csv" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>Download CSV</button></div>
+</section>
+<noscript><p>Enable JavaScript to calculate. All five chapters can be read without scripts.</p></noscript>
+<nav class="sections" aria-label="Experiments"><a href="#pacing" data-panel="pacing" id="pacing"><span>01</span>S₁–S₂ pacing</a><a href="#recovery" data-panel="recovery" id="recovery"><span>02</span>Recovery</a><a href="#clamp" data-panel="clamp" id="clamp"><span>03</span>Voltage clamp</a><a href="#pairs" data-panel="pairs" id="pairs"><span>04</span>Counterexamples</a><a href="#sensitivity" data-panel="sensitivity" id="sensitivity"><span>05</span>Sensitivity</a><a href="#rank" data-panel="rank" id="rank"><span>06</span>Identifiability</a></nav>
+<div id="feedback" role="alert" hidden></div>
+<div class="stage">
+<section class="sheet" aria-labelledby="heading"><div class="eyebrow" id="model"></div><h2 tabindex="-1" id="heading"></h2>
+<p id="question"></p><div id="primary"></div></section>
+<aside aria-label="Experiment parameters" id="settings"></aside>
+<section id="results" aria-label="Results and method"></section>
+</div>
+<p class="sr" id="live" role="status"></p>
+<section class="reading" aria-labelledby="read">
+<div><div class="kicker">Background</div><h2 id="read">Five chapters</h2><p>Equations, evidence and limitations for each experiment.</p></div>
+<div class="chapters"><a href="sodium-guide.html#conductance"><span>01</span>Conductance and availability <b aria-hidden="true">→</b></a><a href="sodium-guide.html#s1s2"><span>02</span>What S₂ adds <b aria-hidden="true">→</b></a><a href="sodium-guide.html#repolarization"><span>03</span>Peaks and repolarization <b aria-hidden="true">→</b></a><a href="sodium-guide.html#recovery"><span>04</span>Recovery kinetics <b aria-hidden="true">→</b></a><a href="sodium-guide.html#gradient"><span>05</span>Activation and driving force <b aria-hidden="true">→</b></a></div>
+</section>
+<section class="disclaimer">
+<strong>Simulation for education and research.</strong> All parameters are synthetic. The experiments do not estimate patient properties. Calculations run in this browser.
+<details id="credits"><summary>Models, data and licenses</summary>
+<p>Pacing adapts the equations of <a href="https://doi.org/10.1113/jphysiol.1977.sp011853" rel="noreferrer">G. W. Beeler &amp; H. Reuter (1977)</a>, <cite>Reconstruction of the action potential of ventricular myocardial fibres</cite>. The exercise extends the MULE-M cell model with conditioning, kinetic variants, and omitted-pulse controls. We checked the conventions against <a href="https://models.cellml.org/e/c1/beeler_reuter_1977.cellml/license_citation" rel="noreferrer">Physiome e/c1</a> (revision cb090c96, checked December 30, 2026, at 17:16:46 UTC). Catherine Lloyd encoded the model in CellML. Penny Noble curated it.</p>
+<p>Voltage clamp and recovery adapt fast sodium gating from <a href="https://doi.org/10.1371/journal.pcbi.1002061" rel="noreferrer">T. O’Hara, L. Virág, A. Varró &amp; Y. Rudy (2011)</a>, <a href="https://models.cellml.org/w/andre/SAN-ORd/file/e65b98c32226f05047cd3ca5ed6bbf22919887a1/Ohara_Rudy_2011.cellml" rel="noreferrer">The ORd human ventricular action potential model</a>, encoded by Steven Niederer. The interactive protocols vary kinetics while holding the reversal potential and phosphorylation weight fixed within a run. The separate endocardial ORd tables retain dynamic ion concentrations.</p>
+<p>In addition to ORd, the tables include only the fast sodium component of <a href="https://doi.org/10.1152/ajpheart.00109.2006" rel="noreferrer">K. H. W. J. ten Tusscher &amp; A. V. Panfilov (2006)</a>, <a href="https://models.cellml.org/workspace/tentusscher_panfilov_2006/file/5dc42395eef6044fe766786f7bff197dea355eb3/ten_tusscher_model_2006_IK1Ko_epi_units.cellml" rel="noreferrer">Alternans and spiral breakup in a human ventricular tissue model</a>, encoded by Penny Noble. The TT06 examples prescribe voltage and E and vary the parameters and pulse sequence. See the <a href="https://models.cellml.org/exposure/a7179d94365ff0c9c0e6eb7c6a787d3d/ten_tusscher_model_2006_IK1Ko_epi_units.cellml/license_citation" rel="noreferrer">license for the epicardial encoding</a>.</p>
+<p>Each CSV export identifies the model and its role. Retain the attributions, descriptions of changes, and license <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a> for the covered models, including when reusing data. Original MULE-M material retains its existing terms. <a href="https://doi.org/10.1093/bioinformatics/btn390" rel="noreferrer">Physiome Model Repository · Lloyd et al. (2008)</a>.</p>
+<p><a href="sodium-assets/separation/CREDITS.md">Attributions and changes · separation</a> · <a href="sodium-assets/recovery/CREDITS.md">Attributions and changes · recovery</a> · <a href="sodium-guide.html#sources">Scientific references</a></p>
+</details>
+</section>
+</main>
+<footer><div class="wrap"><span>MULE-M laboratory 1.18.0 · Alejandro Jesús Bermejo Valdés</span><a href="guia.html#sodium">Guide</a><a href="index.html?view=overview#privacy">Licenses</a><a href="#main">Back to top ↑</a></div></footer>
+</body></html>

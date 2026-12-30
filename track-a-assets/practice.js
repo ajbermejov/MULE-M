@@ -237,12 +237,12 @@ function speedCard(i) {
  return `<section class="speedCard panel c${i}" aria-labelledby="path${i}">
  <div class="row"><h3 id="path${i}">${pathLabel(i)} Path ${letter} <small>${pathLength(i)} mm</small></h3><span class="badge" id="badge${i}"></span></div>
  <div class="speedLine"><label for="v${i}">Speed <span>(m/s)</span></label>
- <div class="number"><button type="button" id="minus${i}" aria-label="Decrease speed for path ${letter}">−</button><input id="v${i}" type="text" inputmode="decimal" autocomplete="off" aria-label="Path ${letter} speed in metres per second" aria-describedby="warn${i} source${i}" value="${trial.v[i]}"><button type="button" id="plus${i}" aria-label="Increase speed for path ${letter}">+</button></div>
+ <div class="number"><button type="button" id="minus${i}" aria-label="Decrease speed for path ${letter}">−</button><input id="v${i}" type="text" inputmode="decimal" autocomplete="off" aria-label="Path ${letter} speed in meters per second" aria-describedby="warn${i} source${i}" value="${trial.v[i]}"><button type="button" id="plus${i}" aria-label="Increase speed for path ${letter}">+</button></div>
  ${button("exact"+i,s.error===0?"Use exact match":"Use closest speed","textLink")}</div>
  <div class="alert" id="warn${i}" role="alert"></div>
  <div class="slider"><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="band${i}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="currentColor" stroke-width="2"/></pattern></defs>
  ${s.low===null?"":`<rect x="${(s.low-MIN)*1000}" y="0" width="${Math.max(1,(s.high-s.low)*1000)}" height="20" fill="url(#band${i})"/>`}</svg>
- <input type="range" min="0.4" max="0.8" step="0.001" id="slide${i}" aria-label="Path ${letter} speed slider in metres per second" aria-describedby="gridNote${i}"></div>
+ <input type="range" min="0.4" max="0.8" step="0.001" id="slide${i}" aria-label="Path ${letter} speed slider in meters per second" aria-describedby="gridNote${i}"></div>
  <span class="sr" id="gridNote${i}"></span>
  <div class="endpoints"><span>0.400</span><span>0.800 m/s</span></div>
  <div class="measured" id="measure${i}"></div>
@@ -316,7 +316,7 @@ function fit(focus=true){
  </section></div></div>
  <p id="benchFeedback" aria-hidden="true"></p><div id="reading" class="sr" role="status" aria-atomic="true"></div><div class="alert" role="alert" id="problem"></div><div class="row bottomBar"><p>Match the target within the tolerance, or identify why a fit is impossible.</p>${button("next","Compare choices →")}</div>
  <details class="math"><summary>How are the bounds calculated?</summary>
- <p>With length L in millimetres and speed v in metres per second, the time L/v is in milliseconds. Use |L/v − T| ≤ ε with target T and tolerance ε.</p><p>Start at L/(T + ε). End at L/(T − ε) if ε is smaller than T. Otherwise there is no upper limit from time alone. Intersect this range with [0.400, 0.800] m/s. A single shared endpoint still counts. The range is a tolerance rule, not a confidence interval.</p></details></section>`;
+ <p>With length L in millimeters and speed v in meters per second, the time L/v is in milliseconds. Use |L/v − T| ≤ ε with target T and tolerance ε.</p><p>Start at L/(T + ε). End at L/(T − ε) if ε is smaller than T. Otherwise there is no upper limit from time alone. Intersect this range with [0.400, 0.800] m/s. A single shared endpoint still counts. The range is a tolerance rule, not a confidence interval.</p></details></section>`;
  if(free)attachSettings();
  for(let i=0;i<2;i++){
   const input=$("v"+i),slider=$("slide"+i);
@@ -344,7 +344,7 @@ function fit(focus=true){
   exact.onclick=()=>set("closest");
   if(!free){
    const keep=$("keep"+i);
-   keep.setAttribute("aria-label","Keep 0.600 metres per second for path "+letters[i]);
+   keep.setAttribute("aria-label","Keep 0.600 meters per second for path "+letters[i]);
    keep.onclick=()=>{set(.6);input.focus()};
   }
   for(const key of ["low","high"]) if($(key+i))$(key+i).onclick=()=>{
@@ -407,10 +407,10 @@ function update(i,reformat){
  note.classList.toggle("rounding",Boolean(changed));
  slide.value=v;
  const offGrid=v!==+slide.value || Boolean(approximate);
- const chosen=(approximate?"approximately ":"")+full+" metres per second";
+ const chosen=(approximate?"approximately ":"")+full+" meters per second";
  const selected=offGrid?" Actual speed "+chosen+".":"";
- slide.setAttribute("aria-valuetext",fmt(+slide.value)+" metres per second on the slider grid."+selected);
- gridNote.textContent="Grid step 0.001 metres per second."+selected+(offGrid?" Moving the slider selects a grid value.":"")+(caution?" "+caution:"");
+ slide.setAttribute("aria-valuetext",fmt(+slide.value)+" meters per second on the slider grid."+selected);
+ gridNote.textContent="Grid step 0.001 meters per second."+selected+(offGrid?" Moving the slider selects a grid value.":"")+(caution?" "+caution:"");
  badge.textContent=exact?"Exact match":r.accepted?"Within tolerance":s.low===null?"No possible fit":"Outside tolerance";
  badge.className="badge"+(r.accepted?" yes":"");
  out.innerHTML=`<div><span>Travel time</span> <b>${fmt(r.time,detailed?6:3)} ms</b></div><div><span>Signed error</span> <b>${preciseError(i)} ms</b></div>`;
@@ -526,7 +526,7 @@ function exploreLimit(estimate,noFit){
  <h2 id="stageTitle" tabindex="-1">${correct?"Correct. No speed fits 120 mm.":"Even the fastest wave takes 150 ms."}</h2>
  <p>You predicted ${estimate} ms and chose ${noFit?"No":"Yes"}. At 120 mm, the shortest time is <b>${actual} ms</b>. That is ${human(first.error)} ms over the target and ${human(first.error-2)} ms beyond its upper limit.</p></section>
  <div class="testGrid"><section class="panel limitControls"><h3>Find the last length that fits</h3>
- <div class="limitRead"><label for="lengthRange">Path length<span class="sr"> in millimetres</span></label><b id="lengthValue"></b></div>
+ <div class="limitRead"><label for="lengthRange">Path length<span class="sr"> in millimeters</span></label><b id="lengthValue"></b></div>
  <input id="lengthRange" type="range" min="105" max="125" step="0.1" value="120">
  <div class="endpoints"><span>105 mm</span><span>125 mm</span></div>
  <div class="presets">${["110.0","113.6","120.0"].map((x,i)=>`<button type="button" class="preset" data-length="${x}" id="testLength${i}">${x} mm</button>`).join("")}</div>
@@ -546,7 +546,7 @@ function exploreLimit(estimate,noFit){
   const model=path(raw,"140","2"),earliest=model.at(MAX).time,latest=model.at(MIN).time;
   const kind=model.solution.kind;
   $("lengthValue").textContent=fmt(+raw,1)+" mm";
-  range.setAttribute("aria-valuetext",fmt(+raw,1)+" millimetres");
+  range.setAttribute("aria-valuetext",fmt(+raw,1)+" millimeters");
   document.querySelectorAll("[data-length]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.length===+raw)));
   const label=kind==="empty"?"No overlap":kind==="singleton"?"One shared time":"A shared interval";
   const detail=kind==="empty"?"The earliest arrival is "+human(earliest-142)+" ms beyond the latest allowed time.":kind==="singleton"?"Only 0.800 m/s works. The wave arrives at 142 ms, exactly on the boundary.":"Both ranges include "+human(Math.max(138,earliest))+" to 142 ms.";

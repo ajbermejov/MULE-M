@@ -592,6 +592,10 @@ The laboratory includes the following typefaces under the SIL Open Font License 
 - [IBM Plex Sans](../identity/plex-sans-OFL.txt)
 - [IBM Plex Mono](../identity/plex-mono-OFL.txt)
 
+## Cardiac sodium identifiability
+
+[Methods and attributions](../sodium.html#credits). The current-clamp experiment adapts the MULE-M implementation of [Beeler and Reuter (1977)](https://doi.org/10.1113/jphysiol.1977.sp011853). The voltage-clamp experiment adapts the fast sodium component of [O’Hara et al. (2011)](https://doi.org/10.1371/journal.pcbi.1002061), coded in CellML by Steven Niederer. The synthetic tables include fast sodium calculations based on [ten Tusscher and Panfilov (2006)](https://doi.org/10.1152/ajpheart.00109.2006), CellML coding by Penny Noble. See the [recovery](../sodium-assets/recovery/CREDITS.md) and [separation](../sodium-assets/separation/CREDITS.md) credits for revisions and modifications. Preserve [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and attribution for the covered material. Original MULE-M content keeps its existing terms.
+
 ## Noise and the L-curve
 
 The [interactive exercise](../l-curve.html) uses a local implementation of [Mulberry32](https://gist.github.com/tommyettinger/46a874533244883189143505d203312c) by Tommy Ettinger, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The plots and example data are computed in the browser. The scientific references and conventions are given in the [method](../l-curve.html#method).

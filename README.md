@@ -1,5 +1,6 @@
-# MULE-M 1.17.1
+# MULE-M 1.18.0
 
+<a id="mule-m-1171"></a>
 <a id="mule-m-1170"></a>
 <a id="mule-m-1160"></a>
 <a id="mule-m-1150"></a>
@@ -17,17 +18,29 @@ Experiment links open the live laboratory. For offline work, extract the full ZI
 <a id="laboratory-1121"></a>
 <a id="mule-m-1122"></a>
 
-## Laboratory 1.17.1
+## Laboratory 1.18.0
 
-[Cite the laboratory](https://ajbermejov.github.io/MULE-M/software.html) · [CFF](CITATION.cff) · [BibTeX](citations/MULE-M-1.17.1.bib) · [RIS](citations/MULE-M-1.17.1.ris)
+[Cite the laboratory](https://ajbermejov.github.io/MULE-M/software.html) · [CFF](CITATION.cff) · [BibTeX](citations/MULE-M-1.18.0.bib) · [RIS](citations/MULE-M-1.18.0.ris)
 
 The laboratory and the book have separate versions. Record the module, case and settings with the release you ran. The software DOI for [the archived 1.9.2 release](https://doi.org/10.5281/zenodo.25729477) applies to that release only.
+
+## Cardiac sodium identifiability
+
+[Six experiments](https://ajbermejov.github.io/MULE-M/sodium.html) · [Five chapters](https://ajbermejov.github.io/MULE-M/sodium-guide.html) · [Methods and model credits](sodium.html#credits)
+
+Version 1.18.0 adds a two-stimulus experiment in the Beeler–Reuter model and voltage-clamp simulations of the fast sodium current in a reduced human ventricular model. Compare peak voltages, test recovery, and examine how timing, voltage offsets, and noise affect conductance estimates. The guide explains why a close fit can coexist with large parameter errors.
+
+The examples use synthetic data for teaching and research. For offline use, extract the full archive and open `sodium.html`. Save the settings and retain the [recovery](sodium-assets/recovery/CREDITS.md) and [separation](sodium-assets/separation/CREDITS.md) credits with the examples.
+
+Pair, study, and cell–cable files identify version 1.18.0. Readers retain compatibility with 1.17.1 and earlier supported releases. The profile exporter remains at 1.14.0 for exchange with the website.
+
+## Laboratory 1.17.1
+
+The [1.17.1 release](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1) updated the L-curve exercise in US English and preserved historical links.
 
 [Noise and the L-curve](https://ajbermejov.github.io/MULE-M/l-curve.html)
 
 Choose a Tikhonov parameter to reconstruct a potential from 33 noisy samples on a ring. Read the angle β, then reveal the known source to compare the corner with the minimum error. The exercise uses a two-dimensional conductor and synthetic data. To run it offline, open `l-curve.html` in the extracted folder.
-
-Pair, study and cell–cable files identify version 1.17.1. Readers retain compatibility with 1.17.0. The profile exporter remains at 1.14.0 for exchange with the website.
 
 ## Laboratory 1.17.0
 
@@ -84,15 +97,15 @@ Module 08 prepares the initial thorax view while the simulation runs. Opening th
 Open **index.html** after extracting the entire archive. The module directory, simulation data and exercise controls work locally. The Science site links require a connection. To reproduce the V3 example offline, open `identificabilidad.html` and append `?lang=en&pair=0&margin=50&view=v3` to its address. Alternatively, open [pair Q online](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3). Select 294 ms and compare the two ventricular sections. Omitting the view option retains the original recovery display. The updated views use the same numerical models and historical books.
 
 
-[Download MULE-M 1.17.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
+[Download MULE-M 1.18.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
 
 Open **Module 12 · Track A V3** online for [guided practice and free exploration](https://ajbermejov.github.io/MULE-M/anatomy-speed.html), the [worksheet](https://ajbermejov.github.io/MULE-M/worksheet.html) and the [instructor key](https://ajbermejov.github.io/MULE-M/instructor.html). To work offline, extract the entire ZIP and open `anatomy-speed.html`, `worksheet.html` or `instructor.html`. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
 [Study 130](https://ajbermejov.github.io/MULE-M/estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](https://ajbermejov.github.io/MULE-M/explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
 
-[Estudio 130 en español](https://ajbermejov.github.io/MULE-M/estudio130.html?lang=es) · [Cuatro experimentos](https://ajbermejov.github.io/MULE-M/explorar130.html?lang=es) · [Mover la sonda](https://ajbermejov.github.io/MULE-M/explorar130.html?lang=es&caso=2)
 
-**[Measuring repolarization](https://ajbermejov.github.io/MULE-M/explorar.html?lang=en)** · [Español](https://ajbermejov.github.io/MULE-M/explorar.html?lang=es)
+
+**[Measuring repolarization](https://ajbermejov.github.io/MULE-M/explorar.html?lang=en)**
 
 * [ST–T prediction](https://ajbermejov.github.io/MULE-M/educacion-st.html?lang=en) and [laboratory](https://ajbermejov.github.io/MULE-M/st.html?lang=en). Move the two time markers independently. The fitted example has a 78 ms separation of sampled peak indices. The early match is lost on the reserved grid.
 * [Bipolar area Gₓ](https://ajbermejov.github.io/MULE-M/estudio-gx.html?lang=en) and [fixed-charge experiment](https://ajbermejov.github.io/MULE-M/vasos.html?lang=en). Compare 300 simulated conditions. Electrode distance, integration window, beat and discretization affect the sign. Subepicardial rotation of the composite is an exploratory assumption.
@@ -105,7 +118,7 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Research extension [APD islands and layers · KCL 03 r1](https://ajbermejov.github.io/MULE-M/apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.17.1 archive and open `index.html` in a browser. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.18.0 archive and open `index.html` in a browser. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
@@ -203,6 +216,8 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 ### Published releases
 
 Use the [software citation](https://mule-m.org/publications.html#citation-software) for the release you ran. The [MULE-M 1.9.2 software deposit](https://doi.org/10.5281/zenodo.25729477) identifies that specific archive.
+
+**[MULE-M 1.17.1 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
 
 **[MULE-M 1.17.0 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.0)
 
