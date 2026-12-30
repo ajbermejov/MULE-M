@@ -438,7 +438,7 @@ function ordStep(s0,s,out,dt,celltype,stim,kr,cal,ks,ions){
 }
 
 const linear=(a,b,h)=> (h-a)/(b-a);
-function measures(v,dt,start=0) {
+function measures(v,dt,start=0,limit='record_end') {
   const b=Math.round(start/dt),rest=v[b];
   let peak=rest,index=b,maxSlope=-Infinity,up=0,act=null;
   for(let i=b+1;i<v.length;i++){
@@ -449,7 +449,9 @@ function measures(v,dt,start=0) {
       if(act===null) act=dt*(i-1+linear(v[i-1],v[i],-30));
     }
   }
-  const ok=act!==null&&peak>=0&&rest< -30&&up===1;
+  const activationStatus=rest>=-30?'rest_at_or_above_threshold':up===0?'no_upward_crossing':
+      up>1?'multiple_upward_crossings':peak<0?'peak_below_zero':'valid';
+  const ok=activationStatus==='valid';
   let multiple=false;
   function apd(f){
     if(!ok)return null;
@@ -462,7 +464,10 @@ function measures(v,dt,start=0) {
     return point===null||v.at(-1)>h ? null:point-act;
   }
   const APD30=apd(.3),APD50=apd(.5),APD90=apd(.9);
+  const status=x=>!ok?'invalid_activation':x===null?'censored_at_'+limit:'measured';
   return {rest,amplitude:peak-rest,maxSlope,APD30,APD50,APD90,
+      measurement:{start_ms:start,end_ms:dt*(v.length-1),limit,activation:activationStatus,
+        APD30:status(APD30),APD50:status(APD50),APD90:status(APD90)},
       plateau100:ok?v[Math.round((act+100)/dt)]??null:null,up,activation:ok?act:null,
       recovery:APD90===null?null:act+APD90,multiple};
 }
@@ -505,7 +510,13 @@ function cell(p,profile,alt,dt=.02,windowMs=600){
       }
       if(save)current.forEach((column,k)=>column.push(ions[k]));
     }
-    metrics.push(measures(v,step,50));
+    // Complete the previous beat using the pre-stimulus state at the next onset.
+    // The shared cycle boundary is already the last sample of the previous trace.
+    if(last){
+      const pre=v.slice(1,1+Math.round(50/step));
+      metrics.push(measures(last.v.concat(pre),step,50,'next_stimulus'));
+    }
+    if(beat===nBeat-1)metrics.push(measures(v,step,50));
     last={v,ca,current};
   }
   return {...last,profile:human?profile:null,scale:human?scale:null,tau:human?null:tau,metrics,names,dt,step};
@@ -564,14 +575,18 @@ function run(p){
   const tic=performance.now();
   const c=[cell(p,p.a,false),cell(p,p.b,true)];
   const fibers=[cable(p,0),cable(p,p.gradient)];
-  return {version:'MULE-M 1.18.0 • cell-cable/1',p,cell:c,cable:fibers,compute_ms:performance.now()-tic,
+  return {version:'MULE-M 1.18.1 • cell-cable/1',p,cell:c,cable:fibers,compute_ms:performance.now()-tic,
     cellProtocol:{model:p.kind==='ord'?'O’Hara–Rudy 2011 • PMR e65b98c':'Mitchell–Schaeffer 2003',
       doi:p.kind==='ord'?'10.1371/journal.pcbi.1002061':'10.1016/S0092-8240(03)00041-7',
       initial:p.kind==='ord'?Object.fromEntries(stateNames.map((k,i)=>[k,yInitial[i]])):{u:0,h:1},
       stimulus:p.kind==='ord'?{on_ms:50,width_ms:.5,uA_per_uF:-80}:{on_ms:50,width_ms:1,per_ms:.2},
+      measurement:{time_origin:'Start of each cycle',nonfinal_end:'Pre-stimulus state at the next onset',
+        final_end_ms:600,sample_ms:c[0].step,crossing:'Linear interpolation, last downward crossing after the peak'},
       units:{v:'mV',ca:'µmol/L',current:p.kind==='ord'?'µA/µF':'1/ms',time:'ms',scale:['GKr','PCa','GKs']}},
     cableProtocol:{model:'Mitchell–Schaeffer 1D',chi_per_m:12000,C_F_per_m2:.01,initial:{u:0,h:1},
-      stimulus:{on_ms:10,width_ms:1,per_ms:.32,width_mm:p.direction==='all'?p.mm:2},
+      stimulus:{on_ms:10,width_ms:1,per_ms:.32,width_mm:p.direction==='all'?p.mm:2,
+        effective_width_mm:p.direction==='all'?p.mm:2+fibers[0].dx/2,
+        spatial_rule:'Full pulse at every selected node including both endpoints. Effective width uses trapezoidal weights.'},
       frame_ms:1,measurement_ms:.1,units:{x:'mm',vm:'mV',phi:'mV',speed:'m/s',time:'ms',D:'mm²/ms',si:'S/m',se:'S/m'}},
     limitations:['Transient pacing','Isolated cell and cable are separate experiments','Ideal cable without torso or clinical interpretation']};
 }
@@ -640,9 +655,10 @@ function initCells(){
    '<details><summary>'+('Method, measurements and initial conditions')+'</summary>'+
    '<p>'+('ORd integrates the 41 states of CellML e65b98c with an exponential midpoint scheme and a 0.02 ms step. Each train starts from the CellML initial state, V = −87 mV and [Ca²⁺]i = 0.1 µM. The original supplement also describes a different endocardial state at 1 Hz. A −80 µA/µF stimulus starts at 50 ms for 0.5 ms each cycle. GKr, GKs and PCa multipliers are sensitivity perturbations. PCa also affects the Na and K branches of the calcium channel.')+'</p>'+
    '<p>'+('For Mitchell–Schaeffer, V = 100u − 80 mV and du/dt = hu²(1−u)/0.3 − u/6 + S. At u ≥ 0.13, the gate h closes with time constant τclose. Below this threshold it opens with τopen = 120 ms. Initial state (u,h) = (0,1). In the isolated cell S = 0.2 ms⁻¹ for 1 ms starting at 50 ms.')+'</p>'+
-   '<p>'+('The cell plots show 600 ms from the start of the final cycle. No steady state is assumed. Activation requires a resting voltage below −30 mV, exactly one upward crossing of −30 mV, and a peak ≥ 0 mV. APD runs from activation to the last downward crossing after the peak at 30%, 50%, or 90% repolarization. Rest is the voltage at stimulus onset. A dash indicates invalid activation, a missing crossing, or a final voltage above the recovery threshold. Crossings use linear interpolation. The model measures plateau voltage 100 ms after activation and calculates the maximum slope over 0.1 ms intervals.')+'</p>'+
+   '<p>'+('The cell plots show 600 ms from the start of the final cycle. No steady state is assumed. Measurement times are relative to the start of each cycle. Each window begins at stimulus onset (50 ms). For earlier beats, the window includes the voltage immediately before the next stimulus. For the last beat, it ends at 600 ms. Activation requires a resting voltage below −30 mV, exactly one upward crossing of −30 mV, and a peak ≥ 0 mV. Rest is the voltage at stimulus onset.')+'</p>'+
+   '<p>'+('APD runs from activation to the last downward crossing after the peak at 30%, 50%, or 90% repolarization. A dash indicates invalid activation or a censored measurement. With valid activation, APD is censored if there is no downward crossing or if voltage ends above the threshold. Crossings use linear interpolation. The model measures plateau voltage 100 ms after activation and calculates the maximum slope over 0.1 ms intervals.')+'</p>'+
    '<p>'+('Isolated sealed-end cable. Conductivity along the axis is σ = σ∥ cos² α + σ⊥ sin² α. Intracellular and extracellular pairs are (0.174, 0.019) and (0.625, 0.236) S/m before scaling. D = 1000 σi σe / [(σi+σe) χ Cm] with χ = 12,000 m⁻¹ and Cm = 0.01 F/m². The D ∂²u/∂x² term uses implicit diffusion with Δx = 0.25 mm and Δt = 0.02 ms. Extracellular potential φe = −σi (V − spatial mean of V)/(σi+σe) is in mV and has zero mean.')+'</p>'+
-   '<p>'+('A single S = 0.32 ms⁻¹ pulse is applied to the first 2 mm from the selected edge or to the whole cable for 1 ms starting at 10 ms. Apparent speed uses nodes nearest 20% and 80% of thickness. Recovery is measured at 90%. The cable has no electrodes or torso. Its results are separate from the leads in the comparator.')+'</p>'+
+   '<p>'+('A single S = 0.32 ms⁻¹ pulse lasts 1 ms starting at 10 ms. Edge stimulation applies the full pulse at every node within 2 mm of the selected edge, including the node at 2 mm. At Δx = 0.25 mm, trapezoidal weights give an effective width of 2.125 mm (8.5 grid intervals), 6.25% greater than 2 mm. Simultaneous stimulation covers the full cable. Apparent speed uses the nodes nearest 20% and 80% of the thickness. Recovery is measured at 90%. The cable has no electrodes or torso. Its results are separate from the leads in the comparator.')+'</p>'+
    '<p class="ccnote">O’Hara, Virág, Varró &amp; Rudy (2011), <a href="https://doi.org/10.1371/journal.pcbi.1002061">PLoS Computational Biology</a> &emsp; <a href="https://computationalphysiology.github.io/odezoo/ohara-rudy-2011/">CellML pmr-e65b98c</a> &emsp; <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. '+('Adapted to JavaScript with changes to integration, a zero-voltage limit and controls for pacing and channel parameters.')+' <a href="https://pubmed.ncbi.nlm.nih.gov/12909250/" title="DOI 10.1016/S0092-8240(03)00041-7">Mitchell &amp; Schaeffer (2003)</a>.</p></details>';
    root.querySelectorAll('select').forEach(el=>{if(el!==node('current'))el.addEventListener('change',dirty)});
    node('run').onclick=()=>run();
@@ -689,15 +705,18 @@ function initCells(){
        node('status').textContent=('Local compute time ')+fmt(last.compute_ms,0)+' ms';
        node('result').hidden=false;node('save').disabled=false;show();
        if(previous){
+         const earlier=previous.version!==last.version&&!previous.cellProtocol?.measurement;
+         const added=new Set(['measurement','effective_width_mm','spatial_rule']);
          const match=(a,b)=>{
            if(typeof a==='number')return Number.isFinite(b)&&Math.abs(a-b)<=1e-7*(1+Math.abs(a));
            if(!a||typeof a!=='object')return a===b;
            if(!b||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
            if(Array.isArray(a)&&a.length!==b.length)return false;
-           return Object.keys(a).every(k=>Object.hasOwn(b,k)&&match(a[k],b[k]));
+           return Object.keys(a).every(k=>earlier&&added.has(k)||Object.hasOwn(b,k)&&match(a[k],b[k]));
          };
          const same=['cell','cable','cellProtocol','cableProtocol'].every(k=>match(last[k],previous[k]));
-         node('status').textContent=same?('Reproduction verified.'):('File mismatch. Recalculated values are shown.');
+         node('status').textContent=(same?'Reproduction verified.':'File mismatch. Recalculated values are shown.')+
+           (earlier?' Earlier files used shorter measurement windows for nonfinal beats.':'');
          const frame=previous.view?.frame_ms,ion=previous.view?.current;
          if(Number.isInteger(frame)&&frame>=0&&frame<=550)node('time').value=frame;
          if(last.cell[0].names.includes(ion))node('current').selectedIndex=last.cell[0].names.indexOf(ion);
@@ -769,13 +788,27 @@ function initCells(){
    node('key').innerHTML=labels.map(q=>'<span>'+q+'</span>').join('');
    node('current').innerHTML=(h?c[0].names:[('Inward'),('Outward')]).map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
    node('current').selectedIndex=h?4:0;
-   node('cycleInfo').textContent=('The stimulus starts 50 ms into each cycle. The train starts from the model’s initial state. Both traces in each panel share an automatic scale.');
+   node('cycleInfo').textContent='Each stimulus starts 50 ms into its cycle. The train starts from the model’s initial state. Both traces in each panel share an automatic scale.'+
+     (p.beats>1?' Earlier beats are measured through the pre-stimulus voltage at '+(p.cycle+50)+' ms relative to each cycle start.':'');
    const rows=[['rest',('Rest')+' (mV)'],['amplitude',('Amplitude')+' (mV)'],['maxSlope','max dV/dt (mV/ms)'],['plateau100','V(tact + 100 ms) (mV)'],['APD30','APD30 (ms)'],['APD50','APD50 (ms)'],['APD90','APD90 (ms)'],['activation',('Activation')+' (ms)'],['recovery',('Recovery')+' (ms)']];
    const values=rows.map(([k,t])=>[t,...c.map(d=>fmt(d.metrics.at(-1)[k]))]);
    if(h)values.push(['max [Ca²⁺]i (µM)',...c.map(d=>fmt(Math.max(...d.ca),3))]);
    for(let i=0;i<p.beats-1;i++)values.push(['APD90\u2003S'+(i+1)+' (ms)',...c.map(d=>fmt(d.metrics[i].APD90))]);
-   const flags=c.some(d=>d.metrics.some(m=>m.multiple||m.APD90===null||m.up!==1));
-   node('measure').innerHTML=table([('Measure'),'A','B'],values)+(flags?'<p>'+('Check capture and threshold crossings. At least one response is incomplete or has multiple crossings. With valid activation, APD uses the last downward crossing if the trace ends at or below the recovery threshold.')+'</p>':'');
+   const reasons={rest_at_or_above_threshold:'resting voltage ≥ −30 mV',no_upward_crossing:'no upward crossing of −30 mV',
+     multiple_upward_crossings:'multiple upward crossings of −30 mV',peak_below_zero:'peak below 0 mV'};
+   const notes=[];
+   c.forEach((d,j)=>d.metrics.forEach((m,k)=>{
+     const tag='Profile '+(j?'B':'A')+', S'+(k+1)+' ';
+     const q=m.measurement;
+     if(q.activation!=='valid')notes.push(tag+'did not meet the activation criteria ('+reasons[q.activation]+').');
+     else{
+       const missing=['APD30','APD50','APD90'].filter(key=>m[key]===null);
+       if(missing.length)notes.push(tag+'has censored measurements ('+missing.join(', ')+'). Recovery was incomplete at '+
+         (q.limit==='next_stimulus'?'the next stimulus':'the end of the record')+' ('+fmt(q.end_ms,0)+' ms from cycle start).');
+       if(m.multiple)notes.push(tag+'crossed a repolarization threshold more than once. Reported APDs use the last downward crossing.');
+     }
+   }));
+   node('measure').innerHTML=table([('Measure'),'A','B'],values)+notes.map(note=>'<p>'+note+'</p>').join('');
    const i=Math.round(p.mm*p.xi/r[0].dx);
    node('properties').textContent='τclose(ξ) = 150 '+(p.gradient<0?'−':'+')+' '+Math.abs(p.gradient)+' (ξ − '+fmt(.5)+') ms\u2003σi = '+fmt(r[0].si,4)+' S/m\u2003σe = '+fmt(r[0].se,4)+' S/m\u2003D = '+fmt(r[0].D,3)+' mm²/ms. '+('The vertical line marks the probe at x = ')+fmt(r[0].x[i])+' mm.';
    const cv=r.map(d=>fmt(d.speed,3)),at=r.map(d=>fmt(d.act[i])),rec=r.map(d=>fmt(d.rec[i])),ap=r.map(d=>d.rec[i]===null||d.act[i]===null?'—':fmt(d.rec[i]-d.act[i]));
@@ -788,7 +821,7 @@ function initCells(){
    try{
      if(file.size>16000000)throw Error('size');
      const d=await readSession11(file);
-     if(!['MULE-M 1.1 • cell-cable/1','MULE-M 1.1.1 • cell-cable/1','MULE-M 1.2.0 • cell-cable/1','MULE-M 1.2.1 • cell-cable/1','MULE-M 1.2.2 • cell-cable/1','MULE-M 1.2.3 • cell-cable/1','MULE-M 1.3.0 • cell-cable/1','MULE-M 1.3.1 • cell-cable/1','MULE-M 1.3.2 • cell-cable/1','MULE-M 1.3.3 • cell-cable/1','MULE-M 1.3.4 • cell-cable/1','MULE-M 1.3.5 • cell-cable/1','MULE-M 1.4.0 • cell-cable/1','MULE-M 1.4.1 • cell-cable/1','MULE-M 1.4.2 • cell-cable/1','MULE-M 1.5.0 • cell-cable/1','MULE-M 1.5.1 • cell-cable/1','MULE-M 1.5.2 • cell-cable/1','MULE-M 1.6.0 • cell-cable/1','MULE-M 1.6.1 • cell-cable/1','MULE-M 1.7.0 • cell-cable/1','MULE-M 1.8.0 • cell-cable/1','MULE-M 1.8.1 • cell-cable/1','MULE-M 1.8.2 • cell-cable/1','MULE-M 1.9.0 • cell-cable/1','MULE-M 1.9.1 • cell-cable/1','MULE-M 1.9.2 • cell-cable/1','MULE-M 1.10.0 • cell-cable/1','MULE-M 1.11.0 • cell-cable/1','MULE-M 1.11.1 • cell-cable/1','MULE-M 1.12.0 • cell-cable/1','MULE-M 1.12.1 • cell-cable/1','MULE-M 1.12.2 • cell-cable/1','MULE-M 1.13.0-rc.1 • cell-cable/1','MULE-M 1.13.0-rc.2 • cell-cable/1','MULE-M 1.13.0-rc.3 • cell-cable/1','MULE-M 1.13.0 • cell-cable/1','MULE-M 1.14.0 • cell-cable/1','MULE-M 1.14.1 • cell-cable/1','MULE-M 1.15.0 • cell-cable/1','MULE-M 1.16.0 • cell-cable/1','MULE-M 1.17.0 • cell-cable/1','MULE-M 1.17.1 • cell-cable/1','MULE-M 1.18.0 • cell-cable/1'].includes(d.version)||!d.p||!Array.isArray(d.cell)||!Array.isArray(d.cable))throw Error('schema');
+     if(!['MULE-M 1.1 • cell-cable/1','MULE-M 1.1.1 • cell-cable/1','MULE-M 1.2.0 • cell-cable/1','MULE-M 1.2.1 • cell-cable/1','MULE-M 1.2.2 • cell-cable/1','MULE-M 1.2.3 • cell-cable/1','MULE-M 1.3.0 • cell-cable/1','MULE-M 1.3.1 • cell-cable/1','MULE-M 1.3.2 • cell-cable/1','MULE-M 1.3.3 • cell-cable/1','MULE-M 1.3.4 • cell-cable/1','MULE-M 1.3.5 • cell-cable/1','MULE-M 1.4.0 • cell-cable/1','MULE-M 1.4.1 • cell-cable/1','MULE-M 1.4.2 • cell-cable/1','MULE-M 1.5.0 • cell-cable/1','MULE-M 1.5.1 • cell-cable/1','MULE-M 1.5.2 • cell-cable/1','MULE-M 1.6.0 • cell-cable/1','MULE-M 1.6.1 • cell-cable/1','MULE-M 1.7.0 • cell-cable/1','MULE-M 1.8.0 • cell-cable/1','MULE-M 1.8.1 • cell-cable/1','MULE-M 1.8.2 • cell-cable/1','MULE-M 1.9.0 • cell-cable/1','MULE-M 1.9.1 • cell-cable/1','MULE-M 1.9.2 • cell-cable/1','MULE-M 1.10.0 • cell-cable/1','MULE-M 1.11.0 • cell-cable/1','MULE-M 1.11.1 • cell-cable/1','MULE-M 1.12.0 • cell-cable/1','MULE-M 1.12.1 • cell-cable/1','MULE-M 1.12.2 • cell-cable/1','MULE-M 1.13.0-rc.1 • cell-cable/1','MULE-M 1.13.0-rc.2 • cell-cable/1','MULE-M 1.13.0-rc.3 • cell-cable/1','MULE-M 1.13.0 • cell-cable/1','MULE-M 1.14.0 • cell-cable/1','MULE-M 1.14.1 • cell-cable/1','MULE-M 1.15.0 • cell-cable/1','MULE-M 1.16.0 • cell-cable/1','MULE-M 1.17.0 • cell-cable/1','MULE-M 1.17.1 • cell-cable/1','MULE-M 1.18.0 • cell-cable/1','MULE-M 1.18.1 • cell-cable/1'].includes(d.version)||!d.p||!Array.isArray(d.cell)||!Array.isArray(d.cable))throw Error('schema');
      const changes=[];
      for(const k of Object.keys(get())){
        const v=d.p[k];
@@ -804,7 +837,7 @@ function initCells(){
  function save(){
    if(!last)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify({...last,credits:{ord:typeof credits11==='undefined'?'CellML e65b98c · CC BY 3.0 · doi:10.1371/journal.pcbi.1002061':credits11.ord,ms:'Mitchell and Schaeffer · doi:10.1016/S0092-8240(03)00041-7'},view:{language:('en'),frame_ms:+node('time').value,current:last.cell[0].names[node('current').selectedIndex]}})],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='MULE-M-1.18.0-'+(('cell-cable'))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+   const a=document.createElement('a');a.href=url;a.download='MULE-M-1.18.1-'+(('cell-cable'))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  function activate(){if(location.hash==='#tejido')detail.open=true;if(detail.open&&!ready)build();}
  detail.addEventListener('toggle',()=>{if(detail.open&&!ready)build();else if(!detail.open&&busy)cancel()});

@@ -179,12 +179,29 @@
     trace.na.push(fast(y,p))
   }
 
-  // Refine a grid maximum with its two neighbors. No interpolation across
-  // a stimulus edge. End points are included, including left and right limits.
-  function maximum(v,lo,hi,rate) {
+  // An endpoint can be the largest sample even when the peak lies just
+  // inside the segment. Search the adjacent step, retaining the endpoint
+  // itself for a monotone segment or a tie within roundoff.
+  function refineEdge(value,index,start,rate,sample) {
+    const ratio=(sqrt(5)-1)/2
+    let a=0, b=1, x=1-ratio, z=ratio, u=sample(x), w=sample(z)
+    for (let j=0;j<32;++j) {
+      if (u<w) {
+        a=x; x=z; u=w; z=a+ratio*(b-a); w=sample(z)
+      } else {
+        b=z; z=x; w=u; x=b-ratio*(b-a); u=sample(x)
+      }
+    }
+    const peak=Math.max(u,w)
+    if (peak-value<=32*Number.EPSILON*Math.max(1,abs(value))) return [value,index/rate]
+    return [peak,(start+(u>w?x:z))/rate]
+  }
+
+  // Use three-point quadratic interpolation only within a smooth segment.
+  function maximum(v,lo,hi,rate,refine) {
     let i=lo
     for (let j=lo+1;j<=hi;++j) if (v[j]>v[i]) i=j
-    if (i===lo || i===hi) return [v[i],i/rate]
+    if (i===lo || i===hi) return refine(v,i,i===lo?i:i-1)
     const l=v[i-1], b=v[i], r=v[i+1], c=2*b-l-r
     const f=c>0 ? (r-l)/(2*c) : 0
     return [b+0.25*f*(r-l),(i+f)/rate]
@@ -194,20 +211,32 @@
     const pre=y[0], availability=y[2]*y[3]
     const end=6*rate
     const v=new Float64Array(end+1), b=new Float64Array(end+1), na=new Float64Array(end+1)
+    const edges=new Map()
     for (let i=0;i<=end;++i) {
+      if (i===0 || i===rate-1 || i===rate || i===end-1) edges.set(i,y.slice())
       const stim=i<rate ? current : 0
       v[i]=y[0]
       na[i]=fast(y,p)
       if (trace && i%4===0) record(trace,p,offset+i/rate,y,stim,solver.slope(y))
       b[i]=i===end ? solver.slope(y) : solver.step(y,stim,1/rate)-stim/p.cm
     }
+    // Evaluate fractional RK4 steps from saved states. The current is
+    // constant on each step. No trial state enters the paced trajectory.
+    function refine(q,index,start) {
+      const initial=edges.get(start), trial=initial.slice()
+      return refineEdge(q[index],index,start,rate,fraction=>{
+        trial.set(initial)
+        solver.step(trial,start<rate?current:0,fraction/rate)
+        return q===v ? trial[0] : q===na ? fast(trial,p) : solver.slope(trial)
+      })
+    }
     function acrossPulse(q) {
-      const first=maximum(q,0,rate,rate), second=maximum(q,rate,end,rate)
+      const first=maximum(q,0,rate,rate,refine), second=maximum(q,rate,end,rate,refine)
       return first[0]>=second[0] ? first : second
     }
     const [peak,peakAt]=acrossPulse(v)
     const [N]=acrossPulse(na)
-    const [on,ton]=maximum(b,0,rate,rate), [off,toff]=maximum(b,rate,end,rate)
+    const [on,ton]=maximum(b,0,rate,rate,refine), [off,toff]=maximum(b,rate,end,rate,refine)
     const [rawB,tB]=on>=off ? [on,ton] : [off,toff]
     const left=on+current/p.cm>off
     const M=left ? on+current/p.cm : off

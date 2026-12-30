@@ -1,5 +1,6 @@
-# MULE-M 1.18.0
+# MULE-M 1.18.1
 
+<a id="mule-m-1180"></a>
 <a id="mule-m-1171"></a>
 <a id="mule-m-1170"></a>
 <a id="mule-m-1160"></a>
@@ -7,7 +8,9 @@
 <a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.18.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.18.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.1)
+
+[Laboratory 1.18.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
 
 [Laboratory 1.17.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
 
@@ -52,6 +55,12 @@ The application opens [module 08](https://ajbermejov.github.io/MULE-M/laboratori
 <a id="mule-m-123"></a>
 <a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
+
+## Measuring recovery between stimuli
+
+In [Identifiability](identificabilidad.html), select the ORd cell model, two stimuli, a 500 ms cycle, and midmyocardial profile B. Set GKr to 0.9 and leave GKs and PCa at 1. The first stimulus begins at 50 ms. Repolarization reaches the 90% threshold near 508.63 ms, before the next stimulus at 550 ms. Subtract the activation time near 51.07 ms to obtain an APD90 of about 457.56 ms. Compare with the single-stimulus result.
+
+Measurement times refer to the start of each cycle. Earlier versions stopped measuring a nonfinal beat at the cycle boundary. When importing a saved experiment, check the recalculated durations and their status in the new JSON export. The final beat still has a 600 ms recording window.
 
 ## Cardiac sodium identifiability
 
@@ -117,7 +126,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-For offline use, extract the complete 1.18.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.18.1 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 

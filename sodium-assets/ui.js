@@ -184,12 +184,12 @@
    const role=model==='BR77'?'Current clamp with paired stimuli':
      model==='TT06'?'Tabulated fast sodium subsystem under voltage clamp':
      isTable?'Tabulated full endocardial model under voltage clamp':'Reduced fast sodium model under voltage clamp'
-   const changes=model==='BR77'?'Conditioning and kinetic variants with omitted-pulse controls.':
+   const changes=model==='BR77'?'Conditioning and kinetic variants with omitted-pulse controls. Hold each stim_uA_cm2 value from time_ms up to the next sample (right-continuous stimulus).':
      model==='TT06'?'Isolated fast current with prescribed voltage and sodium reversal potential.':
      isTable?'Prescribed voltage with dynamic concentrations and case-specific parameters.':
      'Isolated fast current with fixed sodium reversal potential and phosphorylation weight.'
    const rows=[['MULE-M','sodium/2',id],['type','synthetic','nonclinical'],
-     ['software','MULE-M','1.18.0','scientific website','1.13.0'],
+     ['software','MULE-M','1.18.1','scientific website','1.13.1'],
      ['model_used',model],
      ['model_role',role],
      ['online_credits','https://mule-m.org/sodium.html#credits'],

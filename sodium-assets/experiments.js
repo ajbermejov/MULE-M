@@ -113,15 +113,24 @@
    if(A.bRef===null)messages.push(A.refBorderline?'Reference capture is indeterminate. No estimate is available.':'The reference stimulus fails rapid capture. No estimate is available.')
    const status=messages.join(' ')||'The ionic slope B excludes the stimulus. Compare GNa and the availability h·j immediately before each pulse.'
    const primary=opt+keys(a+' · '+plain(p.g1,5)+' mS/cm²',b+' · '+plain(p.g2,5)+' mS/cm²')+fig(chart,full?'Vertical lines mark stimulus onset. Recording ends 600 ms after S₂.':'The pulse ends at 1 ms. The rapid capture window ends at 6 ms. The next 6 ms show delayed responses.')+summary+note(status,!ok||messages.length>0)
-   const rows=[['Rapid capture, 0–6 ms','captureStatus'],['Pre-pulse V (mV)','pre'],['h · j','availability',5],['Maximum V, 0–6 ms (mV)','peak',3],['Time of 0–6 ms maximum (ms)','peakAt',5],['B (mV/ms)','B',5],['sup dV/dt (mV/ms)','M',4],['max '+signals.na+' (µA/cm²)','N'],['t(B) (ms)','tB',4],['t₉₀ (ms)','t90'],['APD₉₀ (ms)','apd90'],
+   function reading(q,key,n) {
+     if(key==='captureStatus')return capture(q)
+     const x=q[key]
+     if(typeof x==='boolean')return yes(x)
+     const rounded=fmt(x,n)
+     if((key==='peak'||key==='peak12'||key==='slopeAt6')&&x!==0&&Number(rounded)===0)
+       return (x>0?'+':'')+x.toExponential(6)
+     return rounded
+   }
+   const rows=[['Rapid capture, 0–6 ms','captureStatus'],['Pre-pulse V (mV)','pre'],['h · j','availability',5],['Maximum V, 0–6 ms (mV)','peak',3],['Time of 0–6 ms maximum (ms)','peakAt',5],['B (mV/ms)','B',5],['sup dV/dt (mV/ms)','M',4],['Time of sup dV/dt (ms)','tM',6],['max '+signals.na+' (µA/cm²)','N'],['t(B) (ms)','tB',4],['t₉₀ (ms)','t90'],['APD₉₀ (ms)','apd90'],
      ['Rising maximum at 6 ms','peakTruncated'],['dV/dt at 6 ms (mV/ms)','slopeAt6',4],['Maximum V, 0–12 ms (mV)','peak12',4],['Time of 0–12 ms maximum (ms)','peak12At',5],['Late crossing of 0 mV (ms)','lateZeroCrossingAt',5],['Half-step check','refinementChecked']]
-   const detail=table(['Measure',a+' · S₁',b+' · S₁',a+' · S₂',b+' · S₂'],rows.map(([name,key,n])=>[name,...cells.map(q=>key==='captureStatus'?capture(q):typeof q[key]==='boolean'?yes(q[key]):fmt(q[key],n))]))
+   const detail=table(['Measure',a+' · S₁',b+' · S₁',a+' · S₂',b+' · S₂'],rows.map(([name,key,n])=>[name,...cells.map(q=>reading(q,key,n))]))
    const estimate=table(['Case','GNa','B₂ / Bᵣₑ𝒻','ĜNa','Bias','DI (ms)'],[A,B].map(r=>[r.params.preset,fmt(r.params.g,5),r.gHat==null?'—':fmt(r.gHat/4,4),fmt(r.gHat,4),r.bias==null?'—':fmt(r.bias)+' %',fmt(r.di)]))
    const method=details('How slope and capture are measured','<p>B is max(−ΣIion/Cm) in the first 6 ms. The total derivative also includes Istim/Cm. Voltage and current peaks use the same window. Rapid capture requires a positive peak, both B and max(−fast Iₙₐ)/Cm at least 20 mV/ms, and no such response in the omitted-pulse control. The supremum of dV/dt includes the left limit at pulse offset. The stored trace uses the right limit. Near a capture threshold, a second simulation halves the time steps. Unresolved results are indeterminate.</p><p>The late crossing is the first upward crossing of 0 mV in (6, 12] ms after a negative early maximum. The longer window is diagnostic only.</p><p>t₉₀ is the first 90% return from the early peak toward pre-pulse V, timed from the stimulus. APD₉₀ = t₉₀ − t(B). DI = interval − t₉₀ for S₁. A dash indicates an unavailable value. The estimate requires rapid capture at both stimuli and in the reference.</p>'+
     '<p>A and B start with 40 ms of free evolution. A is held at −85 mV for 500 ms. B is held at −71.78409 mV for 500 ms, then at −85 for 16.50077 ms. M1 and M2 start at −80.5 mV with steady h,j multiplied by √0.76 and √0.902008536 respectively. M2 uses h,j rates at V+5.3 divided by 1.35.</p>'+
-    '<p>'+'BR77 is a classic ventricular model without human specificity. Piecewise RK4 integration using 0.00125 ms steps in the first 6 ms, then 0.02 ms. Both the plot and CSV use 0.005 ms spacing in the first 6 ms after each pulse and 0.2 ms spacing thereafter. Their maxima may differ from the refined values in the table.'+'</p>')
+    '<p>'+'BR77 is a classic ventricular model without human specificity. Piecewise RK4 integration using 0.00125 ms steps in the first 6 ms, then 0.02 ms. Both the plot and CSV use 0.005 ms spacing in the first 6 ms after each pulse and 0.2 ms spacing thereafter. The table refines interior peaks by quadratic interpolation. If an endpoint is the largest sample, the solver searches the adjacent interval with partial RK4 steps on the same side of the stimulus edge. The refined maxima can differ from the plotted samples.'+'</p>')
    const results='<h3>'+'Response to each stimulus'+'</h3>'+detail+'<h3>'+'Does S₂ measure conductance?'+'</h3><p>'+'Test the simple rule ĜNa = 4 B₂/Bᵣₑ𝒻. The reference uses S₁ in A with GNa = 4 mS/cm², k = 1, Cm = 1 and the same stimulus.'+' Bᵣₑ𝒻 = '+fmt(A.bRef,4)+' mV/ms.</p>'+estimate+
-    '<p class="dim">'+'GNa and ĜNa in mS/cm². A small bias in one example does not validate S₂ as a reference in other cells. Presets preserve full precision until a control is adjusted. The CSV retains unrounded values.'+'</p>'+method+
+    '<p class="dim">'+'GNa and ĜNa in mS/cm². A small bias in one example does not validate S₂ as a reference in other cells. Presets preserve full precision until a control is adjusted. The CSV retains unrounded values. To calculate charge per unit area, hold each stimulus sample constant until the next sample. The time spacing changes at each pulse.'+'</p>'+method+
     '<div class="actions">'+link('recovery','Explore recovery')+'</div>'
    return {model:'Beeler–Reuter · Current clamp',title:'Can a second stimulus distinguish the cells?',question:'Vary the interval and compare the maximum ionic slope B of each response.',primary,results,status,exportRows:()=>{
      const r=[['model','BR77'],['cell','stimulus','rapid_capture_0_6_ms','pre_mV','hj','max_V_0_6_ms_mV','B_mV_per_ms','M_mV_per_ms','max_fast_INa_inward_uA_cm2','tB_ms','t90_ms','APD90_ms','GNa_mS_cm2','B_ref','G_estimate_S2','bias_percent_S2','DI_ms','capture_status','ref_status','refinement_checked','ref_refinement_checked','rising_max_at_6_ms','slope_at_6_ms_mV_per_ms','max_V_0_12_ms_mV','time_of_12_ms_max_ms','late_crossing_ms','late_response','time_of_6_ms_max_ms']]
@@ -192,8 +201,8 @@
    const uncontrolled=!p.correct&&(p.delay!==0||p.offset!==0)
    const status=!r.fit&&r.labels.length>=r.keys.length?'Insufficient numerical rank. Estimate withheld.':
      !r.fit?'Rank deficient. No locally unique solution for four unknowns. Add sample m.':
+     !r.converged?'The fit did not satisfy this solver’s stopping criteria. '+(r.boundary?'The final iterate also lies at a bound.':'Values are provisional.'):
      r.boundary?'The fit hits a bound. Estimate rejected.':
-     !r.converged?'Fit did not converge. Values are provisional.':
      r.ok?'The fit meets the margins in this simulation.':
      'The fit misses one or more simulated parameters.'
    const warning=status+' '+(r.mismatch.length?'The fit holds these changed parameters at nominal values'+' ('+r.mismatch.map(k=>kNames[k]).join(', ')+'). ':'')+(uncontrolled?'The fit ignores timing or voltage errors.':'')
@@ -215,7 +224,7 @@
    const legend='R estimates g, Δm, κ and Eₙₐ. F also fits α. X adds Δkₘ, sₘ and δ. Other coordinates remain at nominal values.'
    const note2='J = 75 g (Eₙₐ − V) m³ A. Eₙₐ is imposed and the phosphorylated fraction of fast current is fixed at 0.055. Eₙₐ reports an activity ratio only under ideal selectivity. Other currents, ion balances and amplifier response are omitted.'
    const help=details('Equations, fitting and perturbations',
-     '<p>'+note2+'</p><p>'+legend+'</p><p>'+'GNa = 75 g mS/µF. Δm shifts m∞, κ scales h,j time constants at V ≤ −50 mV and α scales them above this threshold. The solver uses bounded damped least squares. RMS is the root mean square residual.'+'</p><p>'+
+     '<p>'+note2+'</p><p>'+legend+'</p><p>'+'GNa = 75 g mS/µF. Δm shifts m∞, κ scales h,j time constants at V ≤ −50 mV and α scales them above this threshold. The solver uses bounded damped least squares. RMS is the root mean square residual.</p><p>The solver allows up to 80 iterations. It accepts a sufficiently small scaled residual or projected gradient. If progress stalls, it also tests the undamped step on the free parameters. A small reduction in cost alone does not establish convergence. Other stopping criteria can give a different status for nearly identical fits. Parameter margins are a separate test.'+'</p><p>'+
      'Delay affects only x or d depending on protocol. In X, d and e share one observation at 20 µs. Above 20 µs, e precedes d. The voltage offset affects test steps including −45 and the jump return, leaving recovery holds unchanged. Correction uses true times and voltages, retaining noise.'+'</p><p>'+
      'σ uses a fixed nominal peak of 1303.50197793 pA/pF. Gaussian noise is generated by sample label via Box–Muller and x′ = 48271 x mod 2147483647, dropping 20 uniforms. The same seed preserves perturbations at retained labels. At coincidence only the draw for d is used.'+'</p><p><a href="sodium-assets/voltage.js">'+'All equations and algorithm'+'</a></p>')
    const spectrum=r.singular.map((v,i)=>i>=r.labels.length?0:v)
