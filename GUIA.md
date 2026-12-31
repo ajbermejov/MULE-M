@@ -1,5 +1,6 @@
-# MULE-M 1.19.0
+# MULE-M 1.20.0
 
+<a id="mule-m-1190"></a>
 <a id="mule-m-1181"></a>
 <a id="mule-m-1180"></a>
 <a id="mule-m-1171"></a>
@@ -9,7 +10,9 @@
 <a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.19.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.19.0)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.20.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.20.0)
+
+[Laboratory 1.19.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.19.0)
 
 [Laboratory 1.18.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.1)
 
@@ -58,6 +61,12 @@ The application opens [module 08](https://ajbermejov.github.io/MULE-M/laboratori
 <a id="mule-m-123"></a>
 <a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
+
+## Search the laboratory
+
+Open **Laboratory** and use **Search MULE-M** to find an experiment, module, or concept. Enter **Spatial sampling** to open the experiment in module 02. Enter **02** to open the editable tissue sheet or **guide 02** to read the module guide.
+
+Use the arrow keys to move through the results and press Enter to open one. Press Escape in the search field to clear the query. Links marked **Opens in a new tab** leave your current work open.
 
 ## Spatial sampling and wavefront localization
 
@@ -135,7 +144,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-For offline use, extract the complete 1.19.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.20.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 
