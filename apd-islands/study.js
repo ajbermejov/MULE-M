@@ -52,8 +52,8 @@ const call=(title,t)=>'<div class="k-call"><b>'+title+'</b><p>'+t+'</p></div>';
 const grid=(a,b)=>'<div class="k-grid">'+a+b+'</div>';
 const num=(name,n,unit)=>'<div><small>'+name+'</small><strong>'+n+'</strong> <span>'+unit+'</span></div>';
 const pairName=s=>({O:'Original',A:'Connected',J:'Interior A',K:'Interior B',R:'Original',P:'Matched footprint',Q:'Matched variances',X:'Larger redistribution'})[s];
-const titlePair=s=>s+' · '+('OAJK'.includes(s)?1:6)+' ml · '+pairName(s);
-const steps=()=>'Two valid steps require a change below 1 µV and 10% of the finer D, with the same class at both levels and across their combined bounds, twice in succession in every lead and pair.';
+const titlePair=s=>s+' · '+('OAJK'.includes(s)?1:6)+' mL · '+pairName(s);
+const steps=()=>'Every lead in each pair must meet the following criteria for two consecutive refinement steps. The absolute change in D must be less than both 1 µV and 10% of D at the finer level. The classification must remain the same at both levels and throughout their combined bounds.';
 function jumpInfo(s,n){
  if(n<2)return 'Two steps need three levels.';
  let failures=[];
@@ -117,7 +117,7 @@ function refinement(){
  const rows=S[s].map((r,j)=>{
   const v=r.pairs[s];return {active:n===j,cells:[choose(j,'L'+j+(j>=6?(s==='O'?'c':'a'):'')),...leads.flatMap(h=>[F(v[h].d,5),j?F(v[h].pct,2)+'%':'—']),answer(r.ok)]};
  });
- return call('Both 1 ml controls pass at L7','The original layer has two components. Both regions of the auxiliary pair are connected. From L6 each control follows its own refinement path.')+
+ return call('Both 1 mL controls pass at L7','The original layer has two components. Both regions of the auxiliary pair are connected. From L6 each control follows its own refinement path.')+
  grid(box(titlePair(s),table('D in µV and relative change',['Level','V3','Δ V3','aVF','Δ aVF','Two steps'],rows)+note('L'+n+' · '+fmt(S[s][n].n)+' nodes. '+jumpInfo(s,n))),plotPair(s,n,ch))+
  note(steps()+' '+'The original tab preserves the earlier stopping levels and secondary window. This extension always uses 180–560 ms.');
 }
@@ -125,9 +125,9 @@ function contact(){
  const {s,n,ch}=state;
  const rows=allowed('contact').map(t=>{
   const r=S[t].at(-1),v=r.pairs[t];
-  return {active:t===s,cells:[choose(t,t+' · '+('OAJK'.includes(t)?1:6)+' ml'),'L'+end(t),...data.contacts[t].map(x=>F(x,2)),F(v.V3.d,4),F(v.aVF.d,4),answer(r.ok)]};
+  return {active:t===s,cells:[choose(t,t+' · '+('OAJK'.includes(t)?1:6)+' mL'),'L'+end(t),...data.contacts[t].map(x=>F(x,2)),F(v.V3.d,4),F(v.aVF.d,4),answer(r.ok)]};
  });
- return call('Final aVF D exceeded 10 µV in R and stayed below 5 µV in P, Q and X','The 6 ml reference R has unequal contact. P, Q and X match the footprint within each pair. Q matches activation time and depth variances but fails the full-interface stability test. The comparison also changes the supports, so it cannot isolate a causal effect of contact.')+
+ return call('Final aVF D exceeded 10 µV in R and stayed below 5 µV in P, Q and X','The 6 mL reference R has unequal contact. P, Q and X match the footprint within each pair. Q matches activation time and depth variances but fails the full-interface stability test. The comparison also changes the supports, so it cannot isolate a causal effect of contact.')+
  grid(box('Final levels · KCL 03',table('Contact in mm² and nodal D in µV',['Pair','L','I','C','V3','aVF','Two steps'],rows)+note('The table always shows the last level of each separate sequence. P and X share the same footprint. J and K have no boundary contact.')),
  plotPair(s,n,ch))+note(titlePair(s)+' · L'+n+' · '+jumpInfo(s,n)+' '+'The Anatomies tab recomputes P and X together on one mesh per case.');
 }
@@ -154,7 +154,7 @@ function anatomy(){
  box(s+' · '+label(s)+' · L'+n+' · '+fmt(S[s][n].n)+' nodes',
  '<div class="k-numbers">'+num('Shared contact',F(sh.contacto_total,2),'mm²')+num('Displaced P',F(100*sh.f_P,2),'%')+num('Displaced X',F(100*sh.f_X,2),'%')+num('Flattening P / X',F(sh.r_P)+' / '+F(sh.r_X),'')+'</div>'+
  note(jumpInfo(s,n))+
- note('Within each design the four regions share volume (6 ml), centroid, mean activation time, mean depth and boundary footprint. The fraction displaced and the excess flattening ratio above 1 match the targets in 03 within 10%.')+
+ note('Within each design the four regions share volume (6 mL), centroid, mean activation time, mean depth and boundary footprint. The fraction displaced and the excess flattening ratio above 1 match the targets in 03 within 10%.')+
  note('The joint fit C1 recovers the direction at L6 but fails stability. The footprint can change between designs, as in E1 and C1. The five reduced torsos cannot establish population frequencies.'))+note(signRule());
 }
 function polarity(){
@@ -164,7 +164,7 @@ function polarity(){
  '<div class="k-numbers">'+['P','X'].map(q=>num(q,signed(A(r,q)),'µV·ms')).join('')+'</div>'),
  box('Shared meshes',table('Areas in µV·ms and nodal D in µV',['L','P','X','D P · V3','D P · aVF','D X · V3','D X · aVF'],S[s].map((v,i)=>({active:i===n,cells:[choose(i,'L'+i),signed(A(v,'P')),signed(A(v,'X')),...['P','X'].flatMap(q=>leads.map(ch=>F(v.pairs[q][ch].d)))]})))+
  note(jumpInfo(s,n))))+
- box('Why the area is informative','<p class="k-eq">AΔ = 40 ms × v × (μ₊ − μ₋)</p>'+note('Each pulse has the same integral and lies entirely inside the window. For the nodal method, v is the effective exchanged volume in ml and μ₊ and μ₋ are the average lead sensitivities in µV/ml weighted by the positive and negative occupancy changes. Shifting activation within the window may change D and the peak while preserving the area.')+
+ box('Why the area is informative','<p class="k-eq">AΔ = 40 ms × v × (μ₊ − μ₋)</p>'+note('Each pulse has the same integral and lies entirely inside the window. For the nodal method, v is the effective exchanged volume in mL and μ₊ and μ₋ are the average lead sensitivities in µV/mL weighted by the positive and negative occupancy changes. Shifting activation within the window may change D and the peak while preserving the area.')+
  note('Check E3, P at L2 and L3. The nodal sign changes between levels. Clipped faces already give a negative sign at L2.'));
 }
 function robustness(){
@@ -188,7 +188,7 @@ function methods(){
  note('The prescribed source has a 100 mV amplitude and APD80 of 280 or 320 ms. Activation uses four foci. A linear finite-element torso conductor projects the difference to V3 and aVF by reciprocity. Clipping the triangular faces gives an alternative source representation with the same adjoint.')+
  note('D is the root mean square of I − C over 180–560 ms. We integrate by trapezoids every 0.5 ms. The margin adds 0.00001 µV to the largest deviation from the 1 and 2 ms estimates. E means the upper bound is below 5 µV, S means the lower bound exceeds 10 µV. Other results are indeterminate. This numerical margin does not estimate physiological uncertainty. The thresholds apply only to this experiment.')+
  note(steps())+note(signRule())+
- note('The simulations use reduced anatomies and projected electrodes. Refinement preserves the initial geometry. The last common step for P and X is adaptive and partial. The transfers were selected by geometric criteria. No dynamic electrotonic coupling, ion remodelling or clinical recordings are included. Results cannot establish a histological substrate.')+
+ note('The simulations use reduced anatomies and projected electrodes. Refinement preserves the initial geometry. The last common step for P and X is adaptive and partial. The transfers were selected by geometric criteria. The study does not include dynamic electrotonic coupling, ion remodeling, or clinical recordings. Results cannot establish a histological substrate.')+
  note('Meshes adapted from '+'Shuang Qian &amp; Martin Bishop, <a href="https://doi.org/10.5281/zenodo.7253863">Whole Torso Computational Models</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.')+
  note('The metrics file includes every solved level. Paths D and S reuse levels up to L5. The signal file includes both methods for the selected level, rounded to nine decimal places. In Robustness it uses the full-interface L7 solution. Z8 is a sensitivity check only.')+
  '<code>SHA-256 · '+'Data before adding the hash'+' · '+data.sha256+'</code></div></details>';
@@ -212,7 +212,7 @@ function exportCSV(metrics){
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='APD-KCL-r2-'+(metrics?'metrics':s+'-L'+n)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 function actions(){
- return '<div class="k-actions"><button type="button" id="k-signals">'+'Signals'+' · '+state.s+' L'+state.n+' · CSV</button><button type="button" id="k-metrics">'+'All metrics'+' · CSV</button><button type="button" id="k-link">'+'Share settings'+'</button><button type="button" id="k-print">'+'Print'+'</button></div><input id="k-url" readonly hidden aria-label="'+'Settings'+'">';
+ return '<div class="k-actions"><button type="button" id="k-signals">'+'Signals'+' · '+state.s+' L'+state.n+' · CSV</button><button type="button" id="k-metrics">'+'All metrics'+' · CSV</button><button type="button" id="k-link">'+'Show settings link'+'</button><button type="button" id="k-print">'+'Print'+'</button></div><input id="k-url" readonly hidden aria-label="'+'Settings'+'">';
 }
 let intro=$('intro').textContent;
 function show(focus){
@@ -233,7 +233,7 @@ function show(focus){
   panel.innerHTML=controls()+({refinement,contact,anatomy,polarity,robustness})[tab]()+actions()+methods();
   if(!saved){
    const warning=document.createElement('p');warning.setAttribute('role','status');
-   warning.textContent='The address could not be updated. Use Share settings to keep this selection.';
+   warning.textContent='The address could not be updated. Use Show settings link to keep this selection.';
    $('k-link').parentElement.after(warning);
   }
   if(opened)panel.querySelector('details').open=true;

@@ -1,0 +1,108 @@
+MULE-M laboratory | Spatial sampling and sodium exports
+=======================================================
+
+Identify the file before combining results
+------------------------------------------
+The laboratory and the science website can generate comparison CSVs
+with the same filename. Keep each run in a separate folder. Record the
+program, version or calculation revision, settings, and export date.
+
+Laboratory 1.21.0 | Module 02
+  After Show comparison, save both CSVs at the same time setting.
+  The first column is laboratory_version. The module identifier is
+  02-Mitchell-Schaeffer. These two files do not require a JSON record.
+
+Science website 1.14.0 | Tissue propagation
+  The comparison file starts with website_version. In revision-based
+  exports, git: precedes the identifier of the calculation code.
+  The model is 02-1.9.1. Save the comparison, its matching -source.json
+  record, and MULE-M-02-plane-activation.csv at the same cursor time.
+  The website 1.13.1 ZIP predates this exercise. See the website fields
+  at https://mule-m.org/measurement-units.txt.
+
+Laboratory comparison | MULE-M-02-sampling-<time>ms-r<r>.csv
+-------------------------------------------------------------
+The four rows describe the same plane wave at four sampling spacings.
+Indices start at zero. Positions and distances are in millimeters.
+
+  laboratory_version    laboratory release identifier
+  model_module          tissue model identifier
+  mode                  plane, a wave traveling to the right
+  axis                  x, horizontal fibers
+  D_long_mm2_per_ms     longitudinal diffusion coefficient in mm²/ms
+  ratio                 longitudinal divided by transverse diffusion
+  row                   sampled row, 40
+  y_mm                  vertical coordinate of row 40, 20.25 mm
+  time_ms               observation time since the simulation began
+  r                     anchor column, 0 through 7
+  anchor_mm             anchor position, 0.25 + 0.5 × r
+  selected_mm           spacing displayed at export
+  spacing_mm            spacing for this row, 4, 2, 1, or 0.5
+  first_index           first sampled column, r modulo index_stride
+  index_stride          number of grid intervals per sampling interval
+  last_index            last sampled column
+  status                ok, before (none activated), or after (all activated)
+                        on this sampling grid at time_ms
+  left_mm               position of the last activated site in the pair
+  right_mm              position of the next site, not yet activated
+  width_mm              right_mm minus left_mm
+  midpoint_mm           mean of the two endpoint positions
+  reference_mm          midpoint on the full 0.5 mm grid
+  signed_mm             midpoint_mm minus reference_mm
+  absolute_mm           absolute value of signed_mm
+  delta_abs_2_minus_4_mm
+                        absolute_mm at 2 mm minus absolute_mm at 4 mm
+  comparison            closer for a negative delta, farther for a
+                        positive delta, equal for zero, or unavailable
+                        when either difference is missing
+
+The reference is a discrete estimate. A positive signed_mm places the
+sampled midpoint to its right. A blank is an unavailable measurement.
+An interval can be missing on a coarse grid even when the reference is
+available. A missing interval alone does not establish conduction block.
+
+Laboratory map | MULE-M-02-sampling-map-<time>ms.csv
+-----------------------------------------------------
+All 9,600 sites share the first six fields of the comparison file and
+time_ms. The other fields locate a site and describe its activation.
+
+  row, column           grid indices, 0–79 and 0–119, respectively
+  x_mm, y_mm            cell centers, 0.25 + 0.5 × the corresponding index
+  first_activation_ms   first upward crossing of 0.5 in dimensionless
+                        voltage, blank if it has not occurred by time_ms
+  activated_by_cursor   1 if activated by time_ms, otherwise 0
+
+To reconstruct an interval, select row 40 and read column values from
+first_index to last_index in steps of index_stride. Find the adjacent
+sampled sites where activated_by_cursor changes from 1 to 0. Average
+their x_mm values. Repeat on the full grid to recover reference_mm.
+
+At 73 ms the reference is 37.00 mm. With the anchor at 2.75 mm, the
+absolute difference increases from 0.25 mm at 4 mm spacing to 0.75 mm
+at 2 mm spacing. At an anchor of 0.75 mm it decreases from 1.75 mm to
+0.75 mm. A narrower interval need not have a more accurate midpoint
+relative to the full grid.
+
+Cardiac sodium | MULE-M-sodium-<experiment>.csv
+------------------------------------------------
+Read the software, model, protocol, and settings rows before the tables.
+The sodium/2 format lists both software editions. Each table has its
+own headings. Keep the credits and retain the original bytes.
+
+Save the matching -source.json before generating another CSV. The
+producer and repository identify the program. calculation_revision
+identifies the source of the numerical code. page, experiment, format,
+and model describe the export. Read the settings from the CSV. Check
+csv_file and csv_bytes against the saved file. If csv_sha256 is present and non-null, compare it with the
+SHA-256 digest of the original bytes before importing or resaving them.
+The record documents the export and cannot restore a session.
+
+Current clamp uses mV, ms, and current densities in µA/cm².
+M_mV_per_ms is the supremum of dV/dt over the first 6 ms. It includes
+the stimulus contribution and the left limit at pulse offset. The stored
+trace uses the right limit at pulse offset. B_mV_per_ms is the maximum
+ionic contribution over the same window and excludes the stimulus.
+Integrate the stimulus on the actual time grid.
+In voltage clamp, J = −I_Na in pA/pF is positive for inward current.
+The conductance scale g is dimensionless. Keep commanded and actual
+times and voltages separate when interpreting a fit.

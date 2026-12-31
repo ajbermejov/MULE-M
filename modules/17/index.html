@@ -5,20 +5,31 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Paired comparison of ECG predictions | MULE-M 17</title>
-<meta name="description" content="Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.">
+<meta name="description" content="Compare two model predictions against the same median ECG beat. Explain why the two prediction errors can be paired even though the ECG and images come from different sources.">
 <meta name="author" content="Alejandro Jesús Bermejo Valdés">
 <meta name="robots" content="index,follow">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta name="twitter:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:title" content="Paired comparison of ECG predictions | MULE-M 17">
+<meta name="twitter:description" content="Compare two model predictions against the same median ECG beat. Explain why the two prediction errors can be paired even though the ECG and images come from different sources.">
 <link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/17/">
 <meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/17/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MULE-M">
 <meta property="og:title" content="Paired comparison of ECG predictions | MULE-M 17">
-<meta property="og:description" content="Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.">
+<meta property="og:description" content="Compare two model predictions against the same median ECG beat. Explain why the two prediction errors can be paired even though the ECG and images come from different sources.">
 <link rel="icon" href="../../m.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../identity/tokens.css">
 <link rel="stylesheet" href="../../identity/type.css">
 <link rel="stylesheet" href="../../modules/guide.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Paired comparison of ECG predictions","learningResourceType":"Experiment guide","teaches":"What is paired when the ECG and images have different sources?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/17/","description":"Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Paired comparison of ECG predictions","learningResourceType":"Experiment guide","teaches":"What is paired when the ECG and images have different sources?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/17/","description":"Compare two model predictions against the same median ECG beat. Explain why the two prediction errors can be paired even though the ECG and images come from different sources.","inLanguage":"en"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +41,7 @@
 <div class="layout">
 <div class="opening"><p class="eyebrow">Module 17</p>
 <h1>Paired comparison of ECG predictions</h1>
-<p class="intro">Compare two model predictions against the same ECG median. Distinguish paired signal errors from the provenance of the anatomical example.</p>
+<p class="intro">Compare two model predictions against the same median ECG beat. Explain why the two prediction errors can be paired even though the ECG and images come from different sources.</p>
 <a class="launch" href="../../laboratorio.html?lang=en#clinica">Open module 17 <span aria-hidden="true">→</span></a>
 <p class="hint">The interactive laboratory requires JavaScript.</p></div>
 <section class="readout" aria-labelledby="sample">

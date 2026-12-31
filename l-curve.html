@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Reconstruct a synthetic potential from 33 measurements. Vary noise and Tikhonov regularization, measure the angle β and check the error against the known source.">
+<meta property="og:title" content="Noise and the L-curve | MULE-M">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mule-m.org/l-curve.html">
+<meta property="og:description" content="Reconstruct a synthetic potential from 33 measurements. Vary noise and Tikhonov regularization, measure the angle β and check the error against the known source.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta name="twitter:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:title" content="Noise and the L-curve | MULE-M">
+<meta name="twitter:description" content="Reconstruct a synthetic potential from 33 measurements. Vary noise and Tikhonov regularization, measure the angle β and check the error against the known source.">
 <link rel="canonical" href="https://mule-m.org/l-curve.html">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -63,7 +79,7 @@
 <div><dt>Residual R</dt><dd id="res"></dd></div>
 <div><dt>Penalty P</dt><dd id="pen"></dd></div>
 </dl>
-<p class="notice" id="explain"></p><p class="notice hint">A larger λ gives more weight to reducing P, the squared size of the estimate, and less to reducing R, the squared mismatch with the measurements.</p>
+<p class="notice" id="explain"></p><p class="notice hint">A larger λ gives more weight to reducing P, the squared Euclidean norm of the estimate, and less to reducing R, the squared mismatch with the measurements.</p>
 <details id="triangle">
 <summary>How is β measured?</summary>
 <p>Start at the blue diamond, the point of highest positive curvature. Multiply its λ by 100 to reach the square. The angle of this secant is measured down from the horizontal.</p>
@@ -130,11 +146,11 @@
 <p class="eq">f(θ) = exp[5(cos(θ − 1.42) − 1)] − 0.82 exp[3(cos(θ − 4.12) − 1)]</p>
 <p>We propagate the trigonometric interpolant. Each orthonormal sine and cosine pair of order k = 1,…,16 has gain σₖ = 2qᵏ/(1 + q²ᵏ), from the radial solution proportional to rᵏ + r⁻ᵏ with outer radius 1. The constant mode is removed by mean referencing. A maps inner samples to outer samples. Lines between plotted samples are visual guides.</p>
 <p>We draw independent standard normal variates before centering and rescaling (Mulberry32 and Box–Muller). For each sample we take two successive uniform values u and v from Mulberry32 and use √(−2 ln(1−u)) cos(2πv). The seed fixes the direction of the noise vector. Increasing SNR by 20 dB divides its amplitude by 10.</p>
-<p class="eq">y = Ax + e &nbsp; · &nbsp; SNR = 20 log₁₀(‖Ax‖₂ / ‖e‖₂) dB</p>
+<p class="eq">y = Ax + e<br>SNR = 20 log₁₀(‖Ax‖₂ / ‖e‖₂) dB</p>
 </details>
 <details><summary>Tikhonov regularization, the corner, and the angle β</summary>
 <p>Zero-order Tikhonov regularization minimizes R + λP. The multiplier is λ itself. Each data coefficient is multiplied by σₖ/(σₖ² + λ).</p>
-<p class="eq">R = ‖Ax̂<sub>λ</sub> − y‖₂² &nbsp; · &nbsp; P = ‖x̂<sub>λ</sub>‖₂² &nbsp; · &nbsp; (ρ, η) = (log₁₀ R, log₁₀ P)</p>
+<p class="eq">R = ‖Ax̂<sub>λ</sub> − y‖₂²<br>P = ‖x̂<sub>λ</sub>‖₂²<br>(ρ, η) = (log₁₀ R, log₁₀ P)</p>
 <p id="rangeInfo">The left and right arrow keys move by 0.05 decades and Page Up or Page Down by one decade. The far left selects λ = 0. For positive λ the slider is logarithmic. We sample t = log₁₀(λ/σ₁²) from −16 to 2 with 80 intervals per decade. For increasing t, the signed curvature uses analytic derivatives. We refine local maxima by golden-section search and select the highest positive interior peak above both endpoints.</p>
 <p class="eq">κ = (ρ′η″ − η′ρ″) / (ρ′² + η′²)<sup>3/2</sup></p>
 <p>From the corner λ<sub>L</sub>, take a secant to 100λ<sub>L</sub>. Its downward angle from the horizontal is β, in degrees. The same scale on both axes preserves this angle. With no qualifying peak, we leave β undefined. We omit the fallback median in supplementary figure S1 and apply no empirical correction.</p>
@@ -149,7 +165,7 @@
 </section>
 <div class="download"><div><h3>Reproduce this run</h3><p id="csvNote">The CSV files include the known source or its error.</p></div>
 <label for="seed">Seed</label><input id="seed" type="number" min="1" max="9999" step="1" value="12" required>
-<button id="export" type="button">Curve ↓ CSV</button><button id="signals" type="button">Profiles ↓ CSV</button></div>
+<button id="export" type="button">Download curve (CSV)</button><button id="signals" type="button">Download profiles (CSV)</button></div>
 <p role="status" id="status" class="sr"></p>
 </main>
 <footer><div class="wrap"><span>MULE-M · Alejandro Jesús Bermejo Valdés</span><a href="guia.html#l-curve">Guide</a><a href="index.html?view=overview#privacy">Licenses</a><a href="#main">Back to top ↑</a></div></footer>

@@ -54,4 +54,6 @@ footer{padding:12px 0;border-top:1px solid var(--rule)}
 @media(max-width:620px){main{padding-top:14px}#area{display:none}.tools{gap:7px}.tools label:first-child{width:100%}.ruler{display:grid;grid-template-columns:auto 1fr auto auto}.ruler label{grid-column:1/-1}.ruler label span{display:inline;margin-right:8px}dl{display:block}.caption{gap:3px}#time{min-width:auto}#case{width:100%}.tools label{max-width:100%}}
 #recenter{flex:1;line-height:1.2}
 @media(max-width:620px){.ruler:has(#recenter:not([hidden])){grid-template-columns:1fr auto}.ruler:has(#recenter:not([hidden])) button:disabled{display:none}}
-
+@media (scripting: none) {
+  main > .tools, main > .body, main > .import .actions { display: none; }
+}

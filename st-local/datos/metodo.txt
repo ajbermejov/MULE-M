@@ -1,9 +1,9 @@
-MULE-M · ST–T · 1.20.0 / 1.13.1
+MULE-M · ST–T · 1.21.0 / 1.14.0
 ST–T measurement
 
 1. Replay
 
-Open inicio-st.html from the complete local copy. CSV files are UTF-8 with commas and decimal points. The endocardial ORd sheet is 12 × 8 mm. These are transient first beats of synthetic tissue. Periodicity of the focal pairs is unproven. The first digit of the case is the pair (3 or 4), the next two are the column count (48, 60 or 72). X and Y are the active arms.
+Open inicio-st.html from the complete local copy. CSV files are UTF-8 with commas and decimal points. The endocardial ORd sheet is 12 mm × 8 mm. These are transient first beats of synthetic tissue. Periodicity of the focal pairs is unproven. The first digit of the case is the pair (3 or 4), the next two are the column count (48, 60 or 72). X and Y are the active arms.
 
 curvas.csv spans −8 to +456 ms at 1 ms intervals relative to the last activation of each arm plus 12 ms (J*). Baseline is the mean of the first 25 original samples before this window. Each simulation is reused for three projections. C was fixed in advance. The fitted and joint positions use the first grid and the first two grids respectively for each pair. The 1/6 mm grid tests transfer without refitting.
 

@@ -9,14 +9,19 @@
  let id='pacing',current,job,resize,lastWidth=0
  const params=()=>state[group(id)]
  const root=$('#settings'),notice=$('#feedback'),csv=$('#csv')
+ function clearSeedHint(){
+   const seed=$('#f-seed')
+   if(seed?.getAttribute('aria-describedby')==='feedback')seed.removeAttribute('aria-describedby')
+ }
  function error(message){
+   clearSeedHint()
+   $('#live').textContent=''
    notice.hidden=false
    notice.textContent=message
    csv.disabled=true
    current=null
    $('#primary').replaceChildren()
    $('#results').replaceChildren()
-   $('#live').textContent=message
  }
  function paint(){
    clearTimeout(job)
@@ -39,11 +44,13 @@
      current=m
      lastWidth=$('.sheet').clientWidth
      $('#live').textContent=m.status
+     clearSeedHint()
      notice.hidden=true
+     notice.textContent=''
      csv.disabled=false
    }catch(e){
      console.error(e)
-     error('Unable to complete this calculation. Check the parameters or reset.')
+     error('The calculation failed. Check the parameters or select Reset.')
    }
  }
  function update(rebuild=true){
@@ -108,6 +115,7 @@
        f.value=p[k]
        notice.textContent='Enter an integer seed from 1 to 2147483646. The prior seed is retained.'
        notice.hidden=false
+       f.setAttribute('aria-describedby','feedback')
        return
      }
      p[k]=f.valueAsNumber
@@ -189,7 +197,7 @@
      isTable?'Prescribed voltage with dynamic concentrations and case-specific parameters.':
      'Isolated fast current with fixed sodium reversal potential and phosphorylation weight.'
    const rows=[['MULE-M','sodium/2',id],['type','synthetic','nonclinical'],
-     ['software','MULE-M','1.20.0','scientific website','1.13.1'],
+     ['software','MULE-M','1.21.0','scientific website','1.14.0'],
      ['model_used',model],
      ['model_role',role],
      ['online_credits','https://mule-m.org/sodium.html#credits'],
@@ -209,6 +217,7 @@
    a.href=url;a.download='MULE-M-sodium-'+id+'.csv'
    document.body.append(a);a.click();a.remove()
    setTimeout(()=>URL.revokeObjectURL(url),2000)
+   window.csvSource.record($('#csvRecord'),a.download,'\ufeff'+text,{page:'sodium.html',experiment:id,format:'sodium/2',model})
    $('#live').textContent='CSV generated locally.'
  }
  window.addEventListener('hashchange',()=>navigate())

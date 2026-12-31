@@ -8,6 +8,17 @@
 <meta name="description" content="Follow activation through a four-chamber heart and compare a local probe reading with activation across both ventricles.">
 <meta name="author" content="Alejandro Jesús Bermejo Valdés">
 <meta name="robots" content="index,follow">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta name="twitter:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:title" content="Activation in a three-dimensional heart | MULE-M 07">
+<meta name="twitter:description" content="Follow activation through a four-chamber heart and compare a local probe reading with activation across both ventricles.">
 <link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/07/">
 <meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/07/">
 <meta property="og:type" content="website">
@@ -36,13 +47,13 @@
 <section class="readout" aria-labelledby="sample">
 <h2 id="sample">Sinus · probe node 442</h2>
 
-<dl><div><dt>Ventricular onset</dt><dd>173.7 ms</dd></div><div><dt>Probe activation</dt><dd>226.3 ms</dd></div><div><dt>Activation duration</dt><dd>65.1 ms</dd></div></dl>
-<p>The probe activates about 52.6 ms after ventricular onset in this example. Other ventricular sites are still activating.</p>
+<dl><div><dt>Ventricular onset</dt><dd>173.7 ms</dd></div><div><dt>Activation time at the probe site</dt><dd>226.3 ms</dd></div><div><dt>Activation duration</dt><dd>65.1 ms</dd></div></dl>
+<p>In this example, tissue at node 442 activates about 52.6 ms after ventricular activation begins. Other ventricular sites are still activating.</p>
 </section>
 <div class="task">
 <h2>What happens to ventricular activation when one branch is switched off?</h2>
 <ol><li>Select Sinus and display Activation. Place the probe at node 442, then select Set reference.</li>
-<li>Choose Left branch off. Keep the probe at the same node and record its activation time and the ventricular activation duration.</li>
+<li>Choose Left branch off. Keep the probe at node 442. Record the local activation time and the duration of ventricular activation.</li>
 <li>Compare the two changes. Rotate the model to locate regions that activate later, then restore Sinus.</li></ol>
 <h2>How to interpret the result</h2>
 <p>This model assigns activation along propagation paths and prescribes recovery. Its lead calculation uses an infinite homogeneous conductor. A local activation time and the duration of activation over a chamber answer different questions.</p>

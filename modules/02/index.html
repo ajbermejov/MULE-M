@@ -5,20 +5,31 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Propagation in cardiac tissue | MULE-M 02</title>
-<meta name="description" content="Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.">
+<meta name="description" content="Measure the delay at probe B behind a partial barrier in a 60 mm × 40 mm sheet. Explore how spatial sampling affects the estimated wavefront position.">
 <meta name="author" content="Alejandro Jesús Bermejo Valdés">
 <meta name="robots" content="index,follow">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta name="twitter:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:title" content="Propagation in cardiac tissue | MULE-M 02">
+<meta name="twitter:description" content="Measure the delay at probe B behind a partial barrier in a 60 mm × 40 mm sheet. Explore how spatial sampling affects the estimated wavefront position.">
 <link rel="canonical" href="https://ajbermejov.github.io/MULE-M/modules/02/">
 <meta property="og:url" content="https://ajbermejov.github.io/MULE-M/modules/02/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MULE-M">
 <meta property="og:title" content="Propagation in cardiac tissue | MULE-M 02">
-<meta property="og:description" content="Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.">
+<meta property="og:description" content="Measure the delay at probe B behind a partial barrier in a 60 mm × 40 mm sheet. Explore how spatial sampling affects the estimated wavefront position.">
 <link rel="icon" href="../../m.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../identity/tokens.css">
 <link rel="stylesheet" href="../../identity/type.css">
 <link rel="stylesheet" href="../../modules/guide.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Propagation in cardiac tissue","learningResourceType":"Experiment guide","teaches":"How much later does a wave reach a probe behind a barrier?","isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/02/","description":"Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Propagation in cardiac tissue","learningResourceType":"Experiment guide","teaches":["Measure the delay behind a partial barrier.","Estimate wavefront position from the spacing and activation of sampled sites."],"isPartOf":{"@type":"CollectionPage","url":"https://ajbermejov.github.io/MULE-M/modules/","name":"ECG module guides"},"url":"https://ajbermejov.github.io/MULE-M/modules/02/","description":"Measure the delay at probe B behind a partial barrier in a 60 mm × 40 mm sheet. Explore how spatial sampling affects the estimated wavefront position.","inLanguage":"en"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,13 +41,13 @@
 <div class="layout">
 <div class="opening"><p class="eyebrow">Module 02</p>
 <h1>Propagation in cardiac tissue</h1>
-<p class="intro">Track a wave across a 60 × 40 mm sheet of cardiac tissue and measure how a partial barrier changes the arrival time at probe B.</p>
+<p class="intro">Measure the delay at probe B behind a partial barrier in a 60 mm × 40 mm sheet. Explore how spatial sampling affects the estimated wavefront position.</p>
 <a class="launch" href="../../laboratorio.html?lang=en#tejido">Open module 02 <span aria-hidden="true">→</span></a>
 <p class="hint">The interactive laboratory requires JavaScript.</p></div>
 <section class="readout" aria-labelledby="sample">
 <h2 id="sample">Probe B · fixed grid example</h2>
 
-<dl><div><dt>Plane wave</dt><dd>86.5253 ms</dd></div><div><dt>Partial barrier</dt><dd>98.1769 ms</dd></div><div><dt>Added delay</dt><dd>11.6516 ms</dd></div></dl>
+<dl><div><dt>Plane wave</dt><dd>86.5253 ms</dd></div><div><dt>Partial barrier</dt><dd>98.1769 ms</dd></div><div><dt>Added delay (from displayed times)</dt><dd>11.6516 ms</dd></div></dl>
 <p>The reference calculation uses a 0.5 mm grid, a 0.05 ms step, longitudinal diffusion of 0.2 mm²/ms and an anisotropy ratio of 3. The screen rounds the times to 86.5 and 98.2 ms.</p>
 </section>
 <div class="task">
@@ -47,10 +58,11 @@
 <h2>How to interpret the result</h2>
 <p>The delay includes the effect of the longer path. A delayed arrival alone cannot separate path length from local propagation speed. Grid spacing and time step also affect the estimate.</p>
 
-<h2>Spatial sampling and wavefront localization</h2>
+<h2 id="sampling">Spatial sampling and wavefront localization</h2>
 <p>Open module 02 and select <b>Spatial sampling</b>. The exercise pauses the editable sheet and runs a separate Mitchell–Schaeffer plane wave. Select <b>Return to editable sheet</b> to resume work with your previous settings.</p>
 <ol><li>Set the sampling time to 73 ms and the anchor position to 2.75 mm. Compare the sites at 4 mm and 2 mm spacing.</li><li>Predict how the absolute difference from the full-grid midpoint will change. Select <b>Show comparison</b>.</li><li>Compare the interval widths and midpoint estimates. Move the anchor to 0.75 mm and repeat at the same time. Why does the direction of the change depend on the anchor?</li></ol>
 <p>The 0.5 mm grid provides a discrete reference. A narrower interval can have a midpoint farther from that reference. A missing interval alone does not establish conduction block.</p>
+<p>Download the comparison and sampling map at the same time setting. Use the <a href="../../measurement-units.txt">laboratory CSV dictionary</a> to reconstruct the endpoints on row 40. For the <a href="https://mule-m.org/tissue.html#sampling">website exercise</a>, use the website activation map and save the comparison’s source record.</p>
 </div>
 <aside aria-labelledby="more">
 <h2 id="more">Related resources</h2>

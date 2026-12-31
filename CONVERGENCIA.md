@@ -4,7 +4,7 @@
 
 [Nested meshes and L1 evaluation](ESPACIAL.md) · [Differences between resolutions](results/convergencia/convergencia.csv) · [Results by lead](results/convergencia/por_derivacion.csv) · [Repeat of modules 11–20](results/convergencia/comparacion.csv)
 
-The extrapolated flux scheme meets the internal time refinement criterion for the KCL 01 sinus rhythm experiment. Spatial sensitivity precludes treating the ECG as independent of discretization. The elliptic residual measures algebraic accuracy on a given mesh. Better agreement with five previously inspected PTB-XL test ECGs is an exploratory outcome and cannot establish convergence.
+The extrapolated flux scheme meets the internal time refinement criterion for the KCL 01 sinus rhythm experiment. Spatial sensitivity precludes treating the ECG as independent of discretization. The relative elliptic residual measures how closely the computed solution satisfies the discrete equations on a given mesh. The error in the solution also depends on the conditioning of the system. Better agreement with five previously inspected PTB-XL test ECGs is an exploratory outcome and cannot establish convergence.
 
 ## Measurement
 

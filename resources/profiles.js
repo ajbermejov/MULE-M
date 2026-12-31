@@ -312,14 +312,14 @@ function sameJSON(expected,actual,tolerance=0){
     Object.prototype.hasOwnProperty.call(actual,k)&&sameJSON(expected[k],actual[k],tolerance));
 }
 // The format identifies the numerical protocol. The producer version identifies the software.
-const labSession11={producer:'MULE-M',version:'1.20.0'};
+const labSession11={producer:'MULE-M',version:'1.21.0'};
 // Website 1.9.1 reads the 1.14.0 profile exporter.
 const profileSession11={producer:'MULE-M',version:'1.14.0'};
 const previous11=['1.1.0','1.1.1','1.2.0','1.2.1','1.2.2','1.2.3','1.3.0','1.3.1','1.3.2','1.3.3','1.3.4','1.3.5','1.4.0','1.4.1','1.4.2','1.5.0','1.5.1','1.5.2','1.6.0','1.6.1','1.7.0','1.8.0','1.8.1','1.8.2','1.9.0','1.9.1','1.9.2','1.10.0','1.11.0','1.11.1','1.12.0','1.12.1','1.12.2'];
 function sessionSource11(x,format){
  if(!('format' in x)&&!('producer' in x)&&previous11.includes(x.version))return 'archive';
  if(x.format!==format)throw Error();
- if(x.producer===labSession11.producer&&[labSession11.version,'1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1',profileSession11.version,'1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version))return 'laboratory';
+ if(x.producer===labSession11.producer&&[labSession11.version,'1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1',profileSession11.version,'1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version))return 'laboratory';
  if(format==='I11-ORd-fixed/1'&&x.producer==='mule-m-science'&&['1.9.0','1.8.0','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(x.version))return 'website';
  throw Error();
 }
@@ -462,20 +462,20 @@ function measure12({T,lang,leads,lead,ecg,visible,colors,dashes,save,restore}){
   id('cursorResult122').textContent=`A = ${A} ms, B = ${B} ms, B − A = ${B-A} ms`;
   const rows=series.map(s=>({...row12(s.values,kind,A,B),name:s.name,color:s.color}));
   const marks=rows.filter(s=>!s.peak.error).map(s=>({...s.peak,color:s.color}));
-  figure={series,caption:`MULE-M 1.20.0    ${leadName} (${labels[kind]})`,cursors:[A,B],marks};
+  figure={series,caption:`MULE-M 1.21.0    ${leadName} (${labels[kind]})`,cursors:[A,B],marks};
   id('wave12').innerHTML=waveSVG12({...figure,mobile:dlg.clientWidth<680});
   let html=rect([('Profile'),('Peak µV'),'t ms','A µV','B µV','B − A µV',('Width ms'),'∫V µV·ms','∫|V| µV·ms'],rows.map(r=>[r.name,errors[r.peak.error]||f(r.peak.value),f(r.peak.idx*2,0),f(r.A),f(r.B),signed(r.dv),f(r.width),f(r.signed),f(r.absolute)]));
   const pairs=rows.flatMap((u,i)=>rows.slice(0,i).map(z=>[u.name+' − '+z.name,u.peak.value-z.peak.value,2*(u.peak.idx-z.peak.idx)]));
   if(pairs.length)html+=rect([('Peaks'),'ΔV µV','Δt ms'],pairs.map(([s,x,t])=>[s,signed(x),signed(t,0)]));
   id('read12').innerHTML=html;
-  csv=[['version','method','lead','criterion','reference_uV','window_ms','step_ms','cursor_A_ms','cursor_B_ms','zone','background'],['1.20.0','I11-ORd-fixed',leadName,kind,0,'180..560',2,A,B,zone,zone==='whole'?null:base],
+  csv=[['version','method','lead','criterion','reference_uV','window_ms','step_ms','cursor_A_ms','cursor_B_ms','zone','background'],['1.21.0','I11-ORd-fixed',leadName,kind,0,'180..560',2,A,B,zone,zone==='whole'?null:base],
    ['profile','status','peak_uV','peak_ms','A_uV','B_uV','B_minus_A_uV','half_width_ms','area_uV_ms','absolute_area_uV_ms'],
    ...rows.map(r=>[r.name,r.peak.error||'ok',r.peak.value,r.peak.error?null:2*r.peak.idx,r.A,r.B,r.dv,r.width,r.signed,r.absolute]),
    ['peaks','delta_uV','delta_ms'],...pairs.map(r=>r.map(x=>Number.isNaN(x)?null:x)),['time_ms',...series.map(s=>s.name+'_uV')],...Array.from({length:191},(_,j)=>[180+2*j,...series.map(s=>s.values[90+j])])];
  }
  for(const i of ['A','B'])id('cur'+i).oninput=e=>{cfg[i]=+e.target.value;render()};
  id('pMode').onchange=e=>{cfg.kind=e.target.value;render()};
- const name='MULE-M-1.20.0-T-'+leadName;
+ const name='MULE-M-1.21.0-T-'+leadName;
  for(const fmt of ['SVG','PNG'])id('ex'+fmt).onclick=()=>{
    const {A,B}=cfg,exportPlot=document.createElement('div');
    exportPlot.innerHTML=waveSVG12({...figure,footer:`${region}    A = ${A} ms    B = ${B} ms    Δt = ${B-A} ms    ${('Reference')} 0 µV`});
@@ -1118,16 +1118,16 @@ ${axes.map((name,i)=>`<div class="axis">${name}</div>${['a','b'].map(k=>`<label 
 <p class="note" id="cal"></p>
 <div class="grid" id="leads">${model.labels.map((v,i)=>`<button aria-label="${('Enlarge')} ${v}" data-i="${i}"><canvas width="710" height="220"></canvas></button>`).join("")}</div>
 <div class="row"><label>${('Enlarge')} <select id="focusLead">${options(model.labels)}</select></label><span>${('Late window')} (180–500 ms)</span></div>
-<div class="twocol"><figure><canvas id="zoom" width="1040" height="350"></canvas><figcaption>${('Traces A and B')} (µV)</figcaption></figure><figure><canvas id="diff" width="1040" height="350" style="width:100%"></canvas><figcaption>${('Residual')} A − B (µV)</figcaption></figure></div>
+<div class="twocol"><figure><canvas id="zoom" role="img" aria-label="Traces A and B in microvolts" width="1040" height="350"></canvas><figcaption>${('Traces A and B')} (µV)</figcaption></figure><figure><canvas id="diff" role="img" aria-label="Residual A minus B in microvolts" width="1040" height="350" style="width:100%"></canvas><figcaption>${('Residual')} A − B (µV)</figcaption></figure></div>
 <p class="note">${("The enlarged view has its own scale. Maroon lines indicate the selected time.")}</p>
 <div class="scroll"><table><thead><tr><th>ECG</th><th>RMS 180–500 (µV)</th><th>RMS 0–600 (µV)</th><th>max |Δ| (µV)</th><th>r</th><th>Δt (ms)</th><th>≤ ε</th><th>${('Omission (25 µV)')}</th></tr></thead><tbody id="leadsTable"></tbody></table></div>
 <p class="note">${('In the late window, max |Δ| is the largest absolute difference between traces, r is their correlation, and Δt is the difference in peak times (A − B) using the largest absolute voltage in each trace. Omission counts additional pairs that meet the 25 µV limit when that lead is excluded. The electrode stays in place.')}</p>
 <details><summary>${('Torso potentials at the contacts')}</summary><div id="contacts"></div></details>
 </section>
 <section id="frontier"><h2>${('Effect of increasing the signal margin')}</h2>
-<div class="twocol"><div><canvas id="curve" width="900" height="430"></canvas>
+<div class="twocol"><div><canvas id="curve" role="img" aria-label="Largest nodal RMS difference in milliseconds by signal margin in microvolts" aria-describedby="frontier-note" width="900" height="430"></canvas>
 <div class="legend"><span class="a">━━ ${("Four axes")}</span><span style="color:#7c3d76">┄┄ ${("Wall and apicobasal axes")}</span></div>
-<p class="note">${("Each curve shows the largest nodal RMS at each margin in a finite set of pairs. Lines only guide the eye. The orange line marks ε.")}</p></div>
+<p class="note" id="frontier-note">${("Each curve shows the largest nodal RMS at each margin in a finite set of pairs. Lines only guide the eye. The orange line marks ε.")}</p></div>
 <div><p>${("At 25 µV, 35 of 56,635 four-axis pairs met the margin. Their largest nodal RMS was 5.19 ms, below the 10 ms target. The same configuration can occur in multiple pairs.")}</p>
 <p class="note">${("Repeat the search over stored configurations. Signals are recomputed locally on fixed meshes. You can cancel the search.")}</p>
 <div class="row"><select id="set" aria-label="${('Design')}"><option value="four">${('4 axes, 56,635 pairs')}</option><option value="two">${("2 axes, 7,260 pairs")}</option></select><button id="run">${("Search")}</button><button id="cancel" disabled>${("Cancel")}</button></div>
@@ -1170,7 +1170,7 @@ function displayMaps(){
    maps.draw($('map'+k),geometry,data,lo,hi,k===2);
    $('range'+k).innerHTML=`<span>${lo}</span><span>${unit}</span><span>${hi}</span>`;
  });
- $('mapNote').textContent=field>=9?('Anteroposterior tensor component, volume-weighted nodal mean. Fiber orientation varies. A and B use the same tensor.'):('Common A and B scale. A − B uses a symmetric scale. Section as % of radius from center. At 0° the anterior surface faces the viewer. Time controls the ECG cursor and membrane voltage.');
+ $('mapNote').textContent=field>=9?('The map shows the anteroposterior component of the conductivity tensor. At each node, the calculation uses the volume-weighted mean of the squared anteroposterior component of the fiber direction. A and B use the same tensor.'):('Common A and B scale. A − B uses a symmetric scale. Section as % of radius from center. At 0° the anterior surface faces the viewer. Time controls the ECG cursor and membrane voltage.');
 }
 function drawECG(){
  const time=clock(),lim=ceilStep(maximum([...A.leads,...B.leads]));

@@ -1,5 +1,6 @@
-# MULE-M 1.20.0
+# MULE-M 1.21.0
 
+<a id="mule-m-1200"></a>
 <a id="mule-m-1190"></a>
 <a id="mule-m-1181"></a>
 <a id="mule-m-1180"></a>
@@ -17,7 +18,7 @@
 
 ## Ventricular pathophysiology
 
-**Open online** · [Brugada diagram at 100 Hz](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) · [J-point alignment at 1,000 Hz](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment) · [Ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html?lang=en)
+**Open online** · [Brugada diagram at 100 Hz](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) · [QRS alignment and J-point timing at 1,000 Hz](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment) · [Ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html?lang=en)
 
 For offline use, extract the complete ZIP and follow the section links below.
 
@@ -45,9 +46,9 @@ The estimator searches ±12 ms around the onset difference. It compares the firs
 
 At the ±5 µV boundary, compare the four examples with alignment on, all eight leads available and both J shifts at 0 ms. At 1,000 Hz, the samples are 1 ms apart. With a shift of −17 ms, imposed changes of +5 and −5 µV give +5.00 and −5.00 µV. Both endpoints are included in the band.
 
-At −16.5 ms, the aligned times fall between samples. Linear interpolation joins adjacent samples with a straight line. On this curved waveform, interpolation adds about 0.067 µV to the difference of the means. Estimating the shift adds about 0.002 µV more. The measured values are +5.07 µV (Positive) and −4.93 µV (In band). The sign follows the measured ΔY. The size and direction of the error depend on the waveform and the measurement window.
+At −16.5 ms, the aligned times fall between samples. Linear interpolation joins adjacent samples with a straight line. On this curved waveform, interpolation adds about 0.067 µV to the difference of the means. Estimating the shift adds about 0.002 µV more. The measured values are +5.07 µV (Positive) and −4.93 µV (In band). The classification depends on where the measured ΔY falls relative to the ±5 µV band. The size and direction of the error depend on the waveform and the measurement window.
 
-A lead needs at least 50 µV peak to peak in both initial segments. At least five leads must vote within 2 ms of the median with correlation score ≥0.80. Other checks include a median score ≥0.85, median absolute deviation ≤1.5 ms, directional disagreement ≤2 ms, onset correction ≤6 ms, and change ≤1.5 ms after omitting any one lead. Shifts at or beyond ±32 ms are rejected. The displayed sign describes the current settings only. Values from −5 through +5 µV fall in an illustrative band. These engineering limits have no diagnostic meaning.
+A lead needs at least 50 µV peak to peak in both initial segments. At least five leads must vote within 2 ms of the median with correlation score ≥0.80. Other checks include a median score ≥0.85, median absolute deviation ≤1.5 ms, directional disagreement ≤2 ms, onset correction ≤6 ms, and change ≤1.5 ms after omitting any one lead. Shifts at or beyond ±32 ms are rejected. The classification applies only to the current settings. Values from −5 through +5 µV fall in an illustrative band. These engineering limits have no diagnostic meaning.
 
 ### [Ventricular tachycardia](https://ajbermejov.github.io/MULE-M/tv.html)
 

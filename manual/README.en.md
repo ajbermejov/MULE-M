@@ -20,6 +20,14 @@ The 1.9.2 edition includes 26 chapters and 60 worked problems. Part V examines v
 
 **Offline use.** Extract the complete laboratory package. The books and the historical checkers in `manual/anexo` retain edition 1.9.2. Keep the directory structure intact. For Chapter 20, open `guia.html` in the extracted folder or use the [online reading guide](https://ajbermejov.github.io/MULE-M/guia.html#reading-en). The historical 1.2.0 ZIP contains the earlier 1.1.1 tutorial.
 
+## Edition and source files
+
+Cite the PDFs above as edition 1.9.2. The [book DOI](https://doi.org/10.5281/zenodo.25729586) identifies that edition. The [software DOI](https://doi.org/10.5281/zenodo.25729477) identifies the archived laboratory release with the same version number.
+
+The working bibliography for the next edition classifies Ondrusova et al. (2022) as a conference paper and records the DOI for Martínez et al. (2017) in the `doi` field. Rebuilding the source may therefore change the formatting of the references. For the published pagination and wording, use the archived PDFs.
+
+The [sampling and sodium export guide](../measurement-units.txt) describes the current laboratory. Its examples supplement the published exercises and use their own file formats.
+
 ## Checking exported sessions
 
 For noncommercial study, teaching and research, the [laboratory terms](../LICENSE) allow you to run the Python verification scripts in both `manual/anexo` and `manual/checks` locally. This permission includes the technical copies needed to run them and does not authorize redistribution.
@@ -32,7 +40,7 @@ Use Python 3.9 or later from the `manual` directory. The current [checkers](chec
 | Cell profiles, `I11-ORd-fixed/1` | `python3 checks/comprobar11.py T.json` | Three fixed profiles, all contacts, all leads and late peaks |
 | Bounds and sensitivity, `I11-study/1` | `python3 checks/cotas12.py anexo/cotas.json --session study.json` | Saved settings and archived distances, bounds and lead errors |
 
-The `format` field identifies the data layout. The `producer` and `version` fields identify the application that wrote the file. MULE-M 1.20.0 uses the 1.14.0 profile exporter to exchange sessions with the website. Pair, study, and cell–cable sessions identify the laboratory as 1.20.0. The [website comparison](https://mule-m.org/cell.html#profiles?grid=1) in website version 1.13.1 writes `mule-m-science` 1.9.0 for profile sessions and retains the MULE-M 1.8.2 reference model. Older files use their original protocol, method or study format and version. The [compatibility list](checks/session_format.py) covers laboratory releases through 1.20.0, starting with 1.1.0 for pairs and profiles and 1.2.0 for study sessions. The historical checkers in `anexo` stop at 1.9.2.
+The `format` field identifies the data layout. The `producer` and `version` fields identify the application that wrote the file. MULE-M 1.21.0 uses the 1.14.0 profile exporter to exchange sessions with the website. Pair, study, and cell–cable sessions identify the laboratory as 1.21.0. The [website comparison](https://mule-m.org/cell.html#profiles?grid=1) in [website version 1.14.0](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.14.0) writes `mule-m-science` 1.9.0 for profile sessions and retains the MULE-M 1.8.2 reference model. Older files use their original protocol, method or study format and version. The [compatibility list](checks/session_format.py) covers laboratory releases through 1.21.0, starting with 1.1.0 for pairs and profiles and 1.2.0 for study sessions. The historical checkers in `anexo` stop at 1.9.2.
 
 The current checkers also read files from the three prerelease versions of these applications. Keep the original program and format identifiers. In the pair protocol, contact voltages in mV are converted to µV before comparison. The stored geometry, units and reference must match exactly. Duplicate JSON members are rejected.
 

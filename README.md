@@ -1,5 +1,6 @@
-# MULE-M 1.20.0
+# MULE-M 1.21.0
 
+<a id="mule-m-1200"></a>
 <a id="mule-m-1190"></a>
 <a id="mule-m-1181"></a>
 <a id="mule-m-1180"></a>
@@ -21,26 +22,35 @@ Experiment links open the live laboratory. For offline work, extract the full ZI
 <a id="laboratory-1121"></a>
 <a id="mule-m-1122"></a>
 
+<a id="laboratory-1200"></a>
 <a id="laboratory-1190"></a>
 <a id="laboratory-1181"></a>
 
-## Laboratory 1.20.0
+## Laboratory 1.21.0
 
-[Cite the laboratory](https://ajbermejov.github.io/MULE-M/software.html) · [CFF](CITATION.cff) · [BibTeX](citations/MULE-M-1.20.0.bib) · [RIS](citations/MULE-M-1.20.0.ris)
+[Cite the laboratory](https://ajbermejov.github.io/MULE-M/software.html) · [CFF](CITATION.cff) · [BibTeX](citations/MULE-M-1.21.0.bib) · [RIS](citations/MULE-M-1.21.0.ris)
 
 The laboratory and the book have separate versions. Record the module, case and settings with the release you ran. The software DOI for [the archived 1.9.2 release](https://doi.org/10.5281/zenodo.25729477) applies to that release only.
+
+## Measurement guides and export records
+
+The [J-point exercise](brugada.html#alignment) distinguishes the 36 ms used for QRS alignment from the 30 ms used to measure mean Y. The [sodium guide](sodium-guide.html) explains when the current changes sign and why a solver can converge without recovering the original parameters.
+
+For sodium experiments, save the CSV and its matching source record together. The [export guide](measurement-units.txt) describes the units and explains how to distinguish laboratory and website files. The [citation page](software.html) includes earlier releases.
 
 ## Search the laboratory
 
 Open **Laboratory** and use **Search MULE-M** to find an experiment, module, or concept. Enter **Spatial sampling** to open the experiment in module 02. Enter **02** to open the editable tissue sheet or **guide 02** to read the module guide.
 
-Modules 15–17 now load the example records when you open a module directly. In modules 18–20, you can open the 3D model from the summary without first visiting module 13.
+Modules 15–17 load the example records when you open a module directly. In modules 18–20, you can open the 3D model from the summary without first visiting module 13.
 
 ## Spatial sampling and wavefront localization
 
 In [module 02, Cardiac tissue](laboratorio.html?lang=en#tejido), select **Spatial sampling**. Compare midpoint estimates of the position of a simulated plane wave at four sampling intervals. Shift the sampling sites and repeat the comparison at the same time.
 
 A narrower interval can place the midpoint farther from the reference midpoint on the 0.5 mm grid. The reference is discrete. A missing interval alone does not establish conduction block. See the [module 02 guide](modules/02/index.html) for a worked example.
+
+Select **Download comparison (CSV)** and **Download sampling map (CSV)** at the same time setting. The laboratory comparison starts with `laboratory_version`. The [website exercise](https://mule-m.org/tissue.html#sampling) uses `website_version` and a different map. See the [laboratory CSV dictionary](measurement-units.txt) for the fields and a worked check at 73 ms.
 
 ## Measurement corrections in 1.18.1
 
@@ -56,7 +66,9 @@ Version 1.18.0 introduced a two-stimulus experiment in the Beeler–Reuter model
 
 The examples use synthetic data for teaching and research. For offline use, extract the full archive and open `sodium.html`. Save the settings and retain the [recovery](sodium-assets/recovery/CREDITS.md) and [separation](sodium-assets/separation/CREDITS.md) credits with the examples.
 
-Pair, study, and cell–cable files identify version 1.20.0. Readers retain compatibility with 1.19.0 and earlier supported releases. The profile exporter remains at 1.14.0 for exchange with the website.
+After a sodium export, save the matching `-source.json` file before generating another CSV. The `software` row lists both editions. The source record identifies the producer and the calculation revision. Keep the original file to verify its byte count and SHA-256 digest when available.
+
+Pair, study, and cell–cable files identify version 1.21.0. Readers retain compatibility with 1.20.0 and earlier supported releases. The profile exporter remains at 1.14.0 for exchange with the website.
 
 ## Laboratory 1.17.1
 
@@ -86,7 +98,7 @@ Pair, study and cell–cable files identify version 1.15.0. The readers still ac
 
 To exchange profile sessions, open [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula-profiles) and the [twelve-lead comparison on mule-m.org](https://mule-m.org/cell.html#profiles?grid=1). Export a JSON file in one application and import it in the other. Website versions 1.9.1 and 1.9.2 use the 1.9.0 profile exporter. The readers also accept sessions from laboratory 1.13.0 and website 1.8.0. See [session compatibility and verification](https://mule-m.org/reproducibility.html#session-checks).
 
-Open the [Brugada diagram](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) or the [J-point alignment exercise](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment). The Brugada, ventricular tachycardia and transient ischemia exercises now link directly to their research objectives and measurements on the science website.
+Open the [Brugada diagram](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en) or the [QRS alignment and J-point timing exercise](https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment). The Brugada, ventricular tachycardia and transient ischemia exercises now link directly to their research objectives and measurements on the science website.
 
 Module 08 restores the position of the left leg electrode when returning from older thorax links. In Study 130, [Move the probe](https://ajbermejov.github.io/MULE-M/explorar130.html?lang=en&caso=2) opens the second experiment. The results directories link to the full module list.
 
@@ -121,7 +133,7 @@ Module 08 prepares the initial thorax view while the simulation runs. Opening th
 Open **index.html** after extracting the entire archive. The module directory, simulation data and exercise controls work locally. The Science site links require a connection. To reproduce the V3 example offline, open `identificabilidad.html` and append `?lang=en&pair=0&margin=50&view=v3` to its address. Alternatively, open [pair Q online](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3). Select 294 ms and compare the two ventricular sections. Omitting the view option retains the original recovery display. The updated views use the same numerical models and historical books.
 
 
-[Download MULE-M 1.20.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.20.0)
+[Download MULE-M 1.21.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.0)
 
 Open **Module 12 · Track A V3** online for [guided practice and free exploration](https://ajbermejov.github.io/MULE-M/anatomy-speed.html), the [worksheet](https://ajbermejov.github.io/MULE-M/worksheet.html) and the [instructor key](https://ajbermejov.github.io/MULE-M/instructor.html). To work offline, extract the entire ZIP and open `anatomy-speed.html`, `worksheet.html` or `instructor.html`. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -138,11 +150,11 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Module 12 · [Path length and speed](https://ajbermejov.github.io/MULE-M/anatomy-speed.html?mode=guided)** · Track A V3. Compare two constant-speed paths with a single travel time. Start from [Optimization](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion) to leave your current fit open in its tab. [Free exploration](https://ajbermejov.github.io/MULE-M/anatomy-speed.html?mode=free) accepts custom path lengths, a target time and a tolerance. [The guide](https://ajbermejov.github.io/MULE-M/guia.html?lang=en#path-speed) includes a student worksheet and a separate instructor key. The 25-minute activity works offline. The science website link requires a connection. Travel time in this exercise is distinct from surface QRS duration.
 
-**Research extension [APD islands and layers · KCL r2](https://ajbermejov.github.io/MULE-M/apd-islands.html#anatomy)** · Follow the two 1 ml controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources. [Refinement](https://ajbermejov.github.io/MULE-M/apd-islands.html#refinement) · [Contact](https://ajbermejov.github.io/MULE-M/apd-islands.html#contact) · [Signed area](https://ajbermejov.github.io/MULE-M/apd-islands.html#polarity) · [Robustness](https://ajbermejov.github.io/MULE-M/apd-islands.html#robustness). The viewer uses precomputed samples in 180–560 ms. Original settings, exports and the r1 protocol are preserved. The source meshes are [Qian and Bishop, Whole Torso Computational Models](https://doi.org/10.5281/zenodo.7253863), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We use reduced meshes, transformed coordinates, projected electrodes and prescribed APD fields. Data and controls work offline in a copy of this tree.
+**Research extension [APD islands and layers · KCL r2](https://ajbermejov.github.io/MULE-M/apd-islands.html#anatomy)** · Follow the two 1 mL controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources. [Refinement](https://ajbermejov.github.io/MULE-M/apd-islands.html#refinement) · [Contact](https://ajbermejov.github.io/MULE-M/apd-islands.html#contact) · [Signed area](https://ajbermejov.github.io/MULE-M/apd-islands.html#polarity) · [Robustness](https://ajbermejov.github.io/MULE-M/apd-islands.html#robustness). The viewer uses precomputed samples in 180–560 ms. Original settings, exports and the r1 protocol are preserved. The source meshes are [Qian and Bishop, Whole Torso Computational Models](https://doi.org/10.5281/zenodo.7253863), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We use reduced meshes, transformed coordinates, projected electrodes and prescribed APD fields. Data and controls work offline in a copy of this tree.
 
-**Research extension [APD islands and layers · KCL 03 r1](https://ajbermejov.github.io/MULE-M/apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
+**Research extension [APD islands and layers · KCL 03 r1](https://ajbermejov.github.io/MULE-M/apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 mL example, both 1 mL controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.20.0 archive and open `index.html` in a browser. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.21.0 archive and open `index.html` in a browser. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
@@ -240,6 +252,8 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 ### Published releases
 
 Use the [software citation](https://mule-m.org/publications.html#citation-software) for the release you ran. The [MULE-M 1.9.2 software deposit](https://doi.org/10.5281/zenodo.25729477) identifies that specific archive.
+
+**[MULE-M 1.20.0 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.20.0)
 
 **[MULE-M 1.19.0 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.19.0)
 

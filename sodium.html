@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Compare two S₁–S₂ responses and test which currents distinguish sodium conductance, activation, recovery and driving force.">
+<meta property="og:title" content="Laboratory · Cardiac sodium identifiability | MULE-M">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mule-m.org/sodium.html">
+<meta property="og:description" content="Compare two S₁–S₂ responses and test which currents distinguish sodium conductance, activation, recovery and driving force.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta name="twitter:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:title" content="Laboratory · Cardiac sodium identifiability | MULE-M">
+<meta name="twitter:description" content="Compare two S₁–S₂ responses and test which currents distinguish sodium conductance, activation, recovery and driving force.">
 <link rel="canonical" href="https://mule-m.org/sodium.html">
 <link rel="alternate" hreflang="en" href="https://mule-m.org/sodium.html">
 <link rel="alternate" hreflang="x-default" href="https://mule-m.org/sodium.html">
@@ -14,12 +30,13 @@
 <link rel="stylesheet" href="identity/tokens.css">
 <link rel="stylesheet" href="identity/type.css">
 <link rel="stylesheet" href="sodium-assets/lab.css">
-<script defer src="sodium-assets/pacing.js?v=1.13.1"></script>
+<script defer src="sodium-assets/pacing.js?v=1.14.0"></script>
 <script defer src="sodium-assets/voltage.js"></script>
 <script defer src="sodium-assets/examples.js"></script>
 <script defer src="sodium-assets/plots.js"></script>
-<script defer src="sodium-assets/experiments.js?v=1.13.1"></script>
-<script defer src="sodium-assets/ui.js?v=1.20.0"></script>
+<script defer src="csv-source.js?v=c95a15fc7079"></script>
+<script defer src="sodium-assets/experiments.js?v=fb1ba883cbaf"></script>
+<script defer src="sodium-assets/ui.js?v=0a22918496b2"></script>
 </head>
 <body class="lab">
 <a class="skip" href="#main">Skip to the experiment</a>
@@ -34,8 +51,9 @@
 <div><div class="kicker">Cell electrophysiology <span>/</span> Interactive laboratory</div>
 <h1>Cardiac sodium identifiability</h1>
 <p>Can two cells with different sodium conductances produce the same upstroke slope?</p></div>
-<div class="tools"><button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reset</button><button type="button" class="primary" id="csv" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>Download CSV</button></div>
+<div class="tools"><button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reset</button><button type="button" class="primary" id="csv" aria-describedby="csvProducer" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>Download CSV</button></div>
 </section>
+<p class="dim" id="csvProducer">CSV source · MULE-M laboratory. The <code>software</code> row lists both editions. After exporting, save the source record with your CSV. <a id="csvRecord" hidden></a></p>
 <noscript><p>Enable JavaScript to calculate. All five chapters can be read without scripts.</p></noscript>
 <nav class="sections" aria-label="Experiments"><a href="#pacing" data-panel="pacing" id="pacing"><span>01</span>S₁–S₂ pacing</a><a href="#recovery" data-panel="recovery" id="recovery"><span>02</span>Recovery</a><a href="#clamp" data-panel="clamp" id="clamp"><span>03</span>Voltage clamp</a><a href="#pairs" data-panel="pairs" id="pairs"><span>04</span>Counterexamples</a><a href="#sensitivity" data-panel="sensitivity" id="sensitivity"><span>05</span>Sensitivity</a><a href="#rank" data-panel="rank" id="rank"><span>06</span>Identifiability</a></nav>
 <div id="feedback" role="alert" hidden></div>
@@ -61,5 +79,5 @@
 </details>
 </section>
 </main>
-<footer><div class="wrap"><span>MULE-M laboratory 1.20.0 · Alejandro Jesús Bermejo Valdés</span><a href="guia.html#sodium">Guide</a><a href="index.html?view=overview#privacy">Licenses</a><a href="#main">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>MULE-M laboratory 1.21.0 · Alejandro Jesús Bermejo Valdés</span><a href="guia.html#sodium">Guide</a><a href="index.html?view=overview#privacy">Licenses</a><a href="#main">Back to top ↑</a></div></footer>
 </body></html>

@@ -1,6 +1,6 @@
 # MULE-M · Reproducible experiments
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.20.0 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.21.0 package for Chapters 20–24.
 
 ## Cardiac sodium identifiability
 
@@ -126,7 +126,7 @@ The last row uses the three grids with spacings 1/2, 1/6 and 1/18 mm. At B, redu
 
 ### Reproduction settings
 
-The sheet measures 60 × 40 mm. Use a five-point cell-centered stencil with zero normal flux at the boundary and barrier. Along x and y the diffusivities are 0.2 and 0.2/3 mm²/ms. Use the same Mitchell–Schaeffer kinetics as in module 02. Set the initial state to u = 0 and gate = 1. Apply a stimulus of 0.3 per ms from 0 to 2 ms. Interpolate the first upward crossing of u = 0.5 between adjacent samples. Stop after both crossings or at 200 ms.
+The sheet measures 60 mm × 40 mm. Use a five-point cell-centered stencil with zero normal flux at the boundary and barrier. Along x and y the diffusivities are 0.2 and 0.2/3 mm²/ms. Use the same Mitchell–Schaeffer kinetics as in module 02. Set the initial state to u = 0 and gate = 1. Apply a stimulus of 0.3 per ms from 0 to 2 ms. Interpolate the first upward crossing of u = 0.5 between adjacent samples. Stop after both crossings or at 200 ms.
 
 For planar stimulation use x < 4 mm. In the barrier case exclude cells with 29 < x < 31 mm and y < 26 mm. For one or two foci use disks of radius 3 mm centered at x = 30.25 mm or x = 11.25 and 49.25 mm, respectively. Include cells whose centers lie on the disk boundary. Disk centers and probes lie at y = 20.25 mm. The probe abscissae (A, B) in mm are (16.25, 43.25) for both planar stimuli, (36.75, 46.75) for one focus and (19.75, 30.25) for two. Use 2, 6, 10, 14 and 18 cells per mm.
 

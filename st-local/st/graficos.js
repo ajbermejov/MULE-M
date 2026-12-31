@@ -22,7 +22,7 @@ function drawChart(data,opt={}){
    const v=low+inc*i;s+=line(l,y(v),r,y(v),Math.abs(v)<inc*1e-8?'zero':'grid')+text(l-8,y(v)+4,tick(v),'end');
  }
  for(const v of ticks)s+=line(x(v),top,x(v),bot)+text(x(v),bot+19,v===0&&!opt.shifted?'J*':v);
- s+=line(l,top,l,bot,'axis')+line(l,bot,r,bot,'axis')+text(l-8,17,unit,'end','unit')+text((r+l)/2,H-3,first?tr('Tiempo desde J* (ms)','Time from J* (ms)'):tr('Tiempo desde el marcador (ms)','Time from marker (ms)'),'middle','unit');
+ s+=line(l,top,l,bot,'axis')+line(l,bot,r,bot,'axis')+text(l-8,17,unit,'end','unit')+text((r+l)/2,H-3,first?'Time from J* (ms)':'Time from marker (ms)','middle','unit');
  for(const k of keys){
   const z=values[k],col=xy[k]||'#046e67';
   let pts='';

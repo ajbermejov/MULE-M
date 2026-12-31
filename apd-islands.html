@@ -6,7 +6,17 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'">
 <title data-title-en="APD islands and layers · MULE-M" data-title-es="Islas y capas de APD prolongada · MULE-M">APD islands and layers · MULE-M</title>
-<meta name="description" data-description-es="Compara las ondas T simuladas de V3 y aVF para una isla y una capa con duración prolongada del potencial de acción." content="Compare simulated T waves in V3 and aVF for an island and a layer with prolonged action potential duration.">
+<meta name="description" content="Compare simulated T waves in V3 and aVF for an island and a layer with prolonged action potential duration.">
+<meta property="og:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mule-m.org/mule-m-social-15b.jpg">
+<meta name="twitter:image:alt" content="MULE-M, mule-m.org, Alejandro Bermejo, M.D. A full 3D heart mesh shows simulated transmembrane potential at 202 ms on a burgundy background.">
+<meta name="twitter:title" content="APD islands and layers · MULE-M">
+<meta name="twitter:description" content="Compare simulated T waves in V3 and aVF for an island and a layer with prolonged action potential duration.">
 <link rel="canonical" href="https://mule-m.org/apd-islands.html">
 
 <link rel="alternate" hreflang="en" href="https://mule-m.org/apd-islands.html">
@@ -50,9 +60,9 @@
 <section id="experiment" tabindex="-1">
 <div class="settings">
 <label><span>Equal-volume pair</span><select id="pair">
-<option value="6ml">6 ml · Main pair</option>
-<option value="1ml">1 ml · Original control</option>
-<option value="aux">1 ml · Connected control</option>
+<option value="6ml">6 mL · Main pair</option>
+<option value="1ml">1 mL · Original control</option>
+<option value="aux">1 mL · Connected control</option>
 </select></label>
 <label><span>Mesh</span><select id="level"></select></label>
 <fieldset><legend>Measurement window</legend>
@@ -95,15 +105,15 @@
 <div class="detail"><p id="verdict"></p>
 <div class="tablewrap"><table><caption>Original 180 to 560 ms window · D in µV</caption>
 <thead><tr><th>Level</th><th>V3</th><th>Δ V3</th><th>aVF</th><th>Δ aVF</th><th>Criterion</th></tr></thead><tbody id="levels"></tbody></table></div>
-<p >Each lead must change by less than 1 µV and 10% of its finer value, without a change of class. L6c only refines the original control. Percentages are absolute relative changes.</p>
+<p >For each lead, the absolute change in D must be less than both 1 µV and 10% of D at the finer level. The classification must remain unchanged. L6c only refines the original control. Percentages are absolute relative changes.</p>
 <p id="resolution"></p></div></details>
 <details id="methods"><summary>Methods, provenance and limitations</summary>
 <div class="detail" id="methodText"></div></details>
 <details id="task"><summary>Guided exercise</summary>
 <div class="detail"><ol>
-<li>Select 6 ml and L5. Predict which lead separates the traces more clearly, then check with the cursor.</li>
+<li>Select 6 mL and L5. Predict which lead separates the traces more clearly, then check with the cursor.</li>
 <li>Change the window without changing the pair. Why does the V3 decision change while its peak stays fixed?</li>
-<li>Compare the 1 ml controls and open the convergence table. Why does V3 fail on the penultimate step of each control? How would you match contact with the ventricular boundary?</li>
+<li>Compare the 1 mL controls and open the convergence table. Why does V3 fail on the penultimate step of each control? How would you match contact with the ventricular boundary?</li>
 <li>Continue to L7 in Refinement and compare matched footprints in Boundary contact. In Anatomies, check whether the signs persist across torsos.</li>
 </ol></div></details>
 </section>
@@ -115,7 +125,7 @@
 <section hidden role="tabpanel" class="kcl-study" tabindex="0" id="kcl-robustness" aria-labelledby="tab-robustness"></section>
 </main>
 <footer><div class="wrap"><b><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>MULE-M</b><span>For research and education. No clinical use.</span><code id="edition">KCL 03 · r1</code></div></footer>
-<script defer src="mule/menu.js?v=310887f3b281"></script><script defer src="apd-islands/data.js"></script><script defer src="apd-islands/view.js"></script>
+<script defer src="mule/menu.js?v=539cb03aaff7"></script><script defer src="apd-islands/data.js"></script><script defer src="apd-islands/view.js"></script>
 <script defer src="apd-islands/kcl-r2-ae2a6091595e-01.js"></script>
 <script defer src="apd-islands/kcl-r2.js"></script><script defer src="apd-islands/study.js"></script>
 </body></html>

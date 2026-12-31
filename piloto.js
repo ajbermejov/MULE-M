@@ -50,7 +50,7 @@ function groupName(g){return [
 ][g]}
 function labels(){
  const title=vt?'Ventricular tachycardia':'Brugada pattern';
- document.title=title+' | MULE-M 1.20.0';
+ document.title=title+' | MULE-M 1.21.0';
  put('title',title);
  put('area','Ventricular pathophysiology');
  put('recenter','Return to marker');
@@ -95,7 +95,7 @@ function status(){
 }
 const durations=()=>vt?[1000,3000,6000]:[600,1200,2400];
 function selectLabels(){
- put('aim',vt?(lead>=12?'Mark the A–B interval on the electrogram. Note the beat and interval before switching to a surface lead for comparison.':'Compare onset and termination. Place A and B at the boundaries of a single QRS complex.'):'Compare V1 and V2 and quantify the effect of shifting the J point by one sample.');
+ put('aim',vt?(lead>=12?'Mark the A–B interval on the electrogram. Note the beat and interval before switching to a surface lead for comparison.':'Compare onset and termination. Place A and B at the boundaries of a single QRS complex.'):records?'Compare V1 and V2 and quantify the effect of shifting the J point by one sample.':'In the hand-drawn 100 Hz diagram, compare V1 and V2. Move the J marker by one sample (10 ms) and measure the change in voltage.');
  put('badge',records?'Local records open · '+(vt?'Original PhysioNet recording':'HUCA / '+groupName(r.group)):'Teaching diagram with no patient data');
  $('badge').classList.toggle('real',!!records);
  $('closeLocal').hidden=!records;

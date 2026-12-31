@@ -16,7 +16,7 @@
   const ymin=Math.floor(lo/step)*step,ymax=hi>0?Math.ceil(hi/step)*step:lo===0?step:0;
   const X=j=>left+(right-left)*j/end,Y=a=>base-(base-top)*(a-ymin)/(ymax-ymin);
   const active=Math.min(t,end);
-  const label=showF?tr('Diferencia entre las señales','Signal difference'):tr('Señales superpuestas','Overlaid signals');
+  const label=showF?'Signal difference':'Overlaid signals';
   let s=`<title>${label} · 0–${end} ms</title><rect x="${X(40)}" y="${top}" width="${X(80)-X(40)}" height="${base-top}" fill="#e1f4ef"/>`;
   for(let i=0;i<12&&ymin+step*i<ymax+step/3;i++){
    const tick=ymin+i*step;
@@ -41,7 +41,7 @@
  }
  function map(el,p){
   const x=u=>41+(u+3)*13.2,y=v=>15+(6-v)*12;
-  let s=`<title>${tr('Sonda en planta, posición','Probe in plan view, position')} ${p.i}</title>
+  let s=`<title>Probe in plan view, position ${p.i}</title>
    <rect x="41" y="15" width="237.6" height="144" fill="#f3f7fa" stroke="#bacedc"/>
    <rect x="${x(0)}" y="${y(4)}" width="158.4" height="96" fill="#d0e7e5" stroke="#44857f"/>
    <rect x="${x(0)}" y="${y(2)}" width="26.4" height="48" fill="#8bbeba"/>`;

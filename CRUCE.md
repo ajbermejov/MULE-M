@@ -50,7 +50,7 @@ Before module 16 fitting, the balanced difference was −0.003940 mV. After fitt
 
 ### Image generation
 
-Each atlas surface intersects rows of a 240 × 164 × 85 grid of 2 × 2 × 5 mm voxels. Both channels share LAS origin (−239, 163, −210) mm and steps (+2, −2, +5) mm. [NIfTI-1](https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields.html) export uses Float32, millimeters and an `sform` in RAS coordinates. Compression of `.nii.gz` files is lossless.
+Each atlas surface intersects rows of a 240 × 164 × 85 grid of 2 mm × 2 mm × 5 mm voxels. Both channels share LAS origin (−239, 163, −210) mm and steps (+2, −2, +5) mm. [NIfTI-1](https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields.html) export uses Float32, millimeters and an `sform` in RAS coordinates. Compression of `.nii.gz` files is lossless.
 
 Both pairs use the same reference transforms and noise generator with seed 2175. In mm, the torso and lungs use `(0.84x, 0.87y, 0.90z + 20)`. The heart uses `(0.91(x + 12) + 5, 0.94(y + 28) − 4, 1.02(z + 6) + 3)`. Active cardiac tissue, skin and lungs come from the selected model. The rules for fat and bone are schematic. Intensity and contrast are illustrative, without radiological calibration or physical simulation of scanner acquisition.
 

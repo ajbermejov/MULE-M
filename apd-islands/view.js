@@ -9,7 +9,6 @@ const state={pair:Object.hasOwn(pairs,inputs.get('pair'))?inputs.get('pair'):'6m
  t:346.5};
 const levels=()=>pairs[state.pair].levels, max=()=>levels().length-1;
 const level=()=>levels()[state.level], fmtL=n=>n===6?'L6c':'L'+n;
-const T=en=>en;
 const channels=['V3','aVF'];
 const [left,right]=data.support, duration=right-left;
 const index=t=>Math.max(0,Math.min(760,Math.round((t-180)*2)));
@@ -44,12 +43,12 @@ function maps(){
  const p=pairs[state.pair];
  ['I','C'].forEach((w,i)=>{
   const svg=$('map'+w),volume=p.volumes[i].reduce((a,b)=>a+b)/1000;
-  $('vol'+w).textContent=f(volume,1)+' ml';
-  svg.setAttribute('aria-label',(i?'Layer':'Island')+', '+f(volume,1)+' ml. '+'Ventricular boundary contact'+' '+f(p.area[i],2)+' mm²');
+  $('vol'+w).textContent=f(volume,1)+' mL';
+  svg.setAttribute('aria-label',(i?'Layer':'Island')+', '+f(volume,1)+' mL. '+'Ventricular boundary contact'+' '+f(p.area[i],2)+' mm²');
   svg.innerHTML='<path fill="#dbe5ed" fill-rule="evenodd" d="'+p.section.wall+'"/><path fill="'+(i?'#b74a2b':'#00736f')+'" fill-rule="evenodd" d="'+p.section[w]+'"/><rect x="12" y="169" width="79" height="41" rx="3" fill="white" opacity=".93"/><path d="M25 201h50" stroke="#132e45" stroke-width="3"/><text x="50" y="190" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#132e45">5 mm</text>';
  });
  const [a,b]=p.area.map(v=>f(v,v<1?2:1));
- $('contact').textContent=T('Contact with the ventricular boundary is '+a+' mm² for the island and '+b+' mm² for the layer.','El contacto con la frontera ventricular es de '+a+' mm² en la isla y de '+b+' mm² en la lámina.')+' '+(state.pair==='1ml'?'The layer has two components.':'Both regions are connected in 3D.');
+ $('contact').textContent=('Contact with the ventricular boundary is '+a+' mm² for the island and '+b+' mm² for the layer.')+' '+(state.pair==='1ml'?'The layer has two components.':'Both regions are connected in 3D.');
 }
 function compute(series,short){
  // D is evaluated with the time integral fixed. The shorter window contains the entire contrast.

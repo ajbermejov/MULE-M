@@ -179,7 +179,7 @@ function predict(focus=true) {
   if(rev&&!valid($("estimate").value,"time")){
    showProblem("estimate","Enter 0.001 to 10000 ms, with up to 12 decimal places.");return;
   }
-  if(!pred){showProblem("prediction","Choose a prediction. You can choose Unsure.");return;}
+  if(!pred){showProblem("prediction","Select a prediction or choose Unsure.");return;}
   trial.pred=pred.parentElement.textContent;
   trial.why=$("why").value.trim();
   if(rev)trial.estimate=canonical($("estimate").value);
@@ -305,7 +305,7 @@ function fit(focus=true){
  <div class="row headingRow"><h2 id="${free?'benchTitle':'stageTitle'}" tabindex="-1">${previous?'Round 2 · ':''}Fit both paths</h2>
  <label class="precision"><input id="precision" type="checkbox" ${detailed?"checked":""}> Show six decimals</label></div>
  ${target()}
- <p class="instruction">Choose a speed for each path. Hatching marks the accepted range. The slider moves in steps of 0.001 m/s. Buttons use the unrounded values. Enter a point or comma for decimals.</p>
+ <p class="instruction">Choose a speed for each path. Hatching marks the accepted range. The slider moves in steps of 0.001 m/s. Buttons use the unrounded values. Use a period or comma as the decimal separator.</p>
  <div class="gridLab"><div class="speeds">${speedCard(0)}${speedCard(1)}</div>
  <div class="rightLab">
  <figure class="curve"><div class="row"><h3>Travel time vs speed</h3><span class="tag">T = L / v</span></div>
@@ -483,7 +483,7 @@ function reveal(){
  <p>The target is ${targetText()} ms. Divide each assumed length by this time to obtain the exact speed. An exact speed outside the permitted domain may still leave a compatible interval.</p>
  ${letters.map((l,i)=>`<p><b>Path ${l}</b> &nbsp; ${pathLength(i)} / ${targetText()} ≈ ${fmt(sol(i).exact,6)} m/s. ${sol(i).error===0?"This value is allowed.":"The unrounded ratio lies outside the speed range. The closest allowed speed is "+fmt(sol(i).closest,6)+" m/s."}</p>`).join("")}
  ${truth===null?"":`<p>For an exact fit, divide the assumed length by the generating length. This gives the speed ratio. A common change in length and speed leaves their ratio unchanged. Here the generating length is ${pathLength(cfg.g)} mm.</p>`}
- </details>${free?`<details class="math"><summary>What extra measurement could help?</summary><p>An independent measurement of the actual length would fix speed for an exact travel time. A measured speed would instead constrain length. A QRS interval on a surface ECG cannot be interpreted as the travel time down one known path.</p></details>`:""}`;
+ </details>${free?`<details class="math"><summary>What extra measurement could help?</summary><p>An independent measurement of the actual length would fix speed for an exact travel time. A measured speed would instead constrain length. QRS duration on a surface ECG cannot be interpreted as the travel time down one known path.</p></details>`:""}`;
  if($("challenge"))$("challenge").onclick=challenge;
  if($("reverse"))$("reverse").onclick=()=>{previous=trial;choose("reversed");predict()};
  if(free)$("again").onclick=()=>{trial.verdict="";fit()};
@@ -576,7 +576,7 @@ function exploreLimit(estimate,noFit){
   if(!chosen){showProblem("extra","Choose a measurement or rule.");return}
   $("exitResponse").textContent=[
    "Even an exact time leaves both exact fits. Which measurement supplies a different quantity?",
-   "Correct. An exact length and an exact time determine speed in this ideal model. A tolerance can still leave a range. A surface QRS interval does not measure travel along one known path.",
+   "Correct. An exact length and an exact time determine speed in this ideal model. A tolerance can still leave a range. QRS duration on a surface ECG does not measure conduction time along a single path.",
    "A different tolerance changes which speeds count. It adds no new information about the actual path."
   ][+chosen.value];
   $("finish").hidden=chosen.value!=="1";

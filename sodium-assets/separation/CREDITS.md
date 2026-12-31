@@ -4,7 +4,7 @@ These nine synthetic examples use an ideal voltage clamp at 310 K without measur
 
 ## Full endocardial O’Hara–Rudy model (ORd)
 
-[ORd data for S0–S5](ORd.csv) · [Measured currents for S0 and S5](fourth_sample.png)
+[ORd data for S0–S5](ORd.csv) · [Simulated fast sodium current densities for S0 and S5](fourth_sample.png)
 
 S0 is the reference case. S1, S2, S3, and S4 each vary one input, respectively `g`, the activation shift `dM_mV`, the recovery time scale `kappa`, and the initial sodium concentration `Nai_initial_mM`. These identifiers denote cases, not stimuli. In S5, the activation shift was fixed at +3 mV. The other three inputs were fitted to reproduce samples c, d, and o from S0. Sample m was excluded from the fit.
 
