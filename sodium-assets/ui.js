@@ -189,7 +189,7 @@
      isTable?'Prescribed voltage with dynamic concentrations and case-specific parameters.':
      'Isolated fast current with fixed sodium reversal potential and phosphorylation weight.'
    const rows=[['MULE-M','sodium/2',id],['type','synthetic','nonclinical'],
-     ['software','MULE-M','1.18.1','scientific website','1.13.1'],
+     ['software','MULE-M','1.19.0','scientific website','1.13.1'],
      ['model_used',model],
      ['model_role',role],
      ['online_credits','https://mule-m.org/sodium.html#credits'],

@@ -1,6 +1,6 @@
 # MULE-M · Reproducible experiments
 
-[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.18.1 package for Chapters 20–24.
+[Recovery bounds for I11-A](SENSIBILIDAD.md#en) and [books and exercises](manual/README.en.md). Use the complete 1.19.0 package for Chapters 20–24.
 
 ## Cardiac sodium identifiability
 

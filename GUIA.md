@@ -1,5 +1,6 @@
-# MULE-M 1.18.1
+# MULE-M 1.19.0
 
+<a id="mule-m-1181"></a>
 <a id="mule-m-1180"></a>
 <a id="mule-m-1171"></a>
 <a id="mule-m-1170"></a>
@@ -8,7 +9,9 @@
 <a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.18.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.1)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.19.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.19.0)
+
+[Laboratory 1.18.1 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.1)
 
 [Laboratory 1.18.0 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
 
@@ -55,6 +58,12 @@ The application opens [module 08](https://ajbermejov.github.io/MULE-M/laboratori
 <a id="mule-m-123"></a>
 <a id="mule-m-122"></a>
 <a id="mule-m-121"></a>
+
+## Spatial sampling and wavefront localization
+
+Open [module 02](laboratorio.html?lang=en#tejido) and select **Spatial sampling**. At 73 ms, set the anchor to 2.75 mm and compare the midpoint estimates at 4 mm and 2 mm spacing. Select **Show comparison**, then move the anchor to 0.75 mm. Which spacing gives the closer estimate at each anchor? Use the [module guide](modules/02/index.html) to interpret the comparison.
+
+Select **Return to editable sheet** to continue with your previous settings.
 
 ## Measuring recovery between stimuli
 
@@ -126,7 +135,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-For offline use, extract the complete 1.18.1 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.19.0 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 
