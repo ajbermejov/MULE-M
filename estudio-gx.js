@@ -1,6 +1,7 @@
 "use strict";
 shell(false);
 const paper='Same charge. Why does the sign change?';
+const seriesTitle=law=>law==='epi'?'Subepicardial reorientation':'Capillary reference';
 const sources=[
  ['balance.csv','300 conditions'],['casos.csv','Finite elements'],['vf.csv','Finite volumes'],['parametros.csv','Parameters'],['intervalo.csv','Distance bounds'],['distancia.csv','66 boundary traces · analysis'],['exterior.csv','Spatial orders'],['signos.csv','Sequences'],['origen.sha256','Source study checksums']
 ];
@@ -11,7 +12,7 @@ $('main').innerHTML=`<section class="hero" id="summary"><div><div class="up">Res
 <section class="section" id="comparison"><div class="up">01 / Numerical result</div><h2>A minimum near zero</h2>
 <p>Each point represents a different height of the cap paced at −X. Excitatory charge stays at 45.125837 µC per beat. Charge density falls as the cap grows. Finite elements (FE) and finite volumes (FV) use 0.5 mm and 0.025 ms steps.</p>
 <div class="tools" id="reading">${[['G45','±45 mm'],['G','±60 mm'],['G90','±90 mm'],['toRT','±60 mm · RT90']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}<span class="small" id="period"></span></div>
-<div class="strip">${['capilar','epi'].map((law,j)=>`<figure class="box"><div class="row"><h3>${j?'Subepicardial reorientation':'Capillary reference'}</h3><span class="small">Gₓ · mV·ms</span></div><div class="chart mid" id="${law}"></div><figcaption>Cap height in mm · <a id="go${law}">Explore →</a></figcaption></figure>`).join('')}</div>
+<div class="strip">${['capilar','epi'].map(law=>`<figure class="box"><div class="row"><h3>${seriesTitle(law)}</h3><span class="small">Gₓ · mV·ms</span></div><div class="chart mid" id="${law}"></div><figcaption>Cap height in mm · <a id="go${law}">Explore →</a></figcaption></figure>`).join('')}</div>
 <div class="legend"><span>● FE · green positive, orange negative</span><span style="color:#374d9a">■ FV · dashed line</span><span>Vertical scales differ. Lines only connect samples.</span></div>
 <div class="note" role="status" id="result"></div><details class="mid"><summary>See values for both charts</summary><div id="values"></div></details>
 <p>A small cap enhances the contribution after the action potential upstroke. For a large cap, the phase before normalized voltage reaches 0.13 gains weight. Orientation and emptying can shift the minimum through zero.</p></section>
@@ -57,7 +58,7 @@ function compare(){
  for(const law of ['capilar','epi']){
     const s=casesFor(law);graph(law,s,k,null,null,220);
     $('go'+law).href=view(law==='epi'?'c_epi_7000':'c_capilar_7500')+'&k='+k;
-    body+=`<h3>${law}</h3><div class="scroll" tabindex="0" role="region" aria-label="${law==='epi'?'Subepicardial series':'Capillary series'}"><table><thead><tr><th>mm</th>${s[0].map(r=>`<th>${sep(r.H)}</th>`).join('')}</tr></thead><tbody>${s.map(a=>`<tr><td>${grid(a[0].grid)}</td>${s[0].map(r=>`<td>${a.some(z=>z.H===r.H)?signed(a.find(z=>z.H===r.H)[k],6):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    body+=`<h3>${seriesTitle(law)}</h3><div class="scroll" tabindex="0" role="region" aria-label="${law==='epi'?'Subepicardial series':'Capillary series'}"><table><thead><tr><th>mm</th>${s[0].map(r=>`<th>${sep(r.H)}</th>`).join('')}</tr></thead><tbody>${s.map(a=>`<tr><td>${grid(a[0].grid)}</td>${s[0].map(r=>`<td>${a.some(z=>z.H===r.H)?signed(a.find(z=>z.H===r.H)[k],6):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  }
  $('values').innerHTML=body+'<p class="small">'+'A dash marks an uncomputed height. Areas in mV·ms.'+'</p>';
  const s=titleFor(casesFor('epi'),k);

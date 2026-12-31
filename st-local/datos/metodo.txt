@@ -1,9 +1,9 @@
-MULE-M · ST–T · 1.21.0 / 1.14.0
+MULE-M · ST–T · 1.21.1 / 1.14.1
 ST–T measurement
 
 1. Replay
 
-Open inicio-st.html from the complete local copy. CSV files are UTF-8 with commas and decimal points. The endocardial ORd sheet is 12 mm × 8 mm. These are transient first beats of synthetic tissue. Periodicity of the focal pairs is unproven. The first digit of the case is the pair (3 or 4), the next two are the column count (48, 60 or 72). X and Y are the active arms.
+Open inicio-st.html from the complete local copy. CSV files are UTF-8 with commas and decimal points. The endocardial ORd sheet is 12 mm × 8 mm. These are transient first beats of synthetic tissue. Periodicity of the focal pairs is unproven. The first digit of the case ID identifies the pair (3 or 4), and the last two indicate the number of columns (48, 60, or 72). X and Y are the active arms.
 
 curvas.csv spans −8 to +456 ms at 1 ms intervals relative to the last activation of each arm plus 12 ms (J*). Baseline is the mean of the first 25 original samples before this window. Each simulation is reused for three projections. C was fixed in advance. The fitted and joint positions use the first grid and the first two grids respectively for each pair. The 1/6 mm grid tests transfer without refitting.
 
@@ -11,9 +11,9 @@ For case 348 with the fitted probe (ajustado in the source table), define F(t)=X
 
 2. Measurement
 
-For each arm read E(k) with k=t+δ. Integer offsets from −4 to +4 ms can be shared or independent. The centered filter returns [E(k−1)+2E(k)+E(k+1)]/4 and uses a future sample. The causal filter evaluates this expression at k−1. Baseline and each physical clock are unchanged. In the exported CSV, marker_X_ms and marker_Y_ms are offsets. reading_ms identifies the cursor and t_ms the row time from the shifted marker. kX_from_Jstar_ms and kY_from_Jstar_ms give k relative to each J*. centerX_from_Jstar_ms and centerY_from_Jstar_ms give the kernel center, k−1 for the causal filter and k otherwise. nominal_s_uV is blank with any nonzero offset or filtering. st/motor.js uses datos/data.js.
+For each arm read E(k) with k=t+δ. Integer offsets from −4 to +4 ms can be shared or independent. The centered filter returns [E(k−1)+2E(k)+E(k+1)]/4 and uses a future sample. The causal filter evaluates this expression at k−1. Baseline and each physical clock are unchanged. In the exported CSV, marker_X_ms and marker_Y_ms are offsets. reading_ms identifies the cursor and t_ms the row time from the shifted marker. kX_from_Jstar_ms and kY_from_Jstar_ms give k relative to each J*. The columns centreX_from_Jstar_ms and centreY_from_Jstar_ms give the kernel center for each arm. The center is k−1 for the causal filter and k otherwise. nominal_s_uV is blank with any nonzero offset or filtering. st/motor.js uses datos/data.js.
 
-contrastes.csv lists P and N in mm. d=max(|F0|,|F60|), d4 also includes 40 and 80, g=(F80−F40)/40 in µV/ms. RX and RY subtract the GKr-restored control at unchanged PCa from the active arm, each at +60 on its own clock. s=RX−RY in µV. Only nominal control responses are available. cumple3 requires d≤0.10, |g|≤0.005 and |s|≥0.50 before rounding. The stored s and direct subtraction of the RX and RY columns can differ by about 10⁻¹² µV or less due to numerical precision. Decisions use the stored s. Only d and g are tested after filtering or marker shifts. These thresholds have no diagnostic meaning.
+contrastes.csv lists P and N in mm. The two-level discrepancy is d=max(|F0|,|F60|). The four-level discrepancy is d4=max(d,|F40|,|F80|). The slope difference is g=(F80−F40)/40 in µV/ms. RX and RY subtract the GKr-restored control at unchanged PCa from the active arm, each at +60 on its own clock. s=RX−RY in µV. Only nominal control responses are available. cumple3 requires d≤0.10, |g|≤0.005 and |s|≥0.50 before rounding. The stored s and direct subtraction of the RX and RY columns can differ by about 10⁻¹² µV or less due to numerical precision. Decisions use the stored s. Only d and g are tested after filtering or marker shifts. These thresholds have no diagnostic meaning.
 
 Shape rule per nominal signal (µV, ms), evaluated on integer samples. Let p be the first time attaining the global maximum M between 0 and 450. Require 100 ≤ p ≤ 350, E > 1 on [0,p], all 40 increments from +40 to +80 positive, E80−E40 > 1, M−E80 > 5, drawdown from the running maximum since +80 ≤ 0.1 M up to p, global minimum ≥ −0.1 M and maximum |E| on [425,450] ≤ 0.05 M. The joint test requires both shapes and all three margins. In fitted 348, 78 ms is the difference of indices from the two J* markers. From beat onset this difference is 78 + J_Y − J_X ≈ 77.86954 ms. An offset changes relative indices and may change which peak is within the window.
 
@@ -21,7 +21,7 @@ picos.csv lists J_ms from beat onset, window maximum and strict interior local p
 
 3. Additional controls
 
-ruido.csv reports the probability of assigning two observed traces to the wrong order at C. The two possible orders of the known templates have equal prior probabilities. Each trace has independent Gaussian white noise with standard deviation sigma_uV per sample. The difference of the two traces has variance 2σ² per sample. B uses 0 and 60, M adds the secant, T adds only 80 to B, A uses all four levels. Error is erfc(norm(v)/(2σ))/2. v contains F0 and F60 plus (F80−F40)/√2 for M, F80 for T or F40 and F80 for A. Phase V case v72 is a summary only. Both phase VI cases can be recalculated from curvas.csv.
+ruido.csv reports the probability of assigning two observed traces to the wrong order at C. The two possible orders of the known templates have equal prior probabilities. Each trace has independent Gaussian white noise with standard deviation sigma_uV per sample. The difference of the two traces has variance 2σ² per sample. B uses the levels at 0 and 60 ms. M adds the secant slope to B. T adds only the level at 80 ms to B. A uses all four levels. Error is erfc(norm(v)/(2σ))/2. v contains F0 and F60 plus (F80−F40)/√2 for M, F80 for T or F40 and F80 for A. Phase V case v72 is a summary only. Both phase VI cases can be recalculated from curvas.csv.
 
 periodo.csv covers two separate controls. max1 is the maximum |z(n)−z(n−1)|/(1+|z(n−1)|) over all variables and volumes in native units. Vm1_mV is maximum interbeat voltage mismatch, absent on beat one. consecutivos counts successive beats with single capture, max1<10⁻⁶ and Vm1_mV<0.01. The uniform control reaches ten on beat 781. The heterogeneous strip does not within 2,000 beats.
 

@@ -535,7 +535,7 @@ The selected delay is 95\,ms. In \emph{each} set of twenty trials, the only comb
 \[
   \frac{\sigma_T-0.20}{0.14}=\frac{\Delta_{\rm AV}-65}{30}=t,\qquad t\in\{0,1\}.
 \]
-A linear contribution $a(\sigma_T-0.20)+b(\Delta_{\rm AV}-65)$ would be visible only as $(0.14a+30b)t$. For instance, raising $a$ by 30 and reducing $b$ by 0.14 leaves that combination unchanged. After subtracting the start and dividing each column by its search width, both $20\times7$ design matrices have rank six. The missing combinations $(0.20,95)$ and $(0.34,65)$ would help separate the two effects with five other controls fixed.
+A linear contribution $a(\sigma_T-0.20)+b(\Delta_{\rm AV}-65)$ would be visible only as $(0.14a+30b)t$. For instance, raising $a$ by 30 and reducing $b$ by 0.14 leaves that combination unchanged. After we subtract the starting value from each column and divide by the corresponding search width, both $20\times7$ design matrices have rank six. The missing combinations $(0.20,95)$ and $(0.34,65)$ would help separate the two effects with five other controls fixed.
 
 This rank belongs to the trial inputs. The waveform Jacobian $\mathcal J_{ij}=\partial Y_i/\partial\theta_j$ describes how the processed output at position $i$ responds to a small change in control $j$. Its rank remains unknown. Differentiability requires care. A switch between competing peaks can make the alignment index jump. Record the index and compare one-sided differences with and without realignment. Writing $\delta x_j=\delta\theta_j/b_j$ for changes scaled by search width gives
 \[
@@ -1219,7 +1219,7 @@ delay would disregard the opposing polarity.
 Return to the KG prediction for V4 in record 00057. At $+2$ ms the components are $-1160.572$,
 $-95.575$ and $-44.671\,\mu\mathrm V$, respectively. Their sum recovers
 the signed error to rounding precision. Over the whole beat their root mean square (RMS)
-values are 217.511, 34.686 and $48.629\,\mu\mathrm V$. Using unrounded values, the square root of the sum of squares is $225.563\,\mu\mathrm V$. The
+values are 217.511, 34.686 and $48.629\,\mu\mathrm V$. With unrounded values, the square root of the sum of squares is $225.563\,\mu\mathrm V$. The
 component energies add over the beat because the cross-products sum
 to zero. They need not vanish at an individual sample.
 

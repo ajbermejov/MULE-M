@@ -157,7 +157,7 @@
    const table1=table(['Interval (ms)','Pre-pulse A₂','J₂ (pA/pF)','J₂ / J₁'],a.map(q=>[q.interval,fmt(q.availability,5),fmt(q.J2,3),fmt(q.ratio,5)]))
    const results='<h3>'+'The scale lost in the ratio'+'</h3>'+note(status)+
      '<p>'+'After 1 s at −120 mV, two pulses go to −20 mV. P₁ lasts 100 ms. J is the negative of fast Iₙₐ at 0.38 ms in each pulse. Availability A combines h and j branches just before stimulation.'+' Pre-pulse A₁ = '+fmt(r.availability1,5)+'.</p>'+table1+
-     '<p class="dim">'+'With zero recovery time there is no new jump. J₂ is a continuation of the first pulse. κ scales the time constants at voltages ≤ −50 mV. One voltage does not determine recovery at every voltage.'+'</p>'+
+     '<p class="dim">'+'With zero recovery time there is no new jump. J₂ is a continuation of the first pulse. At voltages ≤ −50 mV, κ scales the h and j time constants, including those of their phosphorylated branches. One voltage does not determine recovery at every voltage.'+'</p>'+
      '<div class="actions">'+link('clamp','Measure at several voltages')+'</div>'
    return {model:'Reduced ORd · Double pulse',title,question:'How much current returns when recovery time and voltage change?',primary:blocks,results,status,exportRows:()=>[['J1_pA_pF',r.J1],['A1_pre',r.availability1],['interval_ms','A2_pre','J2_pA_pF','J2_over_J1'],...points.map(q=>[q.interval,q.availability,q.J2,q.ratio])]}
  }
@@ -178,10 +178,10 @@
      recovery:'Compare O1 and O2. All three peaks coincide to six significant digits. D080, at 0.80 ms of P₁, and the width W distinguish kinetics.',
      ttrec:'Switch between T1, T2 and T3. Inspect the extra information in the third peak after a different conditioning voltage.'})[p.family]
    const status=a===b?'You selected the same case twice. Choose another one to see differences.':hint
-   const expl=({separation:'Full endocardial ORd. After 1 s at −120 mV, c and d straddle the jump from −20 to +80 mV at 0.38 ms. After completing 100 ms and recovering for 12 ms at −110, a staircase visits −45, −32 and −10 mV. Samples m and o come from its last two levels.',
+   const expl=({separation:'Full endocardial ORd. After 1 s at −120 mV, c and d straddle the jump from −20 to +80 mV at 0.38 ms. After the 100 ms test and 12 ms of recovery at −110 mV, the voltage steps to −45, −32, and −10 mV. Samples m and o come from the last two steps, respectively.',
     recovery:'Full ORd, three steps to −20 mV after −120, −110 and −88 mV. J₁, J₂ and J₃ are peaks. W is the full width of J₁ at half maximum.',
-    tt:'TT06 subsystem with fixed E. J₁ and J₄ straddle the jump from −20 to +75 mV. J₂ follows 11 ms at −110. J₃ probes −46 mV after 1 s at −120.',
-    ttrec:'TT06 subsystem. Peaks at −20 mV after 1000 ms at −120, 11 ms at −110 and 1200 ms at −84.'})[p.family]
+    tt:'TT06 subsystem with fixed E. J₁ and J₄ straddle the jump from −20 to +75 mV. J₂ follows 11 ms at −110 mV. J₃ probes −46 mV after 1 s at −120 mV.',
+    ttrec:'TT06 subsystem. Peaks are measured at −20 mV after 1,000 ms at −120 mV, 11 ms at −110 mV, and 1,200 ms at −84 mV.'})[p.family]
    const primary=keys(A+' · g = '+plain(a.g,5),B+' · g = '+plain(b.g,5)).replace('class="b"','class="b solid"')+fig(chart,'Shown in teaching order. J = −fast Iₙₐ, with sign.')+
      metrics(['Change in g',fmt(delta),'%'],['Largest visible |ΔJ|',sig(max),'pA/pF'],['Held out',nameOf(withheld),p.reveal?'shown':'hidden'])+
      note(status,a===b)
@@ -224,9 +224,9 @@
    const legend='R estimates g, Δm, κ and Eₙₐ. F also fits α. X adds Δkₘ, sₘ and δ. Other coordinates remain at nominal values.'
    const note2='J = 75 g (Eₙₐ − V) m³ A. The reduced model holds Eₙₐ constant within each run and weights the phosphorylated and nonphosphorylated gating terms by 0.055 and 0.945, respectively. Eₙₐ reports an activity ratio only under ideal selectivity. Other currents, ion balances and amplifier response are omitted.'
    const help=details('Equations, fitting and perturbations',
-     '<p>'+note2+'</p><p>'+legend+'</p><p>'+'GNa = 75 g mS/µF. Δm shifts m∞, κ scales h,j time constants at V ≤ −50 mV and α scales them above this threshold. The solver uses bounded damped least squares. RMS is the root mean square residual.</p><p>The solver allows up to 80 iterations. It accepts a sufficiently small scaled residual or projected gradient. If progress stalls, it also tests the undamped step on the free parameters. A small reduction in cost alone does not establish convergence. Other stopping criteria can give a different status for nearly identical fits. Parameter margins are a separate test.'+'</p><p>'+
-     'Delay affects only x or d depending on protocol. In X, d and e share one observation at 20 µs. Above 20 µs, e precedes d. The voltage offset affects test steps including −45 and the jump return, leaving recovery holds unchanged. Correction uses true times and voltages, retaining noise.'+'</p><p>'+
-     'σ uses a fixed nominal peak of 1303.50197793 pA/pF. Gaussian noise is generated by sample label via Box–Muller and x′ = 48271 x mod 2147483647, dropping 20 uniforms. The same seed preserves perturbations at retained labels. At coincidence only the draw for d is used.'+'</p><p><a href="sodium-assets/voltage.js">'+'All equations and algorithm'+'</a></p>')
+     '<p>'+note2+'</p><p>'+legend+'</p><p>'+'GNa = 75 g mS/µF. Δm shifts m∞. κ scales the h and j time constants at V ≤ −50 mV, and α scales them above this threshold. The solver uses bounded damped least squares. RMS is the root mean square residual.</p><p>The solver allows up to 80 iterations. It accepts a sufficiently small scaled residual or projected gradient. If progress stalls, it also tests the undamped step on the free parameters. A small reduction in cost alone does not establish convergence. Other stopping criteria can give a different status for nearly identical fits. Parameter margins are a separate test.'+'</p><p>'+
+     'Delay affects only x or d depending on protocol. In X, d and e share one observation at 20 µs. Above 20 µs, e precedes d. The voltage offset affects the test steps, including the step to −45 mV and the return to −20 mV after the jump. Recovery voltages remain unchanged. Correction uses true times and voltages, retaining noise.'+'</p><p>'+
+     'σ uses a fixed nominal peak of 1303.50197793 pA/pF. Gaussian noise is generated by sample label via Box–Muller and x′ = 48271 x mod 2147483647, dropping 20 uniforms. The same seed preserves perturbations at retained labels. At coincidence only the draw for d is used.'+'</p><p><a href="sodium-assets/voltage.js">'+'Equations and fitting algorithm'+'</a></p>')
    const spectrum=r.singular.map((v,i)=>i>=r.labels.length?0:v)
    // Read the two sides of the jump independently of the nonlinear fit.
    const extraRows=[]
@@ -275,7 +275,7 @@
      const y='Error |ΔEₙₐ| (mV)'
      const chart=sweep.length?keys('Uncorrected','Actual time and voltage')+fig(graph({series:[1,2].map(j=>sweep.map(t=>[t[0],t[j]])),xRange:[0,50],level:2,yName:y,xName:'Delay (µs)',title,markers:[[p.delay,p.delay+' µs']]}),'Gaps denote rejected fits. The Eₙₐ margin is 2 mV. Lines connect simulated delays.'):''
      primary=chart+scores+note1
-     results=fit+note('Try +5 µs in R and inspect the residual. Then turn on correction. A near-zero residual can coexist with a large Eₙₐ error. At an exact +80 mV jump with Eₙₐ = 80 mV, zero current at d can mask a delay.')+
+     results=fit+note('In R, delay sample x by 5 µs and inspect the residual. Then turn on correction. A near-zero residual can coexist with a large Eₙₐ error. In protocols that include sample d, the voltage steps from −20 to +80 mV. When Eₙₐ = 80 mV and the voltage offset is zero, zero current at d can mask a sampling delay.')+
        (sweep.length?details('Time sweep',table(['Delay (µs)','Uncorrected error (mV)','Corrected error (mV)'],sweep.map(([t,a,b])=>[t,sig(a),sig(b)]))):'')+
        sequence+help+'<div class="actions">'+link('rank','Inspect rank')+'</div>'
    }else{

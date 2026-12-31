@@ -68,8 +68,8 @@ function view(v){
  <div class="tabs" role="group" aria-label="Views">${Object.entries(views).map(([k,name])=>`<button data-view="${k}" aria-pressed="${v===k}">${name}</button>`).join('')}</div>
  <div id="bodyview"></div><details class="instr"><summary>Methods, data and limitations</summary>
  <p>The 12 mm × 8 mm endocardial sheet is stimulated from a common baseline. Each pair uses opposite GKr and PCa maps. Signals are interpolated every millisecond after subtracting the mean of the first 25 original samples of the beat, before this window. The controls select precomputed trajectories.</p>
- <p>The +40 to +80 secant measures the signed mean change of the entire signal. Tolerances are experimental. The fitted example is transient and cannot establish an isolated T contribution or a clinical decision.</p>
- <p>${link('evidence','See protocol and adverse tests')}</p>${downloads()}</details>`;
+ <p>The secant slope from +40 to +80 ms measures the signed mean rate of change of the entire signal. Tolerances are experimental. The fitted example is transient and cannot establish an isolated T contribution or a clinical decision.</p>
+ <p>${link('evidence','See the protocol and sensitivity tests')}</p>${downloads()}</details>`;
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view(b.dataset.view);document.querySelector('[data-view][aria-pressed=true]').focus({preventScroll:true})});
  $('reset').onclick=restart;
  if(answer)showPeakOrder($('peakOrder'),answer);

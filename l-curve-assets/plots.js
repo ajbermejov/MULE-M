@@ -112,7 +112,7 @@
       });
       return idx<0?null:grid[idx].lambda;
     };
-    paint(a,s,'L-curve, log residual versus log penalty'+(c?', β '+dec(m.beta)+'°':''));
+    paint(a,s,'L-curve with log₁₀ R on the horizontal axis and log₁₀ P on the vertical axis'+(c?', β '+dec(m.beta)+'°':''));
     return !!visible;
   }
   function profile(m,p,show,j){

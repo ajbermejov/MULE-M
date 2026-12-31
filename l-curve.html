@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="identity/type.css">
 <link rel="stylesheet" href="l-curve-assets/practice.css?v=2">
 <script defer src="l-curve-assets/model.js"></script>
-<script defer src="l-curve-assets/plots.js?v=2"></script>
+<script defer src="l-curve-assets/plots.js?v=bccc2e07b013"></script>
 <script defer src="l-curve-assets/practice.js?v=2"></script>
 </head>
 <body class="lab">
@@ -133,7 +133,7 @@
 <div><h3>Remove the noise</h3><p>With exact data, can you recover the source without a penalty? Why might the curve lack a corner? Repeat with another noise sample.</p><button type="button" id="exact">Try exact data ↑</button></div>
 </div>
 <details id="answers"><summary>What to look for</summary>
-<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. A large penalty shrinks the estimate toward zero and can erase real features.</p>
+<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. Increasing λ shrinks the estimate toward zero and can erase real features.</p>
 <p>The corner uses only the model and the measurements. The error minimum also needs the source. The two choices need not agree. For fixed data, moving λ changes your point but leaves β unchanged. Different noise samples at the same signal-to-noise ratio can give different angles. Try seed 1 at 30 and 50 dB. In this example β increases as noise decreases. The angle is not a universal noise scale.</p>
 <p>Here the same finite model generates and inverts the data. All 32 retained modes have nonzero gain. Without noise, λ = 0 recovers the source up to rounding. The noise amplification that often produces a steep branch disappears. A positive corner can be absent, depending on the source and the interval searched. This ideal limit does not establish accuracy in ECGI.</p>
 </details>
