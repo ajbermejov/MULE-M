@@ -1,5 +1,6 @@
-# MULE-M 1.21.4
+# MULE-M 1.21.5
 
+<a id="mule-m-1214"></a>
 <a id="mule-m-1213"></a>
 <a id="mule-m-1212"></a>
 <a id="mule-m-1211"></a>
@@ -15,7 +16,9 @@
 <a id="mule-m-1141"></a>
 <a id="mule-m-1140"></a>
 <a id="mule-m-1130"></a>
-[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.21.4 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.4/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.4/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.4)
+[Open MULE-M online](https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax) · [Download MULE-M 1.21.5 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.5/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.5/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.5)
+
+[Laboratory 1.21.4 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.4)
 
 [Laboratory 1.21.3 archive](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.3)
 
@@ -160,7 +163,7 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 
 ### Offline use
 
-For offline use, extract the complete 1.21.4 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
+For offline use, extract the complete 1.21.5 archive before opening `index.html`. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. The [manifest](SHA256SUMS.txt) lists the checksums for this copy, including the [three volumes](manual/README.en.md).
 
 ### Published archives
 

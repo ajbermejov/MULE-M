@@ -154,6 +154,9 @@ nav #research details a{padding-left:40px;font-size:13.5px}
 #mm-results small{font-size:12px;font-weight:600;color:#8e1030}
 #mm-results span{font-size:13px;color:#30383f}
 #mm-results .mm-tab{color:#515861;font-size:12px;margin-top:4px}
+#mm-results .mm-group{padding:7px 3px 4px;line-height:1.35}
+#mm-results a.mm-cite{display:flex;align-items:center;min-height:44px;padding-block:6px}
+#mm-results a.mm-cite strong{margin:0}
 @media(max-width:1239px){#mm-search :is(input,button){min-height:44px}}
 @media(forced-colors:active){#mm-search :is(input,button,a):focus-visible{outline-color:Highlight}#mm-results a{border:1px solid LinkText}}
 
