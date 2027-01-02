@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrg0YdwHUHTyy3N/US62XTDFOv2vxv6foafSzoDcsEY=' 'sha256-OqnqfdaVLVxR73/7m7MnC4bpgmSsk6WrlS8+7bxZ2AU=' 'sha256-soi4HusCXujceWBsHvxPWqjyDpFlLF98FSUEVE3qp6s='; style-src 'sha256-8AET2DsbJOpn6fAPc3TrQlvAGdnQsc8Fwzn/N4bnMV0=' 'sha256-5czem5XnbTLby1rtOAfCC+BP7JypJAR0OlNgS13A81g=' 'sha256-YaqD5Gryg9fVd4OZHBqYlrctkThvDK8zuybcHax8/p0=' 'sha256-hOEWN7bRDtJuDYmCq2z339G9LUPfKNtj2Wk+sv0W+3c=' 'sha256-F72ag7gpb+t/Mptx+kenIUtCZWERM5RDsboDeHjpnXo=' 'sha256-33XxeLe5vRE5cCnzrszjRtR+ENWPRod+Qup9aeH21J0=' 'sha256-TyTr3zj9nR1qMAGEtCfgyZR0zRDfSgzHY3pjQIIvwe8='; font-src data:; img-src data:; worker-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wrg0YdwHUHTyy3N/US62XTDFOv2vxv6foafSzoDcsEY=' 'sha256-OqnqfdaVLVxR73/7m7MnC4bpgmSsk6WrlS8+7bxZ2AU=' 'sha256-INj2rKqAFue9Dx2TjDylxjAWvFEqTqfzKNhA/E0jCgE='; style-src 'sha256-8AET2DsbJOpn6fAPc3TrQlvAGdnQsc8Fwzn/N4bnMV0=' 'sha256-5czem5XnbTLby1rtOAfCC+BP7JypJAR0OlNgS13A81g=' 'sha256-YaqD5Gryg9fVd4OZHBqYlrctkThvDK8zuybcHax8/p0=' 'sha256-hOEWN7bRDtJuDYmCq2z339G9LUPfKNtj2Wk+sv0W+3c=' 'sha256-F72ag7gpb+t/Mptx+kenIUtCZWERM5RDsboDeHjpnXo=' 'sha256-33XxeLe5vRE5cCnzrszjRtR+ENWPRod+Qup9aeH21J0=' 'sha256-TyTr3zj9nR1qMAGEtCfgyZR0zRDfSgzHY3pjQIIvwe8='; font-src data:; img-src data:; worker-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102a43">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0yMC4zMTI1IDY2IDY2Ij48cmVjdCB4PSItMSIgeT0iLTIwLjMxMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI2NiIgcng9IjgiIGZpbGw9IiMyMjI5MkYiLz48cGF0aCBkPSJNMiAyM0gxMS42TDE1LjIgMjlMMjAgLTFMMzIgMjAuNkw0NCAtMUw0OC44IDI5TDUyLjQgMjNINjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQTQ2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><title>MULE-M guide, ECG data and worked problems</title>
@@ -708,7 +708,7 @@ body main :is(.seg,.tabs,.presets,.controls,.modes) button[aria-pressed=true]:no
 
 </style>
 </head>
-<body><a class="skip-read" href="#st">Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html#anatomy" aria-label="MULE-M home"><svg viewBox="-1 -4 66 36" aria-hidden="true"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg> MULE-M <small>1.21.5</small></a>
+<body><a class="skip-read" href="#st">Skip to guide</a><header class="ui-mast"><nav><a class="brand" href="index.html#anatomy" aria-label="MULE-M home"><svg viewBox="-1 -4 66 36" aria-hidden="true"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg> MULE-M <small>1.21.6</small></a>
 <h1>Guide and data</h1></nav></header>
 <main><aside><nav id="quickLinks" tabindex="-1" aria-label="MULE-M">
 <h2>Quick links</h2>
@@ -787,7 +787,7 @@ body main :is(.seg,.tabs,.presets,.controls,.modes) button[aria-pressed=true]:no
 <section id="reading" tabindex="-1"><div class="parallel">
 
 <div lang="en"><h2 id="reading-en" tabindex="-1">Books and exercises</h2>
-<p><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.5/MULE-M-GitHub-Pages.zip">Download MULE-M 1.21.5 (ZIP)</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.5/MULE-M-GitHub-Pages.zip.sha256" aria-label="ZIP checksum (SHA-256) for MULE-M 1.21.5">ZIP checksum (SHA-256)</a></p>
+<p><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.6/MULE-M-GitHub-Pages.zip">Download MULE-M 1.21.6 (ZIP)</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.6/MULE-M-GitHub-Pages.zip.sha256" aria-label="ZIP checksum (SHA-256) for MULE-M 1.21.6">ZIP checksum (SHA-256)</a></p>
 <p>Extract all files together. Open <strong>anatomy-speed.html</strong> for the <a href="#path-speed">Module 12 practice</a>. Use <a href="SHA256SUMS.txt">SHA256SUMS.txt</a> to verify the extracted files.</p>
 <p>Computational Electrocardiography. Edition 1.9.2 with 26 chapters and 60 worked problems</p>
 <div class="links"><a href="manual/en/textbook.html">Book abstract and citation</a><a href="software.html">Cite the software</a></div>
@@ -883,7 +883,8 @@ body main :is(.seg,.tabs,.presets,.controls,.modes) button[aria-pressed=true]:no
 <h2 id="english" lang="en">User guide</h2>
 <p><a href="modules/index.html">Choose a module by question</a> or start with <a href="modules/08/index.html">lead II at 202 ms</a>.</p>
 <p lang="en">By default, both “Identifiability” and “Bounds and sensitivity” open with Q at 50 µV. In the comparator, “Reproduce Q at 50 µV” restores the pair and its margin. To examine Q at 25 µV, change only the margin. “Bounds and sensitivity” covers the archived set and shows P at 25 µV.</p>
-<p lang="en">Extract the full MULE-M 1.21.5 archive and open <a href="index.html?lang=en">index.html</a> in a browser. Use the <a href="SHA256SUMS.txt">file manifest</a> to verify the extracted files. The STAFF III viewer requires a separate, locally verified file. The weighting comparison uses stored errors only.</p>
+<p lang="en">Extract the full MULE-M 1.21.6 archive and open <a href="index.html?lang=en">index.html</a> in a browser. Use the <a href="SHA256SUMS.txt">file manifest</a> to verify the extracted files. The STAFF III viewer requires a separate, locally verified file. The weighting comparison uses stored errors only.</p>
+<p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.5/MULE-M-GitHub-Pages.zip">MULE-M 1.21.5 archive (ZIP)</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.5/MULE-M-GitHub-Pages.zip.sha256" aria-label="SHA-256 for MULE-M 1.21.5">SHA-256</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.5" aria-label="Release notes for MULE-M 1.21.5">Release notes</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.4/MULE-M-GitHub-Pages.zip">MULE-M 1.21.4 archive (ZIP)</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.4/MULE-M-GitHub-Pages.zip.sha256" aria-label="SHA-256 for MULE-M 1.21.4">SHA-256</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.4" aria-label="Release notes for MULE-M 1.21.4">Release notes</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.3/MULE-M-GitHub-Pages.zip">MULE-M 1.21.3 archive (ZIP)</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.3/MULE-M-GitHub-Pages.zip.sha256" aria-label="SHA-256 for MULE-M 1.21.3">SHA-256</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.3" aria-label="Release notes for MULE-M 1.21.3">Release notes</a></p>
 <p lang="en"><a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.2/MULE-M-GitHub-Pages.zip">MULE-M 1.21.2 archive (ZIP)</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.21.2/MULE-M-GitHub-Pages.zip.sha256" aria-label="SHA-256 for MULE-M 1.21.2">SHA-256</a> · <a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.2" aria-label="Release notes for MULE-M 1.21.2">Release notes</a></p>
@@ -967,7 +968,7 @@ if (location.protocol==='file:'){
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.21.5';
+const version='1.21.6';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -1056,6 +1057,15 @@ function makeIndex(records){
   query=query.replace(/\bMULE-M-GitHub-Pages\.zip\b/gi,/\d+\.\d+\.\d+/.test(query)?'ZIP':'current ZIP');
   const text=norm(query.replace(/[\u200b\u00ad]/g,''))
   if(!text)return []
+  if(/^(?:computational electrocardiography|textbook|book|libro) (?:1\.9\.2(?: (?:bib|bibtex|ris|citation))?|bib|bibtex|ris)$/.test(text)){
+   const path='manual/en/textbook.html#citation';
+   return [{...byId.get('manual'),id:'book-citation',type:'reference',title:'Computational Electrocardiography 1.9.2',web:path,local:path,hint:'BibTeX and RIS for the textbook.'}]
+  }
+  const file=text.match(/^mule m (science )?(\d+\.\d+\.\d+) (?:bib|bibtex|ris)$/);
+  if(file){
+   const entry=byId.get((file[1]?'website-':'lab-')+file[2]);
+   return entry?[entry]:[]
+  }
   const siteZip=text.match(/^(?:mule m science |website |scientific website )?(\d+\.\d+\.\d+) zip(?: sha256)?$/);
   if(siteZip&&[...siteCitations,'1.9.1','1.9.0','1.8.0'].includes(siteZip[1])&&
     (text.startsWith('mule m science ')||text.includes('website ')||!byId.get('previous-zips').tokens.has(siteZip[1]))){
@@ -1091,6 +1101,7 @@ function makeIndex(records){
    score+=intent===a.type?115:a.type==='guide'?-48:a.type==='experiment'?18:a.type==='concept'?9:0
    if(!exact&&a.type!=='guide'&&score<460&&q.length>1&&q.every(w=>title.split(' ').includes(w)))score+=85
    if(exact&&a.type==='module')score+=70
+   if(a.id==='wilson'&&/^v[1-6]$/.test(text))score+=700
    if(a.type==='module'&&q.length===1&&a.fields[0].split(' ').includes(q[0]))score+=105
    if(a.kind==='sample')score+=12
    if(a.type==='experiment'&&!/[&#]/.test(a.web))score+=4
@@ -1132,13 +1143,13 @@ records.push(['downloads','download','','Download MULE-M '+version,
  [version,'current latest version','ZIP checksums SHA-256 SHA256 laboratory package download downloads descargar descargas'],
  'index.html?view=overview#downloads','','visit','Laboratory','Current ZIP and archived releases.']);
 records.push(['previous-zips','download','','Earlier laboratory releases',
- ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
+ ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.5 1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
  'index.html?view=overview#previous-releases','','visit','Laboratory','Expand the list for archived ZIP files and checksums.']);
 records.push(['lab-package-1111','download','','MULE-M 1.11.1 archive (ZIP)',
  ['version release laboratory previous downloads SHA-256 SHA256 checksums'],
  'https://mule-m.org/updates.html#lab-1-11-1','','visit','Laboratory','ZIP and checksum on mule-m.org.']);
-const labCitations=[version,'1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
-const siteCitations=['1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
+const labCitations=[version,'1.21.5','1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
+const siteCitations=['1.14.6','1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
 function addCitation(v,site){
  const current=v===(site?siteCitations[0]:version);
  const path=site?'https://mule-m.org/publications.html#'+(current?'citation-website':'cite-website-'+v.replaceAll('.','-')):

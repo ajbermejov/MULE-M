@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.21.5';
+const version='1.21.6';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -88,6 +88,15 @@ function makeIndex(records){
   query=query.replace(/\bMULE-M-GitHub-Pages\.zip\b/gi,/\d+\.\d+\.\d+/.test(query)?'ZIP':'current ZIP');
   const text=norm(query.replace(/[\u200b\u00ad]/g,''))
   if(!text)return []
+  if(/^(?:computational electrocardiography|textbook|book|libro) (?:1\.9\.2(?: (?:bib|bibtex|ris|citation))?|bib|bibtex|ris)$/.test(text)){
+   const path='manual/en/textbook.html#citation';
+   return [{...byId.get('manual'),id:'book-citation',type:'reference',title:'Computational Electrocardiography 1.9.2',web:path,local:path,hint:'BibTeX and RIS for the textbook.'}]
+  }
+  const file=text.match(/^mule m (science )?(\d+\.\d+\.\d+) (?:bib|bibtex|ris)$/);
+  if(file){
+   const entry=byId.get((file[1]?'website-':'lab-')+file[2]);
+   return entry?[entry]:[]
+  }
   const siteZip=text.match(/^(?:mule m science |website |scientific website )?(\d+\.\d+\.\d+) zip(?: sha256)?$/);
   if(siteZip&&[...siteCitations,'1.9.1','1.9.0','1.8.0'].includes(siteZip[1])&&
     (text.startsWith('mule m science ')||text.includes('website ')||!byId.get('previous-zips').tokens.has(siteZip[1]))){
@@ -123,6 +132,7 @@ function makeIndex(records){
    score+=intent===a.type?115:a.type==='guide'?-48:a.type==='experiment'?18:a.type==='concept'?9:0
    if(!exact&&a.type!=='guide'&&score<460&&q.length>1&&q.every(w=>title.split(' ').includes(w)))score+=85
    if(exact&&a.type==='module')score+=70
+   if(a.id==='wilson'&&/^v[1-6]$/.test(text))score+=700
    if(a.type==='module'&&q.length===1&&a.fields[0].split(' ').includes(q[0]))score+=105
    if(a.kind==='sample')score+=12
    if(a.type==='experiment'&&!/[&#]/.test(a.web))score+=4
@@ -164,13 +174,13 @@ records.push(['downloads','download','','Download MULE-M '+version,
  [version,'current latest version','ZIP checksums SHA-256 SHA256 laboratory package download downloads descargar descargas'],
  'index.html?view=overview#downloads','','visit','Laboratory','Current ZIP and archived releases.']);
 records.push(['previous-zips','download','','Earlier laboratory releases',
- ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
+ ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.5 1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
  'index.html?view=overview#previous-releases','','visit','Laboratory','Expand the list for archived ZIP files and checksums.']);
 records.push(['lab-package-1111','download','','MULE-M 1.11.1 archive (ZIP)',
  ['version release laboratory previous downloads SHA-256 SHA256 checksums'],
  'https://mule-m.org/updates.html#lab-1-11-1','','visit','Laboratory','ZIP and checksum on mule-m.org.']);
-const labCitations=[version,'1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
-const siteCitations=['1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
+const labCitations=[version,'1.21.5','1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
+const siteCitations=['1.14.6','1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
 function addCitation(v,site){
  const current=v===(site?siteCitations[0]:version);
  const path=site?'https://mule-m.org/publications.html#'+(current?'citation-website':'cite-website-'+v.replaceAll('.','-')):

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-US"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TIakiDeh1LM0o/5wWU+D4kI3olhKwQd622vQRPXR2LE=' 'sha256-0AeOMWGXJXjavxLPQj5BHl5il7FAaYVJHwdnno2igfY='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RS99ZnCvXdvA1z5KAqze1LO6ovydsz3Sd6hvMdlTLyk=' 'sha256-jd2hUnKFzzAZbSMy/0csF5gwkv1azHmLtiB+vTuIPcU='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ventricular gradient and bipolar ECG | MULE-M</title>
 <noscript><style>main #modes,main #choose,main .ctrl,main #options,main #copy,main #reset{display:none!important}</style></noscript>
 <meta name="description" content="Compare prescribed action potentials and coupled tissue to study the effect of spatial variation on the bipolar ECG integral.">
@@ -90,7 +90,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.21.5";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.21.6";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style>
 <style id="mx-institution">
@@ -1115,7 +1115,7 @@ function init(q){
  txt('reverse','Reverse X pacing');txt('stop','Stop');
  txt('mapTitle','Tissue section');txt('tissueTitle','Measured values');
  txt('jump','Methods');txt('record','Numerical checks (CSV)');txt('method','Equations, assumptions and checks');txt('csv','Export XYZ traces'+' (CSV)');txt('nodes','Export tissue'+' (CSV)');
- txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.21.5, Alejandro Jesús Bermejo Valdés.');
+ txt('footer','Experimental lead system. Results are simulated and have no clinical calibration.'+' MULE-M 1.21.6, Alejandro Jesús Bermejo Valdés.');
  el('options').hidden=el('nodes').hidden=el('mapWrap').hidden=!paired;
  el('coupled').setAttribute('aria-pressed',String(paired));el('prescribed').setAttribute('aria-pressed',String(!paired));
  const opt=(id,v)=>{el(id).replaceChildren(...Object.entries(v).map(([k,s])=>new Option(s,k)))};
@@ -1180,7 +1180,7 @@ el('pin').onclick=()=>{
 function exportTable(lines,end){
  const a=document.createElement('a'),o=data;
  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
- a.download=['MULE-M','1.21.5',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
+ a.download=['MULE-M','1.21.6',paired?'coupled':'prescribed',o.geo,key,o.act,o.d+'mm',...(paired?['D'+o.diff,'dt'+o.dt,'beat'+o.beats]:[]),end].join('_')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>{
@@ -1202,7 +1202,7 @@ openLinkedMethod();
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.21.5';
+const version='1.21.6';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -1291,6 +1291,15 @@ function makeIndex(records){
   query=query.replace(/\bMULE-M-GitHub-Pages\.zip\b/gi,/\d+\.\d+\.\d+/.test(query)?'ZIP':'current ZIP');
   const text=norm(query.replace(/[\u200b\u00ad]/g,''))
   if(!text)return []
+  if(/^(?:computational electrocardiography|textbook|book|libro) (?:1\.9\.2(?: (?:bib|bibtex|ris|citation))?|bib|bibtex|ris)$/.test(text)){
+   const path='manual/en/textbook.html#citation';
+   return [{...byId.get('manual'),id:'book-citation',type:'reference',title:'Computational Electrocardiography 1.9.2',web:path,local:path,hint:'BibTeX and RIS for the textbook.'}]
+  }
+  const file=text.match(/^mule m (science )?(\d+\.\d+\.\d+) (?:bib|bibtex|ris)$/);
+  if(file){
+   const entry=byId.get((file[1]?'website-':'lab-')+file[2]);
+   return entry?[entry]:[]
+  }
   const siteZip=text.match(/^(?:mule m science |website |scientific website )?(\d+\.\d+\.\d+) zip(?: sha256)?$/);
   if(siteZip&&[...siteCitations,'1.9.1','1.9.0','1.8.0'].includes(siteZip[1])&&
     (text.startsWith('mule m science ')||text.includes('website ')||!byId.get('previous-zips').tokens.has(siteZip[1]))){
@@ -1326,6 +1335,7 @@ function makeIndex(records){
    score+=intent===a.type?115:a.type==='guide'?-48:a.type==='experiment'?18:a.type==='concept'?9:0
    if(!exact&&a.type!=='guide'&&score<460&&q.length>1&&q.every(w=>title.split(' ').includes(w)))score+=85
    if(exact&&a.type==='module')score+=70
+   if(a.id==='wilson'&&/^v[1-6]$/.test(text))score+=700
    if(a.type==='module'&&q.length===1&&a.fields[0].split(' ').includes(q[0]))score+=105
    if(a.kind==='sample')score+=12
    if(a.type==='experiment'&&!/[&#]/.test(a.web))score+=4
@@ -1367,13 +1377,13 @@ records.push(['downloads','download','','Download MULE-M '+version,
  [version,'current latest version','ZIP checksums SHA-256 SHA256 laboratory package download downloads descargar descargas'],
  'index.html?view=overview#downloads','','visit','Laboratory','Current ZIP and archived releases.']);
 records.push(['previous-zips','download','','Earlier laboratory releases',
- ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
+ ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.5 1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
  'index.html?view=overview#previous-releases','','visit','Laboratory','Expand the list for archived ZIP files and checksums.']);
 records.push(['lab-package-1111','download','','MULE-M 1.11.1 archive (ZIP)',
  ['version release laboratory previous downloads SHA-256 SHA256 checksums'],
  'https://mule-m.org/updates.html#lab-1-11-1','','visit','Laboratory','ZIP and checksum on mule-m.org.']);
-const labCitations=[version,'1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
-const siteCitations=['1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
+const labCitations=[version,'1.21.5','1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
+const siteCitations=['1.14.6','1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
 function addCitation(v,site){
  const current=v===(site?siteCitations[0]:version);
  const path=site?'https://mule-m.org/publications.html#'+(current?'citation-website':'cite-website-'+v.replaceAll('.','-')):

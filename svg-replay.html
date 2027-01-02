@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gVnY4vcI3Ddm35MurDbuSrVpvG9AFQP84wFYOORJ4m4=' 'sha256-0AeOMWGXJXjavxLPQj5BHl5il7FAaYVJHwdnno2igfY='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xGV70OEiynjoXkt1rEw0u0sfViTbPm+LoUTax3yftSs=' 'sha256-jd2hUnKFzzAZbSMy/0csF5gwkv1azHmLtiB+vTuIPcU='; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Activation, APD90 and the ventricular gradient | MULE-M</title>
 <meta name="description" content="Replay simulated beats and test how plateau changes affect the sign of the ventricular gradient at fixed activation times and APD90.">
 <meta property="og:locale" content="en_US">
@@ -92,7 +92,7 @@ html.mm-shell.mm-lab header.mast,html.mm-shell.mm-overview header.mast{top:36px}
 
 html.mm-lab .ec-grid button.mm-drag .ec-paper{touch-action:pan-y;cursor:ew-resize!important;user-select:none;-webkit-user-select:none}
 html.mm-lab .ec-grid .mm-drag .ec-paper *{cursor:inherit}
-html.mm-shell.mm-lab .mast .brand:after{content:"1.21.5";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
+html.mm-shell.mm-lab .mast .brand:after{content:"1.21.6";font-size:12px;margin-left:4px;font-weight:400;color:#d9e8f4}
 @media(max-width:540px){html.mm-shell.mm-lab .mast .brand:after{display:none}}
 </style><style id="mx-institution">
 
@@ -9741,8 +9741,8 @@ function bindArchive(){
 }
 function openArchive(){
  const heading='APD10 in sphere B';
- document.title=heading+' | MULE-M 1.21.5';
- $('lab').innerHTML=`<header><div class="group"><a href="index.html"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b></a><span class="brand">1.21.5</span></div></header>
+ document.title=heading+' | MULE-M 1.21.6';
+ $('lab').innerHTML=`<header><div class="group"><a href="index.html"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b></a><span class="brand">1.21.6</span></div></header>
  <h1>${heading}</h1>
  <p class="lead">${'These results are archived. APD10 and APD90 measure the time from activation until voltage falls to 90% and 10% of the local peak, respectively. Compare the probe with the site of the largest APD10 decrease.'}</p>
  <article class="box block" id="archive"><h2>${'Pacing from −X and +X at H = 0 and 3 mV'}</h2><div id="archiveContent"></div></article>
@@ -9775,7 +9775,7 @@ function init(){
  <div class="box block"><details id="additional"><summary>${'Distance and waveform tests in sphere B'}</summary><div id="trials"></div></details></div>
  <div class="box block"><details id="methods"><summary>${'Methods, equations and limitations'}</summary><div id="method"></div></details>
  <div class="export buttons"><button id="trace" disabled>${'Traces'} CSV</button><button id="vox" disabled>${'Cell data'} CSV</button><button id="scan">${'All reference runs'} CSV</button><button id="reset">${'Reset'}</button></div><p class="sm" id="checks"></p></div>
- <footer class="sm"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>${'MULE-M 1.21.5. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
+ <footer class="sm"><svg class="mx-emblem" aria-hidden="true" width="26" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>${'MULE-M 1.21.6. Idealized model without patient data or clinical validation.'} <a id="public" target="_blank" rel="noopener">${'Open coupled A/B'} ↗</a></footer>`;
  $('copy').onclick=async()=>{
   const url=new URL(link()),local=url.protocol==='file:',v=local?'svg-replay.html'+url.search+url.hash:url.href;
   try{
@@ -9810,7 +9810,7 @@ function save(kind,header,rows){
    rows=rows.map(row=>[...row,idx/20,H,dir===1?'negative':'positive',1,.1,3,60]);
  }
  const prefix=kind==='reference'?'sweep':(dir===1?'from_negX':'from_posX')+'_lambda'+(idx/20).toFixed(2)+'_H'+H.toFixed(1);
- download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.21.5_'+prefix+'_'+kind+'.csv')
+ download(header+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','MULE-M_1.21.6_'+prefix+'_'+kind+'.csv')
 }
 function download(csv,name){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -10053,7 +10053,7 @@ else{
 </script><script>(()=>{
 'use strict';
 if(window.top!==window.self)return;
-const version='1.21.5';
+const version='1.21.6';
 const file=location.pathname.split('/').pop()||'index.html';
 const staff=/\/staff\/(?:index\.html)?$/.test(location.pathname);
 const base=staff?'../':'./';
@@ -10142,6 +10142,15 @@ function makeIndex(records){
   query=query.replace(/\bMULE-M-GitHub-Pages\.zip\b/gi,/\d+\.\d+\.\d+/.test(query)?'ZIP':'current ZIP');
   const text=norm(query.replace(/[\u200b\u00ad]/g,''))
   if(!text)return []
+  if(/^(?:computational electrocardiography|textbook|book|libro) (?:1\.9\.2(?: (?:bib|bibtex|ris|citation))?|bib|bibtex|ris)$/.test(text)){
+   const path='manual/en/textbook.html#citation';
+   return [{...byId.get('manual'),id:'book-citation',type:'reference',title:'Computational Electrocardiography 1.9.2',web:path,local:path,hint:'BibTeX and RIS for the textbook.'}]
+  }
+  const file=text.match(/^mule m (science )?(\d+\.\d+\.\d+) (?:bib|bibtex|ris)$/);
+  if(file){
+   const entry=byId.get((file[1]?'website-':'lab-')+file[2]);
+   return entry?[entry]:[]
+  }
   const siteZip=text.match(/^(?:mule m science |website |scientific website )?(\d+\.\d+\.\d+) zip(?: sha256)?$/);
   if(siteZip&&[...siteCitations,'1.9.1','1.9.0','1.8.0'].includes(siteZip[1])&&
     (text.startsWith('mule m science ')||text.includes('website ')||!byId.get('previous-zips').tokens.has(siteZip[1]))){
@@ -10177,6 +10186,7 @@ function makeIndex(records){
    score+=intent===a.type?115:a.type==='guide'?-48:a.type==='experiment'?18:a.type==='concept'?9:0
    if(!exact&&a.type!=='guide'&&score<460&&q.length>1&&q.every(w=>title.split(' ').includes(w)))score+=85
    if(exact&&a.type==='module')score+=70
+   if(a.id==='wilson'&&/^v[1-6]$/.test(text))score+=700
    if(a.type==='module'&&q.length===1&&a.fields[0].split(' ').includes(q[0]))score+=105
    if(a.kind==='sample')score+=12
    if(a.type==='experiment'&&!/[&#]/.test(a.web))score+=4
@@ -10218,13 +10228,13 @@ records.push(['downloads','download','','Download MULE-M '+version,
  [version,'current latest version','ZIP checksums SHA-256 SHA256 laboratory package download downloads descargar descargas'],
  'index.html?view=overview#downloads','','visit','Laboratory','Current ZIP and archived releases.']);
 records.push(['previous-zips','download','','Earlier laboratory releases',
- ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
+ ['previous releases','earlier releases','archive archived downloads ZIP checksums SHA-256 SHA256','versiones anteriores','MULE-M version original bilingual cited laboratorio','1.21.5 1.21.4 1.21.3 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.7.0 1.2.0 1.6.0 1.5.2 1.5.1 1.5.0 1.4.2 1.4.1 1.4.0 1.3.5 1.3.4 1.3.3 1.3.2 1.3.1 1.3.0 1.2.3 1.2.2 1.2.1'],
  'index.html?view=overview#previous-releases','','visit','Laboratory','Expand the list for archived ZIP files and checksums.']);
 records.push(['lab-package-1111','download','','MULE-M 1.11.1 archive (ZIP)',
  ['version release laboratory previous downloads SHA-256 SHA256 checksums'],
  'https://mule-m.org/updates.html#lab-1-11-1','','visit','Laboratory','ZIP and checksum on mule-m.org.']);
-const labCitations=[version,'1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
-const siteCitations=['1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
+const labCitations=[version,'1.21.5','1.21.4','1.21.3','1.21.2','1.21.1','1.21.0','1.20.0','1.19.0','1.18.1','1.18.0','1.17.1','1.17.0','1.16.0','1.15.0','1.14.1','1.9.2'];
+const siteCitations=['1.14.6','1.14.5','1.14.4','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2'];
 function addCitation(v,site){
  const current=v===(site?siteCitations[0]:version);
  const path=site?'https://mule-m.org/publications.html#'+(current?'citation-website':'cite-website-'+v.replaceAll('.','-')):
