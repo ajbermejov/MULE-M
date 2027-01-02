@@ -36,8 +36,8 @@
  const param=(p,k)=>range(p,k,kNames[k]+' · '+names[k],units[k],k==='E'||k==='dM'||k==='delta' ? .1 : .01)
  const action=(id,label,kind='')=>`<button type="button" class="${kind}" data-action="${id}">${label}</button>`
  const opts=(p,k,a)=>'<div class="options">'+Object.entries(a).map(([v,t])=>`<button type="button" data-option="${k}" data-value="${v}" aria-pressed="${p[k]===v}">${t}</button>`).join('')+'</div>'
- const link=(hash,title)=>`<a href="#${hash}" class="jump">${title} →</a>`
- const chapter=(anchor)=>`<p class="help"><a href="${guide}#${anchor}">${'Read the theory'} →</a></p>`
+ const link=(hash,title)=>`<a href="#${hash}" class="jump">${title}</a>`
+ const chapter=(anchor)=>`<p class="help"><a href="${guide}#${anchor}">${'Read the theory'}</a></p>`
  const keys=(...a)=>'<div class="key">'+a.map((v,j)=>`<span><i class="${['a','b','c'][j]}"></i>${v}</span>`).join('')+'</div>'
  const metrics=(...a)=>'<dl class="metrics">'+a.map(([name,value,unit=''])=>`<div><dt>${name}</dt><dd>${value} <small>${unit}</small></dd></div>`).join('')+'</dl>'
  const note=(s,w=false)=>`<div class="${w?'warn':'note'}">${s}</div>`
@@ -216,7 +216,7 @@
      return [kNames[k]+(units[k]?' (mV)':''),plain(p[k],6),r.fit?plain(r.fit[k],6):'—',r.errors?[fmt(v,3)+u,v>margins[k]?'bad':'']:'—',plain(margins[k])+u,r.stderr?sig(r.stderr[k]):'—']
    }))
    const info='The margins apply to this exercise. Absolute error in mV or relative error in %. Local standard deviation (SD) is in parameter units and propagates only assumed random noise. Zero SD is compatible with systematic bias.'
-   const fit='<h3>'+fitTitle+'</h3>'+params+'<p class="dim">'+info+'</p><p><a href="'+guide+'#precision">'+'Compare 2,048 noisy trials per design and noise level'+' →</a></p>'
+   const fit='<h3>'+fitTitle+'</h3>'+params+'<p class="dim">'+info+'</p><p><a href="'+guide+'#precision">'+'Compare 2,048 noisy trials per design and noise level'+'</a></p>'
    const more=table(['Step','V command','V actual','Duration (ms)','Samples'],r.steps.map((s,i)=>[i+1,plain(s.v),plain(s.actualV),plain(s.duration),ordered(s.samples).map(a=>label(a.label)).join(', ')||'—']))
    const readings=table(['J','Step','t (ms)','Actual t (ms)','Clean','Observed','Fit'],ordered(r.readings).map(q=>[label(q.label),q.step+1,plain(q.t),plain(q.actualT),fmt(q.clean,4),fmt(q.observed,4),fmt(q.predicted,4)]))
    const sequence=details('Voltage sequence and actual times','<p>'+'Equilibrium at −88 mV, then 1000 ms at −120 mV before the sequence. Times are relative to each step. Voltage in mV and J in pA/pF.'+'</p>'+more+readings,id==='clamp')

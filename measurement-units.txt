@@ -7,12 +7,12 @@ The laboratory and the science website can generate comparison CSVs
 with the same filename. Keep each run in a separate folder. Record the
 program, version or calculation revision, settings, and export date.
 
-Laboratory 1.21.3 | Module 02
+Laboratory 1.21.4 | Module 02
   After Show comparison, save both CSVs at the same time setting.
   The first column is laboratory_version. The module identifier is
   02-Mitchell-Schaeffer. These two files do not require a JSON record.
 
-Science website 1.14.3 | Tissue propagation
+Science website 1.14.4 | Tissue propagation
   The comparison file starts with website_version. In revision-based
   exports, git: precedes the identifier of the calculation code.
   The model is 02-1.9.1. Save the comparison, its matching -source.json

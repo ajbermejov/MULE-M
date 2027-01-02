@@ -122,7 +122,7 @@ summary:hover{color:var(--rust)}
 .reading p{color:var(--muted)}
 .chapters{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
 .chapters a{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:550;padding:11px 0;border-bottom:1px solid var(--hair)}
-.chapters b{margin-left:auto}
+.chapters a:is(:hover,:focus-visible){text-decoration:underline}
 .disclaimer{margin-bottom:26px;background:var(--tint);padding:16px 21px;font-size:.94rem}
 .disclaimer p{max-width:100ch}
 footer{background:var(--mx-footer);color:white;padding:22px 0;font-size:.91rem}

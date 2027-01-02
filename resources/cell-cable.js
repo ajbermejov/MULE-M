@@ -575,7 +575,7 @@ function run(p){
   const tic=performance.now();
   const c=[cell(p,p.a,false),cell(p,p.b,true)];
   const fibers=[cable(p,0),cable(p,p.gradient)];
-  return {version:'MULE-M 1.21.3 • cell-cable/1',p,cell:c,cable:fibers,compute_ms:performance.now()-tic,
+  return {version:'MULE-M 1.21.4 • cell-cable/1',p,cell:c,cable:fibers,compute_ms:performance.now()-tic,
     cellProtocol:{model:p.kind==='ord'?'O’Hara–Rudy 2011 • PMR e65b98c':'Mitchell–Schaeffer 2003',
       doi:p.kind==='ord'?'10.1371/journal.pcbi.1002061':'10.1016/S0092-8240(03)00041-7',
       initial:p.kind==='ord'?Object.fromEntries(stateNames.map((k,i)=>[k,yInitial[i]])):{u:0,h:1},
@@ -821,7 +821,7 @@ function initCells(){
    try{
      if(file.size>16000000)throw Error('size');
      const d=await readSession11(file);
-     if(!['MULE-M 1.1 • cell-cable/1','MULE-M 1.1.1 • cell-cable/1','MULE-M 1.2.0 • cell-cable/1','MULE-M 1.2.1 • cell-cable/1','MULE-M 1.2.2 • cell-cable/1','MULE-M 1.2.3 • cell-cable/1','MULE-M 1.3.0 • cell-cable/1','MULE-M 1.3.1 • cell-cable/1','MULE-M 1.3.2 • cell-cable/1','MULE-M 1.3.3 • cell-cable/1','MULE-M 1.3.4 • cell-cable/1','MULE-M 1.3.5 • cell-cable/1','MULE-M 1.4.0 • cell-cable/1','MULE-M 1.4.1 • cell-cable/1','MULE-M 1.4.2 • cell-cable/1','MULE-M 1.5.0 • cell-cable/1','MULE-M 1.5.1 • cell-cable/1','MULE-M 1.5.2 • cell-cable/1','MULE-M 1.6.0 • cell-cable/1','MULE-M 1.6.1 • cell-cable/1','MULE-M 1.7.0 • cell-cable/1','MULE-M 1.8.0 • cell-cable/1','MULE-M 1.8.1 • cell-cable/1','MULE-M 1.8.2 • cell-cable/1','MULE-M 1.9.0 • cell-cable/1','MULE-M 1.9.1 • cell-cable/1','MULE-M 1.9.2 • cell-cable/1','MULE-M 1.10.0 • cell-cable/1','MULE-M 1.11.0 • cell-cable/1','MULE-M 1.11.1 • cell-cable/1','MULE-M 1.12.0 • cell-cable/1','MULE-M 1.12.1 • cell-cable/1','MULE-M 1.12.2 • cell-cable/1','MULE-M 1.13.0-rc.1 • cell-cable/1','MULE-M 1.13.0-rc.2 • cell-cable/1','MULE-M 1.13.0-rc.3 • cell-cable/1','MULE-M 1.13.0 • cell-cable/1','MULE-M 1.14.0 • cell-cable/1','MULE-M 1.14.1 • cell-cable/1','MULE-M 1.15.0 • cell-cable/1','MULE-M 1.16.0 • cell-cable/1','MULE-M 1.17.0 • cell-cable/1','MULE-M 1.17.1 • cell-cable/1','MULE-M 1.18.0 • cell-cable/1','MULE-M 1.18.1 • cell-cable/1','MULE-M 1.19.0 • cell-cable/1','MULE-M 1.20.0 • cell-cable/1','MULE-M 1.21.0 • cell-cable/1','MULE-M 1.21.1 • cell-cable/1','MULE-M 1.21.2 • cell-cable/1','MULE-M 1.21.3 • cell-cable/1'].includes(d.version)||!d.p||!Array.isArray(d.cell)||!Array.isArray(d.cable))throw Error('schema');
+     if(!['MULE-M 1.1 • cell-cable/1','MULE-M 1.1.1 • cell-cable/1','MULE-M 1.2.0 • cell-cable/1','MULE-M 1.2.1 • cell-cable/1','MULE-M 1.2.2 • cell-cable/1','MULE-M 1.2.3 • cell-cable/1','MULE-M 1.3.0 • cell-cable/1','MULE-M 1.3.1 • cell-cable/1','MULE-M 1.3.2 • cell-cable/1','MULE-M 1.3.3 • cell-cable/1','MULE-M 1.3.4 • cell-cable/1','MULE-M 1.3.5 • cell-cable/1','MULE-M 1.4.0 • cell-cable/1','MULE-M 1.4.1 • cell-cable/1','MULE-M 1.4.2 • cell-cable/1','MULE-M 1.5.0 • cell-cable/1','MULE-M 1.5.1 • cell-cable/1','MULE-M 1.5.2 • cell-cable/1','MULE-M 1.6.0 • cell-cable/1','MULE-M 1.6.1 • cell-cable/1','MULE-M 1.7.0 • cell-cable/1','MULE-M 1.8.0 • cell-cable/1','MULE-M 1.8.1 • cell-cable/1','MULE-M 1.8.2 • cell-cable/1','MULE-M 1.9.0 • cell-cable/1','MULE-M 1.9.1 • cell-cable/1','MULE-M 1.9.2 • cell-cable/1','MULE-M 1.10.0 • cell-cable/1','MULE-M 1.11.0 • cell-cable/1','MULE-M 1.11.1 • cell-cable/1','MULE-M 1.12.0 • cell-cable/1','MULE-M 1.12.1 • cell-cable/1','MULE-M 1.12.2 • cell-cable/1','MULE-M 1.13.0-rc.1 • cell-cable/1','MULE-M 1.13.0-rc.2 • cell-cable/1','MULE-M 1.13.0-rc.3 • cell-cable/1','MULE-M 1.13.0 • cell-cable/1','MULE-M 1.14.0 • cell-cable/1','MULE-M 1.14.1 • cell-cable/1','MULE-M 1.15.0 • cell-cable/1','MULE-M 1.16.0 • cell-cable/1','MULE-M 1.17.0 • cell-cable/1','MULE-M 1.17.1 • cell-cable/1','MULE-M 1.18.0 • cell-cable/1','MULE-M 1.18.1 • cell-cable/1','MULE-M 1.19.0 • cell-cable/1','MULE-M 1.20.0 • cell-cable/1','MULE-M 1.21.0 • cell-cable/1','MULE-M 1.21.1 • cell-cable/1','MULE-M 1.21.2 • cell-cable/1','MULE-M 1.21.3 • cell-cable/1','MULE-M 1.21.4 • cell-cable/1'].includes(d.version)||!d.p||!Array.isArray(d.cell)||!Array.isArray(d.cable))throw Error('schema');
      const changes=[];
      for(const k of Object.keys(get())){
        const v=d.p[k];
@@ -837,7 +837,7 @@ function initCells(){
  function save(){
    if(!last)return;
    const url=URL.createObjectURL(new Blob([JSON.stringify({...last,credits:{ord:typeof credits11==='undefined'?'CellML e65b98c · CC BY 3.0 · doi:10.1371/journal.pcbi.1002061':credits11.ord,ms:'Mitchell and Schaeffer · doi:10.1016/S0092-8240(03)00041-7'},view:{language:('en'),frame_ms:+node('time').value,current:last.cell[0].names[node('current').selectedIndex]}})],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='MULE-M-1.21.3-'+(('cell-cable'))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+   const a=document.createElement('a');a.href=url;a.download='MULE-M-1.21.4-'+(('cell-cable'))+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  function activate(){if(location.hash==='#tejido')detail.open=true;if(detail.open&&!ready)build();}
  detail.addEventListener('toggle',()=>{if(detail.open&&!ready)build();else if(!detail.open&&busy)cancel()});
