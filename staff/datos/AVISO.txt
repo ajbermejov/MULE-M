@@ -41,6 +41,7 @@ Nature Health. 2026. https://doi.org/10.1038/s44360-026-00096-z
 Pettersson J et al. Spatial, individual, and temporal variation of the high-frequency
 QRS amplitudes in the 12 standard electrocardiographic leads. American Heart
 Journal. 2000. https://doi.org/10.1067/mhj.2000.101782
+PubMed (PMID 10650310) https://pubmed.ncbi.nlm.nih.gov/10650310/
 
 Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation.
 2000. https://doi.org/10.1161/01.CIR.101.23.e215

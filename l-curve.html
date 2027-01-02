@@ -27,7 +27,7 @@
 <link rel="icon" href="track-a-assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="identity/tokens.css">
 <link rel="stylesheet" href="identity/type.css">
-<link rel="stylesheet" href="l-curve-assets/practice.css?v=2">
+<link rel="stylesheet" href="l-curve-assets/practice.css?v=f06f0ff2970b">
 <script defer src="l-curve-assets/model.js"></script>
 <script defer src="l-curve-assets/plots.js?v=bccc2e07b013"></script>
 <script defer src="l-curve-assets/practice.js?v=2"></script>
@@ -133,7 +133,7 @@
 <div><h3>Remove the noise</h3><p>With exact data, can you recover the source without a penalty? Why might the curve lack a corner? Repeat with another noise sample.</p><button type="button" id="exact">Try exact data ↑</button></div>
 </div>
 <details id="answers"><summary>What to look for</summary>
-<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. Increasing λ shrinks the estimate toward zero and can erase real features.</p>
+<p>The outer ring attenuates fine spatial variations. Direct inversion amplifies noise in these modes. A small residual can coexist with a poor reconstruction. Increasing λ shrinks the estimate toward zero and can smooth out spatial variations in the source potential.</p>
 <p>The corner uses only the model and the measurements. The error minimum also needs the source. The two choices need not agree. For fixed data, moving λ changes your point but leaves β unchanged. Different noise samples at the same signal-to-noise ratio can give different angles. Try seed 1 at 30 and 50 dB. In this example β increases as noise decreases. The angle is not a universal noise scale.</p>
 <p>Here the same finite model generates and inverts the data. All 32 retained modes have nonzero gain. Without noise, λ = 0 recovers the source up to rounding. The noise amplification that often produces a steep branch disappears. A positive corner can be absent, depending on the source and the interval searched. This ideal limit does not establish accuracy in ECGI.</p>
 </details>
@@ -155,7 +155,7 @@
 <p class="eq">κ = (ρ′η″ − η′ρ″) / (ρ′² + η′²)<sup>3/2</sup></p>
 <p>From the corner λ<sub>L</sub>, take a secant to 100λ<sub>L</sub>. Its downward angle from the horizontal is β, in degrees. The same scale on both axes preserves this angle. With no qualifying peak, we leave β undefined. We omit the fallback median in supplementary figure S1 and apply no empirical correction.</p>
 <p class="eq">β = (180/π) atan2[η(λ<sub>L</sub>) − η(100λ<sub>L</sub>), ρ(100λ<sub>L</sub>) − ρ(λ<sub>L</sub>)]</p>
-<p>We compare the relative error ‖x̂<sub>λ</sub> − x‖₂ / ‖x‖₂ with its numerical minimum over the sampled interval, refining local minima and checking the unregularized limit separately. The minimum uses information unavailable in real measurements.</p>
+<p>We compare the relative error ‖x̂<sub>λ</sub> − x‖₂ / ‖x‖₂ with its numerical minimum over the sampled interval, refining local minima and checking the unregularized limit separately. Finding this minimum requires the source potential, which the outer measurements alone do not provide.</p>
 </details>
 <details><summary>Scientific references</summary><p>Noise generator · <a href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c" rel="noreferrer">Mulberry32</a>, Tommy Ettinger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a>.</p>
 <p>The printed notation in equation 9 is ambiguous in scale and sign. We interpret the two orders of magnitude in §2.4.2 as multiplication by 100. Following the geometry of figure 1a, we report the positive magnitude of the downward angle. This is our implementation with squared norms, one spatial snapshot, and our own parameter grid.</p>

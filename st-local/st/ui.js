@@ -20,7 +20,7 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge='ST–T and Gₓ';
 function shell(){
- const version='1.21.1';
+ const version='1.21.2';
  $('top').innerHTML=`<a href="#main" class="skip">Skip to content</a><div class="wrap head">
  <a class="brand" href="${path('home')}"><img src="${assets}web/m.svg" alt="" width="34" height="34">MULE-M</a>
  <div class="edition">${words.lab} <strong>${version}</strong></div>

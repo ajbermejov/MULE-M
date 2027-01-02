@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use MULE-M, please cite this software version."
 type: software
 title: "MULE-M — Multiscale Laboratory for Electrocardiology – Modeling"
-version: "1.21.1"
-date-released: 2026-12-31
+version: "1.21.2"
+date-released: 2027-01-02
 repository-code: "https://github.com/ajbermejov/MULE-M"
 url: "https://ajbermejov.github.io/MULE-M/"
 authors:

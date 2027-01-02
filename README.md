@@ -1,5 +1,6 @@
-# MULE-M 1.21.1
+# MULE-M 1.21.2
 
+<a id="mule-m-1211"></a>
 <a id="mule-m-1210"></a>
 <a id="mule-m-1200"></a>
 <a id="mule-m-1190"></a>
@@ -23,18 +24,21 @@ Experiment links open the live laboratory. For offline work, extract the full ZI
 <a id="laboratory-1121"></a>
 <a id="mule-m-1122"></a>
 
+<a id="laboratory-1211"></a>
 <a id="laboratory-1210"></a>
 <a id="laboratory-1200"></a>
 <a id="laboratory-1190"></a>
 <a id="laboratory-1181"></a>
 
-## Laboratory 1.21.1
+## Laboratory 1.21.2
 
-[Cite the laboratory](https://ajbermejov.github.io/MULE-M/software.html) · [CFF](CITATION.cff) · [BibTeX](citations/MULE-M-1.21.1.bib) · [RIS](citations/MULE-M-1.21.1.ris)
+[Cite the laboratory](https://ajbermejov.github.io/MULE-M/software.html) · [CFF](CITATION.cff) · [BibTeX](citations/MULE-M-1.21.2.bib) · [RIS](citations/MULE-M-1.21.2.ris)
 
 The laboratory and the book have separate versions. Record the module, case and settings with the release you ran. The software DOI for [the archived 1.9.2 release](https://doi.org/10.5281/zenodo.25729477) applies to that release only.
 
-This maintenance release clarifies the [ST–T measurements](st.html), [sodium protocols](sodium-guide.html), and [ventricular gradient](estudio-gx.html). It also improves control labels and spoken units. The numerical models, datasets, and CSV column names are unchanged.
+Version 1.21.2 clarifies which examples use recorded PTB-XL signals and improves the legibility of numerical readouts. The [STAFF III notice](staff/datos/AVISO.txt) includes the PubMed record for Pettersson and colleagues alongside the DOI. The models, datasets, and measurement protocols are unchanged.
+
+Version 1.21.1 clarified the [ST–T measurements](st.html), [sodium protocols](sodium-guide.html), and [ventricular gradient](estudio-gx.html). It also improved control labels and spoken units. The numerical models, datasets, and CSV column names are unchanged.
 
 ## Measurement guides and export records
 
@@ -72,7 +76,7 @@ The examples use synthetic data for teaching and research. For offline use, extr
 
 After a sodium export, save the matching `-source.json` file before generating another CSV. The `software` row lists both editions. The source record identifies the producer and the calculation revision. Keep the original file to verify its byte count and SHA-256 digest when available.
 
-Pair, study, and cell–cable files identify version 1.21.1. Readers retain compatibility with 1.21.0 and earlier supported releases. The profile exporter remains at 1.14.0 for exchange with the website.
+Pair, study, and cell–cable files identify version 1.21.2. Readers retain compatibility with 1.21.1 and earlier supported releases. The profile exporter remains at 1.14.0 for exchange with the website.
 
 ## Laboratory 1.17.1
 
@@ -137,7 +141,7 @@ Module 08 prepares the initial thorax view while the simulation runs. Opening th
 Open **index.html** after extracting the entire archive. The module directory, simulation data and exercise controls work locally. The Science site links require a connection. To reproduce the V3 example offline, open `identificabilidad.html` and append `?lang=en&pair=0&margin=50&view=v3` to its address. Alternatively, open [pair Q online](https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3). Select 294 ms and compare the two ventricular sections. Omitting the view option retains the original recovery display. The updated views use the same numerical models and historical books.
 
 
-[Download MULE-M 1.21.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.1)
+[Download MULE-M 1.21.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.2/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.2/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.2)
 
 Open **Module 12 · Track A V3** online for [guided practice and free exploration](https://ajbermejov.github.io/MULE-M/anatomy-speed.html), the [worksheet](https://ajbermejov.github.io/MULE-M/worksheet.html) and the [instructor key](https://ajbermejov.github.io/MULE-M/instructor.html). To work offline, extract the entire ZIP and open `anatomy-speed.html`, `worksheet.html` or `instructor.html`. The science demonstration at [mule-m.org](https://mule-m.org/track-a.html) requires a connection.
 
@@ -158,7 +162,7 @@ The two modules include archived data, calculation notes and classroom exercises
 
 **Research extension [APD islands and layers · KCL 03 r1](https://ajbermejov.github.io/MULE-M/apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 mL example, both 1 mL controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
-Extract the complete MULE-M 1.21.1 archive and open `index.html` in a browser. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
+Extract the complete MULE-M 1.21.2 archive and open `index.html` in a browser. The [online directory](https://ajbermejov.github.io/MULE-M/) follows the latest deployment. Use the [file manifest](SHA256SUMS.txt) to verify the extracted files. Each [earlier release](#published-releases) has its own checksum.
 
 In [Cardiac cell](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula), choose **Isolated action potential** to adjust the Beeler–Reuter or Mitchell–Schaeffer model. Open [Cell profiles and 12-lead ECG](https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles) to compare three ventricular profiles and examine each T wave. The comparison uses its own O’Hara–Rudy protocol. Switching tabs preserves the settings of each experiment. Use the common scale to compare amplitudes across leads. Display the table before printing the T-wave comparison.
 
@@ -256,6 +260,8 @@ Check the extracted folder against [SHA256SUMS.txt](SHA256SUMS.txt) at its root.
 ### Published releases
 
 Use the [software citation](https://mule-m.org/publications.html#citation-software) for the release you ran. The [MULE-M 1.9.2 software deposit](https://doi.org/10.5281/zenodo.25729477) identifies that specific archive.
+
+**[MULE-M 1.21.1 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.1)
 
 **[MULE-M 1.21.0 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.0)
 **[MULE-M 1.20.0 archive](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip)**  [SHA-256](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip.sha256) &nbsp; [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.20.0)
