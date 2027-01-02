@@ -8,7 +8,7 @@ const rows=d.principal.map(r=>`<tr><th scope="row">${name[code(r.modelo)]}</th><
 const files=[["testigos","Examples and fits"],["principal","Interventions"],["identidades87","87 identities"],["relojes","160 operators"],["radios","Displacements"],["ejemplo","Position 731"],["casos_forma","Shape-qualified matches"],["resumen","Fine grids"],["comunes","Common across fine grids"],["central","Original probe"],["geometria","Coordinates and J*"],["series","Signals · 7.9 MB"]];
 const downloads130=files.map(([key,label])=>`<a download href="st-local/estudio/${key}.csv">${label} <small>CSV ↓</small></a>`).join('');
 const blocks=[["01","Two criteria","The 87 matches"],["02","Geometry","Move the poles"],["03","Time","Separated peaks"],["04","Kinetics","Change the model"]];
-const steps=blocks.map(([n,label,title],i)=>link('explore',`<span>${n} / ${label}</span><strong>${title} ↗</strong>`,'','&caso='+(i+1))).join('');
+const steps=blocks.map(([n,label,title],i)=>link('explore',`<span>${n} / ${label}</span><strong>${title}</strong>`,'','&caso='+(i+1))).join('');
 const example=d.ejemplo.filter(r=>r.tag.startsWith('extra_3')&&r.i==='731').sort((a,b)=>a.tag.length-b.tag.length||a.tag.localeCompare(b.tag));
 $('main').innerHTML=`<div class="wrap research">
  <div class="rlead"><div><div class="kicker">Research · Study 130</div>

@@ -107,3 +107,13 @@ header nav a:hover{text-decoration:underline}
  .pasos{padding-inline:4px}
  .elegir{width:100%}
 }
+
+#references{scroll-margin-top:5rem;margin-block:1.55rem 1rem;border-top:1px solid var(--line);padding-top:1rem;overflow-wrap:anywhere}
+#references p{max-width:86ch;margin:.4rem 0}
+#references li{margin:.5rem 0}
+#references ul{padding-left:1.25rem}
+#references details{margin-top:.7rem}
+.staff-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.12rem 1.35rem;margin-top:.32rem}
+.staff-links a{display:inline-block;max-width:100%;padding:.32rem 0;text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.staff-links a:first-child{font-weight:650}
+.staff-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

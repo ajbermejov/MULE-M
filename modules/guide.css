@@ -26,7 +26,7 @@ h1{font:700 clamp(2.2rem,4vw,3.2rem)/1.07 var(--mx-type);letter-spacing:-.032em;
 h2{font-size:1.55rem;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
 .intro{font-size:clamp(1.13rem,1.48vw,1.33rem);line-height:1.46;color:#343a3e;max-width:53ch}
 .launch{display:inline-flex;align-items:center;gap:1.2rem;padding:.57rem 1.06rem;margin:1.3rem 0 .55rem;line-height:1.35;font-weight:600;background:var(--mx-wine);color:white;border-radius:.2rem;text-decoration:none}
-.launch span,.arrow{font-size:1.4rem;line-height:1}
+
 .launch:hover{background:#470017}
 .hint,.credit,.domain,.readout p{color:var(--mx-muted);font-size:.955rem;line-height:1.46}
 .readout,.example{border-top:3px solid var(--mx-wine);background:var(--mx-rail);padding:1.25rem 1.35rem}
@@ -65,7 +65,7 @@ aside a{display:block;padding:.76rem 0;font-weight:500}
 .chapter h2 small{margin-top:.55rem;color:var(--mx-muted)}
 .chapter ol{list-style:none;padding:0}
 .chapter li+li{border-top:1px solid var(--mx-hair)}
-.chapter a{display:grid;gap:1.2rem;grid-template-columns:auto 1fr auto;align-items:baseline;padding:.8rem 0}
+.chapter a{display:grid;gap:1.2rem;grid-template-columns:auto minmax(0,1fr);align-items:baseline;padding:.8rem 0}
 .chapter a:hover{text-decoration:none}
 .chapter a:hover b{text-decoration:underline}
 .chapter b{font-size:1.14rem;font-weight:620;line-height:1.3}
